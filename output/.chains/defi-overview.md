@@ -1,43 +1,43 @@
-ℹ️ Crypto - 2026-11-25 - rotation
+ℹ️ Crypto 2026-11-28 · risk-off (low)
 
-*Crypto - 2026-11-25* - rotation (conviction low) | DeFi Mixed: TVL 正 / 量负, 广度大修但量能退潮
+**Crypto - 2026-11-28** · risk-off (conviction low) | DeFi Mixed：TVL 微正、量正、稳定币持平
 
-*TVL:* $69.54B 已结算 11-23（+2.46% 24h / −2.03% 7d）
+**TVL:** $68.50B 已结算 11-26 (+0.38% 24h, −2.49% 7d)
 
-*Top chains*
-1. Ethereum - $36.56B (+2.32%)
-2. Base - $5.13B (+10.16%)
-3. Solana - $4.62B (+0.48%) · Tron $4.45B (+1.21%，7d +1.79% 唯一双正大链)
+**Top chains**
+1. Ethereum - $36.46B (+1.40% 1d / −1.02% 7d)
+2. Base - $5.10B (+2.20% 1d / +0.39% 7d，唯一 7d 双正大链)
+3. Solana - $4.58B (+1.31% 1d / −2.79% 7d)
 
-*Movers*
-↑ tBTC +58.1% ($0.14B → $0.23B) - 无明确催化，7d 仍 −8.2%
-↓ Babylon Protocol −30.2% ($2.54B → $1.73B) - BTC 再质押撤出，7d −33.3%
-↑ Aero Slipstream +12.0% ($0.13B) - Base 生态 DEX，1d 与链 TVL +10.16% 同向
-↓ Bedrock uniBTC −51.2% ($0.23B → $0.11B) - 封装 BTC 大幅缩水，7d −53.4%
+**Movers**
+↑ 链/协议 Sui TVL +7.69% ($346M→$367M, 已结算 11-26) - no obvious catalyst
+↓ Babylon Protocol −11.21% 1d / −39.66% 7d ($1.52B) - 周维度加速崩塌，第 4 轮
+↑ Tydro (Lending) +11.01% ($445M) - 唯一 ≥$100M 单日两位数上涨
 
-*Fees leaders (24h)*
-1. Tether - $17.11M (= 7d 日均 100%)
-2. Circle USDC - $6.83M (101%)
-3. Hyperliquid Perps - $3.31M (−32.8%，上轮 +89.7% 的反向)
+**Fees leaders (24h)**
+1. Tether - $16.92M (= 7d 日均 99%, −0.57%)
+2. Circle USDC - $6.78M (100%, −0.72%)
+3. Polymarket US - $3.84M (104%, 7d +60.88%)
 
-*Fees beating TVL*
-• PancakeSwap AMM - fees +540% / TVL −3.6% (7d) - 但与 DEX 量 −52% 矛盾，疑口径重算
-• Maple - fees +31% / TVL −19.1% - 上轮 +946.7% 已回落，赎回费判断得证
+**Fees beating TVL**
+• Polymarket International - fees 7d +44.8% / TVL 7d −2.0% ($314M) - 唯一两端都有值且成立的
 
-*DEX vol (24h):* $7.88B (−20.14%)  top: Uniswap V3 $1.06B, Aero Slipstream $0.86B, Uniswap V4 $0.77B
-*Stables:* $283.40B (1d −0.16%，本轮下跌以来首次转负) - OUSD +2.48% / PYUSD +1.35% / rwaUSDi −4.24%
+**DEX vol (24h):** $6.46B (+8.75% 1d / −39.89% 7d)  top: Kalshi $0.76B(+5.75%), Uniswap V4 $0.63B(−7.58%), Aero Slipstream $0.62B(−21.66%)
 
-*Real yield (sustainable, ≥$10M, filtered)*
-• WBTC-USDT (Uniswap V3, ETH) - 31.32% apyBase ($21.2M)
-• USDC-WETH (Uniswap V3, ETH) - 26.25% apyBase ($45.8M)
-• USDC (Hyperliquid HLP) - 15.37% apyBase ($152.4M, m30 12.18)
+**Stables:** $282.66B (−0.08% 1d / −0.34% 7d)  - USDC +$308M / USDT −$167M；⚠️ DAI −17.87% 单日存疑（DeFiLlama $3.72B vs CoinGecko $4.32B，差 16%，不计入结论）
 
-*Incentive yield (points / emissions, ≥$25M)*
-• USDS (SparkLend, ETH) - 8.81% 纯奖励 ($149.2M) - Spark 生态 7d −36.7%，对手方风险第 8 轮
-• GPYUSDSE (Morpho Blue, Stable) - 9.33% apy，奖励 6.69% ($67.0M)
+**Real yield (sustainable, ≥$10M, filtered)**
+• USDC/midas-rwa - 32.05% apyBase ($19.7M TVL)
+• WBTC-USDT/uniswap-v3 - 22.26% apyBase ($30.3M)
+• USDC/hyperliquid-hlp - 14.62% apyBase ($151.9M, m30 13.30 = 110%)
 
-*Macro:* BTC $60,041 (+0.26%) / ETH $1,685 (+0.15%) · F&G 13 (Extreme Fear, 昨 11) · 广度 17/20 24h 但 7d 仅 5/20 · hot market: "BTC 11月 ↑$62,500" YES 49.5%（上轮 52.5%）
+**Incentive yield (points / emissions, ≥$25M)**
+• CVXCRV/convex - 38.58% apy 纯奖励 ($25.0M TVL)
+• SKY/sky-lending - 9.45% apy 纯奖励 ($425.3M TVL)
 
-*DEUS 仓位（无 POOL 配置，仅情报）：* $0.010649（24h +0.09% / 7d −6.57%），一级恐慌位 $0.012 下方第 6 轮，距该位 −11.26%；7d 内 1h 最大 −5.78%，距二级 20% 门槛差 14.2pp ⇒ 无需启动 unstake。距 $0.041 出口 +285.0%。动作：无。
+**Macro:** BTC $59,376 (−0.71%) / ETH $1,646 (−0.73%) · F&G **10 (Extreme Fear)** 昨 12 · 广度 **5/20** 24h（7d 12/20）· 非稳定币 **2/16**
+**Polymarket:** 11 月 ↑$62,500 从 49.5% 崩到 **17.0%（−32.5pp）**，同时 ↓$57,500 也从 48.5% 掉到 37.5% ⇒ **上下沿被同时抛售，市场定价「就停在 $57.5-59.4k」**
+**★ 唯一大额异动：** Fed 12 月加息 25bp 冻结 94.5%，但 24h 量的 65%（$1.57M）打在定价 0.15% 的「降息 25bp」档 ⇒ 尾部对冲在增加
 
-_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail(第十三轮) | var: none_
+**仓位：** DEUS $0.010562（−4.34%），距 $0.012 恐慌位 −12.0%，距一级卖出 $0.025 +136.7%；7d 内 1h 最大波动 +2.28% ≪ 20% 门槛 ⇒ **无动作**
+_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail(第14轮) | var: none_

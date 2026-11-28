@@ -1,10 +1,10 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-11-25T23:10:01Z",
+  "last_analyzed": "2026-11-28T23:21:01Z",
   "quality_score": 4,
-  "assessment": "Complete, internally consistent one-pass read covering TVL, chains, movers, fees, DEX volume, stables, yields, breadth, F&G, prediction markets, and position health, with round-over-round deltas and self-flagged caveats (suspected fee-metric recalculation, websearch fallback); all numbers trace to the named APIs but are not independently checkable from the output.",
+  "assessment": "Complete one-pass read covering regime/conviction, TVL and chains, movers, fees, DEX volume, stables, real vs incentive yields, macro breadth/F&G, prediction-market band pricing, and a position health verdict with explicit sell/panic thresholds; well-sourced with per-source status and honest data-quality caveats (DAI excluded, TVL settled 11-26), though one arithmetic slip (Sui $346M→$367M is +6.1%, not +7.69%) and a very dense presentation keep it from a 5.",
   "flags": [],
-  "avg_score": 3.62,
+  "avg_score": 3.63,
   "history": [
     {
       "date": "2026-10-23",
@@ -160,6 +160,12 @@
       "date": "2026-11-25",
       "score": 4,
       "ts": "2026-11-25T23:10:01Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-11-28",
+      "score": 4,
+      "ts": "2026-11-28T23:21:01Z",
       "harness": "claude"
     }
   ]

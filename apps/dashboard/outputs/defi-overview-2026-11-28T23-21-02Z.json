@@ -1,0 +1,726 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Crypto - 2026-11-28 · risk-off (conviction low)",
+        "description": "DeFi Mixed：TVL 微正、量正、稳定币持平"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "header_badges",
+        "sep1",
+        "tvl_head",
+        "tvl_grid",
+        "sep2",
+        "chains_head",
+        "chains_table",
+        "sep3",
+        "movers_head",
+        "mover1",
+        "mover2",
+        "mover3",
+        "sep4",
+        "fees_head",
+        "fees_table",
+        "sep5",
+        "feesbeat_head",
+        "feesbeat_text",
+        "sep6",
+        "dex_head",
+        "dex_stats",
+        "dex_top_text",
+        "sep7",
+        "stables_head",
+        "stables_stats",
+        "stables_text",
+        "stables_alert",
+        "sep8",
+        "realyield_head",
+        "realyield_table",
+        "sep9",
+        "incentive_head",
+        "incentive_table",
+        "sep10",
+        "macro_head",
+        "macro_stats",
+        "sep11",
+        "poly_head",
+        "poly_prog1",
+        "poly_prog2",
+        "poly_text1",
+        "poly_alert",
+        "sep12",
+        "position_head",
+        "position_stats",
+        "position_text",
+        "position_badge",
+        "sep13",
+        "sources_text"
+      ]
+    },
+    "header_badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_riskoff",
+        "badge_conv",
+        "badge_date",
+        "badge_web"
+      ]
+    },
+    "badge_riskoff": {
+      "type": "Badge",
+      "props": {
+        "text": "risk-off",
+        "variant": "destructive"
+      },
+      "children": []
+    },
+    "badge_conv": {
+      "type": "Badge",
+      "props": {
+        "text": "conviction low",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "badge_date": {
+      "type": "Badge",
+      "props": {
+        "text": "2026-11-28",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "badge_web": {
+      "type": "Badge",
+      "props": {
+        "text": "websearch fail · 第14轮",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "tvl_head": {
+      "type": "Heading",
+      "props": {
+        "text": "TVL - $68.50B（已结算 11-26）",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tvl_grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_tvl",
+        "stat_tvl_24h",
+        "stat_tvl_7d"
+      ]
+    },
+    "stat_tvl": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL",
+        "value": "$68.50B"
+      },
+      "children": []
+    },
+    "stat_tvl_24h": {
+      "type": "Stat",
+      "props": {
+        "label": "Δ 24h",
+        "value": "+0.38%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_tvl_7d": {
+      "type": "Stat",
+      "props": {
+        "label": "Δ 7d",
+        "value": "−2.49%",
+        "trend": "down"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "chains_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Top chains",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "chains_table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "Chain",
+          "TVL",
+          "1d",
+          "7d"
+        ],
+        "rows": [
+          [
+            "1",
+            "Ethereum",
+            "$36.46B",
+            "+1.40%",
+            "−1.02%"
+          ],
+          [
+            "2",
+            "Base",
+            "$5.10B",
+            "+2.20%",
+            "+0.39% (唯一 7d 双正大链)"
+          ],
+          [
+            "3",
+            "Solana",
+            "$4.58B",
+            "+1.31%",
+            "−2.79%"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "movers_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Movers",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "mover1": {
+      "type": "Alert",
+      "props": {
+        "title": "↑ Sui TVL +7.69%",
+        "message": "$346M→$367M, 已结算 11-26 - no obvious catalyst",
+        "type": "success"
+      },
+      "children": []
+    },
+    "mover2": {
+      "type": "Alert",
+      "props": {
+        "title": "↓ Babylon Protocol −11.21% 1d / −39.66% 7d",
+        "message": "$1.52B - 周维度加速崩塌，第 4 轮",
+        "type": "error"
+      },
+      "children": []
+    },
+    "mover3": {
+      "type": "Alert",
+      "props": {
+        "title": "↑ Tydro (Lending) +11.01%",
+        "message": "$445M - 唯一 ≥$100M 单日两位数上涨",
+        "type": "success"
+      },
+      "children": []
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "fees_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees leaders (24h)",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "fees_table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "Protocol",
+          "Fees 24h",
+          "vs 7d 日均",
+          "Δ"
+        ],
+        "rows": [
+          [
+            "1",
+            "Tether",
+            "$16.92M",
+            "= 7d 日均 99%",
+            "−0.57%"
+          ],
+          [
+            "2",
+            "Circle USDC",
+            "$6.78M",
+            "100%",
+            "−0.72%"
+          ],
+          [
+            "3",
+            "Polymarket US",
+            "$3.84M",
+            "104%",
+            "7d +60.88%"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "feesbeat_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees beating TVL",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "feesbeat_text": {
+      "type": "Text",
+      "props": {
+        "text": "• Polymarket International - fees 7d +44.8% / TVL 7d −2.0% ($314M) - 唯一两端都有值且成立的",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "dex_head": {
+      "type": "Heading",
+      "props": {
+        "text": "DEX vol (24h) - $6.46B",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "dex_stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat_dex_24h",
+        "stat_dex_7d"
+      ]
+    },
+    "stat_dex_24h": {
+      "type": "Stat",
+      "props": {
+        "label": "DEX vol Δ 24h",
+        "value": "+8.75%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_dex_7d": {
+      "type": "Stat",
+      "props": {
+        "label": "DEX vol Δ 7d",
+        "value": "−39.89%",
+        "trend": "down"
+      },
+      "children": []
+    },
+    "dex_top_text": {
+      "type": "Text",
+      "props": {
+        "text": "top: Kalshi $0.76B (+5.75%), Uniswap V4 $0.63B (−7.58%), Aero Slipstream $0.62B (−21.66%)",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "sep7": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "stables_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Stables - $282.66B",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "stables_stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat_stab_24h",
+        "stat_stab_7d"
+      ]
+    },
+    "stat_stab_24h": {
+      "type": "Stat",
+      "props": {
+        "label": "Stables Δ 24h",
+        "value": "−0.08%",
+        "trend": "down"
+      },
+      "children": []
+    },
+    "stat_stab_7d": {
+      "type": "Stat",
+      "props": {
+        "label": "Stables Δ 7d",
+        "value": "−0.34%",
+        "trend": "down"
+      },
+      "children": []
+    },
+    "stables_text": {
+      "type": "Text",
+      "props": {
+        "text": "USDC +$308M / USDT −$167M",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "stables_alert": {
+      "type": "Alert",
+      "props": {
+        "title": "⚠️ DAI −17.87% 单日存疑",
+        "message": "DeFiLlama $3.72B vs CoinGecko $4.32B，差 16%，不计入结论",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "sep8": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "realyield_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Real yield (sustainable, ≥$10M, filtered)",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "realyield_table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Pool",
+          "apyBase",
+          "TVL",
+          "Note"
+        ],
+        "rows": [
+          [
+            "USDC/midas-rwa",
+            "32.05%",
+            "$19.7M",
+            "-"
+          ],
+          [
+            "WBTC-USDT/uniswap-v3",
+            "22.26%",
+            "$30.3M",
+            "-"
+          ],
+          [
+            "USDC/hyperliquid-hlp",
+            "14.62%",
+            "$151.9M",
+            "m30 13.30 = 110%"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep9": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "incentive_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Incentive yield (points / emissions, ≥$25M)",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "incentive_table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Pool",
+          "apy",
+          "TVL"
+        ],
+        "rows": [
+          [
+            "CVXCRV/convex",
+            "38.58% apy 纯奖励",
+            "$25.0M"
+          ],
+          [
+            "SKY/sky-lending",
+            "9.45% apy 纯奖励",
+            "$425.3M"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep10": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "macro_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Macro",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "macro_stats": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Metric",
+          "Value",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "BTC",
+            "$59,376",
+            "−0.71%"
+          ],
+          [
+            "ETH",
+            "$1,646",
+            "−0.73%"
+          ],
+          [
+            "F&G",
+            "10 (Extreme Fear)",
+            "昨 12"
+          ],
+          [
+            "广度 24h",
+            "5/20",
+            "7d 12/20"
+          ],
+          [
+            "非稳定币",
+            "2/16",
+            "-"
+          ]
+        ]
+      },
+      "children": []
+    },
+    "sep11": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "poly_head": {
+      "type": "Heading",
+      "props": {
+        "text": "Polymarket - 11 月 ↑$62,500",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "poly_prog1": {
+      "type": "Progress",
+      "props": {
+        "value": 17,
+        "max": 100,
+        "label": "↑$62,500 49.5% → 17.0%（−32.5pp）"
+      },
+      "children": []
+    },
+    "poly_prog2": {
+      "type": "Progress",
+      "props": {
+        "value": 37.5,
+        "max": 100,
+        "label": "↓$57,500 48.5% → 37.5%"
+      },
+      "children": []
+    },
+    "poly_text1": {
+      "type": "Text",
+      "props": {
+        "text": "上下沿被同时抛售，市场定价「就停在 $57.5-59.4k」",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "poly_alert": {
+      "type": "Alert",
+      "props": {
+        "title": "★ 唯一大额异动",
+        "message": "Fed 12 月加息 25bp 冻结 94.5%，但 24h 量的 65%（$1.57M）打在定价 0.15% 的「降息 25bp」档 ⇒ 尾部对冲在增加",
+        "type": "info"
+      },
+      "children": []
+    },
+    "sep12": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "position_head": {
+      "type": "Heading",
+      "props": {
+        "text": "仓位 - DEUS",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "position_stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_deus",
+        "stat_deus_panic",
+        "stat_deus_exit"
+      ]
+    },
+    "stat_deus": {
+      "type": "Stat",
+      "props": {
+        "label": "DEUS 价格",
+        "value": "$0.010562",
+        "delta": "−4.34%",
+        "trend": "down"
+      },
+      "children": []
+    },
+    "stat_deus_panic": {
+      "type": "Stat",
+      "props": {
+        "label": "距 $0.012 恐慌位",
+        "value": "−12.0%",
+        "trend": "down"
+      },
+      "children": []
+    },
+    "stat_deus_exit": {
+      "type": "Stat",
+      "props": {
+        "label": "距一级卖出 $0.025",
+        "value": "+136.7%",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "position_text": {
+      "type": "Text",
+      "props": {
+        "text": "7d 内 1h 最大波动 +2.28% ≪ 20% 门槛",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "position_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "无动作",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "sep13": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "sources_text": {
+      "type": "Text",
+      "props": {
+        "text": "sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail(第14轮) | var: none",
+        "variant": "caption"
+      },
+      "children": []
+    }
+  }
+}
