@@ -89,7 +89,7 @@
     "last_error": null
   },
   "github-radar": {
-    "last_status": "success",
+    "last_status": "dispatched",
     "last_success": "2026-11-27T22:34:46Z",
     "total_runs": 63,
     "total_successes": 51,
@@ -99,7 +99,7 @@
     "last_quality_score": 3,
     "last_failed": "2026-11-16T23:31:22Z",
     "last_error": null,
-    "last_dispatch": "2026-11-27T22:30:45Z"
+    "last_dispatch": "2026-11-28T22:30:59Z"
   },
   "arxvi-radar": {
     "last_status": "success",
