@@ -1,0 +1,434 @@
+{
+  "root": "card-1",
+  "state": {},
+  "elements": {
+    "card-1": {
+      "type": "Card",
+      "props": {
+        "title": "github-radar",
+        "description": "窗口 30 天 · 报告级 8 · 近 7 天活跃 8"
+      },
+      "children": [
+        "grid-stats",
+        "sep-1",
+        "stack-repos"
+      ]
+    },
+    "grid-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat-1",
+        "stat-2",
+        "stat-3"
+      ]
+    },
+    "stat-1": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天"
+      }
+    },
+    "stat-2": {
+      "type": "Stat",
+      "props": {
+        "label": "报告级",
+        "value": "8"
+      }
+    },
+    "stat-3": {
+      "type": "Stat",
+      "props": {
+        "label": "近 7 天活跃",
+        "value": "8"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stack-repos": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "repo-1",
+        "repo-2",
+        "repo-3",
+        "repo-4",
+        "repo-5",
+        "repo-6",
+        "repo-7",
+        "repo-8"
+      ]
+    },
+    "repo-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-1-link",
+        "repo-1-meta",
+        "repo-1-desc"
+      ]
+    },
+    "repo-1-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Aden1101/diffusion-policy-world-models",
+        "href": "https://github.com/Aden1101/diffusion-policy-world-models",
+        "source": "GitHub",
+        "score": "★0 · 30天=20 · 7天=16"
+      }
+    },
+    "repo-1-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-1-badge"
+      ]
+    },
+    "repo-1-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "secondary"
+      }
+    },
+    "repo-1-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Diffusion Policy, with flow matching and world-model evaluation of policies.",
+        "variant": "body"
+      }
+    },
+    "repo-2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-2-link",
+        "repo-2-meta",
+        "repo-2-desc"
+      ]
+    },
+    "repo-2-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "abyyworld/sim2real-squad-policy",
+        "href": "https://github.com/abyyworld/sim2real-squad-policy",
+        "source": "GitHub",
+        "score": "★0 · 30天=12 · 7天=12"
+      }
+    },
+    "repo-2-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-2-badge"
+      ]
+    },
+    "repo-2-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "sim2real",
+        "variant": "secondary"
+      }
+    },
+    "repo-2-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Reality Check hackathon policy, Sim2Real Squad (Team #22)",
+        "variant": "body"
+      }
+    },
+    "repo-3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-3-link",
+        "repo-3-meta",
+        "repo-3-desc"
+      ]
+    },
+    "repo-3-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Jaypatel-IT01/Aknova.ai",
+        "href": "https://github.com/Jaypatel-IT01/Aknova.ai",
+        "source": "GitHub",
+        "score": "★0 · 30天=10 · 7天=10"
+      }
+    },
+    "repo-3-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-3-badge"
+      ]
+    },
+    "repo-3-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "egocentric",
+        "variant": "secondary"
+      }
+    },
+    "repo-3-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Official website for AKNOVA (aknova.ai) - first-person (POV) egocentric video collection, object/act",
+        "variant": "body"
+      }
+    },
+    "repo-4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-4-link",
+        "repo-4-meta",
+        "repo-4-desc"
+      ]
+    },
+    "repo-4-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "yani-rl-ai/magician_ros2",
+        "href": "https://github.com/yani-rl-ai/magician_ros2",
+        "source": "GitHub",
+        "score": "★0 · 30天=8 · 7天=8"
+      }
+    },
+    "repo-4-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-4-badge"
+      ]
+    },
+    "repo-4-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "teleoperation",
+        "variant": "secondary"
+      }
+    },
+    "repo-4-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Dobot Magician ROS 2: fork of jkaniuka/magician_ros2 with Gazebo simulation, FK/reachable-region vis",
+        "variant": "body"
+      }
+    },
+    "repo-5": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-5-link",
+        "repo-5-meta",
+        "repo-5-desc"
+      ]
+    },
+    "repo-5-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Seydinaa17/open-duck-mini-v2-rl",
+        "href": "https://github.com/Seydinaa17/open-duck-mini-v2-rl",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7"
+      }
+    },
+    "repo-5-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-5-badge"
+      ]
+    },
+    "repo-5-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "sim-to-real",
+        "variant": "secondary"
+      }
+    },
+    "repo-5-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Training and analysing walking policies for the Open Duck Mini v2 biped in MuJoCo (MJX/JAX), with re",
+        "variant": "body"
+      }
+    },
+    "repo-6": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-6-link",
+        "repo-6-meta",
+        "repo-6-desc"
+      ]
+    },
+    "repo-6-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "FVL-Repo/TouchMem",
+        "href": "https://github.com/FVL-Repo/TouchMem",
+        "source": "GitHub",
+        "score": "★0 · 30天=44 · 7天=6"
+      }
+    },
+    "repo-6-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-6-badge"
+      ]
+    },
+    "repo-6-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "robot manipulation",
+        "variant": "secondary"
+      }
+    },
+    "repo-6-desc": {
+      "type": "Text",
+      "props": {
+        "text": "A robotic manipulation framework that enables VLM-based coding agents to acquire, remember, and reus",
+        "variant": "body"
+      }
+    },
+    "repo-7": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-7-link",
+        "repo-7-meta",
+        "repo-7-desc"
+      ]
+    },
+    "repo-7-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "RealSeiro/LabWorld-Studio",
+        "href": "https://github.com/RealSeiro/LabWorld-Studio",
+        "source": "GitHub",
+        "score": "★0 · 30天=6 · 7天=6"
+      }
+    },
+    "repo-7-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-7-badge"
+      ]
+    },
+    "repo-7-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "secondary"
+      }
+    },
+    "repo-7-desc": {
+      "type": "Text",
+      "props": {
+        "text": "LabWorld Studio v3.1: Self-Evolving 4-Loop Virtual Laboratory World Model & Embedded Official PyLabR",
+        "variant": "body"
+      }
+    },
+    "repo-8": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-8-link",
+        "repo-8-meta",
+        "repo-8-desc"
+      ]
+    },
+    "repo-8-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Rutytoi220/spotless-arms",
+        "href": "https://github.com/Rutytoi220/spotless-arms",
+        "source": "GitHub",
+        "score": "★0 · 30天=10 · 7天=3"
+      }
+    },
+    "repo-8-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "repo-8-badge"
+      ]
+    },
+    "repo-8-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "vision language action",
+        "variant": "secondary"
+      }
+    },
+    "repo-8-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Local-first Vision-Language-Action (VLA) engine for autonomous Linux GUI control and visual screen g",
+        "variant": "body"
+      }
+    }
+  }
+}

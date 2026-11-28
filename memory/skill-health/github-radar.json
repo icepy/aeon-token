@@ -1,17 +1,11 @@
 {
   "skill": "github-radar",
-  "last_analyzed": "2026-11-27T22:34:33Z",
-  "quality_score": 3,
-  "assessment": "Completes the discovery job cleanly: ten newly-created repos scored by commit activity over 30/7-day windows, each tagged with the matched direction keyword and a descriptive clause, with no judgment calls beyond activity — but star counts and commit totals are stated without any trail a reader could re-check, and several entries are truncated mid-sentence.",
+  "last_analyzed": "2026-11-28T22:35:27Z",
+  "quality_score": 4,
+  "assessment": "Clean discovery report matching the skill's job: 8 repos surfaced by direction words with star and 30d/7d commit signals that show active code writing; metrics are internally consistent (7d ≤ 30d) and repo-level specific, though the listing is raw with no commentary — which the skill explicitly permits.",
   "flags": [],
-  "avg_score": 3.33,
+  "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-10-27",
-      "score": 2,
-      "ts": "2026-10-27T07:48:06Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-28",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-11-27",
       "score": 3,
       "ts": "2026-11-27T22:34:33Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-11-28",
+      "score": 4,
+      "ts": "2026-11-28T22:35:27Z",
       "harness": "claude"
     }
   ]
