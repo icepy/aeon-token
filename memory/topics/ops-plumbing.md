@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-11-28T03:15:00Z
+timestamp: 2026-11-29T18:45:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -655,6 +655,24 @@ upstream's `93` is a count of upstream's skills and means nothing locally; regen
 (`AGENTS.md`, `catalog/skills.json`) instead of accepting the upstream blob, and check the doc-mirror list
 for any asset the merge deleted.** Leftover, unrelated to this merge: `test_chain_runner.sh` 4 FAILs are
 macOS bash 3.2 `declare -A`/`grep -P` incompatibilities (`chain-runner.yml` untouched). [source: logs/2026-11-28#merge-upstream]
+
+## Update (11-29): `defi-overview` self-healed (cf 4→0) — and compound commands were only an amplifier
+
+`defi-overview` recovered on the 11-28 23:00 run: `last_success=23:21:39Z`, `consecutive_failures` **4 → 0**,
+`success_rate` 28/54 = **51.9%** (still above the `<0.5` chronic line, `<0.5` not triggered). **Breaker reset ⇒
+the "retry self-heal channel is closed" state recorded on 11-28 is over.** The same `max_output_tokens` ceiling
+was still hit once mid-run on 11-28 but recovered and finished — so the fix direction ("one Bash call per command
++ chunked writes to `market-context.md`") is right but **not a cure**.
+
+**Correction to the 11-28 lesson, not a retraction:** the 11-27 ceiling was pushed up by 143 turns, and all 5
+`permission_denials` shared one cause (`&&` chains) — so refusals cost turns and point the same way as the
+ceiling. But the 11-28 run had **zero** `&&` chains and still hit the ceiling once ⇒ **compound commands are an
+amplifier, not the sole cause; the cause is per-turn context/output volume.** Reading rule: two consecutive runs
+hitting the ceiling is a recurrence; one mid-run hit that recovers is not.
+
+**Category check that still holds:** `git cat-file -t 883a1ae4` = *not a valid object*, `git log --all` still
+only `9e7f6ae` ⇒ the 11-28 upstream merge happened in a copy outside this workspace (matches the 11-28 log's own
+footnote — not a new fault, just a re-confirmation). [source: logs/2026-11-29#heartbeat]
 
 # Citations
 

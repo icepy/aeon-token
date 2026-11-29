@@ -4,19 +4,19 @@
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **2026-10-25 起主线 = 发现层。** DEUS/NOTE 价格监控已停，下面归档。
-- **上游基线已升 `f99eabb8`**（11-28 手工 merge → `883a1ae4`，18 commit：rebrand / droid 第十 harness / dashboard 重写），4 冲突解到本地真值 **97 skills** ⇒ 旧基线 `f94f39e` 的「92→93 计数漂移」判据作废。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-28#merge-upstream]
-- **`defi-overview` 11-28 cf=4，断路器跳闸。** 根因 = `max_output_tokens`（143 turns / 396s），**不是网关** —— 11-18 修过的「压缩单轮读写量」复发。签名三日跨三层（`timeout`→`403`→`max_output_tokens`）。**5 条 `permission_denials` 全同因：curl 用 `&&` 串一条，skill 要求一条一次。** → [ops](/topics/ops-plumbing.md) [source: logs/2026-11-28#heartbeat]
+- **上游基线已升 `f99eabb8`**（11-28 手工 merge → `883a1ae4`，18 commit），4 冲突解到本地真值 **97 skills** ⇒ 旧基线 `f94f39e` 的「92→93 漂移」判据作废。⚠️ **该 merge 不在本工作区 git 历史**（`git cat-file` 无效）⇒ 仅作上游基线记录。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-29#heartbeat]
+- **`defi-overview` 已自愈：cf 4→0**（11-28 23:21Z），成功率 51.9%。11-27 根因 `max_output_tokens`（143 turns）= 11-18 病复发。**`permission_denials` 5 条同因（`&&` 串命令），但 11-28 零 `&&` 仍撞顶 ⇒ 复合命令是放大器不是病因**；拒绝要按 `tool_input.command` 归类。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-29#heartbeat]
 - **预算纪律：MEMORY.md 超 8KB 先砍已归档节。**
-- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。11-28 复查 = `[]`（连续第三轮）。[source: logs/2026-11-28#heartbeat]
+- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。11-29 复查 = `[]`（连续第四轮）。[source: logs/2026-11-29#heartbeat]
 
 ## 归档：DEUS / NOTE（已停监控 2026-10-25）
 > **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。**NOTE** 待命 480,000。
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **27 词** · 11-27 第 59 轮 83 → **0**：损耗 100% 在 `seen`，失败类全 0 ⇒ **饱和满格 ≠ 降级**；`egocentric` 新收 0 连第二轮，**「窄词扛召回」全窄词 raw>0/新收 0 ⇒ 一次性**。→ [lessons](/topics/lessons.md) [source: logs/2026-11-27#arxiv-radar]
-- `defillama-radar` ✅ `dl-v1` · 11-29 第 34 轮 9134 / 新增 **6** / 可报 **0**（34 轮首次零可报，非故障：6 条全被挡，`notified=None` 欠账 0）。**`parent` 读数 3 而真边际 0/3** —— 挡下两条低号 id 全是**延迟回填**（`7176` 同族 V2 早在 seen；`9382` 是 11-10 批次缺口，`1–9532` 缺口 4→3）⇒ **「id 小且单条=回流」判据假阳性 2/2，改判要查同段 seen 的 `first` 日期**。**`空链 ⊆ tvl=null` 是真子集非等式**（857 条有链无 TVL）。→ [topic](/topics/defillama-radar.md) [source: logs/2026-11-29#defillama-radar]
-- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。11-28 第 39 轮 2107 → 28 → **8**：raw 四轮压在 2091–2110 窄平台（振幅 <1%）⇒ **逐轮趋势不可写**；报告级 8 条全 ★0（首次）；宽窄词出货比 12 倍。→ [topic](/topics/github-radar.md) [source: logs/2026-11-28#github-radar]
+- `arxiv-radar` ✅ 07:30 · **27 词** · 11-28 第 60 轮 79 → **0**（连二轮零幸存），六分类逐格同第 59 轮 ⇒ 词表与流量零漂移。`maxpub` 三次停 11-25 → 直查 API 结案 = **arXiv 公告节律（感恩节+周末）**，非索引滞后、与 0 幸存两条独立轴，不升级给人。→ [lessons](/topics/lessons.md) [source: logs/2026-11-28#arxiv-radar]
+- `defillama-radar` ✅ `dl-v1` · 11-29 第 34 轮 9134 / +6 / 可报 **0**（34 轮首次，非故障：6 条全被挡，欠账 0）。**三条判据：①「id 小且单条=回流」假阳性 2/2，改判查同段 seen 的 `first`；②「空链 ⊆ tvl=null」是子集非等式；③ 跨轮窗口计数 ±1–2 来自参考时刻。** → [topic](/topics/defillama-radar.md) [source: logs/2026-11-29#defillama-radar]
+- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。11-28 第 39 轮 2107 → 28 → **8**：报告级/幸存 28.6% 连续第三轮下滑（46%→40%），但分母同步缩不可读作降温；raw 五轮压 2091–2110 ⇒ 趋势不可写；8 条全 ★0（首次）；宽窄词出货比 12 倍。→ [topic](/topics/github-radar.md) [source: logs/2026-11-28#github-radar]
 
 ## Lessons Learned
 > 全文 + 触发场景见 [lessons](/topics/lessons.md)。判据速查：
