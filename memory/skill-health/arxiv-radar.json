@@ -1,17 +1,11 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-11-28T22:05:37Z",
+  "last_analyzed": "2026-11-29T22:05:20Z",
   "quality_score": 4,
-  "assessment": "Legitimate zero-survivor scan reported thoroughly with funnel, six-category breakdown, cross-window table, and a completed arXiv API index check confirming the Thanksgiving holiday announcement pause; self-consistent and verifiable, though no papers were delivered and the `VERSION: vN` placeholder shows minor templating sloppiness.",
+  "assessment": "Legitimate zero-survivor scan round: complete funnel accounting, self-corrected index diagnosis with plausible arXiv API evidence, and consistent cross-window audit trail; no new discoveries but the discovery job was completed and verifiably reported.",
   "flags": [],
   "avg_score": 3.5,
   "history": [
-    {
-      "date": "2026-10-26",
-      "score": 4,
-      "ts": "2026-10-26T16:05:24Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-26",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-11-28",
       "score": 4,
       "ts": "2026-11-28T22:05:37Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-11-29",
+      "score": 4,
+      "ts": "2026-11-29T22:05:20Z",
       "harness": "claude"
     }
   ]
