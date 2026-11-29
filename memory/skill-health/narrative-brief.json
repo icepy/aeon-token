@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-11-28T10:01:16Z",
+  "last_analyzed": "2026-11-29T10:01:24Z",
   "quality_score": 4,
-  "assessment": "Correctly ran the dedup check: fetched narratives.md (http 200), found 1 section, 0 new, 1 already pushed with matching sha256, correctly skipped notification and reported UNCHANGED — a legitimate no-op, complete and verifiable.",
+  "assessment": "Clean dedupe run: remote fetch succeeded (http=200, 6728 bytes), per-section sha256 compared against seen set, correctly reported UNCHANGED and skipped notify — a legitimate no-op with specific, verifiable evidence rather than boilerplate.",
   "flags": [],
-  "avg_score": 3.43,
+  "avg_score": 3.47,
   "history": [
-    {
-      "date": "2026-10-30",
-      "score": 3,
-      "ts": "2026-10-30T10:01:31Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-31",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-11-28",
       "score": 4,
       "ts": "2026-11-28T10:01:16Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-11-29",
+      "score": 4,
+      "ts": "2026-11-29T10:01:24Z",
       "harness": "claude"
     }
   ]
