@@ -1,10 +1,10 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-11-28T23:21:01Z",
+  "last_analyzed": "2026-11-29T23:12:37Z",
   "quality_score": 4,
-  "assessment": "Complete one-pass read covering regime/conviction, TVL and chains, movers, fees, DEX volume, stables, real vs incentive yields, macro breadth/F&G, prediction-market band pricing, and a position health verdict with explicit sell/panic thresholds; well-sourced with per-source status and honest data-quality caveats (DAI excluded, TVL settled 11-26), though one arithmetic slip (Sui $346M→$367M is +6.1%, not +7.69%) and a very dense presentation keep it from a 5.",
+  "assessment": "Comprehensive, quantified one-pass read covering every required dimension (regime take, TVL, movers, fees, DEX volume, stablecoins, yields, breadth, F&G, Polymarket) with genuine analytical value — fee-vs-TVL divergence, USD1 depeg, tail-risk pricing — and disclosed source status and TVL settlement lag; held back from 5 by an unexplained arithmetic tension (BTC flat at −0.10% with alts flat yet dominance +0.90pp) and by a fully failed websearch leg that leaves several catalysts unverified.",
   "flags": [],
-  "avg_score": 3.63,
+  "avg_score": 3.64,
   "history": [
     {
       "date": "2026-10-23",
@@ -166,6 +166,12 @@
       "date": "2026-11-28",
       "score": 4,
       "ts": "2026-11-28T23:21:01Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-11-29",
+      "score": 4,
+      "ts": "2026-11-29T23:12:37Z",
       "harness": "claude"
     }
   ]
