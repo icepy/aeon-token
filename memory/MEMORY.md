@@ -16,7 +16,7 @@
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **27 词** · 11-28 第 60 轮 79 → **0**（连二轮零幸存），六分类逐格同第 59 轮 ⇒ 词表与流量零漂移。`maxpub` 三次停 11-25 → 直查 API 结案 = **arXiv 公告节律（感恩节+周末）**，非索引滞后、与 0 幸存两条独立轴，不升级给人。→ [lessons](/topics/lessons.md) [source: logs/2026-11-28#arxiv-radar]
 - `defillama-radar` ✅ `dl-v1` · 11-29 第 34 轮 9134 / +6 / 可报 **0**（34 轮首次，非故障：6 条全被挡，欠账 0）。**三条判据：①「id 小且单条=回流」假阳性 2/2，改判查同段 seen 的 `first`；②「空链 ⊆ tvl=null」是子集非等式；③ 跨轮窗口计数 ±1–2 来自参考时刻。** → [topic](/topics/defillama-radar.md) [source: logs/2026-11-29#defillama-radar]
-- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。11-28 第 39 轮 2107 → 28 → **8**：报告级/幸存 28.6% 连续第三轮下滑（46%→40%），但分母同步缩不可读作降温；raw 五轮压 2091–2110 ⇒ 趋势不可写；8 条全 ★0（首次）；宽窄词出货比 12 倍。→ [topic](/topics/github-radar.md) [source: logs/2026-11-28#github-radar]
+- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。11-29 第 40 轮 2106 → 40 → **14**：raw 五轮 2091–2110 窄平台、方向五轮无同向 ⇒ 逐轮趋势不可写；转化率 **0.35%**（回升是分母副产品）；13/14 条 `30d==7d`；加密侧六词第五轮全饱和；★上界 ★1。→ [topic](/topics/github-radar.md) [source: logs/2026-11-29#github-radar]
 
 ## Lessons Learned
 > 全文 + 触发场景见 [lessons](/topics/lessons.md)。判据速查：

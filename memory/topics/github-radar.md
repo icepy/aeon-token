@@ -3,10 +3,25 @@ title: github-radar — 实现缺陷与判据
 description: github-radar 三十七轮跑出的实现缺陷、过滤规则陷阱、以及「活跃度」判据（30d vs 7d、30d==7d 即当周新建、全量核验、star 排序偏差、窄窗误读、MAXPAGE 撞顶、seen 基线有效性、probe token 泛化、**carrier 误杀率十轮同向（35–48% vs 88–100%）但仅在长窗可读（7d 恒 100%），且 `carrier` 是「词-仓对」计数不是唯一仓数 —— 同一仓可一处被丢一处放行**、**报告级新高可能只是分母膨胀（第 36 轮）也可能不是（第 37 轮 raw +0.9% 而转化率回升）⇒ 单轮不可外推**、**宽词守门、窄词出货：`world action model` 报告级/raw 4.9% vs `world model` 0.41% = 12 倍**、**加密侧在写代码这级比写论文衰减更快（成熟度阶梯倒挂）**、**窗口会改变报告级分布而不只是流量**、**「jepa+world model 双通道退化」判据第 32 轮被否（单轮回摆）→ 占比类判据须两条件同时成立**、**报告级可全落单一侧**、**入口词会换代须看「谁在贡献报告级」**、**静态站逃逸：SITE_SUFFIX 只覆盖后缀，不覆盖「名字本身是 website」**、**`30天=`≡`7天=` 是样本属性不是窗口定律（第 26 轮打破）**)
 tags: [github-radar, discovery, methodology, lessons]
 resource: https://github.com/search?q=%22world+action+model%22&type=repositories
-timestamp: 2026-11-29T18:50:00Z
+timestamp: 2026-11-29T23:20:00Z
 ---
 
 # github-radar — 实现缺陷与判据
+
+## 第四十轮（2026-11-29 22:xxZ，默认 30 天窗）—— 2106/40/14；raw 五轮窄平台；报告级回升但转化率仍 0.35%
+
+`gh-v3` · `var=''` · 18 词 · 窗 **30 天** · 单窗 13 / 需拆窗 5 · 二分 1 次 · 搜索调用 39 · 耗时 搜索 99s / 核验 4s / 总 114s。漏斗：原始 **2106** → 幸存 **40** → 报告级 **14**。核验 **40/40 = 100.0%**（全量，黑名单 3 owner）。丢弃 `seen=1014` / `excl=128` / `short_desc=365` / `carrier=423` / `neg=67` / `pages=69` / `pages_root=0` / `farm=0` / `fail=0`。四分类：查询失败 **0** · 真零 **1**（`robotics data engine`）· 全已见(饱和) **7** · 有新增 **10**。
+
+- **判据级 ①：raw 五轮压 2091–2110（振幅 0.9%），方向五轮无同向 ⇒ 30d 逐轮比较仍无可写趋势。** 幸存 43→37→25→28→**40**，报告级 16→17→10→8→**14**，转化率 0.77%→0.81%→0.48%→0.29%→**0.35%**。报告级回升与幸存回升同步，**不是信噪比改善**。
+- **判据级 ②：「宽词守门、窄词出货」第五轮成立，但幅度塌到 4.7 倍（3.3% vs 0.70%）。** 前四轮 12/17/12/8.3 倍 ⇒ **比值区间已拉到 3.3–17 倍，只能当量级判据。**
+- **判据级 ③：加密侧六词第五轮全饱和零新收**（`data availability` 69/0/4 · `intent-based` 47/0/4 · `restaking` 6/0/6 · `verifiable inference` 7/0/7 · `maximal extractable value` 1/0/1 · `embodied data` 14/0/2）。
+- **判据级 ④：报告级 13/14 条 `30d==7d`，唯一例外 `kvnloo/hermes-rsi` 5/3；13 条里 11 条 ≤7 提交 ⇒ 一次性发布批次属性延续。**
+- **报告级 14 条 ★0×12 / ★1×2（★上界 ★1）**：`yelin2026/generative-sim-bmk` 86/86 · `KarinaKKarinaK/robotics-hackathon-singapore` 45/45 · `nisaral/GazeMate` 35/35 · `CarlosAndreFerreira/mini-science-lab` 16/16 · `gardlae/TickJEPA` 14/14 · `Azouz2K21/ev-sim2real` 7/7 · `zhaChang2/ReCal-VLA` ★1 6/6 · `HassanAliJanjua03/UR5e-Intelligent-Robotic-Manipulation` 6/6 · `vvrs/jepa-viz` 6/6 · `RoyZry98/RoboFL-Pytorch` ★1 5/5 · `NJU-SOARLAB/SOARSpaceLab` 5/5【无语言】· `darcywjoseph/lit-review-latent-world-models` 5/5【无语言】· `namjul/garden-game` 5/5 · `kvnloo/hermes-rsi` 5/3。
+- **carrier 对照：丢弃侧 67/146 = 46% vs 幸存侧 40/40 = 100%，差 54pp**（前十轮 35–48% vs 88–100%）⇒ 同量级，不放宽。
+- **「无 language 且 desc 为清单/主页句式」连第二轮进报告级**（本轮 `NJU-SOARLAB/SOARSpaceLab`、`darcywjoseph/lit-review-latent-world-models`；第 39 轮同形）⇒ 页面/先占坑规则的下批样本，**本轮不判、不改规则**。
+- **probe 跳过**（戳 5 天 < 7 天，下次约 12-01）；0 候选词；`clusters.json` 未重写，不引用。
+
+[source: logs/2026-11-29#github-radar（第 40 轮）]
 
 从 [lessons](/topics/lessons.md#过滤器设计) 抽出的 skill 专属条目。三十三轮（2026-11-06）+ 第二十/二十一轮 7 天窗（11-07 / 11-08）实证。
 

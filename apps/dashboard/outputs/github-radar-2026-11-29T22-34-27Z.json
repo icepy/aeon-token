@@ -1,0 +1,543 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "github-radar"
+      },
+      "children": [
+        "header",
+        "sep",
+        "list"
+      ]
+    },
+    "header": {
+      "type": "Text",
+      "props": {
+        "text": "窗口 30 天 · 报告级 14 · 近 7 天活跃 14",
+        "variant": "muted"
+      }
+    },
+    "sep": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "repo1",
+        "repo2",
+        "repo3",
+        "repo4",
+        "repo5",
+        "repo6",
+        "repo7",
+        "repo8",
+        "repo9",
+        "repo10",
+        "repo11",
+        "repo12",
+        "repo13",
+        "repo14"
+      ]
+    },
+    "repo1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story1",
+        "desc1",
+        "badge1"
+      ]
+    },
+    "story1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "yelin2026/generative-sim-bmk",
+        "href": "https://github.com/yelin2026/generative-sim-bmk",
+        "source": "GitHub",
+        "score": "★0 · 30天=86 · 7天=86"
+      }
+    },
+    "desc1": {
+      "type": "Text",
+      "props": {
+        "text": "Automatically builds and validates robot manipulation benchmarks (BMKs) from sim assets: tasks and j",
+        "variant": "caption"
+      }
+    },
+    "badge1": {
+      "type": "Badge",
+      "props": {
+        "text": "robot manipulation",
+        "variant": "secondary"
+      }
+    },
+    "repo2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story2",
+        "desc2",
+        "badge2"
+      ]
+    },
+    "story2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "KarinaKKarinaK/robotics-hackathon-singapore",
+        "href": "https://github.com/KarinaKKarinaK/robotics-hackathon-singapore",
+        "source": "GitHub",
+        "score": "★0 · 30天=45 · 7天=45"
+      }
+    },
+    "desc2": {
+      "type": "Text",
+      "props": {
+        "text": "Argonomy: in-context learning and on-the-spot composition for robot agents on Hebbian RUA and Gemini",
+        "variant": "caption"
+      }
+    },
+    "badge2": {
+      "type": "Badge",
+      "props": {
+        "text": "teleoperation",
+        "variant": "secondary"
+      }
+    },
+    "repo3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story3",
+        "desc3",
+        "badge3"
+      ]
+    },
+    "story3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "nisaral/GazeMate",
+        "href": "https://github.com/nisaral/GazeMate",
+        "source": "GitHub",
+        "score": "★0 · 30天=35 · 7天=35"
+      }
+    },
+    "desc3": {
+      "type": "Text",
+      "props": {
+        "text": "Low-cost 2-DOF embodied AI robot head: ESP32-CAM, ROS 2, MuJoCo, PPO, world models",
+        "variant": "caption"
+      }
+    },
+    "badge3": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "secondary"
+      }
+    },
+    "repo4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story4",
+        "desc4",
+        "badge4"
+      ]
+    },
+    "story4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "CarlosAndreFerreira/mini-science-lab",
+        "href": "https://github.com/CarlosAndreFerreira/mini-science-lab",
+        "source": "GitHub",
+        "score": "★0 · 30天=16 · 7天=16"
+      }
+    },
+    "desc4": {
+      "type": "Text",
+      "props": {
+        "text": "Lightweight lab for preregistered, paired-seed experiments with tiny byte-level Transformers, propos",
+        "variant": "caption"
+      }
+    },
+    "badge4": {
+      "type": "Badge",
+      "props": {
+        "text": "jepa",
+        "variant": "secondary"
+      }
+    },
+    "repo5": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story5",
+        "desc5",
+        "badge5"
+      ]
+    },
+    "story5": {
+      "type": "StoryLink",
+      "props": {
+        "title": "gardlae/TickJEPA",
+        "href": "https://github.com/gardlae/TickJEPA",
+        "source": "GitHub",
+        "score": "★0 · 30天=14 · 7天=14"
+      }
+    },
+    "desc5": {
+      "type": "Text",
+      "props": {
+        "text": "Will your computer fly a learned-model drone controller? Time an MPPI planner inside the control loo",
+        "variant": "caption"
+      }
+    },
+    "badge5": {
+      "type": "Badge",
+      "props": {
+        "text": "jepa",
+        "variant": "secondary"
+      }
+    },
+    "repo6": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story6",
+        "desc6",
+        "badge6"
+      ]
+    },
+    "story6": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Azouz2K21/ev-sim2real",
+        "href": "https://github.com/Azouz2K21/ev-sim2real",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7"
+      }
+    },
+    "desc6": {
+      "type": "Text",
+      "props": {
+        "text": "Check, tune and verify an electric-vehicle simulator against real vehicle logs: physics first, machi",
+        "variant": "caption"
+      }
+    },
+    "badge6": {
+      "type": "Badge",
+      "props": {
+        "text": "sim2real",
+        "variant": "secondary"
+      }
+    },
+    "repo7": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story7",
+        "desc7",
+        "badge7"
+      ]
+    },
+    "story7": {
+      "type": "StoryLink",
+      "props": {
+        "title": "zhaChang2/ReCal-VLA",
+        "href": "https://github.com/zhaChang2/ReCal-VLA",
+        "source": "GitHub",
+        "score": "★1 · 30天=6 · 7天=6"
+      }
+    },
+    "desc7": {
+      "type": "Text",
+      "props": {
+        "text": "Code for ReCal-VLA: Sample-Efficient VLA Reinforcement Learning via Replay-Calibrated World-Model Mi",
+        "variant": "caption"
+      }
+    },
+    "badge7": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "secondary"
+      }
+    },
+    "repo8": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story8",
+        "desc8",
+        "badge8"
+      ]
+    },
+    "story8": {
+      "type": "StoryLink",
+      "props": {
+        "title": "HassanAliJanjua03/UR5e-Intelligent-Robotic-Manipulation",
+        "href": "https://github.com/HassanAliJanjua03/UR5e-Intelligent-Robotic-Manipulation",
+        "source": "GitHub",
+        "score": "★0 · 30天=6 · 7天=6"
+      }
+    },
+    "desc8": {
+      "type": "Text",
+      "props": {
+        "text": "Physics-based simulation of a 6-DOF UR5e industrial robotic manipulator using MuJoCo, featuring kine",
+        "variant": "caption"
+      }
+    },
+    "badge8": {
+      "type": "Badge",
+      "props": {
+        "text": "robot manipulation",
+        "variant": "secondary"
+      }
+    },
+    "repo9": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story9",
+        "desc9",
+        "badge9"
+      ]
+    },
+    "story9": {
+      "type": "StoryLink",
+      "props": {
+        "title": "vvrs/jepa-viz",
+        "href": "https://github.com/vvrs/jepa-viz",
+        "source": "GitHub",
+        "score": "★0 · 30天=6 · 7天=6"
+      }
+    },
+    "desc9": {
+      "type": "Text",
+      "props": {
+        "text": "Interactive 3D walkthrough of a JEPA model: one training step and inference, cell by cell",
+        "variant": "caption"
+      }
+    },
+    "badge9": {
+      "type": "Badge",
+      "props": {
+        "text": "jepa",
+        "variant": "secondary"
+      }
+    },
+    "repo10": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story10",
+        "desc10",
+        "badge10"
+      ]
+    },
+    "story10": {
+      "type": "StoryLink",
+      "props": {
+        "title": "RoyZry98/RoboFL-Pytorch",
+        "href": "https://github.com/RoyZry98/RoboFL-Pytorch",
+        "source": "GitHub",
+        "score": "★1 · 30天=5 · 7天=5"
+      }
+    },
+    "desc10": {
+      "type": "Text",
+      "props": {
+        "text": "[Arxiv 2026] Official code for RoboFL: Federated Experts Assembly for World Action Models",
+        "variant": "caption"
+      }
+    },
+    "badge10": {
+      "type": "Badge",
+      "props": {
+        "text": "world action model",
+        "variant": "secondary"
+      }
+    },
+    "repo11": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story11",
+        "desc11",
+        "badge11"
+      ]
+    },
+    "story11": {
+      "type": "StoryLink",
+      "props": {
+        "title": "NJU-SOARLAB/SOARSpaceLab",
+        "href": "https://github.com/NJU-SOARLAB/SOARSpaceLab",
+        "source": "GitHub",
+        "score": "★0 · 30天=5 · 7天=5"
+      }
+    },
+    "desc11": {
+      "type": "Text",
+      "props": {
+        "text": "SOARSpaceLab: Space-robot simulation and teleoperation platform with orbital dynamics, dual-arm mani",
+        "variant": "caption"
+      }
+    },
+    "badge11": {
+      "type": "Badge",
+      "props": {
+        "text": "teleoperation",
+        "variant": "secondary"
+      }
+    },
+    "repo12": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story12",
+        "desc12",
+        "badge12"
+      ]
+    },
+    "story12": {
+      "type": "StoryLink",
+      "props": {
+        "title": "darcywjoseph/lit-review-latent-world-models",
+        "href": "https://github.com/darcywjoseph/lit-review-latent-world-models",
+        "source": "GitHub",
+        "score": "★0 · 30天=5 · 7天=5"
+      }
+    },
+    "desc12": {
+      "type": "Text",
+      "props": {
+        "text": "Literature study of latent world models: JEPA planners, imagination RL, latent actions and benchmark",
+        "variant": "caption"
+      }
+    },
+    "badge12": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "secondary"
+      }
+    },
+    "repo13": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story13",
+        "desc13",
+        "badge13"
+      ]
+    },
+    "story13": {
+      "type": "StoryLink",
+      "props": {
+        "title": "namjul/garden-game",
+        "href": "https://github.com/namjul/garden-game",
+        "source": "GitHub",
+        "score": "★0 · 30天=5 · 7天=5"
+      }
+    },
+    "desc13": {
+      "type": "Text",
+      "props": {
+        "text": "A 3D browser game for practicing allocentric and egocentric spatial memory, adapted from the Bonn Sp",
+        "variant": "caption"
+      }
+    },
+    "badge13": {
+      "type": "Badge",
+      "props": {
+        "text": "egocentric",
+        "variant": "secondary"
+      }
+    },
+    "repo14": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "story14",
+        "desc14",
+        "badge14"
+      ]
+    },
+    "story14": {
+      "type": "StoryLink",
+      "props": {
+        "title": "kvnloo/hermes-rsi",
+        "href": "https://github.com/kvnloo/hermes-rsi",
+        "source": "GitHub",
+        "score": "★0 · 30天=5 · 7天=3"
+      }
+    },
+    "desc14": {
+      "type": "Text",
+      "props": {
+        "text": "RSI-Anything stop gate for Hermes with a JEPA-Anything world model",
+        "variant": "caption"
+      }
+    },
+    "badge14": {
+      "type": "Badge",
+      "props": {
+        "text": "jepa",
+        "variant": "secondary"
+      }
+    }
+  }
+}
