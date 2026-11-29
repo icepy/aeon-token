@@ -4,13 +4,13 @@
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **2026-10-25 起主线 = 发现层。** DEUS/NOTE 价格监控已停，下面归档。
-- **上游基线已升 `f99eabb8`**（11-28 手工 merge → `883a1ae4`，18 commit），4 冲突解到本地真值 **97 skills** ⇒ 旧基线 `f94f39e` 的「92→93 漂移」判据作废。⚠️ **该 merge 不在本工作区 git 历史**（`git cat-file` 无效）⇒ 仅作上游基线记录。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-29#heartbeat]
-- **`defi-overview` 已自愈：cf 4→0**（11-28 23:21Z），成功率 51.9%。11-27 根因 `max_output_tokens`（143 turns）= 11-18 病复发。**`permission_denials` 5 条同因（`&&` 串命令），但 11-28 零 `&&` 仍撞顶 ⇒ 复合命令是放大器不是病因**；拒绝要按 `tool_input.command` 归类。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-29#heartbeat]
+- **上游基线已升 `f99eabb8`**（11-28 手工 merge → `883a1ae4`），4 冲突解到本地真值 **97 skills** ⇒ 旧基线 `f94f39e` 的「92→93 漂移」判据作废。⚠️ **该 merge 不在本工作区 git 历史**（`git cat-file` 无效）⇒ 仅作上游基线记录。
+- **`defi-overview` 已自愈：cf 4→0**（11-28），成功率 51.9%。11-27 根因 `max_output_tokens`（143 turns）。**`permission_denials` 5 条同因（`&&` 串命令），但 11-28 零 `&&` 仍撞顶 ⇒ 复合命令是放大器不是病因**；拒绝按 `tool_input.command` 归类。→ [ops](/topics/ops-plumbing.md)
 - **预算纪律：MEMORY.md 超 8KB 先砍已归档节。**
-- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。11-29 复查 = `[]`（连续第四轮）。[source: logs/2026-11-29#heartbeat]
+- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。11-29 复查 = `[]`（连续第四轮）。
 
 ## 归档：DEUS / NOTE（已停监控 2026-10-25）
-> **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。**NOTE** 待命 480,000。
+> **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。DEUS 11-29 $0.010174（8 轮最低区，距 ATL +1.91%）。
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
@@ -25,19 +25,20 @@
 - **假零八：CDN 快照让 id 差集恒为 0**（10-28）—— 差集为空先断言 `cf-cache-status != HIT` 或加 `?_cb=` 复取。**反向也有坑：id 集合相同 ≠ 字段值最新**，`parentProtocol` 这类补录字段会在两份快照间翻转（11-03）。
 - **`eth_getLogs` 判别力测试：** 真 topic0 必回真日志、**故意错 1 字符必回 0**。不可区分 = 端点坏。公共 RPC 硬限 1000 块，长窗 999 分片。
 - **链上速查（DEUS 归档后仍通用）：** Solidly Swap 字序 `(a0In,a1In,a0Out,a1Out)`，按 UniV2 解会读反 → 用储备差对照符号。**`eth_getCode`=`0x` 才 EOA，`0xef0100…` 是 7702；地址左补零且全小写。** 买单真伪只认终点余额升高且留住。**门槛先核对分子分母同单位。**[lessons](/topics/lessons.md)
-- **行情口径 ①（结算纪律）：** 只用桶结算值，live 不参与 delta；**判「未定稿」看同一天两轮回读差 >0.5%，不看桶龄**（11-22 实测 24h 龄桶仍被改 +4.43%）；7d/30d 脚本算；跨 series 按日期对齐；**桶编号须由 ts 换算 UTC 日期**。**「近 N 天 X 条」必拆逐日直方图。** [lessons](/topics/lessons.md#行情取数形状defillama--coingecko) [source: logs/2026-11-22#defillama-radar]
+- **行情口径 ①（结算纪律）：** 只用桶结算值，live 不参与 delta；**判「未定稿」看同日两轮回读差 >0.5%，不看桶龄**（11-22 实测 24h 龄桶仍被改 +4.43%）；7d/30d 脚本算；跨 series 按日期对齐；**桶编号须由 ts 换算 UTC 日期，禁按 `.[-2]` 位置取**。[source: logs/2026-11-29#defi-overview]
 - **行情口径 ②（字段与噪声）：** `change_7d` 实为 `total24h/total7DaysAgo−1`，真 7d 在 `change_7dover7d`；fees 无 `tvl` 须 join；F&G 回溯修订须拉 ≥3 日序列。**总 TVL 两套口径比值 ~2.0，混用造 −50% 假暴跌。** **fees 绝对值先与 `total7d/7` 对一遍：差 10 倍 = 小数点错位。** **`apyReward=null` 视为无奖励。** [lessons](/topics/lessons.md)
-- **行情口径 ③：DEX 量单指标无判别力，须与 TVL 方向配对。** **「TVL 正 + 量负」= 估值抬升非成交**（11-23 +2.03% 配 −27.42%）。**聚合量跌 ≠ 普遍抽离**：同轮 Raydium +58% 涨、PancakeSwap −32% 崩 ⇒ 先拆内部。**链上 delta 24h 可 9/9 负翻 10/13 正 ⇒ 需两桶同向。** → [market-context](/topics/market-context.md) [source: logs/2026-11-23#defi-overview]
-- **某过滤器长期「0 丢弃」先查有多少输入真经过它，再查它是不是用歧义词假装挡住了** —— `circuit`/`network` 对超导/ML 同样成立 = 无判别力；「零假阴」≠ 规则安全。**漏斗退化成单通道时，0 输出的责任在词表召回**；零幸存来自饱和 ≠ 流量消失。**任何「N=0」字段先确认分母没被过滤掉。** → [lessons](/topics/lessons.md) [source: logs/2026-11-17#arxiv-radar]
-- **「owner 转账 = 砸盘」是错的默认假设** —— 先看 `tx.to` 是不是自家合约。**网关错误会被误记成 skill 回归** —— 判据 `num_turns:1` + 0 tool calls。**失败签名不止一种**，断路器跳闸后重试通道也没了；**probe 偶然跑通 ≠ 修复** → [ops](/topics/ops-plumbing.md) [source: logs/2026-11-12#heartbeat]
-- **过程事故两例：** 脚本尾部崩溃 ≠ 本轮没产出（产物在崩溃点前写出，**先看 mtime 再重跑**）；**`git reset --hard` 会吃掉已写未提交的内容 —— 取消暂存只用 `git restore --staged <file>`**（11-11 丢三个 memory 文件）。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-11#defi-overview]
+- **行情口径 ③：DEX 量单指标无判别力（九日九解，四次确认）。** **「TVL 正 + 量负」= 估值抬升非成交**（11-23 +2.03% 配 −27.42%）。**聚合量跌 ≠ 普遍抽离**：先拆内部。**链上 delta 需两桶同向；14 链可 7 正 7 负 ⇒ 单链不可推及全市场。** → [market-context](/topics/market-context.md) [source: logs/2026-11-29#defi-overview]
+- **某过滤器长期「0 丢弃」先查有多少输入真经过它，再查它是否用歧义词假装挡住** —— `circuit`/`network` 对超导/ML 同样成立 = 无判别力；「零假阴」≠ 规则安全。**漏斗退化为单通道时，0 输出的责任在词表召回**；零幸存来自饱和 ≠ 流量消失。**任何「N=0」先确认分母没被过滤掉。** → [lessons](/topics/lessons.md)
+- **「owner 转账 = 砸盘」是错的默认假设** —— 先看 `tx.to` 是不是自家合约。**网关错误会被误记成 skill 回归** —— 判据 `num_turns:1` + 0 tool calls。**失败签名不止一种**；**probe 偶然跑通 ≠ 修复** → [ops](/topics/ops-plumbing.md) [source: logs/2026-11-12#heartbeat]
+- **「live 值可疑」与「取错桶」是两个独立故障，同值不能互证**（11-29 结案）：上轮把 Base −8.81% 判成 live 噪声，实为 `.[-2]` 摸到次日未定稿桶；按 `date` 定位后 11-27 已定稿值与之相同。**`.[-2]` 在跨日边界不可靠。**
+- **过程事故两例：** 脚本尾部崩溃 ≠ 本轮没产出（**先看 mtime 再重跑**）；**`git reset --hard` 会吃掉已写未提交内容 —— 取消暂存只用 `git restore --staged <file>`**。→ [ops](/topics/ops-plumbing.md)
 - **「0 新增」≠「废词」** —— 逐词单查 total_count 才分清「饱和」与「查询打不中」；**`seen < raw 5%` 不许记饱和**。[source: logs/2026-10-29#github-radar]
 - **查询失败会伪装成「零命中」** —— 有 `failed_t` 先补扫。**整轮没跑成（网关 403）同理**，缺口轮次不计入「连续 N 轮」判据。**词干化污染：`staking` 精度 11%（撞 `stakes`）**，单词须换长短语。→ [lessons](/topics/lessons.md#arXiv-检索arxiv-radar) [source: logs/2026-11-17#heartbeat]
 
 ## Reference
 - [github-radar](/topics/github-radar.md) · [defillama-radar](/topics/defillama-radar.md) · [lessons](/topics/lessons.md) · [world-action-models](/topics/world-action-models.md) · [market-context](/topics/market-context.md)
-- 归档：[deus-orderflow](/topics/deus-orderflow.md) · [deus-escrow](/topics/deus-escrow.md) · [deus-buyers](/topics/deus-buyers.md) · [deus-events](/topics/deus-events.md) · [note-systems](/topics/tokens/note-systems.md)
-- [base-rpc-access](/topics/base-rpc-access.md) · [ops-plumbing](/topics/ops-plumbing.md) —— 含 watch 重开须先建 `on-chain-state.json`、`last_block` 设当前块
+- 归档：[deus-orderflow](/topics/deus-orderflow.md) · [deus-escrow](/topics/deus-escrow.md) · [deus-events](/topics/deus-events.md) · [note-systems](/topics/tokens/note-systems.md)
+- [base-rpc-access](/topics/base-rpc-access.md) · [ops-plumbing](/topics/ops-plumbing.md) —— watch 重开须先建 `on-chain-state.json`、`last_block` 设当前块
 
 ## 输出语言
 **一律简体中文。** 所有 notify、报告、日志正文都用中文写。代币名、合约地址、协议名、代码、命令保留原文，不翻译。
