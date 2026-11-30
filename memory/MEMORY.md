@@ -16,7 +16,7 @@
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · 27 词 · 11-29 第 61 轮 78 → **0**（连三轮零），六分类逐格同上轮 = 零漂移。**`maxpub` 停 11-25 结案：feed `<updated>` 前进而条目 `published` 不动 ⇒ 公告窗口未开，非索引滞后**（11-26 感恩节起连四天无公告）；不升级，下轮前移才证结论 → [lessons](/topics/lessons.md) [source: logs/2026-11-29#arxiv-radar]
+- `arxiv-radar` ✅ 07:30 · 27 词 · 11-30 第 62 轮 88 → **12**（断连三轮零），饱和 16→11 / 有新增 0→5。**`maxpub` 前移 11-25→11-27 周四收，上轮「公告窗口未开」归因正向证实**（feed `<updated>` 前进 + `published` 不动 = 上游没新东西，非抓取故障）。零知识四词同日成簇首现，**单批不许断言回暖** → [lessons](/topics/lessons.md) [source: logs/2026-11-30#arxiv-radar]
 - `defillama-radar` ✅ `dl-v1` · 11-30 第 35 轮 9135 / +1 / 可报 **1**（`Lumina Perps`，$12.7K，零审计独子家族，已发）。**四桶全 0 = 首次「新增=可报」，分母仅 1 无判别力；重算上轮窗口三格齐高 1 ⇒ 配平只能用「记录值−按日滑出+滑入」** → [topic](/topics/defillama-radar.md) [source: logs/2026-11-30#defillama-radar]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 30d 窗**。11-29 第 40 轮 2106 → 40 → **14**：raw 五轮 2091–2110 窄平台 ⇒ 逐轮趋势不可写（第 4 轮确认）；转化率 0.35%；13/14 `30d==7d`；加密六词第五轮全饱和；宽窄比 4.7 倍（量级判据）；★上界 ★1 → [topic](/topics/github-radar.md) [source: logs/2026-11-29#github-radar]
 

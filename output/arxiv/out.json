@@ -1,1 +1,158 @@
-[]
+[
+ {
+  "id": "2611.36952",
+  "term": "zero-knowledge",
+  "terms": [
+   "zero-knowledge"
+  ],
+  "window": 30,
+  "name": "EUDI",
+  "title": "Towards Decentralized Trust and Governance for SSI-Compliant EUDI Wallets using Trusted Execution Environments and Zero-Knowledge Proofs",
+  "published": "2026-11-27",
+  "link": "https://arxiv.org/abs/2611.36952",
+  "carrier": "proof"
+ },
+ {
+  "id": "2611.36609",
+  "term": "zero-knowledge",
+  "terms": [
+   "zero-knowledge"
+  ],
+  "window": 30,
+  "name": "MCP",
+  "title": "Natural-Language Zero-Knowledge Verification via Skeptical MCP Tools",
+  "published": "2026-11-26",
+  "link": "https://arxiv.org/abs/2611.36609",
+  "carrier": "protocol"
+ },
+ {
+  "id": "2611.35549",
+  "term": "zero-knowledge",
+  "terms": [
+   "zero-knowledge"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Private, Outsourced Client Input Validation for Web Services Using Zero-Knowledge Proofs",
+  "published": "2026-11-26",
+  "link": "https://arxiv.org/abs/2611.35549",
+  "carrier": "protocol"
+ },
+ {
+  "id": "2611.35448",
+  "term": "zero-knowledge",
+  "terms": [
+   "zero-knowledge"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Tailor: Accelerating Heterogeneous Multi-Scalar Multiplications in Zero-Knowledge Proof Systems",
+  "published": "2026-11-26",
+  "link": "https://arxiv.org/abs/2611.35448",
+  "carrier": "protocol"
+ },
+ {
+  "id": "2611.37509",
+  "term": "embodied AI",
+  "terms": [
+   "embodied AI"
+  ],
+  "window": 30,
+  "name": "LIBERO",
+  "title": "How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents",
+  "published": "2026-11-27",
+  "link": "https://arxiv.org/abs/2611.37509",
+  "carrier": "robot"
+ },
+ {
+  "id": "2611.36418",
+  "term": "ti:\"data engine\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"data engine\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "RoboExpand",
+  "title": "RoboExpand: A Real2Sim2Real Data Engine with Agentic Reconstruction and Multi-View Video Generation",
+  "published": "2026-11-26",
+  "link": "https://arxiv.org/abs/2611.36418",
+  "carrier": "robot"
+ },
+ {
+  "id": "2611.37282",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "ZEGO",
+  "title": "ZEGO: Large-Scale Egocentric Human Manipulation Video Curation from Unconstrained Web Videos",
+  "published": "2026-11-27",
+  "link": "https://arxiv.org/abs/2611.37282",
+  "carrier": "manipulation"
+ },
+ {
+  "id": "2611.35954",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "DexHLM",
+  "title": "DexHLM: An Egocentric Dexterous Human Loco-Manipulation Dataset for Humanoids with Tactile Prediction",
+  "published": "2026-11-26",
+  "link": "https://arxiv.org/abs/2611.35954",
+  "carrier": "manipulation"
+ },
+ {
+  "id": "2611.35934",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "EgoMirror",
+  "title": "EgoMirror: Generating Multi-View Robot Demonstrations from Egocentric Data",
+  "published": "2026-11-26",
+  "link": "https://arxiv.org/abs/2611.35934",
+  "carrier": "robotic"
+ },
+ {
+  "id": "2611.35750",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "LAPSE",
+  "title": "LAPSE: An Egocentric Indoor Benchmark for Continual Visual Place Recognition across Scenes and Illumination",
+  "published": "2026-11-26",
+  "link": "https://arxiv.org/abs/2611.35750",
+  "carrier": "robot"
+ },
+ {
+  "id": "2611.37700",
+  "term": "ti:\"data generation\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"data generation\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "RoboHome",
+  "title": "RoboHome: Whole-Home Simulation Scene and Data Generation for Embodied Long-Horizon Loco-Manipulation",
+  "published": "2026-11-27",
+  "link": "https://arxiv.org/abs/2611.37700",
+  "carrier": "robot"
+ },
+ {
+  "id": "2611.36260",
+  "term": "ti:\"data generation\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"data generation\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "HuScale",
+  "title": "HuScale: Scalable Task-Level Data Generation for Humanoid Loco-Manipulation with KeypointVLA",
+  "published": "2026-11-26",
+  "link": "https://arxiv.org/abs/2611.36260",
+  "carrier": "manipulation"
+ }
+]

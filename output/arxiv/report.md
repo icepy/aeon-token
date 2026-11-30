@@ -1,16 +1,21 @@
-**arxiv-radar** · 第 58 轮 · 窗口 30 天 · 原始 84 · 幸存 7
+**arxiv-radar** · 窗口 30 天 · 原始 88 · 幸存 12
 
-**具身数据 / 灵巧操作 / 世界模型**
-- `DemoFoundry` — 用编码 agent + 生成式渲染产出可扩展的逼真机器人数据 · https://arxiv.org/abs/2611.34671 · [具身数据]
-- `DexEngine` — 把人类演示扩展成可物理执行的整机数据 · https://arxiv.org/abs/2611.33579 · [具身数据]
-- `EMMA` — 具身 AI 数据上的协同多模态分析 · https://arxiv.org/abs/2611.33765 · [具身数据]
-- `DexLink` — 从链式手-物姿态合成灵巧行为 · https://arxiv.org/abs/2611.34936 · [灵巧操作]
-- `Co-World Model` — 共建共享潜动力学，做人类视频到机器人的迁移 · https://arxiv.org/abs/2611.34302 · [世界模型]
+**零知识**（4 条，全部 11-26 收，本轮首次出现）
+- `EUDI` — 用 TEE 给 SSI 合规的 EUDI 钱包做去中心化信任与治理 · https://arxiv.org/abs/2611.36952
+- `MCP` — 用「怀疑式」MCP 工具做自然语言零知识验证 · https://arxiv.org/abs/2611.36609
+- `Private, Outsourced Client Input Validation` — 零知识证明做外包客户端输入校验 · https://arxiv.org/abs/2611.35549
+- `Tailor` — 异构多标量乘法的硬件加速（ZK 证明系统） · https://arxiv.org/abs/2611.35448
 
-**共识**
-- `DéjàVu` — 以「首次重复」达成的多数共识 · https://arxiv.org/abs/2611.34534 · [共识]
+**具身数据**（6 条）
+- `RoboExpand` — Agentic 重建 + 多视角视频生成的 Real2Sim2Real 数据引擎 · https://arxiv.org/abs/2611.36418
+- `ZEGO` — 从无约束网页视频里策展大规模第一视角人手操作视频 · https://arxiv.org/abs/2611.37282
+- `DexHLM` — 带触觉预测的人形机器人第一视角灵巧全身操作数据集 · https://arxiv.org/abs/2611.35954
+- `EgoMirror` — 从第一视角数据生成多视角机器人演示 · https://arxiv.org/abs/2611.35934
+- `RoboHome` — 全屋仿真场景与长程 loco-manipulation 数据生成 · https://arxiv.org/abs/2611.37700
+- `HuScale` — KeypointVLA 的人形 loco-manipulation 任务级数据生成 · https://arxiv.org/abs/2611.36260
 
-**可验证计算**
-- `FlashProve-Next` — 面向生产 LLM API 的可验证推理 · https://arxiv.org/abs/2611.33741 · [可验证计算]
+**第一视角感知**（1 条）
+- `LAPSE` — 跨场景与光照的持续视觉地点识别第一视角室内基准 · https://arxiv.org/abs/2611.35750
 
-全部 7 条发表于 2026-11-25。索引最新收录 11-25，距今 1 天 = 正常。
+**未归类 `?`**（1 条）
+- `LIBERO` — 具身 AI 到底进步了多少：机器人操作基准对比 VLA / WAM / LLM agent 的元分析 · https://arxiv.org/abs/2611.37509

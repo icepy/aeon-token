@@ -1,0 +1,265 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar",
+        "description": "窗口 30 天 · 原始 88 · 幸存 12"
+      },
+      "children": [
+        "stats-grid",
+        "sep-1",
+        "heading-zk",
+        "text-zk",
+        "stack-zk",
+        "sep-2",
+        "heading-emb",
+        "stack-emb",
+        "sep-3",
+        "heading-ego",
+        "stack-ego",
+        "sep-4",
+        "heading-uncls",
+        "stack-uncls"
+      ]
+    },
+    "stats-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat-window",
+        "stat-raw",
+        "stat-survived"
+      ]
+    },
+    "stat-window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天"
+      }
+    },
+    "stat-raw": {
+      "type": "Stat",
+      "props": {
+        "label": "原始",
+        "value": "88"
+      }
+    },
+    "stat-survived": {
+      "type": "Stat",
+      "props": {
+        "label": "幸存",
+        "value": "12"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-zk": {
+      "type": "Heading",
+      "props": {
+        "text": "零知识（4 条）",
+        "level": "h3"
+      }
+    },
+    "text-zk": {
+      "type": "Text",
+      "props": {
+        "text": "全部 11-26 收 · 本轮首次出现",
+        "variant": "caption"
+      }
+    },
+    "stack-zk": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "zk-1",
+        "zk-2",
+        "zk-3",
+        "zk-4"
+      ]
+    },
+    "zk-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EUDI - 用 TEE 给 SSI 合规的 EUDI 钱包做去中心化信任与治理",
+        "href": "https://arxiv.org/abs/2611.36952",
+        "source": "arXiv"
+      }
+    },
+    "zk-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "MCP - 用「怀疑式」MCP 工具做自然语言零知识验证",
+        "href": "https://arxiv.org/abs/2611.36609",
+        "source": "arXiv"
+      }
+    },
+    "zk-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Private, Outsourced Client Input Validation - 零知识证明做外包客户端输入校验",
+        "href": "https://arxiv.org/abs/2611.35549",
+        "source": "arXiv"
+      }
+    },
+    "zk-4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Tailor - 异构多标量乘法的硬件加速（ZK 证明系统）",
+        "href": "https://arxiv.org/abs/2611.35448",
+        "source": "arXiv"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-emb": {
+      "type": "Heading",
+      "props": {
+        "text": "具身数据（6 条）",
+        "level": "h3"
+      }
+    },
+    "stack-emb": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "emb-1",
+        "emb-2",
+        "emb-3",
+        "emb-4",
+        "emb-5",
+        "emb-6"
+      ]
+    },
+    "emb-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "RoboExpand - Agentic 重建 + 多视角视频生成的 Real2Sim2Real 数据引擎",
+        "href": "https://arxiv.org/abs/2611.36418",
+        "source": "arXiv"
+      }
+    },
+    "emb-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "ZEGO - 从无约束网页视频里策展大规模第一视角人手操作视频",
+        "href": "https://arxiv.org/abs/2611.37282",
+        "source": "arXiv"
+      }
+    },
+    "emb-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "DexHLM - 带触觉预测的人形机器人第一视角灵巧全身操作数据集",
+        "href": "https://arxiv.org/abs/2611.35954",
+        "source": "arXiv"
+      }
+    },
+    "emb-4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EgoMirror - 从第一视角数据生成多视角机器人演示",
+        "href": "https://arxiv.org/abs/2611.35934",
+        "source": "arXiv"
+      }
+    },
+    "emb-5": {
+      "type": "StoryLink",
+      "props": {
+        "title": "RoboHome - 全屋仿真场景与长程 loco-manipulation 数据生成",
+        "href": "https://arxiv.org/abs/2611.37700",
+        "source": "arXiv"
+      }
+    },
+    "emb-6": {
+      "type": "StoryLink",
+      "props": {
+        "title": "HuScale - KeypointVLA 的人形 loco-manipulation 任务级数据生成",
+        "href": "https://arxiv.org/abs/2611.36260",
+        "source": "arXiv"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-ego": {
+      "type": "Heading",
+      "props": {
+        "text": "第一视角感知（1 条）",
+        "level": "h3"
+      }
+    },
+    "stack-ego": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "ego-1"
+      ]
+    },
+    "ego-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "LAPSE - 跨场景与光照的持续视觉地点识别第一视角室内基准",
+        "href": "https://arxiv.org/abs/2611.35750",
+        "source": "arXiv"
+      }
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-uncls": {
+      "type": "Heading",
+      "props": {
+        "text": "未归类 ?（1 条）",
+        "level": "h3"
+      }
+    },
+    "stack-uncls": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "uncls-1"
+      ]
+    },
+    "uncls-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "LIBERO - 具身 AI 到底进步了多少：机器人操作基准对比 VLA / WAM / LLM agent 的元分析",
+        "href": "https://arxiv.org/abs/2611.37509",
+        "source": "arXiv"
+      }
+    }
+  }
+}
