@@ -1,0 +1,530 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "github-radar",
+        "description": "窗口 7 天 · 报告级 15 · 近 7 天活跃 15"
+      },
+      "children": [
+        "main-stack"
+      ]
+    },
+    "main-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "stats-grid",
+        "sep-main",
+        "item5-block",
+        "item6-block",
+        "item7-block",
+        "item8-block",
+        "item9-block",
+        "item10-block",
+        "item11-block",
+        "item12-block",
+        "item13-block",
+        "item14-block",
+        "item15-block"
+      ]
+    },
+    "stats-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat-window",
+        "stat-report",
+        "stat-active"
+      ]
+    },
+    "stat-window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "7 天",
+        "trend": "neutral"
+      }
+    },
+    "stat-report": {
+      "type": "Stat",
+      "props": {
+        "label": "报告级",
+        "value": "15",
+        "trend": "neutral"
+      }
+    },
+    "stat-active": {
+      "type": "Stat",
+      "props": {
+        "label": "近 7 天活跃",
+        "value": "15",
+        "trend": "neutral"
+      }
+    },
+    "sep-main": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item5-block": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "item5-title",
+        "item5-badges",
+        "item5-desc",
+        "item5-link"
+      ]
+    },
+    "item5-title": {
+      "type": "Heading",
+      "props": {
+        "text": "Omnibotics2026/jingchen-embodied-datasets",
+        "level": "h4"
+      }
+    },
+    "item5-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "item5-star",
+        "item5-d30",
+        "item5-d7",
+        "item5-kw"
+      ]
+    },
+    "item5-star": {
+      "type": "Badge",
+      "props": {
+        "text": "★0",
+        "variant": "secondary"
+      }
+    },
+    "item5-d30": {
+      "type": "Badge",
+      "props": {
+        "text": "30天=18",
+        "variant": "outline"
+      }
+    },
+    "item5-d7": {
+      "type": "Badge",
+      "props": {
+        "text": "7天=18",
+        "variant": "outline"
+      }
+    },
+    "item5-kw": {
+      "type": "Badge",
+      "props": {
+        "text": "embodied data",
+        "variant": "default"
+      }
+    },
+    "item5-desc": {
+      "type": "Text",
+      "props": {
+        "text": "景辰数智具身智能数据集 | 真机遥操作 16 种构型、1,119,781 条、15,563 小时 + EGO 第一视角 11,744 小时，覆盖生活、工业、服务、教育场景",
+        "variant": "body"
+      }
+    },
+    "item5-link": {
+      "type": "Link",
+      "props": {
+        "label": "https://github.com/Omnibotics2026/jingchen-embodied-datasets",
+        "href": "https://github.com/Omnibotics2026/jingchen-embodied-datasets"
+      }
+    },
+    "item6-block": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "item6-title",
+        "item6-badges",
+        "item6-desc",
+        "item6-link"
+      ]
+    },
+    "item6-title": {
+      "type": "Heading",
+      "props": {
+        "text": "iancuuandrei/fin-jepa",
+        "level": "h4"
+      }
+    },
+    "item6-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "item6-star",
+        "item6-d30",
+        "item6-d7",
+        "item6-kw"
+      ]
+    },
+    "item6-star": {
+      "type": "Badge",
+      "props": {
+        "text": "★0",
+        "variant": "secondary"
+      }
+    },
+    "item6-d30": {
+      "type": "Badge",
+      "props": {
+        "text": "30天=13",
+        "variant": "outline"
+      }
+    },
+    "item6-d7": {
+      "type": "Badge",
+      "props": {
+        "text": "7天=13",
+        "variant": "outline"
+      }
+    },
+    "item6-kw": {
+      "type": "Badge",
+      "props": {
+        "text": "jepa",
+        "variant": "default"
+      }
+    },
+    "item6-desc": {
+      "type": "Text",
+      "props": {
+        "text": "NAVL-AW-JEPA: No-Arbitrage Vol-Liquidity Adapted-Wasserstein JEPA World Model (C++20/OpenMP + Triton",
+        "variant": "body"
+      }
+    },
+    "item6-link": {
+      "type": "Link",
+      "props": {
+        "label": "https://github.com/iancuuandrei/fin-jepa",
+        "href": "https://github.com/iancuuandrei/fin-jepa"
+      }
+    },
+    "item7-block": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "item7-title",
+        "item7-badges",
+        "item7-desc",
+        "item7-link"
+      ]
+    },
+    "item7-title": {
+      "type": "Heading",
+      "props": {
+        "text": "shawn-wandelbots/nova_teleop_apk",
+        "level": "h4"
+      }
+    },
+    "item7-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "item7-star",
+        "item7-d30",
+        "item7-d7",
+        "item7-kw"
+      ]
+    },
+    "item7-star": {
+      "type": "Badge",
+      "props": {
+        "text": "★0",
+        "variant": "secondary"
+      }
+    },
+    "item7-d30": {
+      "type": "Badge",
+      "props": {
+        "text": "30天=11",
+        "variant": "outline"
+      }
+    },
+    "item7-d7": {
+      "type": "Badge",
+      "props": {
+        "text": "7天=11",
+        "variant": "outline"
+      }
+    },
+    "item7-kw": {
+      "type": "Badge",
+      "props": {
+        "text": "teleoperation",
+        "variant": "default"
+      }
+    },
+    "item7-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Nova_teleop: PICO 4 headset app for AgiBot A3 Ultra teleoperation",
+        "variant": "body"
+      }
+    },
+    "item7-link": {
+      "type": "Link",
+      "props": {
+        "label": "https://github.com/shawn-wandelbots/nova_teleop_apk",
+        "href": "https://github.com/shawn-wandelbots/nova_teleop_apk"
+      }
+    },
+    "item8-block": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "item8-title",
+        "item8-badges",
+        "item8-desc",
+        "item8-link"
+      ]
+    },
+    "item8-title": {
+      "type": "Heading",
+      "props": {
+        "text": "pandarey0130-lab/aura-3d-studio",
+        "level": "h4"
+      }
+    },
+    "item8-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "item8-star",
+        "item8-d30",
+        "item8-d7",
+        "item8-kw"
+      ]
+    },
+    "item8-star": {
+      "type": "Badge",
+      "props": {
+        "text": "★0",
+        "variant": "secondary"
+      }
+    },
+    "item8-d30": {
+      "type": "Badge",
+      "props": {
+        "text": "30天=11",
+        "variant": "outline"
+      }
+    },
+    "item8-d7": {
+      "type": "Badge",
+      "props": {
+        "text": "7天=11",
+        "variant": "outline"
+      }
+    },
+    "item8-kw": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "default"
+      }
+    },
+    "item8-desc": {
+      "type": "Text",
+      "props": {
+        "text": "AURA Studio: 6-Agent AI 3D Clay & World-Model 4D Data Production Plugin (MCP + Skills + Apple-Pro St",
+        "variant": "body"
+      }
+    },
+    "item8-link": {
+      "type": "Link",
+      "props": {
+        "label": "https://github.com/pandarey0130-lab/aura-3d-studio",
+        "href": "https://github.com/pandarey0130-lab/aura-3d-studio"
+      }
+    },
+    "item9-block": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "item9-title",
+        "item9-badges",
+        "item9-desc",
+        "item9-link"
+      ]
+    },
+    "item9-title": {
+      "type": "Heading",
+      "props": {
+        "text": "Ulionhuni/jepa-world-model-from-scratch",
+        "level": "h4"
+      }
+    },
+    "item9-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "item9-star",
+        "item9-d30",
+        "item9-d7",
+        "item9-kw"
+      ]
+    },
+    "item9-star": {
+      "type": "Badge",
+      "props": {
+        "text": "★0",
+        "variant": "secondary"
+      }
+    },
+    "item9-d30": {
+      "type": "Badge",
+      "props": {
+        "text": "30天=10",
+        "variant": "outline"
+      }
+    },
+    "item9-d7": {
+      "type": "Badge",
+      "props": {
+        "text": "7天=10",
+        "variant": "outline"
+      }
+    },
+    "item9-kw": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "default"
+      }
+    },
+    "item9-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Build an action-conditioned Joint Embedding Predictive Architecture (JEPA) world model in pure PyTor",
+        "variant": "body"
+      }
+    },
+    "item9-link": {
+      "type": "Link",
+      "props": {
+        "label": "https://github.com/Ulionhuni/jepa-world-model-from-scratch",
+        "href": "https://github.com/Ulionhuni/jepa-world-model-from-scratch"
+      }
+    },
+    "item10-block": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "item10-title",
+        "item10-badges",
+        "item10-desc",
+        "item10-link"
+      ]
+    },
+    "item10-title": {
+      "type": "Heading",
+      "props": {
+        "text": "PaprikkaM9/Swerve",
+        "level": "h4"
+      }
+    },
+    "item10-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "item10-star",
+        "item10-d30",
+        "item10-d7",
+        "item10-kw"
+      ]
+    },
+    "item10-star": {
+      "type": "Badge",
+      "props": {
+        "text": "★2",
+        "variant": "secondary"
+      }
+    },
+    "item10-d30": {
+      "type": "Badge",
+      "props": {
+        "text": "30天=9",
+        "variant": "outline"
+      }
+    },
+    "item10-d7": {
+      "type": "Badge",
+      "props": {
+        "text": "7天=9",
+        "variant": "outline"
+      }
+    },
+    "item10-kw": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "default"
+      }
+    },
+    "item10-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Swerve reduces action-response latency in interactive video world models by letting new camera comma",
+        "variant": "body"
+      }
+    },
+    "item10-link": {
+      "type": "Link",
+      "props": {
+        "label": "https://github.com/PaprikkaM9/Swerve",
+        "href": "https://github.com/PaprikkaM9/Swerve"
+      }
+    }
+  }
+}
