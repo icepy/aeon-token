@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-11-29T18:45:00Z
+timestamp: 2026-11-30T18:20:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -673,6 +673,22 @@ hitting the ceiling is a recurrence; one mid-run hit that recovers is not.
 **Category check that still holds:** `git cat-file -t 883a1ae4` = *not a valid object*, `git log --all` still
 only `9e7f6ae` ⇒ the 11-28 upstream merge happened in a copy outside this workspace (matches the 11-28 log's own
 footnote — not a new fault, just a re-confirmation). [source: logs/2026-11-29#heartbeat]
+
+## Update (11-30): `defi-overview` two clean runs in a row; the queue is no longer empty
+
+`defi-overview` has now run clean **twice consecutively** (11-28 23:21Z, 11-29 23:13Z), `cf=0`, `success_rate`
+29/55 = **53%** — still above the 50% chronic line. Breaker stays reset. No yellow "warming up", no unresolved
+`dispatched` watermark. `defillama-radar` 00:00 dispatch → 00:04 success (round 35, cf=0).
+
+**P1 queue changed shape:** `gh pr list --state open` = **1** (#29, the `aeon-update` sync branch), whereas the
+`improve:`-search is still `[]`. So the five-round empty queue (11-25…11-29) ends — but the single open PR is the
+baseline-shift one, not an improvement PR. Reading rule being tested: a **non-empty PR queue means baseline-shifted
+numbers must not be read as mainline truth until it merges** (a word-list/threshold change only counts once merged).
+
+`STATUS_PAGE=OK`, `docs/status.md` rewritten (Updated=2026-11-30 00:31 UTC). Token pulse still
+`_No recent token data (latest report 2026-10-24)._` (37 days > 24h staleness threshold — not carried forward).
+
+[source: logs/2026-11-30#heartbeat]
 
 # Citations
 

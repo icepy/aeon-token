@@ -1,22 +1,24 @@
 # Long-term Memory
-*Last consolidated: 2026-11-29*
+*Last consolidated: 2026-11-30*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **2026-10-25 起主线 = 发现层。** DEUS/NOTE 价格监控已停，下面归档。
-- **上游基线 `f99eabb8`**（11-28 merge → `883a1ae4`，解 4 冲突得 **97 skills**）⇒ 旧基线 `f94f39e` 的「92→93 漂移」判据作废。该 merge **不在本工作区 git 历史**，仅作上游记录。
-- **`defi-overview` 已自愈**：cf 4→0（11-28），成功率 51.9%。11-27 根因 `max_output_tokens`；`permission_denials` 同因 `&&` 串命令，但 11-28 零 `&&` 仍撞顶 ⇒ **复合命令是放大器不是病因**。→ [ops](/topics/ops-plumbing.md)
+- **上游基线**：`f99eabb8`（11-28 merge → `883a1ae4`，97 skills）不在本工作区历史，仅记录。11-30 `aeon-update` 同步 **`f94f39e..8567459`（22 commit）** ⇒ applied 13 / CONFLICT 0，基线上移写在 **PR #29** 分支，合并前 main 判据不变。[source: logs/2026-11-30#aeon-update]
+- **`defi-overview` 已自愈**：cf 0、连两轮干净，成功率 53%（29/55）。病因 = 单轮上下文/输出体量，`&&` 复合命令只是放大器。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-30#heartbeat]
 - **预算纪律：MEMORY.md 超 8KB 先砍已归档节。**
-- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。11-29 复查 = `[]`（连续第四轮）。
+- **行情（11-29 结算桶）**：dominance +0.90pp 而 BTC −0.10% = 存量向头部再集中；14 链首现 7 正 7 负 ⇒ 单链不可推及全市场；fees 1m −51.7% 快于 TVL。→ [market-context](/topics/market-context.md) [source: logs/2026-11-29#defi-overview]
+- **`narrative-brief` 11-30 NEW（已推送）**：BTC 59–60k 极端恐惧、HYPE 机构叙事。→ [narratives](/topics/narratives.md) [source: logs/2026-11-30#narrative-brief]
+- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。11-30 队列非空但有且仅有 **#29**（aeon-update 同步，`improve:` 搜索仍 `[]`）⇒ 空队列连五轮（11-25~11-29）中断，恰是基线上移那条。[source: logs/2026-11-30#aeon-update]
 
 ## 归档：DEUS / NOTE（已停监控 2026-10-25）
 > **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **27 词** · 11-28 第 60 轮 79 → **0**（连二轮零幸存），六分类逐格同第 59 轮 ⇒ 词表与流量零漂移。`maxpub` 三次停 11-25 → 直查 API 结案 = **arXiv 公告节律（感恩节+周末）**，非索引滞后、与 0 幸存两条独立轴，不升级给人。→ [lessons](/topics/lessons.md) [source: logs/2026-11-28#arxiv-radar]
-- `defillama-radar` ✅ `dl-v1` · 11-30 第 35 轮 9135 / +1 / 可报 **1**（`Lumina Perps`，BNB 永续，$12.7K，零审计 + `parent=null` 独子家族，已发）。**四桶全 0 = 34 轮首次「新增=可报」，分母仅 1 无判别力。三条新判据：①重算上轮窗口三格齐高 1（参考时刻系统偏移）⇒ 配平只能用「记录值−按日滑出+滑入」；②四桶同时 0 不具桶判别力；③`parent=null`+`audits=0`+空 `url` = 新登记独子家族，下轮补 parent 即静默 `filtered`。** 结构四格齐平 1691/2548/1679/981。→ [topic](/topics/defillama-radar.md) [source: logs/2026-11-30#defillama-radar]
-- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。11-29 第 40 轮 2106 → 40 → **14**：raw 五轮 2091–2110 窄平台、方向五轮无同向 ⇒ 逐轮趋势不可写；转化率 **0.35%**（回升是分母副产品）；13/14 条 `30d==7d`；加密侧六词第五轮全饱和；★上界 ★1。→ [topic](/topics/github-radar.md) [source: logs/2026-11-29#github-radar]
+- `arxiv-radar` ✅ 07:30 · 27 词 · 11-29 第 61 轮 78 → **0**（连三轮零），六分类逐格同上轮 = 零漂移。**`maxpub` 停 11-25 结案：feed `<updated>` 前进而条目 `published` 不动 ⇒ 公告窗口未开，非索引滞后**（11-26 感恩节起连四天无公告）；不升级，下轮前移才证结论 → [lessons](/topics/lessons.md) [source: logs/2026-11-29#arxiv-radar]
+- `defillama-radar` ✅ `dl-v1` · 11-30 第 35 轮 9135 / +1 / 可报 **1**（`Lumina Perps`，$12.7K，零审计独子家族，已发）。**四桶全 0 = 首次「新增=可报」，分母仅 1 无判别力；重算上轮窗口三格齐高 1 ⇒ 配平只能用「记录值−按日滑出+滑入」** → [topic](/topics/defillama-radar.md) [source: logs/2026-11-30#defillama-radar]
+- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 30d 窗**。11-29 第 40 轮 2106 → 40 → **14**：raw 五轮 2091–2110 窄平台 ⇒ 逐轮趋势不可写（第 4 轮确认）；转化率 0.35%；13/14 `30d==7d`；加密六词第五轮全饱和；宽窄比 4.7 倍（量级判据）；★上界 ★1 → [topic](/topics/github-radar.md) [source: logs/2026-11-29#github-radar]
 
 ## Lessons Learned
 > 全文 + 触发场景见 [lessons](/topics/lessons.md)。判据速查：
@@ -27,13 +29,13 @@
 - **链上速查（DEUS 归档后仍通用）：** Solidly Swap 字序 `(a0In,a1In,a0Out,a1Out)`，按 UniV2 解会读反 → 用储备差对照符号。**`eth_getCode`=`0x` 才 EOA，`0xef0100…` 是 7702；地址左补零且全小写。** 买单真伪只认终点余额升高且留住。**门槛先核对分子分母同单位。**[lessons](/topics/lessons.md)
 - **行情口径 ①（结算纪律）：** 只用桶结算值，live 不参与 delta；**判「未定稿」看同日两轮回读差 >0.5%，不看桶龄**（11-22 实测 24h 龄桶仍被改 +4.43%）；7d/30d 脚本算；跨 series 按日期对齐；**桶编号须由 ts 换算 UTC 日期，禁按 `.[-2]` 位置取**。[source: logs/2026-11-29#defi-overview]
 - **行情口径 ②（字段与噪声）：** `change_7d` 实为 `total24h/total7DaysAgo−1`，真 7d 在 `change_7dover7d`；fees 无 `tvl` 须 join；F&G 回溯修订须拉 ≥3 日序列。**总 TVL 两套口径比值 ~2.0，混用造 −50% 假暴跌。** **fees 绝对值先与 `total7d/7` 对一遍：差 10 倍 = 小数点错位。** **`apyReward=null` 视为无奖励。** [lessons](/topics/lessons.md)
-- **行情口径 ③：DEX 量单指标无判别力（九日九解，四次确认）。** **「TVL 正 + 量负」= 估值抬升非成交**（11-23 +2.03% 配 −27.42%）。**聚合量跌 ≠ 普遍抽离**：先拆内部。**链上 delta 需两桶同向；14 链可 7 正 7 负 ⇒ 单链不可推及全市场。** → [market-context](/topics/market-context.md) [source: logs/2026-11-29#defi-overview]
-- **某过滤器长期「0 丢弃」先查有多少输入真经过它，再查它是否用歧义词假装挡住** —— `circuit`/`network` 对超导/ML 同样成立 = 无判别力；「零假阴」≠ 规则安全。**漏斗退化为单通道时，0 输出的责任在词表召回**；零幸存来自饱和 ≠ 流量消失。**任何「N=0」先确认分母没被过滤掉。** → [lessons](/topics/lessons.md)
-- **「owner 转账 = 砸盘」是错的默认假设** —— 先看 `tx.to` 是不是自家合约。**网关错误会被误记成 skill 回归** —— 判据 `num_turns:1` + 0 tool calls。**失败签名不止一种**；**probe 偶然跑通 ≠ 修复** → [ops](/topics/ops-plumbing.md) [source: logs/2026-11-12#heartbeat]
-- **「live 值可疑」与「取错桶」是两个独立故障，同值不能互证**（11-29 结案）：上轮把 Base −8.81% 判成 live 噪声，实为 `.[-2]` 摸到次日未定稿桶；按 `date` 定位后 11-27 已定稿值与之相同。**`.[-2]` 在跨日边界不可靠。**
-- **过程事故两例：** 脚本尾部崩溃 ≠ 本轮没产出（**先看 mtime 再重跑**）；**`git reset --hard` 会吃掉已写未提交内容 —— 取消暂存只用 `git restore --staged <file>`**。→ [ops](/topics/ops-plumbing.md)
+- **行情口径 ③：DEX 量单指标无判别力（九日九解，四次确认）。** **「TVL 正 + 量负」= 估值抬升非成交**。**聚合量跌 ≠ 普遍抽离**：先拆内部。**链上 delta 需两桶同向。** → [market-context](/topics/market-context.md) [source: logs/2026-11-29#defi-overview]
+- **某过滤器长期「0 丢弃」先查有多少输入真经过它，再查它是否用歧义词假装挡住** —— 「零假阴」≠ 规则安全。**漏斗退化为单通道时，0 输出的责任在词表召回**；零幸存来自饱和 ≠ 流量消失。**任何「N=0」先确认分母没被过滤掉。** → [lessons](/topics/lessons.md)
+- **「owner 转账 = 砸盘」是错的默认假设** —— 先看 `tx.to` 是不是自家合约。**网关错误会被误记成 skill 回归** —— 判据 `num_turns:1` + 0 tool calls。**probe 偶然跑通 ≠ 修复** → [ops](/topics/ops-plumbing.md) [source: logs/2026-11-12#heartbeat]
+- **「live 值可疑」与「取错桶」是两个独立故障，同值不能互证**（11-29 结案）：上轮把 Base −8.81% 判成 live 噪声，实为 `.[-2]` 摸到次日未定稿桶。**`.[-2]` 在跨日边界不可靠，须按 `date` 定位。** [lessons](/topics/lessons.md)
+- **过程事故两例：** 脚本尾部崩溃 ≠ 本轮没产出（**先看 mtime 再重跑**）；**`git reset --hard` 吃掉已写未提交内容 —— 取消暂存只用 `git restore --staged <file>`**。→ [ops](/topics/ops-plumbing.md)
 - **「0 新增」≠「废词」** —— 逐词单查 total_count 才分清「饱和」与「查询打不中」；**`seen < raw 5%` 不许记饱和**。[source: logs/2026-10-29#github-radar]
-- **查询失败会伪装成「零命中」** —— 有 `failed_t` 先补扫。**整轮没跑成（网关 403）同理**，缺口轮次不计入「连续 N 轮」判据。**词干化污染：`staking` 精度 11%（撞 `stakes`）**，单词须换长短语。→ [lessons](/topics/lessons.md#arXiv-检索arxiv-radar) [source: logs/2026-11-17#heartbeat]
+- **查询失败会伪装成「零命中」** —— 有 `failed_t` 先补扫。**整轮没跑成（网关 403）同理**，缺口轮次不计入「连续 N 轮」判据。**词干化污染：`staking` 精度 11%（撞 `stakes`）**，单词须换长短语。→ [lessons](/topics/lessons.md) [source: logs/2026-11-17#heartbeat]
 
 ## Reference
 - [github-radar](/topics/github-radar.md) · [defillama-radar](/topics/defillama-radar.md) · [lessons](/topics/lessons.md) · [world-action-models](/topics/world-action-models.md) · [market-context](/topics/market-context.md)
