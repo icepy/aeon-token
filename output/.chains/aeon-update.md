@@ -1,15 +1,24 @@
-ℹ️ aeon-update
+ℹ️ aeon-update: 22 commits synced → PR #29
 
-*aeon-update - 2026-11-23*
+**aeon-update · 2026-11-30**
 
-**同步 13 条上游提交 → PR #28**，但净变更为零。
+已同步上游 `aeonfun/aeon` **22 个 commit**（11-24 → 11-29），**13 个文件干净落地，0 冲突**。
 
-上游 `aeonfun/aeon` 从 `7b20c95` 到 `f94f39e` 有 13 条提交。三个可自动合并的文件（`aeon.yml` 的 MCP deny-list、`messages.yml` 的 1200s 超时、dashboard 技能图标）**本地早已与上游 HEAD 逐字节相同** -- 上一轮之后手工同步已超前，3-way 合并没有产生任何差异。这个 PR 的唯一实质作用是**把 baseline 推进到 `f94f39e`**，让下一轮只拉真正的新东西。
+**本轮实质只有两块：**
+- **skill-scan 安全检测加三项**（`scripts/skill-scan.sh`）：
+  - 凭证文件外传（`~/.ssh/id_rsa`、`~/.aws/credentials`、`.env` 当上传/请求体）
+  - `set` / `export -p` / `declare -p` 整体环境变量管道外传
+  - `/dev/tcp`、`/dev/udp` 裸 socket；localhost 豁免已收紧到整个 host
+- **rebrand + glass 视觉改版**（README / dashboard / weekly card / plugin 改名 `aeon-agent`）--纯文档层，不影响运行
 
-上游这 13 条里值得知道的两条：新增 `icp-mcp` 技能（托管 ICP MCP，默认停用）；`skill-scan.sh` 改为扫描整个技能目录而不只看 `SKILL.md`（本地已同步）。
+**无新技能、无 harness 代码改动**，所以没触发 eyebrowlock 重扫。
 
-**需要你决定的只有一件事：** 5 条冲突全是文档里的「92 → 93 skills」计数漂移，跟上一轮 PR #27 一模一样。要么把这 5 个路径写进 `keep_local`，要么接受上游的数字 -- 二选一，否则每轮都会挂在这里。清单在 PR 正文里。
+**需要你手工看两处（未自动改）：**
+- `aeon.yml`：上游新增第十个 harness `droid`（`FACTORY_API_KEY`，无 OpenRouter 兜底）。不改不影响现有技能，想跟上就同步那两行注释。
+- `catalog/skills.json`：生成物，apply 已从源码重生成，不用管。
 
-PR: https://github.com/icepy/aeon-token/pull/28
+另外 `docs/examples/README.md`、`docs/skill-packs.md` 是你之前的本地定制，本轮上游没碰，继续挂着；若打算长期保持自己的写法，可以加进 `keep_local`。
 
-`pending_conflicts` 6 条（含沿用的 `.gitignore`）。
+PR: https://github.com/icepy/aeon-token/pull/29
+
+🔗 https://github.com/icepy/aeon-token/pull/29

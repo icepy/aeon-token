@@ -1,0 +1,268 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "aeon-update",
+        "description": "22 commits synced → PR #29"
+      },
+      "children": [
+        "heading-main",
+        "meta-text",
+        "stat-row",
+        "sep1",
+        "heading-two",
+        "sec-skillscan",
+        "sec-rebrand",
+        "text-nochange",
+        "sep2",
+        "heading-manual",
+        "sec-aeonyml",
+        "sec-catalog",
+        "text-local-docs",
+        "sep3",
+        "heading-links",
+        "storylink-pr"
+      ]
+    },
+    "heading-main": {
+      "type": "Heading",
+      "props": {
+        "text": "aeon-update · 2026-11-30",
+        "level": "h2"
+      }
+    },
+    "meta-text": {
+      "type": "Text",
+      "props": {
+        "text": "已同步上游 aeonfun/aeon 22 个 commit（11-24 → 11-29），13 个文件干净落地，0 冲突。",
+        "variant": "lead"
+      }
+    },
+    "stat-row": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat-commits",
+        "stat-files",
+        "stat-conflicts"
+      ]
+    },
+    "stat-commits": {
+      "type": "Stat",
+      "props": {
+        "label": "Commits synced",
+        "value": "22",
+        "delta": "11-24 → 11-29",
+        "trend": "up"
+      }
+    },
+    "stat-files": {
+      "type": "Stat",
+      "props": {
+        "label": "Files landed cleanly",
+        "value": "13"
+      }
+    },
+    "stat-conflicts": {
+      "type": "Stat",
+      "props": {
+        "label": "Conflicts",
+        "value": "0",
+        "trend": "neutral"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-two": {
+      "type": "Heading",
+      "props": {
+        "text": "本轮实质只有两块",
+        "level": "h3"
+      }
+    },
+    "sec-skillscan": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-skillscan",
+        "text-skillscan-title",
+        "bullet-1",
+        "bullet-2",
+        "bullet-3"
+      ]
+    },
+    "badge-skillscan": {
+      "type": "Badge",
+      "props": {
+        "text": "scripts/skill-scan.sh",
+        "variant": "secondary"
+      }
+    },
+    "text-skillscan-title": {
+      "type": "Text",
+      "props": {
+        "text": "skill-scan 安全检测加三项：",
+        "variant": "body"
+      }
+    },
+    "bullet-1": {
+      "type": "Text",
+      "props": {
+        "text": "• 凭证文件外传（~/.ssh/id_rsa、~/.aws/credentials、.env 当上传/请求体）",
+        "variant": "body"
+      }
+    },
+    "bullet-2": {
+      "type": "Text",
+      "props": {
+        "text": "• set / export -p / declare -p 整体环境变量管道外传",
+        "variant": "body"
+      }
+    },
+    "bullet-3": {
+      "type": "Text",
+      "props": {
+        "text": "• /dev/tcp、/dev/udp 裸 socket；localhost 豁免已收紧到整个 host",
+        "variant": "body"
+      }
+    },
+    "sec-rebrand": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-rebrand",
+        "text-rebrand"
+      ]
+    },
+    "badge-rebrand": {
+      "type": "Badge",
+      "props": {
+        "text": "纯文档层，不影响运行",
+        "variant": "outline"
+      }
+    },
+    "text-rebrand": {
+      "type": "Text",
+      "props": {
+        "text": "rebrand + glass 视觉改版（README / dashboard / weekly card / plugin 改名 aeon-agent）",
+        "variant": "body"
+      }
+    },
+    "text-nochange": {
+      "type": "Text",
+      "props": {
+        "text": "无新技能、无 harness 代码改动，所以没触发 eyebrowlock 重扫。",
+        "variant": "muted"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-manual": {
+      "type": "Heading",
+      "props": {
+        "text": "需要你手工看两处（未自动改）",
+        "level": "h3"
+      }
+    },
+    "sec-aeonyml": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-aeonyml",
+        "text-aeonyml"
+      ]
+    },
+    "badge-aeonyml": {
+      "type": "Badge",
+      "props": {
+        "text": "aeon.yml",
+        "variant": "secondary"
+      }
+    },
+    "text-aeonyml": {
+      "type": "Text",
+      "props": {
+        "text": "上游新增第十个 harness droid（FACTORY_API_KEY，无 OpenRouter 兜底）。不改不影响现有技能，想跟上就同步那两行注释。",
+        "variant": "body"
+      }
+    },
+    "sec-catalog": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-catalog",
+        "text-catalog"
+      ]
+    },
+    "badge-catalog": {
+      "type": "Badge",
+      "props": {
+        "text": "catalog/skills.json",
+        "variant": "secondary"
+      }
+    },
+    "text-catalog": {
+      "type": "Text",
+      "props": {
+        "text": "生成物，apply 已从源码重生成，不用管。",
+        "variant": "body"
+      }
+    },
+    "text-local-docs": {
+      "type": "Alert",
+      "props": {
+        "title": "本地定制未受影响",
+        "message": "docs/examples/README.md、docs/skill-packs.md 是你之前的本地定制，本轮上游没碰，继续挂着；若打算长期保持自己的写法，可以加进 keep_local。",
+        "type": "info"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-links": {
+      "type": "Heading",
+      "props": {
+        "text": "链接",
+        "level": "h3"
+      }
+    },
+    "storylink-pr": {
+      "type": "StoryLink",
+      "props": {
+        "title": "aeon-token PR #29",
+        "href": "https://github.com/icepy/aeon-token/pull/29",
+        "source": "GitHub",
+        "score": "22 commits"
+      }
+    }
+  }
+}
