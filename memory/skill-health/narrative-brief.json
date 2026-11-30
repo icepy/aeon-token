@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-11-29T10:01:24Z",
+  "last_analyzed": "2026-11-30T10:02:00Z",
   "quality_score": 4,
-  "assessment": "Clean dedupe run: remote fetch succeeded (http=200, 6728 bytes), per-section sha256 compared against seen set, correctly reported UNCHANGED and skipped notify — a legitimate no-op with specific, verifiable evidence rather than boilerplate.",
+  "assessment": "Substantive, well-structured brief that fulfills the skill's narrative-tracking job with three lines, tagged items, contrarian notes, scoring, and a change/reflexivity/holdings synthesis; change markers imply dedup ran, though per-section sha256 evidence isn't shown and specific figures/tweet URLs aren't independently verifiable.",
   "flags": [],
   "avg_score": 3.47,
   "history": [
-    {
-      "date": "2026-10-31",
-      "score": 4,
-      "ts": "2026-10-31T10:01:26Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-01",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-11-29",
       "score": 4,
       "ts": "2026-11-29T10:01:24Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-11-30",
+      "score": 4,
+      "ts": "2026-11-30T10:02:00Z",
       "harness": "claude"
     }
   ]

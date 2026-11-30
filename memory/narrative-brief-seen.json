@@ -61,6 +61,11 @@
       "sha256": "210ab4a2d3d5e5bf80624094cf2fbacb7db086138f8e451e9e13472ef462a0ee",
       "date": "26/11/2026",
       "notified_at": "2026-11-26T10:01:43Z"
+    },
+    {
+      "sha256": "805dfeb435bc4bc64c5b79e195c89285b2c8730b16edfe968b0d371eebc10438",
+      "date": "30/11/2026",
+      "notified_at": "2026-11-30T10:01:36Z"
     }
   ]
 }
