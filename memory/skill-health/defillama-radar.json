@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-11-29T00:11:35Z",
-  "quality_score": 3,
-  "assessment": "Scan ran cleanly and legitimately found 0 reportable protocols (all 6 new ids correctly filtered), so the discovery job is completed with a valid no-op result; internally consistent funnel counts and self-checks support verifiability, but most of the output is judgment-heavy meta-analysis that the skill's 'discovery only, names + floor fields only' remit does not call for, and the actual deliverable (names/TVL) is empty.",
+  "last_analyzed": "2026-11-30T00:03:43Z",
+  "quality_score": 4,
+  "assessment": "Delivered a complete, well-sourced discovery of one new protocol with name, chain, TVL, listedAt, address, and raw floor fields, plus credible cross-verification (CF dual-fetch etag match, dedup, window reconciliation); substantive and internally consistent, though heavily over-scoped with methodology/meta commentary the 'discovery only, no judgment' job did not ask for.",
   "flags": [],
   "avg_score": 3.9,
   "history": [
-    {
-      "date": "2026-10-30",
-      "score": 4,
-      "ts": "2026-10-30T00:03:29Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-31",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-11-29",
       "score": 3,
       "ts": "2026-11-29T00:11:35Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-11-30",
+      "score": 4,
+      "ts": "2026-11-30T00:03:43Z",
       "harness": "claude"
     }
   ]

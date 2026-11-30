@@ -1,7 +1,7 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9128 · parent=3 · category=0 · 链白名单=3 · 拉取失败=0
-全量 9134 · 新增 id 6（可报 0 / 过滤标记 6）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9134 · parent=0 · category=0 · 链白名单=0 · 拉取失败=0
+全量 9135 · 新增 id 1（可报 1 / 过滤标记 0）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1914 · Base=935 · Solana=479 · Arbitrum=1058 · Ink=34 · Binance=1163 · BSC=0 · Optimism=395 · OP Mainnet=0 · Hyperliquid L1=219 · Robinhood Chain=333
-单侧读数: 加密侧 0 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-ℹ️ 本轮可报 0 = 结构性（无新增 / 全部被过滤 / 已通知过），不是故障。
+链命中: Ethereum=1914 · Base=935 · Solana=479 · Arbitrum=1058 · Ink=34 · Binance=1164 · BSC=0 · Optimism=395 · OP Mainnet=0 · Hyperliquid L1=219 · Robinhood Chain=333
+单侧读数: 加密侧 1 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
+  Lumina Perps · Binance · tvl=12742.410064834277 · Derivatives · 1795985858

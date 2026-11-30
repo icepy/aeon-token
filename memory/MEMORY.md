@@ -4,18 +4,18 @@
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **2026-10-25 起主线 = 发现层。** DEUS/NOTE 价格监控已停，下面归档。
-- **上游基线已升 `f99eabb8`**（11-28 手工 merge → `883a1ae4`），4 冲突解到本地真值 **97 skills** ⇒ 旧基线 `f94f39e` 的「92→93 漂移」判据作废。⚠️ **该 merge 不在本工作区 git 历史**（`git cat-file` 无效）⇒ 仅作上游基线记录。
-- **`defi-overview` 已自愈：cf 4→0**（11-28），成功率 51.9%。11-27 根因 `max_output_tokens`（143 turns）。**`permission_denials` 5 条同因（`&&` 串命令），但 11-28 零 `&&` 仍撞顶 ⇒ 复合命令是放大器不是病因**；拒绝按 `tool_input.command` 归类。→ [ops](/topics/ops-plumbing.md)
+- **上游基线 `f99eabb8`**（11-28 merge → `883a1ae4`，解 4 冲突得 **97 skills**）⇒ 旧基线 `f94f39e` 的「92→93 漂移」判据作废。该 merge **不在本工作区 git 历史**，仅作上游记录。
+- **`defi-overview` 已自愈**：cf 4→0（11-28），成功率 51.9%。11-27 根因 `max_output_tokens`；`permission_denials` 同因 `&&` 串命令，但 11-28 零 `&&` 仍撞顶 ⇒ **复合命令是放大器不是病因**。→ [ops](/topics/ops-plumbing.md)
 - **预算纪律：MEMORY.md 超 8KB 先砍已归档节。**
 - **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。11-29 复查 = `[]`（连续第四轮）。
 
 ## 归档：DEUS / NOTE（已停监控 2026-10-25）
-> **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。DEUS 11-29 $0.010174（8 轮最低区，距 ATL +1.91%）。
+> **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **27 词** · 11-28 第 60 轮 79 → **0**（连二轮零幸存），六分类逐格同第 59 轮 ⇒ 词表与流量零漂移。`maxpub` 三次停 11-25 → 直查 API 结案 = **arXiv 公告节律（感恩节+周末）**，非索引滞后、与 0 幸存两条独立轴，不升级给人。→ [lessons](/topics/lessons.md) [source: logs/2026-11-28#arxiv-radar]
-- `defillama-radar` ✅ `dl-v1` · 11-29 第 34 轮 9134 / +6 / 可报 **0**（34 轮首次，非故障：6 条全被挡，欠账 0）。**三条判据：①「id 小且单条=回流」假阳性 2/2，改判查同段 seen 的 `first`；②「空链 ⊆ tvl=null」是子集非等式；③ 跨轮窗口计数 ±1–2 来自参考时刻。** → [topic](/topics/defillama-radar.md) [source: logs/2026-11-29#defillama-radar]
+- `defillama-radar` ✅ `dl-v1` · 11-30 第 35 轮 9135 / +1 / 可报 **1**（`Lumina Perps`，BNB 永续，$12.7K，零审计 + `parent=null` 独子家族，已发）。**四桶全 0 = 34 轮首次「新增=可报」，分母仅 1 无判别力。三条新判据：①重算上轮窗口三格齐高 1（参考时刻系统偏移）⇒ 配平只能用「记录值−按日滑出+滑入」；②四桶同时 0 不具桶判别力；③`parent=null`+`audits=0`+空 `url` = 新登记独子家族，下轮补 parent 即静默 `filtered`。** 结构四格齐平 1691/2548/1679/981。→ [topic](/topics/defillama-radar.md) [source: logs/2026-11-30#defillama-radar]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。11-29 第 40 轮 2106 → 40 → **14**：raw 五轮 2091–2110 窄平台、方向五轮无同向 ⇒ 逐轮趋势不可写；转化率 **0.35%**（回升是分母副产品）；13/14 条 `30d==7d`；加密侧六词第五轮全饱和；★上界 ★1。→ [topic](/topics/github-radar.md) [source: logs/2026-11-29#github-radar]
 
 ## Lessons Learned

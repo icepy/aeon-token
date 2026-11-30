@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "9533",
+  "name": "Lumina Perps",
+  "slug": "lumina-perps",
+  "chains": [
+   "Binance"
+  ],
+  "tvl": 12742.410064834277,
+  "category": "Derivatives",
+  "listedAt": 1795985858,
+  "url": "",
+  "description": "Lumina Perps is a perpetual futures exchange on BNB Chain. User margin and LP liquidity are held in on-chain v",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ }
+]

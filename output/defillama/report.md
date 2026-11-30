@@ -1,29 +1,45 @@
-**defillama-radar** · 2026-11-28 · 全量 9128 · 新增 5 · 可报 **1** · 过滤 4
+**defillama-radar** · 第 35 轮 · 可报 **1** · 全量 9135（+1）
 
-## 可报 1 条
+## Lumina Perps
 
-**`Stoxes.fun`** · `Binance`（BSC）· Launchpad · TVL **$8,952.50**
+- **链** `Binance`（BNB Chain）· **类目** Derivatives · **TVL** **$12,742.41**
+- **`listedAt`** 2026-11-29T20:57:38Z（本轮跑于 11-30T00:02Z，龄约 **3.1 小时**）
+- **地址** `bsc:0xbD75716F35a90538F9F689EaF6991d44d8170863`
+- **一句话**：BNB Chain 上的永续合约交易所，用户保证金与 LP 流动性放在链上金库，撮合在链下引擎，开仓/平仓/强平全部用 USDT 在链上对 LP 金库结算。
+- **原始字段**：`audits="0"`（**零审计**）· `gecko_id=null` · `mcap=null` · `tags=null` · `url` 为空 · `parentProtocol=null`
+- **TVL 口径（`methodology` 原文）**：只算 Lumina 保证金金库、LP 金库（LLP）与 leader 金库在 BNB Chain 上持有的 USDT —— **operator/leader 金库的钱也计入**，不是纯 AMM 池深度，读成「可交易深度」会偏高。
+- `chainTvls` 只有 `Binance` 一格，与本条 `chains` 一致（非 11-06 记的「声明链 ≠ 实际量」形态）。
 
-- 一句话：BNB Chain 上的**代币化股票 / RWA 发射台** —— 代币以 BNB 或 Binance 代币化股票（`BNCB` / `NVDAB` / `SPCXB` / `ANTB` 等 bStocks）计价走联合曲线，毕业后进 PancakeSwap。
-- 合约 `bsc:0x95c7bd108fd67ae14705577ead2361c3abfb9999` · `symbol=STX` · `module=stoxes-fun/index.js` · `listedAt=2026-11-27T09:58:07Z` · `audits=null` · 无 `gecko_id` · `mcap=null`
-- 取数口径（DefiLlama 原文要点）：只算 Stoxes.fun Portals 持有的计价代币（BNB + `BNCB`/`NVDAB`/`SPCXB`），**排除**已毕业进 PancakeSwap 的流动性和已发代币库存 → 该 TVL 是「曲线里还没毕业的钱」，不是平台总规模。
-- 原始读数：`change_1h=+94.1%` · `change_1d=null`（新条目无日桶）· `chainTvls` 仅 `Binance`
-- 数据源：`https://api.llama.fi/protocols` · id `9528`
+## 本轮判据
 
-## 被挡 4 条（只报名字与挡它的桶，判断留给第三层）
+- **新度判据全过**：`9533` ≥ 历史最大 id（上轮 `9532`），且 `listedAt` 落在**单秒**（同秒簇计数 = 1，非批量回填）；`9531`/`9532` → `9533` 间隔 **28.8h**，无近邻指纹。
+- **无重复部署**：全量 `chains` 含 `Binance` 的 **1164** 条里，`9533` 是唯一挂该合约地址的条目；name/slug 含 "lumina" 仅另有一条老条目 `2790 Illuminate`（Ethereum，无关）。
+- **漏斗四桶全 0**：`parent=0` · `category=0` · 链白名单 `=0` · 无 id `=0`。**34 轮来首次「新增 1 条且全部通过」**（上轮可报 0 是六条全挡）。
+- **`parent=null` 与零审计并存**：这类「独子家族」按 11-28 记的判据，在数据上与独立协议不可区分，本轮无交叉校验可用 —— 若它下轮被补上 `parentProtocol`，会走 `filtered`，不会重报也不会追回。
 
-| 名称 | 类目 | TVL | 被哪一桶挡 |
-|---|---|---|---|
-| `Pear Vaults` | Yield | **$1,288,789.94** | 只被 `parentProtocol`（`parent#pear-protocol`） |
-| `RAVN DEX Aggregator` | DEX Aggregator | `null` | `parentProtocol`（`parent#ravn` + 空链） |
-| `RAVN Bridge Aggregator` | Bridge Aggregator | `null` | `parentProtocol`（`parent#ravn` + 空链） |
-| `Carbium` | DEX Aggregator | `null` | 空 `chains`（Solana 聚合器，`dummy.js`） |
+## 结构读数
 
-## 读数（事实，非判断）
+- `chains=[]` **1691（+0）** · `tvl=null` **2548（+0）** · `listedAt` 缺失 **1679（+0）** · 空链∩缺失 **981（58.0%）** —— 四格齐平，本轮新增一条非空链、非空 TVL，未推动任何一格。
+- 同秒 ≥3 簇 **31（+0）**，最大仍 **22**（10-07 桥批）· 未来 `listedAt` **0（连续第九轮）** · 非数字 id 仍只有 `<5471>`。
+- `max_id=9533` · 数字 id **9134** · ≥9000 缺口仍 **3**（`9135` / `9257` / `9391`）。
+- **链命中数变动不是新增数的函数（第四次记）**：`Hyperliquid L1` 219（上轮 218，+1）· `Robinhood Chain` 333（+0）· `Base` 935 · `Ethereum` 1914 —— 本轮唯一新增挂在 `Binance`（1164），其余链的 +1 只能是老条目补 `chains`。
+- 两向差集：`only_raw=[]` · `only_seen=['4818','5496']`（下架残留，第三轮同）。
+- **CF 双取通过**：常规 `HIT`（etag `W/"6b0cb766-94a0ed"`、`last-modified Sun, 29 Nov 2026 23:38:14 GMT`）与 `?_cb=20261130a` 源站 `MISS` **etag 与 last-modified 逐字符相同**，9135 个 id 两向差集均空，**逐条字段差异 0 条** ⇒ 本轮 1 条新增不是缓存假零。
 
-- **本轮最大新增落在被挡桶里，差额 144 倍**：可报 $8,952.50 vs 被挡 `Pear Vaults` $1,288,789.94。上一轮（11-27）方向相反（最大新增 `Own` 在可报集内）—— 这条差额是「最大新增是否恰被挡」的函数，不是固定偏差。
-- **`parent` 桶 3 条里，`Pear Vaults` 是唯一有真量的**，且 `parent#pear-protocol` 的母协议本体**不在** `/protocols`（另两条同族 `Pear Perps` / `Pear Interface` 均 `tvl=null` + 空链，基线轮入库）。即这条在数据上与一个独立协议不可区分，只被一个事后补录的字段挡下。
-- **新增 5 条 `listedAt` 跨 7.61h**（11-27T02:21:40Z → 09:58:07Z）。`9524`/`9525`/`9526` 三条落在 **11 秒内**（02:21:40 / 47 / 52），但前两条同 parent、第三条不同 parent ⇒ 是「同批录入」，不是「同族铺开」。
-- `chains=[]` 1687 / `tvl=null` 2543，空链 ⟺ `dummy.js` ⟺ `tvl=null` 等式本轮仍成立（1687/1687）。
+## 三窗口
 
-原始来源：DefiLlama `/protocols`（本轮常规取 `HIT` 与 `?_cb=` 源站 `MISS` 双取，etag `W/"6b0a14ba-9476be"`、`last-modified Fri, 27 Nov 2026 23:39:38 GMT` 逐字符相同，9128 个 id 两向差集均空、逐条字段差异 0 条）。
+| 窗 | 本轮 | 上轮记录 | 滑出 | 滑入 | 配平 |
+|---|---|---|---|---|---|
+| 7d | **39** | 43 | 5（`11-22`） | 1（`9533`） | 43−5+1 = 39 ✓ |
+| 30d | **239** | 245 | 7（`10-30`） | 1 | 245−7+1 = 239 ✓ |
+| 90d | **988** | 992 | 5（`08-31`） | 1 | 992−5+1 = 988 ✓ |
+
+**方法论补一条**：用本轮的 payload 按「上轮参考时刻」重算三窗，得 **44 / 246 / 993**，比上轮记录的 43 / 245 / 992 **三格齐高 1** —— 说明我假设的上轮参考时刻比实际略早。**所以「重算上轮窗口」只能用来按日归属滑出，不能用来证配平；配平要用记录值。** 这是 11-29 记的「±1–2 来自参考时刻」的又一处正样本。
+
+## 单侧读数
+
+加密侧 **1** / AI 侧 **0** —— 本源只有加密数据，命中数高不代表词表变准，是源偏差。
+
+---
+
+**数据源**：`https://api.llama.fi/protocols`（本轮 1 次正式取数 + 1 次 `?_cb=` 校验取数）· 合约 `bsc:0xbD75716F35a90538F9F689EaF6991d44d8170863`
