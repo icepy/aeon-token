@@ -1,0 +1,210 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "🟡 Heartbeat · defi-overview 连败 2 轮"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-time",
+        "alert-watch",
+        "stats-grid",
+        "progress-success",
+        "detail-text",
+        "sep1",
+        "heading-green",
+        "table-green",
+        "text-watermark",
+        "sep2",
+        "heading-priority",
+        "alert-p1",
+        "text-p2p3",
+        "sep3",
+        "text-sources"
+      ]
+    },
+    "heading-time": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 Heartbeat · 2026-12-01 00:31 UTC",
+        "level": "h2"
+      }
+    },
+    "alert-watch": {
+      "type": "Alert",
+      "props": {
+        "title": "🟡 WATCH：defi-overview 连续第 2 轮失败",
+        "message": "11-30 23:45 dispatch → 12-01 00:16 失败 · last_error: hivemindos: timeout",
+        "type": "warning"
+      }
+    },
+    "stats-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "sm"
+      },
+      "children": [
+        "stat-cf",
+        "stat-rate",
+        "stat-last"
+      ]
+    },
+    "stat-cf": {
+      "type": "Stat",
+      "props": {
+        "label": "连续失败 consecutive_failures",
+        "value": "2",
+        "delta": "+1",
+        "trend": "down"
+      }
+    },
+    "stat-rate": {
+      "type": "Stat",
+      "props": {
+        "label": "成功率 (29/57)",
+        "value": "51%",
+        "delta": "chronic 线 50% 之上",
+        "trend": "neutral"
+      }
+    },
+    "stat-last": {
+      "type": "Stat",
+      "props": {
+        "label": "上次成功",
+        "value": "11-29 23:13",
+        "trend": "neutral"
+      }
+    },
+    "progress-success": {
+      "type": "Progress",
+      "props": {
+        "value": 51,
+        "max": 100,
+        "label": "成功率 29/57 = 51%（chronic 线 50%）"
+      }
+    },
+    "detail-text": {
+      "type": "Text",
+      "props": {
+        "text": "未到 🔴 门槛（需 cf ≥ 3），若今晚 23:00 那轮再失败即转 🔴。",
+        "variant": "body"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-green": {
+      "type": "Heading",
+      "props": {
+        "text": "其余全绿",
+        "level": "h3"
+      }
+    },
+    "table-green": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "任务",
+          "时间 / 轮次",
+          "状态"
+        ],
+        "rows": [
+          [
+            "defillama-radar",
+            "第 36 轮 · 00:26",
+            "成功 · cf=0"
+          ],
+          [
+            "arxiv-radar",
+            "22:10",
+            "正常"
+          ],
+          [
+            "github-radar",
+            "22:37",
+            "正常"
+          ],
+          [
+            "memory-flush",
+            "18:04",
+            "正常"
+          ],
+          [
+            "narrative-brief",
+            "10:02",
+            "正常"
+          ],
+          [
+            "aeon-update",
+            "11:04（本周周跑已完）",
+            "正常"
+          ]
+        ]
+      }
+    },
+    "text-watermark": {
+      "type": "Text",
+      "props": {
+        "text": "无 stuck / 无未解 dispatched 水印",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-priority": {
+      "type": "Heading",
+      "props": {
+        "text": "优先级",
+        "level": "h3"
+      }
+    },
+    "alert-p1": {
+      "type": "Alert",
+      "props": {
+        "title": "P1 · PR 队列 1 条",
+        "message": "#29（aeon-update 上游同步，11-30 11:03 开）- 不足 24h，无需动作。",
+        "type": "info"
+      }
+    },
+    "text-p2p3": {
+      "type": "Text",
+      "props": {
+        "text": "P2/P3 无 flag。price-alert / onchain-monitor / token-movers 三条 failed 均为 enabled: false 的 10-25 旧账，非当前故障。",
+        "variant": "body"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "text-sources": {
+      "type": "Text",
+      "props": {
+        "text": "来源：memory/cron-state.json · aeon.yml · gh pr list / gh issue list",
+        "variant": "caption"
+      }
+    }
+  }
+}
