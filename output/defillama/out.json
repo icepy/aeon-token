@@ -1,16 +1,48 @@
 [
  {
-  "id": "9533",
-  "name": "Lumina Perps",
-  "slug": "lumina-perps",
+  "id": "9539",
+  "name": "HadronFi",
+  "slug": "hadronfi",
   "chains": [
-   "Binance"
+   "Solana"
   ],
-  "tvl": 12742.410064834277,
-  "category": "Derivatives",
-  "listedAt": 1795985858,
+  "tvl": 2135855.7818341497,
+  "category": "Dexs",
+  "listedAt": 1796065069,
   "url": "",
-  "description": "Lumina Perps is a perpetual futures exchange on BNB Chain. User margin and LP liquidity are held in on-chain v",
+  "description": "HadronFi is a Programmable Prop AMM on Solana. Each pool quotes around a price feed its operator pushes on-cha",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9536",
+  "name": "Goldstein Group",
+  "slug": "goldstein-group",
+  "chains": [
+   "Robinhood Chain"
+  ],
+  "tvl": 352353.78217427724,
+  "category": "Indexes",
+  "listedAt": 1796047966,
+  "url": "",
+  "description": "On-chain index funds (G-Funds) on Robinhood Chain: baskets of tokenized stocks and tokens, minted and redeemed",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9537",
+  "name": "Tessel",
+  "slug": "tessel",
+  "chains": [
+   "Robinhood Chain"
+  ],
+  "tvl": 4191.257034169553,
+  "category": "Dexs",
+  "listedAt": 1796057884,
+  "url": "",
+  "description": "Tessel is a DEX with discrete price bins for steady markets, single-range pools for new ones, one router acros",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false

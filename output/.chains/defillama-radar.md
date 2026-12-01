@@ -1,45 +1,10 @@
-**defillama-radar** · 第 35 轮 · 可报 **1** · 全量 9135（+1）
+**defillama-radar · 第 36 轮 · 可报 3**
 
-## Lumina Perps
+新增 7 条，可报 3 条。全量 9141（+6），`Robinhood Chain` 两条 + `Solana` 一条。
 
-- **链** `Binance`（BNB Chain）· **类目** Derivatives · **TVL** **$12,742.41**
-- **`listedAt`** 2026-11-29T20:57:38Z（本轮跑于 11-30T00:02Z，龄约 **3.1 小时**）
-- **地址** `bsc:0xbD75716F35a90538F9F689EaF6991d44d8170863`
-- **一句话**：BNB Chain 上的永续合约交易所，用户保证金与 LP 流动性放在链上金库，撮合在链下引擎，开仓/平仓/强平全部用 USDT 在链上对 LP 金库结算。
-- **原始字段**：`audits="0"`（**零审计**）· `gecko_id=null` · `mcap=null` · `tags=null` · `url` 为空 · `parentProtocol=null`
-- **TVL 口径（`methodology` 原文）**：只算 Lumina 保证金金库、LP 金库（LLP）与 leader 金库在 BNB Chain 上持有的 USDT -- **operator/leader 金库的钱也计入**，不是纯 AMM 池深度，读成「可交易深度」会偏高。
-- `chainTvls` 只有 `Binance` 一格，与本条 `chains` 一致（非 11-06 记的「声明链 ≠ 实际量」形态）。
-
-## 本轮判据
-
-- **新度判据全过**：`9533` ≥ 历史最大 id（上轮 `9532`），且 `listedAt` 落在**单秒**（同秒簇计数 = 1，非批量回填）；`9531`/`9532` → `9533` 间隔 **28.8h**，无近邻指纹。
-- **无重复部署**：全量 `chains` 含 `Binance` 的 **1164** 条里，`9533` 是唯一挂该合约地址的条目；name/slug 含 "lumina" 仅另有一条老条目 `2790 Illuminate`（Ethereum，无关）。
-- **漏斗四桶全 0**：`parent=0` · `category=0` · 链白名单 `=0` · 无 id `=0`。**34 轮来首次「新增 1 条且全部通过」**（上轮可报 0 是六条全挡）。
-- **`parent=null` 与零审计并存**：这类「独子家族」按 11-28 记的判据，在数据上与独立协议不可区分，本轮无交叉校验可用 -- 若它下轮被补上 `parentProtocol`，会走 `filtered`，不会重报也不会追回。
-
-## 结构读数
-
-- `chains=[]` **1691（+0）** · `tvl=null` **2548（+0）** · `listedAt` 缺失 **1679（+0）** · 空链∩缺失 **981（58.0%）** -- 四格齐平，本轮新增一条非空链、非空 TVL，未推动任何一格。
-- 同秒 ≥3 簇 **31（+0）**，最大仍 **22**（10-07 桥批）· 未来 `listedAt` **0（连续第九轮）** · 非数字 id 仍只有 `<5471>`。
-- `max_id=9533` · 数字 id **9134** · ≥9000 缺口仍 **3**（`9135` / `9257` / `9391`）。
-- **链命中数变动不是新增数的函数（第四次记）**：`Hyperliquid L1` 219（上轮 218，+1）· `Robinhood Chain` 333（+0）· `Base` 935 · `Ethereum` 1914 -- 本轮唯一新增挂在 `Binance`（1164），其余链的 +1 只能是老条目补 `chains`。
-- 两向差集：`only_raw=[]` · `only_seen=['4818','5496']`（下架残留，第三轮同）。
-- **CF 双取通过**：常规 `HIT`（etag `W/"6b0cb766-94a0ed"`、`last-modified Sun, 29 Nov 2026 23:38:14 GMT`）与 `?_cb=20261130a` 源站 `MISS` **etag 与 last-modified 逐字符相同**，9135 个 id 两向差集均空，**逐条字段差异 0 条** ⇒ 本轮 1 条新增不是缓存假零。
-
-## 三窗口
-
-| 窗 | 本轮 | 上轮记录 | 滑出 | 滑入 | 配平 |
-|---|---|---|---|---|---|
-| 7d | **39** | 43 | 5（`11-22`） | 1（`9533`） | 43−5+1 = 39 ✓ |
-| 30d | **239** | 245 | 7（`10-30`） | 1 | 245−7+1 = 239 ✓ |
-| 90d | **988** | 992 | 5（`08-31`） | 1 | 992−5+1 = 988 ✓ |
-
-**方法论补一条**：用本轮的 payload 按「上轮参考时刻」重算三窗，得 **44 / 246 / 993**，比上轮记录的 43 / 245 / 992 **三格齐高 1** -- 说明我假设的上轮参考时刻比实际略早。**所以「重算上轮窗口」只能用来按日归属滑出，不能用来证配平；配平要用记录值。** 这是 11-29 记的「±1-2 来自参考时刻」的又一处正样本。
-
-## 单侧读数
-
-加密侧 **1** / AI 侧 **0** -- 本源只有加密数据，命中数高不代表词表变准，是源偏差。
-
----
-
-**数据源**：`https://api.llama.fi/protocols`（本轮 1 次正式取数 + 1 次 `?_cb=` 校验取数）· 合约 `bsc:0xbD75716F35a90538F9F689EaF6991d44d8170863`
+- **Goldstein Group** · `Robinhood Chain` · **TVL $352,353.78** · Indexes
+  Robinhood Chain 上的链上指数基金（G-Funds）：把代币化股票与代币打包成一篮子，按基金底层资产申购/赎回。TVL 口径 = 各基金账簿里的全部持仓 + 待铸造的闲置 USDG，gsHOOD 空头基金另计其质押在 Morpho Blue 市场里的 USDG 抵押。`mcap $2,396,567`、`gecko_id=goldstein`、`audits=null`、`parentProtocol=null`。合约 `robinhood:0xfCE34D21A92069100E3226638140706cF03a266E`。
+- **HadronFi** · `Solana` · **TVL $2,135,855.78** · Dexs
+  Solana 上的可编程 Prop AMM：每个池子围绕运营方推上链的价格源报价，让发行方与做市商能为自己资产开市场（代币化股票、黄金、稳定币、LST），经 Jupiter / Titan / OKX 路由。TVL 口径 = 各未关闭池子两个金库的 SPL 与 Token-2022 余额。`tags=['Prop AMM']`、`audits=0`、`gecko_id=null`、`mcap=null`、无 `address` 字段。
+- **Tessel** · `Robinhood Chain` · **TVL $4,191.26** · Dexs
+  离散价格档（bins）与单区间池并存的 DEX，一套 router 通吃，另带一个暗池做私密成交。TVL 口径 = TesselHub 登记的全部 bin/range 池代币余额 + 私密取款池的 USDG + 暗池的 USDG 与 WETH。`audits=0`、`gecko_id=null`、`mcap=null`、`parentProtocol=null`。合约 `robinhood:0x9eE0ccb81756fa7EF4719a14B450A65b88e3Bb3E`。
