@@ -1,12 +1,29 @@
 ---
 title: github-radar — 实现缺陷与判据
-description: github-radar 三十七轮跑出的实现缺陷、过滤规则陷阱、以及「活跃度」判据（30d vs 7d、30d==7d 即当周新建、全量核验、star 排序偏差、窄窗误读、MAXPAGE 撞顶、seen 基线有效性、probe token 泛化、**carrier 误杀率十轮同向（35–48% vs 88–100%）但仅在长窗可读（7d 恒 100%），且 `carrier` 是「词-仓对」计数不是唯一仓数 —— 同一仓可一处被丢一处放行**、**报告级新高可能只是分母膨胀（第 36 轮）也可能不是（第 37 轮 raw +0.9% 而转化率回升）⇒ 单轮不可外推**、**宽词守门、窄词出货：`world action model` 报告级/raw 4.9% vs `world model` 0.41% = 12 倍**、**加密侧在写代码这级比写论文衰减更快（成熟度阶梯倒挂）**、**窗口会改变报告级分布而不只是流量**、**「jepa+world model 双通道退化」判据第 32 轮被否（单轮回摆）→ 占比类判据须两条件同时成立**、**报告级可全落单一侧**、**入口词会换代须看「谁在贡献报告级」**、**静态站逃逸：SITE_SUFFIX 只覆盖后缀，不覆盖「名字本身是 website」**、**`30天=`≡`7天=` 是样本属性不是窗口定律（第 26 轮打破）**)
+description: github-radar 四十一轮跑出的实现缺陷、过滤规则陷阱、以及「活跃度」判据（30d vs 7d、30d==7d 即当周新建、全量核验、star 排序偏差、窄窗误读、MAXPAGE 撞顶、seen 基线有效性、probe token 泛化、**carrier 误杀率十轮同向（35–48% vs 88–100%）但仅在长窗可读（7d 恒 100%），且 `carrier` 是「词-仓对」计数不是唯一仓数 —— 同一仓可一处被丢一处放行**、**报告级新高可能只是分母膨胀（第 36 轮）也可能不是（第 37 轮 raw +0.9% 而转化率回升）⇒ 单轮不可外推**、**宽词守门、窄词出货：`world action model` 报告级/raw 4.9% vs `world model` 0.41% = 12 倍**、**加密侧在写代码这级比写论文衰减更快（成熟度阶梯倒挂）**、**窗口会改变报告级分布而不只是流量**、**「jepa+world model 双通道退化」判据第 32 轮被否（单轮回摆）→ 占比类判据须两条件同时成立**、**报告级可全落单一侧**、**入口词会换代须看「谁在贡献报告级」**、**静态站逃逸：SITE_SUFFIX 只覆盖后缀，不覆盖「名字本身是 website」**、**`30天=`≡`7天=` 是样本属性不是窗口定律（第 26 轮打破）**)
 tags: [github-radar, discovery, methodology, lessons]
 resource: https://github.com/search?q=%22world+action+model%22&type=repositories
-timestamp: 2026-11-30T18:30:00Z
+timestamp: 2026-12-01T18:05:00Z
 ---
 
 # github-radar — 实现缺陷与判据
+
+## 第四十一轮（2026-12-01 22:xxZ，显式 `days:7` 窗）—— 541/39/15；7d 窗是流量旋钮的第二次实测
+
+`gh-v3` · `days:7`（显式；cron 不注入 `var`，前几轮实为默认 30d）· 18 词 · 二分至一页（单窗 17 / 需拆窗 1 / 二分 0 次 / 搜索 21 调用）· 黑名单 3 owner。漏斗：原始 **541** → 幸存 **39** → 报告级 **15**。核验 **39/39 = 100%**（全量）。丢弃 `seen=188` / `excl=44` / `short_desc=97` / `carrier=123` / `neg=23` / `pages=25` / `pages_root=2` / `archived=0` / `scaffold=0` / `farm=0` / `fail=0`。耗时 搜索 47s + 核验 4s = 57s。
+
+- **判据级 ①：7 天窗 raw 541 vs 上轮 30d 2106 ≈ 1/3.9 —— 窗是流量旋钮的第二次实测**（上轮 30d/7d 亦同量级）。**报告级 15 条 100% 近 7 天活跃、carrier 存活 98%（47/48）**，说明 7d 窗下过滤链在保真，**低 raw 来自窗窄而非召回退化**。
+- **判据级 ②：报告级 15/15 全落 AI/机器人侧**（world model / JEPA / teleop / embodied data 四大簇）；加密侧 `restaking` 饱和、`intent-based` 7 条全已见、`maximal extractable value` 真零 ⇒ **加密侧连续第二轮零产出，本通道产出全在 AI/机器人侧**。
+- 四分类（分开写）：查询失败 **0** · 真零 **2**（`robotics data engine`、`maximal extractable value`，**仅 7 天窗为零，须跨 7/30/60 再议删词**）· 全已见饱和 **5**（`robot dataset` 2/2、`verifiable inference` 2/2、`restaking` 1/1、`intent-based` 7/1 —— 真被 `seen` 吸收 4 个，别删）· 有新增 **11**。
+- **`data availability` raw=19 / seen=0 = 过滤损耗，不是饱和**（digest 已单列；按饱和读会误判词表健康）。
+- **报告级 15 个全部 `30d==7d`（15/15 近 7 天有提交）**；唯一 30d≠7d = `AndrejOrsula/world_model` 15/8（老仓续写，非新爆）。
+- **★上界 ★25（`RoboticsResearchHubVN/instantACP`）较上轮 ★1 上移**；★≥5 仍只有这一只。最高星 `instantACP` ★25 30d=6 7d=6 词 `world model`（Unitree G1 人形跑酷 + 全身接触规划）。
+- 提交量前列：`tobemo/VitEuroSAT` 49/49（jepa 预训练）· `lgcchandu/embodiedvision-ai` 35/35 · `Razin936/edge-vision-pipeline` 26/26 · `yanghc18/Robotics-teleop-data-collection` 22/22。
+- ⚠️ 新后缀 `-web` 无条件丢 1 个：`AndyZH090/RoboTutor-Web`（待观察是否过杀真代码仓）。⚠️ 无 language 疑似非代码仓 9 个（`latentprime/.github`、`ai-verification-observatory/redteam-pouw` 等）。
+- carrier 误杀对照：丢弃中仓名自带词表词 48 个经核验、近 7 天存活 47/48 = **98%**；放行的 39 个幸存者存活 39/39 = **100%**。
+- probe 跳过（戳 6 天 < 7 天）；`clusters.json` 未重写，属上次结果，非本轮。
+
+[source: logs/2026-12-01#github-radar（第 41 轮）]
 
 ## 第四十轮（2026-11-29 22:xxZ，默认 30 天窗）—— 2106/40/14；raw 五轮窄平台；报告级回升但转化率仍 0.35%
 

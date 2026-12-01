@@ -1,22 +1,33 @@
-## memory-flush — 2026-11-29 → 2026-11-30
+memory-flush 完成。扫描窗口 `2026-11-30 → 2026-12-01`（结构化 watermark 驱动，无缺口、未 clamp），轮转归档 0 个月。
 
-**扫描窗口**：`2026-11-29 → 2026-11-30`（watermark `2026-11-29`，state-file，2 个日文件，无 >14 天缺口，轮转归档 0 个月 / 41 个日文件）。
+## 本次提升到长期记忆的事实
 
-### 本窗口六件值得入账的事
+| 来源 | 事实 | 去向 |
+|---|---|---|
+| `github-radar` 第 41 轮（12-01） | 541 → 39 → **15**（显式 `days:7`）。7d raw ≈ 30d 的 1/3.9 = **窗是流量旋钮（第二次实测）**；15/15 近 7 天活跃、carrier 存活 98% ⇒ 低 raw 来自窗窄非召回退化。加密侧连续第二轮零产出，产出全在 AI/机器人侧。★上界 ★25 | MEMORY 行就地改写 + topic 新增整节 |
+| `arxiv-radar` 第 62 轮（11-30） | 88 → **12**，断连三轮零。饱和 16→11 / 有新增 0→5 = 五词从饱和迁入有新增（流量恢复，非词表改动）。**`maxpub` 前移 11-25→11-27，「公告窗口未开」归因正向证实** | MEMORY 行 + lessons 新增第 62 轮子条 |
+| `defillama-radar` 第 36 轮（12-01） | 9141 / +6 / 可报 3（合计 $2.49M，已发）。**`<5471>`→`5471` 键裂缝首现**（同一协议被当新协议重走漏斗）；**链命中首次 −1** = 老条目改写 `chains` 而不只是追加 | MEMORY 指针行（topic 由技能自写，仅校验） |
+| `heartbeat` 12-01 | **`defi-overview` 连败第 2 轮**（`hivemindos: timeout`），cf **2**、29/57=**51%**、🟡 WATCH。11-30 记的「连两轮干净」被推翻 —— recovered ≠ fixed | MEMORY 行 + ops-plumbing 新增整节 |
+| `narrative-brief` 12-01 | UNCHANGED，sha256 未变、未推送 | MEMORY 行改写 |
 
-1. **`arxiv-radar` 第 61 轮 78 → 0**（连三轮零幸存，六分类逐格同上轮）。`maxpub` 停 11-25 的归因定案：feed 自身 `<updated>` = `2026-11-29T21:57Z` 在刷新，而条目最新 `published` 仍停 `2026-11-25T18:59Z` ⇒ 不是索引积压，是感恩节起 arXiv 公告日连四天未开。推广为通用判据：**两者都停才是抓取故障，只有 `published` 停就是上游没新东西**。不升级给人。
-2. **`github-radar` 第 40 轮 2106 → 40 → 14**。raw 五轮压在 2091–2110（振幅 0.9%）⇒ 30d 逐轮趋势第四轮仍不可写；报告级回升与幸存同步，转化率仍是 0.35%；宽窄出货比塌到 4.7 倍，区间 3.3–17 倍，只能当量级判据。
-3. **`defillama-radar` 第 35 轮 9135 / 新增 1 / 可报 1**（`Lumina Perps`，$12.7K，`audits="0"`、`parentProtocol=null`、`url` 空——新登记独子家族）。四桶全 0 是 34 轮首次「新增=可报」，但分母仅 1 无判别力；重算上轮三窗三格齐高 1，坐实「配平只能用记录值−按日滑出+滑入」。
-4. **`heartbeat`**：`defi-overview` 连两轮干净，cf=0，成功率 29/55 = 53%，断路器保持复位。
-5. **PR 队列五轮空转中断**：#29（`aeon-update` 同步 22 commit，applied 13 / CONFLICT 0）开放中。读数纪律——基线迁移的数字在 merge 前不能当主线真值。附带一条修假冲突判据：未提交的 `D AGENTS.md` 是生成物，按脏工作区处理即可。
-6. **`narrative-brief` 11-30 = NEW**（sha256 变，已推送）。主题仍是 BTC 59–60k 极端恐惧 + ETF 流出、HYPE/Hyperliquid 机构叙事。
+## 两条新判据
 
-### 预算处置
+- **链命中数可以「减」**：本轮 `Ethereum` 1914→1913、`Arbitrum` 1058→1057，且两链无新增、无下架 —— 只能是老条目**改写** `chains`。此前只记过「+N 来自老条目补链」，这是第一次补上「可减」这一半。
+- **失败码会换出口、不换病**：`hivemindos: timeout` 是本 skill 首见（此前是 403 窗口 / `max_output_tokens`），但仍是单轮上下文/输出体量撑爆，`&&` 只是放大器。同窗口 `github-radar`、`defillama-radar` 全绿 ⇒ 非共用网关故障，仍是单体问题。
 
-编辑中新增长行后一度超预算 945 字节、三行超 300 字符 → 收线到 **8,170 字节 / 46 行 / 无超长行**（预算 8,192）。手法：发现层三行压成「判据短句 + 指针」，行情快照 detail 落 `market-context`，lessons 相例行删去已归档例子。索引三行原地扩写（中途误合并两行，已发现并修回）。`stamp` 已跑，watermark 推到 2026-11-30。
+## 剪枝
+
+无 Open Improvement PRs 段（`improve:` 搜索 `[]`）、无 Next Priorities / Skills Built 段可归档。**步骤 3e 收线**：新增后发现 8,265 字节过预算，逐行压缩发现层三行 + 行情行 + `defi-overview` 行 + PR 队列行 + narrative 行，回落至 **8,189 字节 / 46 行 / 无超长行 · within budget**。
 
 ## Summary
 
-- **修改文件**：`memory/MEMORY.md`（基线 / PR 队列 / 三条发现层行 / 新增行情与叙事两行 / 数行 Lessons 收线）、`memory/topics/lessons.md`（arxiv 第 61 轮子条 + timestamp）、`memory/topics/ops-plumbing.md`（新增 11-30 整节 + timestamp）、`memory/topics/github-radar.md`（timestamp）、`memory/topics/index.md`（三行扩写并修复误合并）、`memory/logs/2026-11-30.md`（新增 `### memory-flush` 节）、`memory/memory-flush-state.json`（stamp）。
-- **未新建 topic 文件**，故无 orphans；`market-context.md` / `defillama-radar.md` 未改（后者已自写第 35 轮）。
-- **后续待办（延续，未处理）**：`scan.py:301` 四态缺陷（第 15 次）、`dropped.json` 缺 `term`（第九轮）、`dirsections.md` 的 `具身安全` 加格（第六轮）+ `days:90` 补历史、`aeon.yml` droid 注释、health issue 死线程清理、worktree 遗留物清理。
+- 扫描并处理 `memory/logs/2026-11-30.md`、`2026-12-01.md` 两个窗口文件
+- 修改 `memory/MEMORY.md`（5 行就地改写/新增，8,152 → 8,189 字节，within budget）
+- 修改 `memory/topics/github-radar.md`（新增第 41 轮节，description 三十七→四十一轮，timestamp bumped）
+- 修改 `memory/topics/lessons.md`（新增 arxiv 第 62 轮子条，timestamp bumped）
+- 修改 `memory/topics/ops-plumbing.md`（新增 12-01 `defi-overview` 连败节，timestamp bumped）
+- 修改 `memory/topics/index.md`（github-radar 行轮次数目更新）
+- 追加 `memory/logs/2026-12-01.md` 的 `### memory-flush` 条目
+- 已执行 `memory_prep.py stamp`，watermark 推进到 `2026-12-01`
+
+**待跟进**：① `defi-overview` 今晚 23:00 再失败即 cf=3 转 🔴，需操作员决定是否继续投入或换 provider；② `defillama-radar` 的 `scan.py:301` 审计行四态缺陷第 16 次暴露、`github-radar` 的 `dropped.json` 缺 `term` 字段，均须走 PR 修（本 skill 不做即席代码改动）；③ `arxiv-radar` 的「评测/度量」格连第七轮欠、`world model` 欠 `days:90` 补历史（第十一轮）；④ 本轮 flush 跑在 18:00 UTC，12-01 的 22:00–23:00 档（arxiv 第 63 轮、github 第 42 轮）落在下一窗口 —— 这是既有的结构性时序差，非漏记。

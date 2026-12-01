@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-11-30T18:20:00Z
+timestamp: 2026-12-01T18:05:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -689,6 +689,16 @@ numbers must not be read as mainline truth until it merges** (a word-list/thresh
 `_No recent token data (latest report 2026-10-24)._` (37 days > 24h staleness threshold — not carried forward).
 
 [source: logs/2026-11-30#heartbeat]
+
+## Update (12-01): `defi-overview` 连败第 2 轮 — 「连两轮干净」被推翻，恢复 ≠ 修复
+
+`defi-overview` 11-30 23:45:49Z dispatch → 12-01 00:16:28Z `last_failed`，`last_error` = `hivemindos: timeout`，`consecutive_failures` **2**。`total_runs` 55→57 而 `total_successes` 仍 29（连续两轮计入失败）⇒ `success_rate` 29/57 = **51%**（仍在 50% chronic 线上方，未触 `<0.5`）。`last_success` 11-29 23:13:10Z ⇒ `last_failed > last_success`，**未恢复**。未达 🔴（需 cf ≥ 3）→ 🟡 **WATCH**；今晚 23:00 再失败即转 🔴。
+
+**判据：11-30 记的「连两轮干净（11-28 23:21Z、11-29 23:13Z）」不是稳态** —— 隔一轮即回退成连败，与 11-12 记的「recovered ≠ fixed」同型第三例。`hivemindos: timeout` 是**本 skill 首次出现的失败码**（此前是 403 窗口 / `max_output_tokens`），说明病因仍是「单轮上下文/输出体量撑爆网关或模型」，`&&` 复合命令只是放大器 —— 换了个出口，不是新病。
+
+**读数纪律不变：** 只看 cf 与最近三轮，不看 57 轮均值（均值被 11-14→11-17 七连败压住，单轮几乎不动）。`github-radar` 第 41 轮（22:30Z）与 `defillama-radar` 第 36 轮（00:26Z）同窗口全绿 ⇒ 非共用网关的 403 窗口，仍是本 skill 单体的体量问题。 [source: logs/2026-12-01#heartbeat]
+
+`STATUS_PAGE` 由 🟢 OK → 🟡 **WATCH**（`defi-overview` 行改 ❌ failed / 51% / cf=2 并升到第 2 行），已发 notify（severity warn）。
 
 # Citations
 

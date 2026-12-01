@@ -1,24 +1,24 @@
 # Long-term Memory
-*Last consolidated: 2026-11-30*
+*Last consolidated: 2026-12-01*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **2026-10-25 起主线 = 发现层。** DEUS/NOTE 价格监控已停，下面归档。
 - **上游基线**：`f99eabb8`（11-28 merge → `883a1ae4`，97 skills）不在本工作区历史，仅记录。11-30 `aeon-update` 同步 **`f94f39e..8567459`（22 commit）** ⇒ applied 13 / CONFLICT 0，基线上移写在 **PR #29** 分支，合并前 main 判据不变。[source: logs/2026-11-30#aeon-update]
-- **`defi-overview` 已自愈**：cf 0、连两轮干净，成功率 53%（29/55）。病因 = 单轮上下文/输出体量，`&&` 复合命令只是放大器。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-30#heartbeat]
+- **`defi-overview` 连败第 2 轮**（12-01 `hivemindos: timeout`）：cf **2**、成功率 29/57=**51%**、🟡 WATCH，今晚再败转 🔴。「连两轮干净」被推翻 —— 恢复 ≠ 修复。病因仍是单轮上下文/输出体量。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-12-01#heartbeat]
 - **预算纪律：MEMORY.md 超 8KB 先砍已归档节。**
-- **行情（11-29 结算桶）**：dominance +0.90pp 而 BTC −0.10% = 存量向头部再集中；14 链首现 7 正 7 负 ⇒ 单链不可推及全市场；fees 1m −51.7% 快于 TVL。→ [market-context](/topics/market-context.md) [source: logs/2026-11-29#defi-overview]
-- **`narrative-brief` 11-30 NEW（已推送）**：BTC 59–60k 极端恐惧、HYPE 机构叙事。→ [narratives](/topics/narratives.md) [source: logs/2026-11-30#narrative-brief]
-- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。11-30 队列非空但有且仅有 **#29**（aeon-update 同步，`improve:` 搜索仍 `[]`）⇒ 空队列连五轮（11-25~11-29）中断，恰是基线上移那条。[source: logs/2026-11-30#aeon-update]
+- **行情（11-29 结算桶）**：dominance +0.90pp 而 BTC −0.10% = 存量向头部集中；14 链 7 正 7 负 ⇒ 单链不可推全市场；fees 1m −51.7% 快于 TVL。→ [market-context](/topics/market-context.md) [source: logs/2026-11-29#defi-overview]
+- **`narrative-brief` 12-01 UNCHANGED**（未推）· 11-30 NEW：BTC 59–60k 极端恐惧、HYPE 机构叙事。→ [narratives](/topics/narratives.md) [source: logs/2026-12-01#narrative-brief]
+- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。12-01 队列仍只有 **#29**（`improve:` 搜索恒 `[]`）⇒ 非空队列期间，基线上移的数字在 merge 前不能当主线真值。[source: logs/2026-12-01#heartbeat]
 
 ## 归档：DEUS / NOTE（已停监控 2026-10-25）
 > **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · 27 词 · 11-30 第 62 轮 88 → **12**（断连三轮零），饱和 16→11 / 有新增 0→5。**`maxpub` 前移 11-25→11-27 周四收，上轮「公告窗口未开」归因正向证实**（feed `<updated>` 前进 + `published` 不动 = 上游没新东西，非抓取故障）。零知识四词同日成簇首现，**单批不许断言回暖** → [lessons](/topics/lessons.md) [source: logs/2026-11-30#arxiv-radar]
-- `defillama-radar` ✅ `dl-v1` · 12-01 第 36 轮 9141 / +6 / 可报 **3**（`HadronFi` $2.14M · `Goldstein` $352K · `Tessel` $4.2K，已发）。**`<5471>`→`5471` 同一协议重走漏斗（键裂缝首现）；链命中首次 −1** → [topic](/topics/defillama-radar.md) [source: logs/2026-12-01#defillama-radar]
-- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 30d 窗**。11-29 第 40 轮 2106 → 40 → **14**：raw 五轮 2091–2110 窄平台 ⇒ 逐轮趋势不可写（第 4 轮确认）；转化率 0.35%；13/14 `30d==7d`；加密六词第五轮全饱和；宽窄比 4.7 倍（量级判据）；★上界 ★1 → [topic](/topics/github-radar.md) [source: logs/2026-11-29#github-radar]
+- `arxiv-radar` ✅ 07:30 · 27 词 · 11-30 第 62 轮 88 → **12**（断连三轮零），饱和 16→11 / 有新增 0→5。**`maxpub` 前移 11-25→11-27，上轮「公告窗口未开」归因正向证实**（`<updated>` 前进而 `published` 不动 = 上游没新东西）。零知识四词同日簇现，**单批不许断言回暖** → [lessons](/topics/lessons.md) [source: logs/2026-11-30#arxiv-radar]
+- `defillama-radar` ✅ `dl-v1` · 12-01 第 36 轮 9141 / +6 / 可报 **3**（合计 $2.49M，已发）。**`<5471>`→`5471` 同一协议重走漏斗（键裂缝首现）；链命中首次 −1（老条目改写 `chains`）** → [topic](/topics/defillama-radar.md) [source: logs/2026-12-01#defillama-radar]
+- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-01 第 41 轮（显式 `days:7`）541 → 39 → **15**：**7d raw ≈ 30d 的 1/3.9 = 窗是流量旋钮（第二次实测）**；15/15 近 7 天活跃、carrier 存活 98% ⇒ 低 raw 来自窗窄非召回退化；加密侧连两轮零产出；★上界 ★25 → [topic](/topics/github-radar.md) [source: logs/2026-12-01#github-radar]
 
 ## Lessons Learned
 > 全文 + 触发场景见 [lessons](/topics/lessons.md)。判据速查：
