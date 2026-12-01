@@ -1,17 +1,13 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-11-29T22:05:20Z",
-  "quality_score": 4,
-  "assessment": "Legitimate zero-survivor scan round: complete funnel accounting, self-corrected index diagnosis with plausible arXiv API evidence, and consistent cross-window audit trail; no new discoveries but the discovery job was completed and verifiably reported.",
-  "flags": [],
-  "avg_score": 3.5,
+  "last_analyzed": "2026-12-01T22:22:50Z",
+  "quality_score": 2,
+  "assessment": "Honest, unusually well-diagnosed degraded run (preflight 403, cache HIT/MISS test, WebFetch control), but the skill's actual job — discovering and pushing arXiv hits — produced zero results because the API was blocked, so the deliverable is absent even though the failure reporting itself is high quality.",
+  "flags": [
+    "api_error"
+  ],
+  "avg_score": 3.43,
   "history": [
-    {
-      "date": "2026-10-26",
-      "score": 4,
-      "ts": "2026-10-26T16:09:28Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-26",
       "score": 4,
@@ -184,6 +180,12 @@
       "date": "2026-11-29",
       "score": 4,
       "ts": "2026-11-29T22:05:20Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-01",
+      "score": 2,
+      "ts": "2026-12-01T22:22:50Z",
       "harness": "claude"
     }
   ]
