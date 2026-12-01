@@ -5,9 +5,9 @@
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **2026-10-25 起主线 = 发现层。** DEUS/NOTE 价格监控已停，下面归档。
 - **上游基线**：`f99eabb8`（11-28 merge → `883a1ae4`，97 skills）不在本工作区历史，仅记录。11-30 `aeon-update` 同步 **`f94f39e..8567459`（22 commit）** ⇒ applied 13 / CONFLICT 0，基线上移写在 **PR #29** 分支，合并前 main 判据不变。[source: logs/2026-11-30#aeon-update]
-- **`defi-overview` 连败第 2 轮**（12-01 `hivemindos: timeout`）：cf **2**、成功率 29/57=**51%**、🟡 WATCH，今晚再败转 🔴。「连两轮干净」被推翻 —— 恢复 ≠ 修复。病因仍是单轮上下文/输出体量。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-12-01#heartbeat]
+- **`defi-overview` 12-01 成功**（分段写盘规避 timeout，cf 归零）：regime 首判 **rotation**。**dominance +0.90pp 次日即回吐 ⇒ 单日判据不可写趋势。** 广度 7/20→16/20，但 F&G 19→12、稳定币 30d −5.01%、链上 3 正 12 负 = 涨而没承接。**真新增流动性 = USDS +23.83%（与 Sky Lending 同源）。** → [ctx](/topics/market-context.md)
 - **预算纪律：MEMORY.md 超 8KB 先砍已归档节。**
-- **行情（11-29 结算桶）**：dominance +0.90pp 而 BTC −0.10% = 存量向头部集中；14 链 7 正 7 负 ⇒ 单链不可推全市场；fees 1m −51.7% 快于 TVL。→ [market-context](/topics/market-context.md) [source: logs/2026-11-29#defi-overview]
+- **token-pick 门槛**：广度 16/20 首日触线，BTC $59.8k 距 $62.5k 差 −4.3% ⇒ 仍空仓，只差价格一条。→ [ctx](/topics/market-context.md)
 - **`narrative-brief` 12-01 UNCHANGED**（未推）· 11-30 NEW：BTC 59–60k 极端恐惧、HYPE 机构叙事。→ [narratives](/topics/narratives.md) [source: logs/2026-12-01#narrative-brief]
 - **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。12-01 队列仍只有 **#29**（`improve:` 搜索恒 `[]`）⇒ 非空队列期间，基线上移的数字在 merge 前不能当主线真值。[source: logs/2026-12-01#heartbeat]
 

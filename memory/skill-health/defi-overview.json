@@ -1,10 +1,10 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-11-29T23:12:37Z",
-  "quality_score": 4,
-  "assessment": "Comprehensive, quantified one-pass read covering every required dimension (regime take, TVL, movers, fees, DEX volume, stablecoins, yields, breadth, F&G, Polymarket) with genuine analytical value — fee-vs-TVL divergence, USD1 depeg, tail-risk pricing — and disclosed source status and TVL settlement lag; held back from 5 by an unexplained arithmetic tension (BTC flat at −0.10% with alts flat yet dominance +0.90pp) and by a fully failed websearch leg that leaves several catalysts unverified.",
+  "last_analyzed": "2026-12-01T23:15:07Z",
+  "quality_score": 5,
+  "assessment": "Complete one-pass crypto read covering regime take, tracked positions with health math (price/threshold distances internally consistent), DeFi TVL/movers/fees/stables, yields, breadth, F&G, and prediction markets; insightful with flagged anomalies (45% stablecoin yield, single-round divergence rule) and clear sourcing line.",
   "flags": [],
-  "avg_score": 3.64,
+  "avg_score": 3.69,
   "history": [
     {
       "date": "2026-10-23",
@@ -172,6 +172,12 @@
       "date": "2026-11-29",
       "score": 4,
       "ts": "2026-11-29T23:12:37Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-01",
+      "score": 5,
+      "ts": "2026-12-01T23:15:07Z",
       "harness": "claude"
     }
   ]
