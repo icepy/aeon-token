@@ -1,84 +1,52 @@
 [
  {
-  "term": "embodied data",
-  "terms": [
-   "embodied data"
-  ],
-  "repo": "Omnibotics2026/jingchen-embodied-datasets",
-  "owner": "Omnibotics2026",
-  "url": "https://github.com/Omnibotics2026/jingchen-embodied-datasets",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [
-   "dataset",
-   "egocentric-vision",
-   "embodied-ai",
-   "imitation-learning",
-   "manipulation",
-   "robot-learning"
-  ],
-  "size_kb": 3539,
-  "language": null,
-  "desc": "景辰数智具身智能数据集 | 真机遥操作 16 种构型、1,119,781 条、15,563 小时 + EGO 第一视角 11,744 小时，覆盖生活、工业、服务、教育场景",
-  "commits_30d": 18,
-  "commits_7d": 18,
-  "no_lang": true
- },
- {
   "term": "robot manipulation",
   "terms": [
    "robot manipulation"
   ],
-  "repo": "aim-uofa/RoboHarness-RL",
-  "owner": "aim-uofa",
-  "url": "https://github.com/aim-uofa/RoboHarness-RL",
-  "stars": 16,
-  "created": "2026-11-29",
-  "topics": [
-   "grpo",
-   "libero",
-   "reinforcement-learning",
-   "robotics",
-   "robotwin",
-   "vlm"
-  ],
-  "size_kb": 2665,
+  "repo": "xkunn/fast-reliable-manipulation",
+  "owner": "xkunn",
+  "url": "https://github.com/xkunn/fast-reliable-manipulation",
+  "stars": 1,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 233,
   "language": "Python",
-  "desc": "Official implementation of RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation.",
-  "commits_30d": 1,
-  "commits_7d": 1
+  "desc": "High-performance, low-latency policies for robot manipulation in simulation",
+  "commits_30d": 4,
+  "commits_7d": 4
  },
  {
   "term": "robot manipulation",
   "terms": [
    "robot manipulation"
   ],
-  "repo": "david2526IA/sam2-robot-manipulation",
-  "owner": "david2526IA",
-  "url": "https://github.com/david2526IA/sam2-robot-manipulation",
+  "repo": "jiahujiahu/Tabletop-Robot",
+  "owner": "jiahujiahu",
+  "url": "https://github.com/jiahujiahu/Tabletop-Robot",
   "stars": 0,
   "created": "2026-11-30",
   "topics": [],
-  "size_kb": 229,
-  "language": "Python",
-  "desc": "Seguimiento persistente de un objeto en manipulación: banco MuJoCo con máscaras verdaderas, referencias clásicas y SAM 2.1 fotograma a fotog",
-  "commits_30d": 9,
-  "commits_7d": 9
+  "size_kb": 6633,
+  "language": "Jupyter Notebook",
+  "desc": "AI-powered household object fetching and placement using PyBullet, YOLO, and robotic manipulation.",
+  "commits_30d": 7,
+  "commits_7d": 7
  },
  {
   "term": "robot manipulation",
   "terms": [
    "robot manipulation"
   ],
-  "repo": "mehtama1234/mit-64210-robotic-manipulation-concepts-research",
-  "owner": "mehtama1234",
-  "url": "https://github.com/mehtama1234/mit-64210-robotic-manipulation-concepts-research",
+  "repo": "CaspianW/ros2car-sim-bench",
+  "owner": "CaspianW",
+  "url": "https://github.com/CaspianW/ros2car-sim-bench",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 945,
-  "language": "CSS",
-  "desc": "First-principles concept research & Signal Desk reader for MIT 6.4210/6.4212: Robotic Manipulation (Fall 2026)",
+  "size_kb": 2184,
+  "language": "Python",
+  "desc": "Offline MuJoCo 4.0 simulator & L1-L5 multi-agent robotic manipulation benchmark (Crobot suction-cup rover)",
   "commits_30d": 2,
   "commits_7d": 2
  },
@@ -87,164 +55,32 @@
   "terms": [
    "robot manipulation"
   ],
-  "repo": "Caleb-Tech001/State-Grounded-Closed-Loop-Recovery-for-Language-Conditioned-Pick-and-Place-in-ROS-2",
-  "owner": "Caleb-Tech001",
-  "url": "https://github.com/Caleb-Tech001/State-Grounded-Closed-Loop-Recovery-for-Language-Conditioned-Pick-and-Place-in-ROS-2",
+  "repo": "ekbrownie/foundations-of-robotics",
+  "owner": "ekbrownie",
+  "url": "https://github.com/ekbrownie/foundations-of-robotics",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 1,
-  "language": null,
-  "desc": "This paper presents a state-grounded, closed-loop LLM-driven robotic manipulation system that verifies task completion using scene feedback ",
-  "commits_30d": 1,
-  "commits_7d": 1,
-  "no_lang": true
- },
- {
-  "term": "teleoperation",
-  "terms": [
-   "teleoperation"
-  ],
-  "repo": "Z13156D2/noitom-aubo-teleoperation",
-  "owner": "Z13156D2",
-  "url": "https://github.com/Z13156D2/noitom-aubo-teleoperation",
-  "stars": 1,
-  "created": "2026-11-30",
-  "topics": [
-   "aubo-robot",
-   "motion-capture",
-   "moveit2",
-   "noitom",
-   "teleoperation"
-  ],
-  "size_kb": 69641,
+  "size_kb": 701,
   "language": "Python",
-  "desc": "A ROS 2 workspace containing Noitom motion-capture publishers and an Aubo robot driver. The right-hand publisher computes a pose from the ca",
-  "commits_30d": 4,
-  "commits_7d": 4
+  "desc": "Graduate robotics projects at NYU Tandon exploring robotic manipulation, kinematics, localization, computer vision, and autonomous mobile ro",
+  "commits_30d": 5,
+  "commits_7d": 5
  },
  {
-  "term": "teleoperation",
+  "term": "robot manipulation",
   "terms": [
-   "teleoperation"
+   "robot manipulation"
   ],
-  "repo": "LORDKING-01/teleoperational-mid-gaunt",
-  "owner": "LORDKING-01",
-  "url": "https://github.com/LORDKING-01/teleoperational-mid-gaunt",
+  "repo": "jaxonzheng/symbol-guided-goal-conditioned-rl",
+  "owner": "jaxonzheng",
+  "url": "https://github.com/jaxonzheng/symbol-guided-goal-conditioned-rl",
   "stars": 0,
-  "created": "2026-11-29",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 306,
-  "language": null,
-  "desc": "Teleoperational robotic arm",
-  "commits_30d": 4,
-  "commits_7d": 4,
-  "no_lang": true
- },
- {
-  "term": "teleoperation",
-  "terms": [
-   "teleoperation"
-  ],
-  "repo": "suguang727/so101-teleoperation-",
-  "owner": "suguang727",
-  "url": "https://github.com/suguang727/so101-teleoperation-",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [],
-  "size_kb": 10357,
+  "size_kb": 2220,
   "language": "Python",
-  "desc": "SO-101 teleoperation and neural network tracking",
-  "commits_30d": 1,
-  "commits_7d": 1
- },
- {
-  "term": "teleoperation",
-  "terms": [
-   "teleoperation"
-  ],
-  "repo": "ruttagornP/scout-web-robot-teleoperation",
-  "owner": "ruttagornP",
-  "url": "https://github.com/ruttagornP/scout-web-robot-teleoperation",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [],
-  "size_kb": 1477,
-  "language": "Python",
-  "desc": "A Wi-Fi-based web teleoperation system for a Scout Robot using ROS 2 and Raspberry Pi, including three system architectures and performance ",
-  "commits_30d": 1,
-  "commits_7d": 1
- },
- {
-  "term": "teleoperation",
-  "terms": [
-   "teleoperation"
-  ],
-  "repo": "ZielonaNoir/t2-mujoco-teleop",
-  "owner": "ZielonaNoir",
-  "url": "https://github.com/ZielonaNoir/t2-mujoco-teleop",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [],
-  "size_kb": 21,
-  "language": "Python",
-  "desc": "Booster T2 MuJoCo teleoperation with a MorphMimic WebGL preview",
-  "commits_30d": 1,
-  "commits_7d": 1
- },
- {
-  "term": "teleoperation",
-  "terms": [
-   "teleoperation"
-  ],
-  "repo": "PARKBONG/lerobot-robot-mycobot280",
-  "owner": "PARKBONG",
-  "url": "https://github.com/PARKBONG/lerobot-robot-mycobot280",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [
-   "lerobot",
-   "mycobot",
-   "robotics",
-   "teleoperation"
-  ],
-  "size_kb": 124,
-  "language": "Python",
-  "desc": "LeRobot plugin for the Elephant Robotics myCobot 280, with keyboard teleoperation",
-  "commits_30d": 1,
-  "commits_7d": 1
- },
- {
-  "term": "teleoperation",
-  "terms": [
-   "teleoperation"
-  ],
-  "repo": "shawn-wandelbots/nova_teleop_apk",
-  "owner": "shawn-wandelbots",
-  "url": "https://github.com/shawn-wandelbots/nova_teleop_apk",
-  "stars": 0,
-  "created": "2026-11-25",
-  "topics": [],
-  "size_kb": 655,
-  "language": "Java",
-  "desc": "Nova_teleop: PICO 4 headset app for AgiBot A3 Ultra teleoperation",
-  "commits_30d": 11,
-  "commits_7d": 11
- },
- {
-  "term": "teleoperation",
-  "terms": [
-   "teleoperation"
-  ],
-  "repo": "AnandBhasme/aloha-hand-teleop",
-  "owner": "AnandBhasme",
-  "url": "https://github.com/AnandBhasme/aloha-hand-teleop",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [],
-  "size_kb": 15138,
-  "language": "Python",
-  "desc": "Zero-hardware, real-time dual-camera hand teleoperation for simulated ALOHA 2 in MuJoCo",
+  "desc": "Master's thesis implementation integrating symbolic task planning, goal-conditioned reinforcement learning, and curriculum learning for Stre",
   "commits_30d": 3,
   "commits_7d": 3
  },
@@ -253,15 +89,32 @@
   "terms": [
    "teleoperation"
   ],
-  "repo": "Saljuremora/JazzyRover1",
-  "owner": "Saljuremora",
-  "url": "https://github.com/Saljuremora/JazzyRover1",
+  "repo": "leap-hand/LEAP_Hand_Rokoko",
+  "owner": "leap-hand",
+  "url": "https://github.com/leap-hand/LEAP_Hand_Rokoko",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 12037,
+  "language": "Python",
+  "desc": "Teleoperation of LEAP Hand using Rokoko Gloves",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "teleoperation",
+  "terms": [
+   "teleoperation"
+  ],
+  "repo": "arcoslabherl/arcoslab-robotics",
+  "owner": "arcoslabherl",
+  "url": "https://github.com/arcoslabherl/arcoslab-robotics",
   "stars": 0,
   "created": "2026-11-30",
   "topics": [],
-  "size_kb": 3,
+  "size_kb": 0,
   "language": null,
-  "desc": "Mobile robot based on ROS 2 Jazzy and ESP32, featuring wireless teleoperation and ultrasonic collision avoidance.",
+  "desc": "Project page for ARCoS Lab (UCR): GELLO teleoperation of a Franka Panda and LiDAR integration.",
   "commits_30d": 1,
   "commits_7d": 1,
   "no_lang": true
@@ -271,49 +124,49 @@
   "terms": [
    "teleoperation"
   ],
-  "repo": "cessacpenelope/robot-data-ops",
-  "owner": "cessacpenelope",
-  "url": "https://github.com/cessacpenelope/robot-data-ops",
+  "repo": "ILPhysicalAILab/x2_teleop",
+  "owner": "ILPhysicalAILab",
+  "url": "https://github.com/ILPhysicalAILab/x2_teleop",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 250,
+  "size_kb": 40070,
   "language": "Python",
-  "desc": "Program tooling for humanoid-robot teleoperation data collection: episode QA gate, KPIs and a one-page dashboard",
-  "commits_30d": 3,
-  "commits_7d": 3
+  "desc": "PICO 4 Ultra teleoperation and on-robot data recording for the AgiBot X2 Ultra upper body (ROS 2 Humble)",
+  "commits_30d": 1,
+  "commits_7d": 1
  },
  {
   "term": "teleoperation",
   "terms": [
    "teleoperation"
   ],
-  "repo": "yanghc18/Robotics-teleop-data-collection",
-  "owner": "yanghc18",
-  "url": "https://github.com/yanghc18/Robotics-teleop-data-collection",
+  "repo": "kaushikgunasekaren/dynamixel-arm-teleop",
+  "owner": "kaushikgunasekaren",
+  "url": "https://github.com/kaushikgunasekaren/dynamixel-arm-teleop",
   "stars": 0,
-  "created": "2026-11-27",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 253,
+  "size_kb": 1348,
   "language": "Python",
-  "desc": "Intel PTL + Robotics AI Suite teleoperation & data collection platform: Pico 4 Ultra + Manus -> OpenARM 2.0 + Linker O6 -> LeRobot dataset",
-  "commits_30d": 22,
-  "commits_7d": 22
+  "desc": "Browser teleoperation, FK/IK and servo control for a Dynamixel XM430/XL-320 robot arm on an OpenRB-150 (RAS 455, ASU)",
+  "commits_30d": 7,
+  "commits_7d": 7
  },
  {
   "term": "teleoperation",
   "terms": [
    "teleoperation"
   ],
-  "repo": "latentprime/.github",
-  "owner": "latentprime",
-  "url": "https://github.com/latentprime/.github",
+  "repo": "ympyh0312-sudo/ffw-sh5-vision-teleop",
+  "owner": "ympyh0312-sudo",
+  "url": "https://github.com/ympyh0312-sudo/ffw-sh5-vision-teleop",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 1,
+  "size_kb": 0,
   "language": null,
-  "desc": "Open-source simulation platform for embodied AI: teleoperation data collection, policy training and simulation-based evaluation in one self-",
+  "desc": "Webcam hand-tracking teleoperation of the ROBOTIS AI Worker FFW-SH5 dual-arm humanoid in MuJoCo, with One Euro filtering and mink-based IK.",
   "commits_30d": 1,
   "commits_7d": 1,
   "no_lang": true
@@ -323,91 +176,138 @@
   "terms": [
    "teleoperation"
   ],
-  "repo": "liaohello/lerobot-lab",
-  "owner": "liaohello",
-  "url": "https://github.com/liaohello/lerobot-lab",
+  "repo": "lolcheng/ur3_robot_learning",
+  "owner": "lolcheng",
+  "url": "https://github.com/lolcheng/ur3_robot_learning",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 17037,
+  "size_kb": 58758,
   "language": "Python",
-  "desc": "An experimental and engineering workspace for LeRobot, focusing on source code exploration, robotic teleoperation, data collection, VLA trai",
-  "commits_30d": 4,
-  "commits_7d": 4
- },
- {
-  "term": "teleoperation",
-  "terms": [
-   "teleoperation"
-  ],
-  "repo": "Thejas-vijay2007/ORION",
-  "owner": "Thejas-vijay2007",
-  "url": "https://github.com/Thejas-vijay2007/ORION",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [],
-  "size_kb": 1,
-  "language": null,
-  "desc": "ESP32 firmware and Python ground control for ORION, a tracked excavation rover for the IIT Madras Caterpillar Autonomy Challenge 2027. Wi-Fi",
+  "desc": "An end-to-end robot learning workspace for the UR3 CB3, covering Quest 3 teleoperation, MuJoCo simulation, LeRobot data collection, dataset ",
   "commits_30d": 1,
-  "commits_7d": 1,
-  "no_lang": true
+  "commits_7d": 1
  },
  {
   "term": "sim2real",
   "terms": [
    "sim2real"
   ],
-  "repo": "nguyen-chi-tai-2005/017-NguyenChiTai-2A202603223-N3-10B-sim2real-style-transfer",
-  "owner": "nguyen-chi-tai-2005",
-  "url": "https://github.com/nguyen-chi-tai-2005/017-NguyenChiTai-2A202603223-N3-10B-sim2real-style-transfer",
+  "repo": "songhat/pace-sim2real-mjlab",
+  "owner": "songhat",
+  "url": "https://github.com/songhat/pace-sim2real-mjlab",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 44,
+  "size_kb": 3309,
   "language": "Python",
-  "desc": "Bridging the Sim2Real domain gap (VKITTI2/SHIFT → BDD100K) via Style Transfer (FDA, CycleGAN, ControlNet img2img) to boost auto-labeling qua",
+  "desc": "Local fork of pace-sim2real-mjlab with wbot_pace / H5 tooling",
   "commits_30d": 1,
   "commits_7d": 1
  },
  {
-  "term": "sim-to-real",
+  "term": "sim2real",
   "terms": [
-   "sim-to-real"
+   "sim2real"
   ],
-  "repo": "Razin936/edge-vision-pipeline",
-  "owner": "Razin936",
-  "url": "https://github.com/Razin936/edge-vision-pipeline",
+  "repo": "msllqsj/loco_deploy",
+  "owner": "msllqsj",
+  "url": "https://github.com/msllqsj/loco_deploy",
   "stars": 0,
-  "created": "2026-11-28",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 9436,
-  "language": "Jupyter Notebook",
-  "desc": "Camera perception pipeline: auto-labelled CARLA data, C++ lane detection, YOLO26 object detection, sim-to-real on KITTI, edge deployment (in",
-  "commits_30d": 26,
-  "commits_7d": 26
+  "size_kb": 222994,
+  "language": "C++",
+  "desc": "基于 rl_sar 的腿足机器人部署框架，用于强化学习运动控制策略 sim2sim 和 sim2real 验证",
+  "commits_30d": 0,
+  "stale": true
  },
  {
   "term": "sim-to-real",
   "terms": [
    "sim-to-real"
   ],
-  "repo": "zbrteamo/unitree-dev-onboarding-notes",
-  "owner": "zbrteamo",
-  "url": "https://github.com/zbrteamo/unitree-dev-onboarding-notes",
+  "repo": "Apiecehann/SenseTwin",
+  "owner": "Apiecehann",
+  "url": "https://github.com/Apiecehann/SenseTwin",
   "stars": 0,
   "created": "2026-11-30",
+  "topics": [],
+  "size_kb": 157679,
+  "language": "Python",
+  "desc": "Official implementation of SenseTwin: Multisensory simulation, benchmark, and Sim-to-Real policy learning across vision, 3D geometry, touch,",
+  "commits_30d": 21,
+  "commits_7d": 21
+ },
+ {
+  "term": "sim-to-real",
+  "terms": [
+   "sim-to-real"
+  ],
+  "repo": "zbrteamo/unitree-g1-ros2-isaaclab-quickstart",
+  "owner": "zbrteamo",
+  "url": "https://github.com/zbrteamo/unitree-g1-ros2-isaaclab-quickstart",
+  "stars": 0,
+  "created": "2026-12-01",
   "topics": [
    "cyclonedds",
-   "embodied-ai",
+   "isaac-lab",
    "mujoco",
    "robotics",
    "ros2",
-   "sim2real"
+   "ros2-humble"
   ],
-  "size_kb": 17,
-  "language": "Shell",
-  "desc": "Field notes, checklists and copy-paste configs for bringing up genuine Unitree robots (G1, H2, R1, B2, As2): ROS 2, CycloneDDS, SDK2 access,",
+  "size_kb": 98,
+  "language": "Python",
+  "desc": "Quickstart for Unitree G1 EDU: SDK2 & CycloneDDS 0.10.2 network setup, ROS 2 Humble/Jazzy Docker bridge, Isaac Lab / MuJoCo sim-to-real gate",
+  "commits_30d": 7,
+  "commits_7d": 7
+ },
+ {
+  "term": "sim-to-real",
+  "terms": [
+   "sim-to-real"
+  ],
+  "repo": "gregoryozaki/datacenter-waste-risk",
+  "owner": "gregoryozaki",
+  "url": "https://github.com/gregoryozaki/datacenter-waste-risk",
+  "stars": 0,
+  "created": "2026-11-30",
+  "topics": [
+   "datacenter",
+   "digital-twin",
+   "energy-efficiency",
+   "gpu",
+   "green-ai",
+   "hpc"
+  ],
+  "size_kb": 2250,
+  "language": "Python",
+  "desc": "Sim-to-real classification of energy-waste risk in GPU datacenters: calibrated synthetic telemetry, rule-based risk index and Random Forest ",
+  "commits_30d": 40,
+  "commits_7d": 40
+ },
+ {
+  "term": "world model",
+  "terms": [
+   "world model"
+  ],
+  "repo": "krfenz/cim",
+  "owner": "krfenz",
+  "url": "https://github.com/krfenz/cim",
+  "stars": 1,
+  "created": "2026-12-01",
+  "topics": [
+   "cognitive-architecture",
+   "consciousness",
+   "embodied-ai",
+   "global-workspace",
+   "llm",
+   "predictive-coding"
+  ],
+  "size_kb": 899,
+  "language": "Python",
+  "desc": "A 6.3M-param cognitive architecture experiment: world model + global workspace + self-model, learning online while it runs. Not a chatbot - ",
   "commits_30d": 2,
   "commits_7d": 2
  },
@@ -416,197 +316,152 @@
   "terms": [
    "world model"
   ],
-  "repo": "PaprikkaM9/Swerve",
-  "owner": "PaprikkaM9",
-  "url": "https://github.com/PaprikkaM9/Swerve",
-  "stars": 2,
-  "created": "2026-11-29",
-  "topics": [
-   "acceleration",
-   "camera-control",
-   "hy-worldplay",
-   "interactive-video",
-   "interactive-video-generation",
-   "matrix-game"
-  ],
-  "size_kb": 14640,
-  "language": "Python",
-  "desc": "Swerve reduces action-response latency in interactive video world models by letting new camera commands take effect mid-chunk. It is trainin",
-  "commits_30d": 9,
-  "commits_7d": 9
- },
- {
-  "term": "world model",
-  "terms": [
-   "world model"
-  ],
-  "repo": "AndrejOrsula/world_model",
-  "owner": "AndrejOrsula",
-  "url": "https://github.com/AndrejOrsula/world_model",
+  "repo": "s21sharan/world-model-action-verifier",
+  "owner": "s21sharan",
+  "url": "https://github.com/s21sharan/world-model-action-verifier",
   "stars": 0,
-  "created": "2026-11-30",
-  "topics": [
-   "burn",
-   "machine-learning",
-   "model-based-rl",
-   "world-model"
-  ],
-  "size_kb": 1721,
-  "language": "Rust",
-  "desc": "Action-conditioned world models",
-  "commits_30d": 15,
-  "commits_7d": 8
- },
- {
-  "term": "world model",
-  "terms": [
-   "world model",
-   "jepa"
-  ],
-  "repo": "Ulionhuni/jepa-world-model-from-scratch",
-  "owner": "Ulionhuni",
-  "url": "https://github.com/Ulionhuni/jepa-world-model-from-scratch",
-  "stars": 0,
-  "created": "2026-11-29",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 30,
+  "size_kb": 2092,
   "language": "Python",
-  "desc": "Build an action-conditioned Joint Embedding Predictive Architecture (JEPA) world model in pure PyTorch. An encoder and EMA target learn coll",
-  "commits_30d": 10,
-  "commits_7d": 10
+  "desc": "Action-conditioned world model that previews robot actions and blocks failures before they run.",
+  "commits_30d": 34,
+  "commits_7d": 23
  },
  {
   "term": "world model",
   "terms": [
    "world model"
   ],
-  "repo": "dnfy502/spine-us-minimal-world-model",
-  "owner": "dnfy502",
-  "url": "https://github.com/dnfy502/spine-us-minimal-world-model",
+  "repo": "maxvell-arulraj/adaptive-world-model-reasoning-for-robotics",
+  "owner": "maxvell-arulraj",
+  "url": "https://github.com/maxvell-arulraj/adaptive-world-model-reasoning-for-robotics",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 2809,
+  "size_kb": 13624,
   "language": "Python",
-  "desc": "Closed-loop robotic spine ultrasound: random start -> sacrum -> L4 -> stop, with a minimal world model (1-D Bayes filter + learned image mod",
-  "commits_30d": 1,
-  "commits_7d": 1
- },
- {
-  "term": "world model",
-  "terms": [
-   "world model"
-  ],
-  "repo": "pandarey0130-lab/aura-3d-studio",
-  "owner": "pandarey0130-lab",
-  "url": "https://github.com/pandarey0130-lab/aura-3d-studio",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [
-   "3d-generation",
-   "agent-plugin",
-   "ai-agents",
-   "blender",
-   "computer-vision",
-   "embodied-ai"
-  ],
-  "size_kb": 434,
-  "language": "Python",
-  "desc": "AURA Studio: 6-Agent AI 3D Clay & World-Model 4D Data Production Plugin (MCP + Skills + Apple-Pro Studio UI)",
-  "commits_30d": 11,
-  "commits_7d": 11
- },
- {
-  "term": "world model",
-  "terms": [
-   "world model"
-  ],
-  "repo": "lgcchandu/embodiedvision-ai",
-  "owner": "lgcchandu",
-  "url": "https://github.com/lgcchandu/embodiedvision-ai",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [],
-  "size_kb": 302,
-  "language": "Python",
-  "desc": "Experimental research in embodied AI, multimodal perception, agentic reasoning, reinforcement learning, and action-conditioned world models ",
-  "commits_30d": 35,
-  "commits_7d": 35
- },
- {
-  "term": "world model",
-  "terms": [
-   "world model",
-   "jepa"
-  ],
-  "repo": "ngonguyenkhanhan/pustt",
-  "owner": "ngonguyenkhanhan",
-  "url": "https://github.com/ngonguyenkhanhan/pustt",
-  "stars": 0,
-  "created": "2026-11-30",
-  "topics": [],
-  "size_kb": 7583,
-  "language": "Python",
-  "desc": "World Model kiểu JEPA kết hợp Diffusion Transformer (DiT) cho bài toán robot đẩy khối chữ T (PushT). Dự đoán chuyển động khối T với FDE 18,7",
-  "commits_30d": 1,
-  "commits_7d": 1
- },
- {
-  "term": "world model",
-  "terms": [
-   "world model"
-  ],
-  "repo": "RoboticsResearchHubVN/instantACP",
-  "owner": "RoboticsResearchHubVN",
-  "url": "https://github.com/RoboticsResearchHubVN/instantACP",
-  "stars": 25,
-  "created": "2026-11-27",
-  "topics": [
-   "contact-planning",
-   "differentiable-simulation",
-   "humanoid",
-   "humanoid-control",
-   "humanoid-robot",
-   "legged-robots"
-  ],
-  "size_kb": 128583,
-  "language": "Python",
-  "desc": "Humanoid parkour & goal reaching for the Unitree G1: attention-based contact planning with whole-body control, trained through one different",
+  "desc": "Adaptive reasoning for robot control: a fast language model handles routine steps of a simulated robot arm, a learned confidence gate spots ",
   "commits_30d": 6,
   "commits_7d": 6
+ },
+ {
+  "term": "world model",
+  "terms": [
+   "world model"
+  ],
+  "repo": "FelipeDrummond/dodo-contact-wm",
+  "owner": "FelipeDrummond",
+  "url": "https://github.com/FelipeDrummond/dodo-contact-wm",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 171,
+  "language": "Python",
+  "desc": "Contact-mode world models for gradient-based policy learning on the Dodo biped",
+  "commits_30d": 4,
+  "commits_7d": 4
+ },
+ {
+  "term": "world model",
+  "terms": [
+   "world model"
+  ],
+  "repo": "MuhammadZakiAhmad/rl-robot-learning-portfolio",
+  "owner": "MuhammadZakiAhmad",
+  "url": "https://github.com/MuhammadZakiAhmad/rl-robot-learning-portfolio",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 24522,
+  "language": "Jupyter Notebook",
+  "desc": "PyTorch RL & Robot Learning portfolio: TD3, SAC, PPO, GRPO, Action Chunking (ACT), World Models, VAE, and ManiSkill practice",
+  "commits_30d": 2,
+  "commits_7d": 2
+ },
+ {
+  "term": "world model",
+  "terms": [
+   "world model"
+  ],
+  "repo": "tannjieee/revo3-supermimic-naturalhand",
+  "owner": "tannjieee",
+  "url": "https://github.com/tannjieee/revo3-supermimic-naturalhand",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 79558,
+  "language": "Python",
+  "desc": "BrainCo Revo3 21-DoF Dexterous Hand SO(3) In-Hand Reorientation with Differentiable World-Model RL (SuperMimic V36.2-NaturalHand) & D405 Rea",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "world model",
+  "terms": [
+   "world model"
+  ],
+  "repo": "shengshu-ai/Motubrain-2.0-Audition",
+  "owner": "shengshu-ai",
+  "url": "https://github.com/shengshu-ai/Motubrain-2.0-Audition",
+  "stars": 0,
+  "created": "2026-11-26",
+  "topics": [],
+  "size_kb": 985,
+  "language": "Python",
+  "desc": "Motubrain-2.0-audition is an open-source toolkit of pluggable quality operators for embodied AI and world-model datasets. It inspects LeRobo",
+  "commits_30d": 1,
+  "commits_7d": 1
  },
  {
   "term": "world action model",
   "terms": [
    "world action model"
   ],
-  "repo": "Griseo-Kaslana/SAG",
-  "owner": "Griseo-Kaslana",
-  "url": "https://github.com/Griseo-Kaslana/SAG",
-  "stars": 1,
-  "created": "2026-11-26",
+  "repo": "shengshu-ai/Motubrain-2.0",
+  "owner": "shengshu-ai",
+  "url": "https://github.com/shengshu-ai/Motubrain-2.0",
+  "stars": 4,
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 116,
-  "language": null,
-  "desc": "Speculative Action Generation for World Action Models",
-  "commits_30d": 9,
-  "commits_7d": 9,
-  "no_lang": true
+  "size_kb": 4863,
+  "language": "Python",
+  "desc": "Motubrain 2.0: An Agentic World Action Model with Aligned and Scaled Data",
+  "commits_30d": 1,
+  "commits_7d": 1
  },
  {
-  "term": "vision language action",
+  "term": "world action model",
   "terms": [
-   "vision language action"
+   "world action model"
   ],
-  "repo": "sunny-udp-658/Consecutive-Action-Chunks-Project",
-  "owner": "sunny-udp-658",
-  "url": "https://github.com/sunny-udp-658/Consecutive-Action-Chunks-Project",
+  "repo": "CosmosEngineTeam/CosmosEngine",
+  "owner": "CosmosEngineTeam",
+  "url": "https://github.com/CosmosEngineTeam/CosmosEngine",
   "stars": 0,
   "created": "2026-11-30",
   "topics": [],
-  "size_kb": 8659,
-  "language": "HTML",
-  "desc": "Project page for Consecutive Action Chunks Generation for Vision-Language-Action Models",
+  "size_kb": 0,
+  "language": null,
+  "desc": "Cosmos Engine: Efficient Inference Engine for World Action Models",
+  "commits_30d": 1,
+  "commits_7d": 1,
+  "no_lang": true
+ },
+ {
+  "term": "world action model",
+  "terms": [
+   "world action model"
+  ],
+  "repo": "HowieHsu0126/ICUWorld",
+  "owner": "HowieHsu0126",
+  "url": "https://github.com/HowieHsu0126/ICUWorld",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 179,
+  "language": "Python",
+  "desc": "System-2 Belief-Filtered World-Action Models for Asynchronous Clinical Trajectories",
   "commits_30d": 1,
   "commits_7d": 1
  },
@@ -615,17 +470,189 @@
   "terms": [
    "vision language action"
   ],
-  "repo": "dfki-asr-ad/SmallDrive",
-  "owner": "dfki-asr-ad",
-  "url": "https://github.com/dfki-asr-ad/SmallDrive",
-  "stars": 0,
+  "repo": "Maxlium/isaac-vla-lab",
+  "owner": "Maxlium",
+  "url": "https://github.com/Maxlium/isaac-vla-lab",
+  "stars": 3,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 4313,
+  "language": "Python",
+  "desc": "End-to-end Vision-Language-Action (VLA) manipulation benchmark connecting Isaac Sim 6.2 / Isaac Lab 3.0, cuRobo, LeRobot v0.6.1, and SmolVLA",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "vision language action",
+  "terms": [
+   "vision language action"
+  ],
+  "repo": "may210297/FoMoVLA",
+  "owner": "may210297",
+  "url": "https://github.com/may210297/FoMoVLA",
+  "stars": 2,
+  "created": "2026-12-01",
+  "topics": [
+   "aaai-2027",
+   "embodied-ai",
+   "robot-manipulation",
+   "robotics",
+   "vision-language-action"
+  ],
+  "size_kb": 46501,
+  "language": "Python",
+  "desc": "[AAAI 2027] FoMoVLA: Bridging Visual Foresight and Motion Guidance for Vision-Language-Action Models",
+  "commits_30d": 3,
+  "commits_7d": 3
+ },
+ {
+  "term": "vision language action",
+  "terms": [
+   "vision language action"
+  ],
+  "repo": "ZenAlexa/act-on-the-low-frequencies",
+  "owner": "ZenAlexa",
+  "url": "https://github.com/ZenAlexa/act-on-the-low-frequencies",
+  "stars": 1,
+  "created": "2026-11-30",
+  "topics": [
+   "action-chunking",
+   "action-tokenization",
+   "certification",
+   "libero",
+   "openvla",
+   "robot-learning"
+  ],
+  "size_kb": 18373,
+  "language": "Python",
+  "desc": "Frequency-prefix execution (FPE) of vision-language-action chunks and the PairGap certificate. Code and recorded outcomes for arXiv:2611.411",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "vision language action",
+  "terms": [
+   "vision language action"
+  ],
+  "repo": "aws-samples/sample-robot-policy-workbench",
+  "owner": "aws-samples",
+  "url": "https://github.com/aws-samples/sample-robot-policy-workbench",
+  "stars": 1,
   "created": "2026-11-30",
   "topics": [],
-  "size_kb": 10446,
+  "size_kb": 2470,
+  "language": "Python",
+  "desc": "A cloud workbench for robot policies on AWS. Train policies (fine-tune vision-language-action models, reinforcement learning in Isaac Lab, o",
+  "commits_30d": 11,
+  "commits_7d": 11
+ },
+ {
+  "term": "vision language action",
+  "terms": [
+   "vision language action"
+  ],
+  "repo": "qinxiangrui-dev/vla-profiler",
+  "owner": "qinxiangrui-dev",
+  "url": "https://github.com/qinxiangrui-dev/vla-profiler",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 0,
   "language": null,
-  "desc": "SmallDrive: An Efficient Vision-Language-Action Model for Autonomous Driving via Flow Matching (GCPR 2026)",
-  "commits_30d": 2,
-  "commits_7d": 2,
+  "desc": "Deep performance profiling for Vision-Language-Action (VLA) models.",
+  "unverified": true
+ },
+ {
+  "term": "vision language action",
+  "terms": [
+   "vision language action"
+  ],
+  "repo": "mehak242006/VLA-Robotics",
+  "owner": "mehak242006",
+  "url": "https://github.com/mehak242006/VLA-Robotics",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 268,
+  "language": "Python",
+  "desc": "A Vision-Language-Action robotic system for natural language object manipulation using PyTorch, computer vision and PyBullet.",
+  "commits_30d": 9,
+  "commits_7d": 9
+ },
+ {
+  "term": "vision language action",
+  "terms": [
+   "vision language action"
+  ],
+  "repo": "gtfrans2re/lumen-vla",
+  "owner": "gtfrans2re",
+  "url": "https://github.com/gtfrans2re/lumen-vla",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 1084,
+  "language": "Python",
+  "desc": "Closed-loop Vision-Language-Action (VLA) character agent for a 5-DOF articulated lamp robot, combining local VLM scene memory, gaze-driven e",
+  "commits_30d": 7,
+  "commits_7d": 7
+ },
+ {
+  "term": "jepa",
+  "terms": [
+   "jepa"
+  ],
+  "repo": "HappyFox001/CleanJepa",
+  "owner": "HappyFox001",
+  "url": "https://github.com/HappyFox001/CleanJepa",
+  "stars": 63,
+  "created": "2026-11-30",
+  "topics": [
+   "deep-learning",
+   "i-jepa",
+   "jepa",
+   "model-based-rl",
+   "python",
+   "pytorch"
+  ],
+  "size_kb": 2433,
+  "language": "Python",
+  "desc": "Clean, minimal, pure-PyTorch JEPA & latent world models (LeWM, LpWM, I-JEPA, V-JEPA, DINO-WM) for ML researchers — zero framework bloat.",
+  "commits_30d": 30,
+  "commits_7d": 30
+ },
+ {
+  "term": "jepa",
+  "terms": [
+   "jepa"
+  ],
+  "repo": "gkrispanis/BRepJEPA",
+  "owner": "gkrispanis",
+  "url": "https://github.com/gkrispanis/BRepJEPA",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 55596,
+  "language": "Python",
+  "desc": "Official implementation of BRepJEPA: Predictive Self-Supervised Learning on Heterogeneous B-Rep Graphs. A Joint-Embedding Predictive Archite",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "jepa",
+  "terms": [
+   "jepa"
+  ],
+  "repo": "RaphaelJDDS/JEPA-AR",
+  "owner": "RaphaelJDDS",
+  "url": "https://github.com/RaphaelJDDS/JEPA-AR",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 14,
+  "language": null,
+  "desc": "JEPA-based semi-heuristic PCB Autorouter, intended to mimic the intuitiveness of human design, test the JEPA paradigm, and operate reasonabl",
+  "commits_30d": 1,
+  "commits_7d": 1,
   "no_lang": true
  },
  {
@@ -633,15 +660,15 @@
   "terms": [
    "jepa"
   ],
-  "repo": "hasthpoojary/Automated-Chicken-Behaviour-Recognition-using-V-JEPA2-",
-  "owner": "hasthpoojary",
-  "url": "https://github.com/hasthpoojary/Automated-Chicken-Behaviour-Recognition-using-V-JEPA2-",
-  "stars": 1,
-  "created": "2026-11-30",
+  "repo": "mcrespo-a/DecJEPA",
+  "owner": "mcrespo-a",
+  "url": "https://github.com/mcrespo-a/DecJEPA",
+  "stars": 0,
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 2496,
+  "size_kb": 45,
   "language": "Python",
-  "desc": "Developed a video classification system in Python and PyTorch to identify 15 chicken behaviours using 15,250 video clips from the ChickenAct",
+  "desc": "Repository for the paper Decoding JEPAs in Ultrasound imaging",
   "commits_30d": 2,
   "commits_7d": 2
  },
@@ -650,85 +677,204 @@
   "terms": [
    "jepa"
   ],
-  "repo": "iancuuandrei/fin-jepa",
-  "owner": "iancuuandrei",
-  "url": "https://github.com/iancuuandrei/fin-jepa",
+  "repo": "skethz/SR-JEPA",
+  "owner": "skethz",
+  "url": "https://github.com/skethz/SR-JEPA",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 224,
+  "size_kb": 580,
   "language": "Python",
-  "desc": "NAVL-AW-JEPA: No-Arbitrage Vol-Liquidity Adapted-Wasserstein JEPA World Model (C++20/OpenMP + Triton + Colab Blackwell)",
-  "commits_30d": 13,
-  "commits_7d": 13
+  "desc": "SR-JEPA: Lightweight Multi-Scale Image Super-Resolution via Joint-Embedding Predictive Learning",
+  "commits_30d": 2,
+  "commits_7d": 2
  },
  {
   "term": "jepa",
   "terms": [
    "jepa"
   ],
-  "repo": "Ananyagawade12/MTP-Project-V-JEPA-for-Ultrasound",
-  "owner": "Ananyagawade12",
-  "url": "https://github.com/Ananyagawade12/MTP-Project-V-JEPA-for-Ultrasound",
+  "repo": "Antix5/ChessJEPA",
+  "owner": "Antix5",
+  "url": "https://github.com/Antix5/ChessJEPA",
   "stars": 0,
   "created": "2026-11-30",
   "topics": [],
-  "size_kb": 501,
-  "language": "Jupyter Notebook",
-  "desc": "Adapting Meta's V-JEPA video model to ultrasound and forecasting future frames in latent space, with an adapter + SD-VAE decoder to visualis",
+  "size_kb": 22027,
+  "language": null,
+  "desc": "Learning latent representation of chess through JEPA",
+  "commits_30d": 6,
+  "commits_7d": 6,
+  "no_lang": true
+ },
+ {
+  "term": "jepa",
+  "terms": [
+   "jepa"
+  ],
+  "repo": "irsyadadam/wsi-text-jepa",
+  "owner": "irsyadadam",
+  "url": "https://github.com/irsyadadam/wsi-text-jepa",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 74,
+  "language": "Python",
+  "desc": "JEPA on frozen H-optimus-0 + Qwen3-Embedding-8B embeddings for TCGA survival (PIBD/ICFNet splits)",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "jepa",
+  "terms": [
+   "jepa"
+  ],
+  "repo": "robertobruzzese/PAI-Grading-VisionJEPA-MIDL2027",
+  "owner": "robertobruzzese",
+  "url": "https://github.com/robertobruzzese/PAI-Grading-VisionJEPA-MIDL2027",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 0,
+  "language": null,
+  "desc": "Reproducible experiments for PAI grading in panoramic radiographs: annotation geometry, scale-normalized local CNN, scale-preserving control",
+  "unverified": true
+ },
+ {
+  "term": "jepa",
+  "terms": [
+   "jepa"
+  ],
+  "repo": "D0ktay/CardioTwin",
+  "owner": "D0ktay",
+  "url": "https://github.com/D0ktay/CardioTwin",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 0,
+  "language": "Python",
+  "desc": "Virtual patient drug simulation: PK/PD Monte Carlo coupled to CircAdapt cardiovascular mechanics, with a learned JEPA world model. Research ",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "jepa",
+  "terms": [
+   "jepa"
+  ],
+  "repo": "ArthusWQZ/what-happens-next",
+  "owner": "ArthusWQZ",
+  "url": "https://github.com/ArthusWQZ/what-happens-next",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 108,
+  "language": "Python",
+  "desc": "Action anticipation on Something-Something V2: VideoMAE pre-trained from scratch (closed world, 53.1%) and V-JEPA 2 fine-tuning (open world,",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "jepa",
+  "terms": [
+   "jepa"
+  ],
+  "repo": "PonyLianna/git_advisor",
+  "owner": "PonyLianna",
+  "url": "https://github.com/PonyLianna/git_advisor",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 758,
+  "language": "Python",
+  "desc": "A fast, zero-GPU, causally calibrated repository impact advisor, smart test selector, and verified refactoring tool (CLI + MCP server) backe",
   "commits_30d": 3,
   "commits_7d": 3
  },
  {
-  "term": "jepa",
+  "term": "egocentric",
   "terms": [
-   "jepa"
+   "egocentric"
   ],
-  "repo": "tobemo/VitEuroSAT",
-  "owner": "tobemo",
-  "url": "https://github.com/tobemo/VitEuroSAT",
-  "stars": 0,
-  "created": "2026-11-30",
+  "repo": "Winkness/Triego",
+  "owner": "Winkness",
+  "url": "https://github.com/Winkness/Triego",
+  "stars": 1,
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 2200,
-  "language": "Jupyter Notebook",
-  "desc": "Applying ViT to the EuroSAT dataset to classify satellite images. Includes JEPA pre-training.",
-  "commits_30d": 49,
-  "commits_7d": 49
+  "size_kb": 7031,
+  "language": "HTML",
+  "desc": "Code for \"TriEgo: A Triplet Reciprocal Framework for Egocentric Video Understanding, Scene Reconstruction, and Motion Estimation\"",
+  "commits_30d": 18,
+  "commits_7d": 18
  },
  {
-  "term": "jepa",
+  "term": "egocentric",
   "terms": [
-   "jepa"
+   "egocentric"
   ],
-  "repo": "ssrhaso/brl-franka-setup",
-  "owner": "ssrhaso",
-  "url": "https://github.com/ssrhaso/brl-franka-setup",
+  "repo": "inhalc/future-visual-motion",
+  "owner": "inhalc",
+  "url": "https://github.com/inhalc/future-visual-motion",
   "stars": 0,
   "created": "2026-11-30",
   "topics": [],
-  "size_kb": 55,
-  "language": "C++",
-  "desc": "Set-up notes for a Franka Panda in the Bristol Robotics Laboratory (V-JEPA 2-AC planner on a real arm)",
-  "commits_30d": 7,
-  "commits_7d": 7
+  "size_kb": 29233,
+  "language": "Python",
+  "desc": "Future Visual Representation for Egocentric Motion Reconstruction",
+  "commits_30d": 26,
+  "commits_7d": 26
  },
  {
-  "term": "proof of useful work",
+  "term": "egocentric",
   "terms": [
-   "proof of useful work"
+   "egocentric"
   ],
-  "repo": "ai-verification-observatory/redteam-pouw",
-  "owner": "ai-verification-observatory",
-  "url": "https://github.com/ai-verification-observatory/redteam-pouw",
+  "repo": "deep7896-dtu/neurvix-video-refinery",
+  "owner": "deep7896-dtu",
+  "url": "https://github.com/deep7896-dtu/neurvix-video-refinery",
   "stars": 0,
-  "created": "2026-11-30",
+  "created": "2026-12-01",
   "topics": [],
-  "size_kb": 21,
+  "size_kb": 1,
   "language": null,
-  "desc": "Theory first red teaming of proof of useful work and exhaustion schemes: threat models, security bounds and attacks that human and agent red",
+  "desc": "Egocentric Video QC and PII Processing Toolkit",
   "commits_30d": 1,
   "commits_7d": 1,
   "no_lang": true
+ },
+ {
+  "term": "egocentric",
+  "terms": [
+   "egocentric"
+  ],
+  "repo": "ankitala/EgoChem",
+  "owner": "ankitala",
+  "url": "https://github.com/ankitala/EgoChem",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 4745,
+  "language": "Python",
+  "desc": "EgoChem: Egocentric Video Dataset and Benchmark for Real-World Chemical Experiment Understanding",
+  "commits_30d": 1,
+  "commits_7d": 1
+ },
+ {
+  "term": "egocentric",
+  "terms": [
+   "egocentric"
+  ],
+  "repo": "ppraveen2023/forhuman-data-shop",
+  "owner": "ppraveen2023",
+  "url": "https://github.com/ppraveen2023/forhuman-data-shop",
+  "stars": 0,
+  "created": "2026-12-01",
+  "topics": [],
+  "size_kb": 33,
+  "language": "JavaScript",
+  "desc": "ForHuman egocentric data shop front end: configurator, availability, MCAP + Foxglove delivery spec, benchmark page. Backend handoff included",
+  "commits_30d": 1,
+  "commits_7d": 1
  }
 ]

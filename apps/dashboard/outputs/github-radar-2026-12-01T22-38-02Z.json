@@ -1,0 +1,766 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "github-radar",
+        "description": "窗口 7 天 · 报告级 15 · 近 7 天活跃 15"
+      },
+      "children": [
+        "main-stack"
+      ]
+    },
+    "main-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "meta-row",
+        "sep-1",
+        "items"
+      ]
+    },
+    "meta-row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-window",
+        "badge-report",
+        "badge-active"
+      ]
+    },
+    "badge-window": {
+      "type": "Badge",
+      "props": {
+        "text": "窗口 7 天",
+        "variant": "outline"
+      }
+    },
+    "badge-report": {
+      "type": "Badge",
+      "props": {
+        "text": "报告级 15",
+        "variant": "secondary"
+      }
+    },
+    "badge-active": {
+      "type": "Badge",
+      "props": {
+        "text": "近 7 天活跃 15",
+        "variant": "default"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "items": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4",
+        "item-5",
+        "item-6",
+        "item-7",
+        "item-8",
+        "item-9",
+        "item-10",
+        "item-11",
+        "item-12",
+        "item-13",
+        "item-14",
+        "item-15"
+      ]
+    },
+    "item-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-1",
+        "badges-1",
+        "text-1"
+      ]
+    },
+    "link-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "gregoryozaki/datacenter-waste-risk",
+        "href": "https://github.com/gregoryozaki/datacenter-waste-risk",
+        "source": "GitHub",
+        "score": "★0 · 30天=40 · 7天=40"
+      }
+    },
+    "badges-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-1"
+      ]
+    },
+    "badge-1": {
+      "type": "Badge",
+      "props": {
+        "text": "sim-to-real",
+        "variant": "outline"
+      }
+    },
+    "text-1": {
+      "type": "Text",
+      "props": {
+        "text": "Sim-to-real classification of energy-waste risk in GPU datacenters: calibrated synthetic telemetry,",
+        "variant": "caption"
+      }
+    },
+    "item-2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-2",
+        "badges-2",
+        "text-2"
+      ]
+    },
+    "link-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "HappyFox001/CleanJepa",
+        "href": "https://github.com/HappyFox001/CleanJepa",
+        "source": "GitHub",
+        "score": "★63 · 30天=30 · 7天=30"
+      }
+    },
+    "badges-2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-2"
+      ]
+    },
+    "badge-2": {
+      "type": "Badge",
+      "props": {
+        "text": "jepa",
+        "variant": "outline"
+      }
+    },
+    "text-2": {
+      "type": "Text",
+      "props": {
+        "text": "Clean, minimal, pure-PyTorch JEPA & latent world models (LeWM, LpWM, I-JEPA, V-JEPA, DINO-WM) for ML",
+        "variant": "caption"
+      }
+    },
+    "item-3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-3",
+        "badges-3",
+        "text-3"
+      ]
+    },
+    "link-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "inhalc/future-visual-motion",
+        "href": "https://github.com/inhalc/future-visual-motion",
+        "source": "GitHub",
+        "score": "★0 · 30天=26 · 7天=26"
+      }
+    },
+    "badges-3": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-3"
+      ]
+    },
+    "badge-3": {
+      "type": "Badge",
+      "props": {
+        "text": "egocentric",
+        "variant": "outline"
+      }
+    },
+    "text-3": {
+      "type": "Text",
+      "props": {
+        "text": "Future Visual Representation for Egocentric Motion Reconstruction",
+        "variant": "caption"
+      }
+    },
+    "item-4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-4",
+        "badges-4",
+        "text-4"
+      ]
+    },
+    "link-4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "s21sharan/world-model-action-verifier",
+        "href": "https://github.com/s21sharan/world-model-action-verifier",
+        "source": "GitHub",
+        "score": "★0 · 30天=34 · 7天=23"
+      }
+    },
+    "badges-4": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-4"
+      ]
+    },
+    "badge-4": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "outline"
+      }
+    },
+    "text-4": {
+      "type": "Text",
+      "props": {
+        "text": "Action-conditioned world model that previews robot actions and blocks failures before they run.",
+        "variant": "caption"
+      }
+    },
+    "item-5": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-5",
+        "badges-5",
+        "text-5"
+      ]
+    },
+    "link-5": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Apiecehann/SenseTwin",
+        "href": "https://github.com/Apiecehann/SenseTwin",
+        "source": "GitHub",
+        "score": "★0 · 30天=21 · 7天=21"
+      }
+    },
+    "badges-5": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-5"
+      ]
+    },
+    "badge-5": {
+      "type": "Badge",
+      "props": {
+        "text": "sim-to-real",
+        "variant": "outline"
+      }
+    },
+    "text-5": {
+      "type": "Text",
+      "props": {
+        "text": "Official implementation of SenseTwin: Multisensory simulation, benchmark, and Sim-to-Real policy lea",
+        "variant": "caption"
+      }
+    },
+    "item-6": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-6",
+        "badges-6",
+        "text-6"
+      ]
+    },
+    "link-6": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Winkness/Triego",
+        "href": "https://github.com/Winkness/Triego",
+        "source": "GitHub",
+        "score": "★1 · 30天=18 · 7天=18"
+      }
+    },
+    "badges-6": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-6"
+      ]
+    },
+    "badge-6": {
+      "type": "Badge",
+      "props": {
+        "text": "egocentric",
+        "variant": "outline"
+      }
+    },
+    "text-6": {
+      "type": "Text",
+      "props": {
+        "text": "Code for \"TriEgo: A Triplet Reciprocal Framework for Egocentric Video Understanding, Scene Reconstru",
+        "variant": "caption"
+      }
+    },
+    "item-7": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-7",
+        "badges-7",
+        "text-7"
+      ]
+    },
+    "link-7": {
+      "type": "StoryLink",
+      "props": {
+        "title": "aws-samples/sample-robot-policy-workbench",
+        "href": "https://github.com/aws-samples/sample-robot-policy-workbench",
+        "source": "GitHub",
+        "score": "★1 · 30天=11 · 7天=11"
+      }
+    },
+    "badges-7": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-7"
+      ]
+    },
+    "badge-7": {
+      "type": "Badge",
+      "props": {
+        "text": "vision language action",
+        "variant": "outline"
+      }
+    },
+    "text-7": {
+      "type": "Text",
+      "props": {
+        "text": "A cloud workbench for robot policies on AWS. Train policies (fine-tune vision-language-action models",
+        "variant": "caption"
+      }
+    },
+    "item-8": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-8",
+        "badges-8",
+        "text-8"
+      ]
+    },
+    "link-8": {
+      "type": "StoryLink",
+      "props": {
+        "title": "mehak242006/VLA-Robotics",
+        "href": "https://github.com/mehak242006/VLA-Robotics",
+        "source": "GitHub",
+        "score": "★0 · 30天=9 · 7天=9"
+      }
+    },
+    "badges-8": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-8"
+      ]
+    },
+    "badge-8": {
+      "type": "Badge",
+      "props": {
+        "text": "vision language action",
+        "variant": "outline"
+      }
+    },
+    "text-8": {
+      "type": "Text",
+      "props": {
+        "text": "A Vision-Language-Action robotic system for natural language object manipulation using PyTorch, comp",
+        "variant": "caption"
+      }
+    },
+    "item-9": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-9",
+        "badges-9",
+        "text-9"
+      ]
+    },
+    "link-9": {
+      "type": "StoryLink",
+      "props": {
+        "title": "jiahujiahu/Tabletop-Robot",
+        "href": "https://github.com/jiahujiahu/Tabletop-Robot",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7"
+      }
+    },
+    "badges-9": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-9"
+      ]
+    },
+    "badge-9": {
+      "type": "Badge",
+      "props": {
+        "text": "robot manipulation",
+        "variant": "outline"
+      }
+    },
+    "text-9": {
+      "type": "Text",
+      "props": {
+        "text": "AI-powered household object fetching and placement using PyBullet, YOLO, and robotic manipulation.",
+        "variant": "caption"
+      }
+    },
+    "item-10": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-10",
+        "badges-10",
+        "text-10"
+      ]
+    },
+    "link-10": {
+      "type": "StoryLink",
+      "props": {
+        "title": "kaushikgunasekaren/dynamixel-arm-teleop",
+        "href": "https://github.com/kaushikgunasekaren/dynamixel-arm-teleop",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7"
+      }
+    },
+    "badges-10": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-10"
+      ]
+    },
+    "badge-10": {
+      "type": "Badge",
+      "props": {
+        "text": "teleoperation",
+        "variant": "outline"
+      }
+    },
+    "text-10": {
+      "type": "Text",
+      "props": {
+        "text": "Browser teleoperation, FK/IK and servo control for a Dynamixel XM430/XL-320 robot arm on an OpenRB-1",
+        "variant": "caption"
+      }
+    },
+    "item-11": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-11",
+        "badges-11",
+        "text-11"
+      ]
+    },
+    "link-11": {
+      "type": "StoryLink",
+      "props": {
+        "title": "zbrteamo/unitree-g1-ros2-isaaclab-quickstart",
+        "href": "https://github.com/zbrteamo/unitree-g1-ros2-isaaclab-quickstart",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7"
+      }
+    },
+    "badges-11": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-11"
+      ]
+    },
+    "badge-11": {
+      "type": "Badge",
+      "props": {
+        "text": "sim-to-real",
+        "variant": "outline"
+      }
+    },
+    "text-11": {
+      "type": "Text",
+      "props": {
+        "text": "Quickstart for Unitree G1 EDU: SDK2 & CycloneDDS 0.10.2 network setup, ROS 2 Humble/Jazzy Docker bri",
+        "variant": "caption"
+      }
+    },
+    "item-12": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-12",
+        "badges-12",
+        "text-12"
+      ]
+    },
+    "link-12": {
+      "type": "StoryLink",
+      "props": {
+        "title": "gtfrans2re/lumen-vla",
+        "href": "https://github.com/gtfrans2re/lumen-vla",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7"
+      }
+    },
+    "badges-12": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-12"
+      ]
+    },
+    "badge-12": {
+      "type": "Badge",
+      "props": {
+        "text": "vision language action",
+        "variant": "outline"
+      }
+    },
+    "text-12": {
+      "type": "Text",
+      "props": {
+        "text": "Closed-loop Vision-Language-Action (VLA) character agent for a 5-DOF articulated lamp robot, combini",
+        "variant": "caption"
+      }
+    },
+    "item-13": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-13",
+        "badges-13",
+        "text-13"
+      ]
+    },
+    "link-13": {
+      "type": "StoryLink",
+      "props": {
+        "title": "maxvell-arulraj/adaptive-world-model-reasoning-for-robotics",
+        "href": "https://github.com/maxvell-arulraj/adaptive-world-model-reasoning-for-robotics",
+        "source": "GitHub",
+        "score": "★0 · 30天=6 · 7天=6"
+      }
+    },
+    "badges-13": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-13"
+      ]
+    },
+    "badge-13": {
+      "type": "Badge",
+      "props": {
+        "text": "world model",
+        "variant": "outline"
+      }
+    },
+    "text-13": {
+      "type": "Text",
+      "props": {
+        "text": "Adaptive reasoning for robot control: a fast language model handles routine steps of a simulated rob",
+        "variant": "caption"
+      }
+    },
+    "item-14": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-14",
+        "badges-14",
+        "text-14"
+      ]
+    },
+    "link-14": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Antix5/ChessJEPA",
+        "href": "https://github.com/Antix5/ChessJEPA",
+        "source": "GitHub",
+        "score": "★0 · 30天=6 · 7天=6"
+      }
+    },
+    "badges-14": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-14"
+      ]
+    },
+    "badge-14": {
+      "type": "Badge",
+      "props": {
+        "text": "jepa",
+        "variant": "outline"
+      }
+    },
+    "text-14": {
+      "type": "Text",
+      "props": {
+        "text": "Learning latent representation of chess through JEPA",
+        "variant": "caption"
+      }
+    },
+    "item-15": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "link-15",
+        "badges-15",
+        "text-15"
+      ]
+    },
+    "link-15": {
+      "type": "StoryLink",
+      "props": {
+        "title": "ekbrownie/foundations-of-robotics",
+        "href": "https://github.com/ekbrownie/foundations-of-robotics",
+        "source": "GitHub",
+        "score": "★0 · 30天=5 · 7天=5"
+      }
+    },
+    "badges-15": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-15"
+      ]
+    },
+    "badge-15": {
+      "type": "Badge",
+      "props": {
+        "text": "robot manipulation",
+        "variant": "outline"
+      }
+    },
+    "text-15": {
+      "type": "Text",
+      "props": {
+        "text": "Graduate robotics projects at NYU Tandon exploring robotic manipulation, kinematics, localization, c",
+        "variant": "caption"
+      }
+    }
+  }
+}

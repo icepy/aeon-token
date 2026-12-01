@@ -1,39 +1,45 @@
-github-radar gh-v3 · 第 41 轮 · 扫 18 词 × 二分至一页（单窗 17 / 需拆窗 1 · 二分 0 次 · 搜索调用 21）| 原始 541 | 幸存 39 | 报告级 15 | var='days:7'
+github-radar gh-v3 · 第 42 轮 · 扫 18 词 × 二分至一页（单窗 16 / 需拆窗 2 · 二分 0 次 · 搜索调用 51）| 原始 571 | 幸存 49 | 报告级 15 | var='days:7'
 全文 output/ghradar/audit.log（stdout 只打 digest；加 --full 打全文）
 快照 output/ghradar/out.json
-丢弃 seen=188 excl=44 archived=0 short_desc=97 carrier=123 neg=23 pages=25 pages_root=2 scaffold=0 farm=0 fail=0
-核验 39/39 (100.0%) · 模式 全量 · 黑名单 3 owner
-词表四分类 —— 查询失败 0 / 真零 2 / 全已见(饱和) 5 / 有新增 11
-耗时 搜索 47s · 核验 4s · 总 57s
+丢弃 seen=198 excl=49 archived=0 short_desc=97 carrier=125 neg=22 pages=26 pages_root=5 scaffold=0 farm=0 fail=0
+核验 49/49 (100.0%) · 模式 全量 · 黑名单 3 owner
+词表四分类 —— 查询失败 0 / 真零 2 / 全已见(饱和) 7 / 有新增 9
+耗时 搜索 53s · 核验 29s · 总 290s
 ℹ️ 新后缀 -web/_web 命中 1 个（无条件丢；看会不会过杀真代码仓）: AndyZH090/RoboTutor-Web
-ℹ️ carrier 只靠 topics 放行 2 个（desc 里没有 carrier 词）: pandarey0130-lab/aura-3d-studio · RoboticsResearchHubVN/instantACP
+ℹ️ carrier 只靠 topics 放行 1 个（desc 里没有 carrier 词）: krfenz/cim
 ℹ️ 空/短 desc 靠 topics 放行 1 个: thanh12273203/llm-jepa-symreg
-ℹ️ 被 carrier 规则丢弃 123 个（desc 与 topics 均无 carrier 词）—— 全量在 dropped.json，最近 20: iancuuandrei/fin-jepa(2026-11-30) · Drow999/PanoWorld(2026-11-30) · AndrewMasker/K-WM(2026-11-30) · jungdaesuh/universal-tokamak-ai(2026-11-30) · DeviceAlchemy/mtj-world-model(2026-11-30) · zuccac/ipo-prediction-markets(2026-11-30) · avsingh/videogen-experiments-2026(2026-11-30) · suryanshsoni27/event-horizon-wayfarer(2026-11-30) · SiYuanJasperMa/PixelWorld(2026-11-30) · makai891124-prog/DAS-AGI(2026-11-30) · VamshiKrsna/dream-cart-wm(2026-11-30) · SunilgarGusai/Robust-MCDM-Information-Acquisition(2026-11-30) · SunilgarGusai/Elective-Repair-Reproducibility(2026-11-30) · aptx4869zzz03-afk/worldmdel(2026-11-30) · CoolFunster/reset-free-world-model-control(2026-11-30) · Neotheonevd/continual-world-model-recovery(2026-11-30) · DivyamChandalia/LeFlowWorldModel(2026-11-30) · sanbens/dexify(2026-11-30) · chenhongjin811/NavCWM-Code(2026-11-30) · varadasrivastava30/StraitofHormuz(2026-11-30)
-ℹ️ carrier 误杀口径（对照，不下结论）：丢弃里仓名自带词表词 50 个，owner 去重 49 个，本轮核 48 个 → 近 7 天存活 47/48 = 98%
-   对照（放行的幸存者，已核 39）：近 7 天存活 39/39 = 100%
-ℹ️ 被 short_desc 规则丢弃 97 个（len(desc)<25 且无 topics）—— 全量在 dropped.json，最近 20: jrdchn/JEPA-Anti-Collapse-Criterion-Project(2026-11-30) · mzelbash/world-models(2026-11-30) · liming-ai/roblox-world-models-cn(2026-11-30) · shahtvisha/decision-making-in-world-models(2026-11-30) · Ragu2399/jepa-tts(2026-11-30) · bquast/jepa(2026-11-30) · hanriman/foveaJEPA(2026-11-30) · HappyFox001/CleanJepa(2026-11-30) · zrz-bit-std/LSTE_sim2real(2026-11-30) · DasDivyanshu/Robotics-Dynamics-and-Sim2Real(2026-11-30) · ai-crystal/World-Model(2026-11-30) · Inshu0302/Sim_to_real(2026-11-30) · rnonnenmann/continual-world-model(2026-11-30) · dpulseai/World_model(2026-11-30) · Yuul-Jung/sim2real(2026-11-30) · anirudhmazumder/dark-room-mem-jepa(2026-11-30) · mbzuai-oryx/EO-JEPA(2026-11-30) · ayush29feb/tiny-world-model(2026-11-30) · rayaanoidPrime/jepa-parkour-wm(2026-11-30) · nirz8/World-Model-Decisions(2026-11-30)
+ℹ️ 被 carrier 规则丢弃 125 个（desc 与 topics 均无 carrier 词）—— 全量在 dropped.json，最近 20: AndrewMasker/K-WM(2026-12-01) · D0ktay/CardioTwin(2026-12-01) · rajesh-lab/competing-event-models(2026-12-01) · KvnFltr/out-of-sight(2026-12-01) · rajvaibhavt/intentflow-ai(2026-12-01) · PonyLianna/git_advisor(2026-12-01) · armoriq/armorHermes(2026-12-01) · slamgLuke/PrinceOfPersia-worldmodel(2026-12-01) · makai891124-prog/DAS-AGI(2026-12-01) · raghabsingh99/Generative-World-Models-and-Continual-Reinforcement-Learning-for-Self-Evolving-Autonomous-Agents-(2026-12-01) · philipmortimer/World-Model-Calibration(2026-12-01) · HappyFox001/CleanJepa(2026-12-01) · chenhongjin811/NavCWM-Code(2026-12-01) · LuisContreras73/prince-persia-world-model(2026-12-01) · ashfsdd/cortico-world-model-schedule(2026-12-01) · gyantik/intentos(2026-12-01) · euhidaman/quantum-latent-space-world-models(2026-12-01) · SiYuanJasperMa/PixelWorld(2026-12-01) · xinsong0901/DriveLens(2026-12-01) · jungdaesuh/universal-tokamak-ai(2026-12-01)
+ℹ️ carrier 误杀口径（对照，不下结论）：丢弃里仓名自带词表词 52 个，owner 去重 51 个，本轮核 50 个 → 近 7 天存活 49/50 = 98%
+   对照（放行的幸存者，已核 46）：近 7 天存活 46/46 = 100%
+ℹ️ 被 short_desc 规则丢弃 97 个（len(desc)<25 且无 topics）—— 全量在 dropped.json，最近 20: avbiswas/diffusion-world-models(2026-12-01) · hanriman/foveaJEPA(2026-12-01) · Liu-yi-ian/event-world-model(2026-12-01) · mzelbash/world-models(2026-12-01) · junhee98/persist_ego(2026-12-01) · apashea/hierarchical-world-models(2026-12-01) · zrz-bit-std/LSTE_sim2real(2026-12-01) · MultyXu/EfficientRoboJEPA(2026-12-01) · shenhongxu123/LiND-JEPA(2026-12-01) · Jeppapasih/Jepapasih(2026-12-01) · doanquangminh14/n3-10a-sim2real-prelabel(2026-12-01) · nilarnab/DL-PROJ-JEPA-Anticollapse(2026-12-01) · robertobruzzese/-PAI-Grading-VisionJEPA-MIDL2027(2026-12-01) · ayush29feb/tiny-world-model(2026-12-01) · GadzhiAskhabaliev/Sim2Real(2026-12-01) · Ragu2399/jepa-tts(2026-12-01) · Ir1222/Omnixtreme-sim2real(2026-12-01) · mbzuai-oryx/EO-JEPA(2026-12-01) · syt2004/jepa(2026-12-01) · VizuaraAI/jepa-predictor-loss-starter-72ca3a(2026-12-01)
 ⚠️ 真零命中（total=0，窗 7 天；单窗为零不删，跨 7/30/60 都是 0 才谈删词）: robotics data engine · maximal extractable value
-ℹ️ 饱和（raw>0 且 0 新增）5 —— 其中真被 seen 吸收 4 个（**别删**）: robot dataset(raw=2 seen=2) · verifiable inference(raw=2 seen=2) · restaking(raw=1 seen=1) · intent-based(raw=7 seen=1)
-   └ 全是过滤损耗 1 个（seen=0，**不是饱和**，别按饱和读）: data availability(raw=19)
-词表返回/新收/已见: world model=201/8/30 · jepa=92/5/21 · teleoperation=50/14/25 · robot manipulation=39/4/29 · sim-to-real=28/2/16 · egocentric=26/1/17 · sim2real=25/1/13 · vision language action=23/2/15 · data availability=19/0/0 · world action model=18/2/12 · intent-based=7/0/1 · proof of useful work=5/1/4 · embodied data=3/1/0 · robot dataset=2/0/2 · verifiable inference=2/0/2 · restaking=1/0/1 · robotics data engine=0/0/0 · maximal extractable value=0/0/0
-ℹ️ 被 NEG 规则丢弃 23 个: carung50/Belajar-Bahasa-Jepang2 · onistore/jepang · hivar2011/kota-jepara · bexy777/belajar-jepang · guruitonline31/jepang-popcast · adilaafaniputri-creator/bungaJepang- · MuzakkiDev/Belajar_Jepang · adilaafaniputri-creator/bunga-jepang- · fikhusnul12-sketch/Pendudukan-Jepang · tlemberpedes-star/Belajar-jepang · adilaafaniputri-creator/Adila-bunga-jepang · rattafabilla/belajar-bahasa-jepang
-ℹ️ 被 pages 后缀规则丢弃 25 个: dtu-bench/dtu-bench.github.io(33743KB) · nanoastra/nanoastra.github.io(6047KB) · Kerem-C/kerem-c.github.io(7389KB) · Li-Yitong/Li-Yitong.github.io(1129KB) · Ytydt-Reuz/WB-RSI-Website(135783KB) · zhaorenjie77/zhaorenjie77.github.io(2366KB) · Drow999/Drow999(0KB) · sisyphm/pokeworld-page(29576KB) · mbrl-scaling/mbrl-scaling.github.io(242570KB) · zhaChang2/ReCal-VLA-page(7340KB) · khandeparkaranmol-beep/khandeparkaranmol-beep(5KB) · MichaelCao0/program-world-models.github.io(683KB)
-ℹ️ 被 pages 根目录规则丢弃 2 个（index.html+.nojekyll 且无代码骨架）: kevin2000A/lend_me_your_hands · chloeqxq/egoco
-逐词核验数: teleoperation=14 · world model=8 · jepa=5 · robot manipulation=4 · sim-to-real=2 · vision language action=2 · embodied data=1 · sim2real=1 · world action model=1 · proof of useful work=1 · robot dataset=0 · egocentric=0 · robotics data engine=0 · verifiable inference=0 · data availability=0 · restaking=0 · intent-based=0 · maximal extractable value=0
-⚠️ 无 language 字段（疑似非代码仓）9: Omnibotics2026/jingchen-embodied-datasets · Caleb-Tech001/State-Grounded-Closed-Loop-Recovery-for-Language-Conditioned-Pick-and-Place-in-ROS-2 · LORDKING-01/teleoperational-mid-gaunt · Saljuremora/JazzyRover1 · latentprime/.github · Thejas-vijay2007/ORION · Griseo-Kaslana/SAG · dfki-asr-ad/SmallDrive · ai-verification-observatory/redteam-pouw
-ℹ️ probe 跳过（戳 6 天 < 7 天）—— clusters.json 未重写，是上次结果，别当本轮
-  tobemo/VitEuroSAT ★0 30d=49 7d=49
-  lgcchandu/embodiedvision-ai ★0 30d=35 7d=35
-  Razin936/edge-vision-pipeline ★0 30d=26 7d=26
-  yanghc18/Robotics-teleop-data-collection ★0 30d=22 7d=22
-  Omnibotics2026/jingchen-embodied-datasets ★0 30d=18 7d=18 [无语言]
-  iancuuandrei/fin-jepa ★0 30d=13 7d=13
-  shawn-wandelbots/nova_teleop_apk ★0 30d=11 7d=11
-  pandarey0130-lab/aura-3d-studio ★0 30d=11 7d=11
-  Ulionhuni/jepa-world-model-from-scratch ★0 30d=10 7d=10
-  PaprikkaM9/Swerve ★2 30d=9 7d=9
-  Griseo-Kaslana/SAG ★1 30d=9 7d=9 [无语言]
-  david2526IA/sam2-robot-manipulation ★0 30d=9 7d=9
-  AndrejOrsula/world_model ★0 30d=15 7d=8
-  ssrhaso/brl-franka-setup ★0 30d=7 7d=7
-  RoboticsResearchHubVN/instantACP ★25 30d=6 7d=6
+ℹ️ 饱和（raw>0 且 0 新增）7 —— 其中真被 seen 吸收 6 个（**别删**）: embodied data(raw=3 seen=1) · robot dataset(raw=3 seen=2) · verifiable inference(raw=1 seen=1) · proof of useful work(raw=5 seen=5) · restaking(raw=1 seen=1) · intent-based(raw=10 seen=1)
+   └ 全是过滤损耗 1 个（seen=0，**不是饱和**，别按饱和读）: data availability(raw=18)
+词表返回/新收/已见: world model=202/7/36 · jepa=106/11/26 · teleoperation=53/7/35 · robot manipulation=39/6/26 · egocentric=32/8/14 · sim2real=27/2/12 · vision language action=26/7/14 · sim-to-real=25/3/13 · world action model=20/3/11 · data availability=18/0/0 · intent-based=10/0/1 · proof of useful work=5/0/5 · embodied data=3/0/1 · robot dataset=3/0/2 · verifiable inference=1/0/1 · restaking=1/0/1 · robotics data engine=0/0/0 · maximal extractable value=0/0/0
+ℹ️ 被 NEG 规则丢弃 22 个: bexy777/belajar-jepang · MuzakkiDev/Belajar_Jepang · fikhusnul12-sketch/Pendudukan-Jepang · tlemberpedes-star/Belajar-jepang · rattafabilla/belajar-bahasa-jepang · fikhusnul12-sketch/Dampak-Pendudukan-Jepang · wennthegreat-ux/project-bahasa-jepang · fikhusnul12-sketch/Masa-Akhir-Pendudukan-Jepang · fikhusnul12-sketch/Kekalahan-Jepang-dalam-Perang · fikhusnul12-sketch/Kedatangan-Jepang-Ke-Indonesia · Rezgard-alpenson/Kuis-jepang-hira-katagana-dan-kanji · carung50/Belajar-Bahasa-Jepang2
+ℹ️ 被 pages 后缀规则丢弃 26 个: dtu-bench/dtu-bench.github.io(33743KB) · nanoastra/nanoastra.github.io(6047KB) · kalanos-rdq/kalanos-rdq(1KB) · Kerem-C/kerem-c.github.io(7389KB) · Ytydt-Reuz/WB-RSI-Website(135783KB) · synchro-world-model/synchro-world-model.github.io(3899KB) · OnionGreen123/SPiCA-project-page(31077KB) · Drow999/Drow999(0KB) · sisyphm/pokeworld-page(29576KB) · zhaorenjie77/zhaorenjie77.github.io(2366KB) · zhaChang2/ReCal-VLA-page(7340KB) · khandeparkaranmol-beep/khandeparkaranmol-beep(5KB)
+ℹ️ 被 pages 根目录规则丢弃 5 个（index.html+.nojekyll 且无代码骨架）: Jialong-Peng/mxi-memicl · brian4685380/think-slow-act-fast · samaymaini/human-archive-egocentric-5k · samaymaini/stereo-audio-clips · cyongong/egosos
+逐词核验数: jepa=11 · world model=7 · vision language action=7 · teleoperation=6 · robot manipulation=5 · egocentric=5 · sim-to-real=3 · world action model=3 · sim2real=2 · embodied data=0 · robot dataset=0 · robotics data engine=0 · verifiable inference=0 · proof of useful work=0 · data availability=0 · restaking=0 · intent-based=0 · maximal extractable value=0
+⚠️ 未核验（限速或超预算，勿当空仓）2: qinxiangrui-dev/vla-profiler · robertobruzzese/PAI-Grading-VisionJEPA-MIDL2027
+⚠️ 30 天零提交（star 在骗人）1: msllqsj/loco_deploy
+⚠️ 无 language 字段（疑似非代码仓）6: arcoslabherl/arcoslab-robotics · ympyh0312-sudo/ffw-sh5-vision-teleop · CosmosEngineTeam/CosmosEngine · RaphaelJDDS/JEPA-AR · Antix5/ChessJEPA · deep7896-dtu/neurvix-video-refinery
+ℹ️ probe 触发（戳 7 天）· 窗口 60 天（不跟 run 窗口）· 种子 69（报告级 12 / 幸存 10 / 历史 24 / 丢弃堆 23）→ 候选 token 94 → 已反查 28 · 热仓核验 196（未达门槛 71）· clusters.json 已重写 · 戳已写
+ℹ️ probe 反查 —— 小 total 候选（≤600）。**同主题**=簇内 desc 有跨仓重复词**且主题词落在词表语义内**；**近似**=簇内自洽但主题词不是本线的；**异质**=各写各的（撞名嫌疑）。给证据，不下结论。
+  ⚠️ 近似（同主题但主题词不在词表语义内，仍可能是撞名）1 个: `isaaclab`(total=120,owners=96,主题词=isaac)
+  ⚠️ 撞名嫌疑（异质，各写各的）5 个: dynamixel(total=49,owners=48) · cleanjepa(total=1,owners=1) · sensetwin(total=1,owners=1) · triego(total=1,owners=1) · ros2car(total=4,owners=3)
+  （通用词，反查噪声）: action(total=63285) · teleop(total=608) · visual(total=53508) · verifier(total=71231) · lumen(total=4725)
+  gregoryozaki/datacenter-waste-risk ★0 30d=40 7d=40
+  HappyFox001/CleanJepa ★63 30d=30 7d=30
+  inhalc/future-visual-motion ★0 30d=26 7d=26
+  s21sharan/world-model-action-verifier ★0 30d=34 7d=23
+  Apiecehann/SenseTwin ★0 30d=21 7d=21
+  Winkness/Triego ★1 30d=18 7d=18
+  aws-samples/sample-robot-policy-workbench ★1 30d=11 7d=11
+  mehak242006/VLA-Robotics ★0 30d=9 7d=9
+  jiahujiahu/Tabletop-Robot ★0 30d=7 7d=7
+  kaushikgunasekaren/dynamixel-arm-teleop ★0 30d=7 7d=7
+  zbrteamo/unitree-g1-ros2-isaaclab-quickstart ★0 30d=7 7d=7
+  gtfrans2re/lumen-vla ★0 30d=7 7d=7
+  maxvell-arulraj/adaptive-world-model-reasoning-for-robotics ★0 30d=6 7d=6
+  Antix5/ChessJEPA ★0 30d=6 7d=6 [无语言]
+  ekbrownie/foundations-of-robotics ★0 30d=5 7d=5

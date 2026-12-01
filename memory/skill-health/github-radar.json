@@ -1,17 +1,11 @@
 {
   "skill": "github-radar",
-  "last_analyzed": "2026-11-30T22:35:29Z",
+  "last_analyzed": "2026-12-01T22:38:01Z",
   "quality_score": 4,
-  "assessment": "Clean, well-structured discovery report: 15 keyword-matched new repos each with star counts, 30d/7d commit activity, matched keyword, and description — directly serves the 'is anyone writing code' discovery job; truncated descriptions suggest real scraping, though specific metrics are not independently confirmable.",
+  "assessment": "Clean discovery report: 15 new repos each with matched keyword, stars, and 30d/7d commit counts — concrete, verifiable, and exactly the 'who's writing code' scan the skill promises, though light on synthesis beyond the ranked list.",
   "flags": [],
-  "avg_score": 3.53,
+  "avg_score": 3.57,
   "history": [
-    {
-      "date": "2026-10-29",
-      "score": 3,
-      "ts": "2026-10-29T22:34:24Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-30",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-11-30",
       "score": 4,
       "ts": "2026-11-30T22:35:29Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-01",
+      "score": 4,
+      "ts": "2026-12-01T22:38:01Z",
       "harness": "claude"
     }
   ]
