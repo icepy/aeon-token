@@ -1,158 +1,159 @@
 [
  {
-  "id": "2611.36952",
+  "id": "2611.39246",
+  "term": "verifiable computation",
+  "terms": [
+   "verifiable computation"
+  ],
+  "window": 30,
+  "name": "Screen2Bench",
+  "title": "Screen2Bench: From Screen Recordings to Faithful and Verifiable Computer-Use Benchmarks",
+  "published": "2026-11-29",
+  "link": "https://arxiv.org/abs/2611.39246",
+  "carrier": "verifier"
+ },
+ {
+  "id": "2612.01392",
   "term": "zero-knowledge",
   "terms": [
    "zero-knowledge"
   ],
   "window": 30,
-  "name": "EUDI",
-  "title": "Towards Decentralized Trust and Governance for SSI-Compliant EUDI Wallets using Trusted Execution Environments and Zero-Knowledge Proofs",
-  "published": "2026-11-27",
-  "link": "https://arxiv.org/abs/2611.36952",
-  "carrier": "proof"
+  "name": "LLM",
+  "title": "zk-Sable: Per-Client Zero-Knowledge Proofs of Batched, Bit-Exact LLM Inference with Open Weights",
+  "published": "2026-12-01",
+  "link": "https://arxiv.org/abs/2612.01392",
+  "carrier": "token"
  },
  {
-  "id": "2611.36609",
+  "id": "2611.39602",
   "term": "zero-knowledge",
   "terms": [
    "zero-knowledge"
   ],
   "window": 30,
-  "name": "MCP",
-  "title": "Natural-Language Zero-Knowledge Verification via Skeptical MCP Tools",
-  "published": "2026-11-26",
-  "link": "https://arxiv.org/abs/2611.36609",
-  "carrier": "protocol"
+  "name": "ZKCache",
+  "title": "ZKCache: Cache Side-Channel Attacks on Zero-Knowledge Machine Learning Systems",
+  "published": "2026-11-29",
+  "link": "https://arxiv.org/abs/2611.39602",
+  "carrier": "open-source"
  },
  {
-  "id": "2611.35549",
-  "term": "zero-knowledge",
+  "id": "2611.41761",
+  "term": "ti:\"consensus\" AND cat:cs.DC",
   "terms": [
-   "zero-knowledge"
+   "ti:\"consensus\" AND cat:cs.DC"
   ],
   "window": 30,
   "name": "",
-  "title": "Private, Outsourced Client Input Validation for Web Services Using Zero-Knowledge Proofs",
-  "published": "2026-11-26",
-  "link": "https://arxiv.org/abs/2611.35549",
+  "title": "Optimal Signature-Free Consensus Made Simple",
+  "published": "2026-11-30",
+  "link": "https://arxiv.org/abs/2611.41761",
   "carrier": "protocol"
  },
  {
-  "id": "2611.35448",
-  "term": "zero-knowledge",
+  "id": "2611.39309",
+  "term": "data availability sampling",
   "terms": [
-   "zero-knowledge"
+   "data availability sampling"
   ],
   "window": 30,
   "name": "",
-  "title": "Tailor: Accelerating Heterogeneous Multi-Scalar Multiplications in Zero-Knowledge Proof Systems",
-  "published": "2026-11-26",
-  "link": "https://arxiv.org/abs/2611.35448",
-  "carrier": "protocol"
+  "title": "Fast-Encodable Locally Testable Codes for Collective Data Availability Sampling",
+  "published": "2026-11-29",
+  "link": "https://arxiv.org/abs/2611.39309",
+  "carrier": "commitment"
  },
  {
-  "id": "2611.37509",
-  "term": "embodied AI",
+  "id": "2612.01057",
+  "term": "robot data",
   "terms": [
-   "embodied AI"
+   "robot data",
+   "ti:\"data generation\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "LIBERO",
-  "title": "How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents",
-  "published": "2026-11-27",
-  "link": "https://arxiv.org/abs/2611.37509",
+  "name": "",
+  "title": "3D Manipulation Sketches Make Robot Data Generation Controllable",
+  "published": "2026-12-01",
+  "link": "https://arxiv.org/abs/2612.01057",
   "carrier": "robot"
  },
  {
-  "id": "2611.36418",
-  "term": "ti:\"data engine\" AND cat:cs.RO",
+  "id": "2612.02003",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
   "terms": [
-   "ti:\"data engine\" AND cat:cs.RO"
+   "ti:\"egocentric\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "RoboExpand",
-  "title": "RoboExpand: A Real2Sim2Real Data Engine with Agentic Reconstruction and Multi-View Video Generation",
-  "published": "2026-11-26",
-  "link": "https://arxiv.org/abs/2611.36418",
+  "name": "RIVEN",
+  "title": "RIVEN: Reaction Intent Vector and Evidence Network for Egocentric Reaction Motion Generation",
+  "published": "2026-12-01",
+  "link": "https://arxiv.org/abs/2612.02003",
+  "carrier": "dataset"
+ },
+ {
+  "id": "2612.01901",
+  "term": "ti:\"human demonstration\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"human demonstration\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "CueBridge-WAM: Learning to Follow Human Demonstrations from Robot-Derived Task Contexts",
+  "published": "2026-12-01",
+  "link": "https://arxiv.org/abs/2612.01901",
   "carrier": "robot"
  },
  {
-  "id": "2611.37282",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "id": "2611.39288",
+  "term": "ti:\"human demonstration\" AND cat:cs.RO",
   "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
+   "ti:\"human demonstration\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "ZEGO",
-  "title": "ZEGO: Large-Scale Egocentric Human Manipulation Video Curation from Unconstrained Web Videos",
-  "published": "2026-11-27",
-  "link": "https://arxiv.org/abs/2611.37282",
+  "name": "DexMimicAnything",
+  "title": "DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations",
+  "published": "2026-11-29",
+  "link": "https://arxiv.org/abs/2611.39288",
   "carrier": "manipulation"
  },
  {
-  "id": "2611.35954",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "id": "2611.41056",
+  "term": "ti:\"hand-object\" AND cat:cs.RO",
   "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
+   "ti:\"hand-object\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "DexHLM",
-  "title": "DexHLM: An Egocentric Dexterous Human Loco-Manipulation Dataset for Humanoids with Tactile Prediction",
-  "published": "2026-11-26",
-  "link": "https://arxiv.org/abs/2611.35954",
-  "carrier": "manipulation"
+  "name": "",
+  "title": "Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model",
+  "published": "2026-11-30",
+  "link": "https://arxiv.org/abs/2611.41056",
+  "carrier": "robot"
  },
  {
-  "id": "2611.35934",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "id": "2611.39826",
+  "term": "ti:\"hand-object\" AND cat:cs.RO",
   "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
+   "ti:\"hand-object\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "EgoMirror",
-  "title": "EgoMirror: Generating Multi-View Robot Demonstrations from Egocentric Data",
-  "published": "2026-11-26",
-  "link": "https://arxiv.org/abs/2611.35934",
+  "name": "DexHOI",
+  "title": "DexHOI: A Dataset of High-Speed Hand-Object Interactions for Understanding and Learning Dexterous Manipulation",
+  "published": "2026-11-29",
+  "link": "https://arxiv.org/abs/2611.39826",
   "carrier": "robotic"
  },
  {
-  "id": "2611.35750",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "id": "2611.38281",
+  "term": "ti:\"hand-object\" AND cat:cs.RO",
   "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
+   "ti:\"hand-object\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "LAPSE",
-  "title": "LAPSE: An Egocentric Indoor Benchmark for Continual Visual Place Recognition across Scenes and Illumination",
-  "published": "2026-11-26",
-  "link": "https://arxiv.org/abs/2611.35750",
-  "carrier": "robot"
- },
- {
-  "id": "2611.37700",
-  "term": "ti:\"data generation\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"data generation\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "RoboHome",
-  "title": "RoboHome: Whole-Home Simulation Scene and Data Generation for Embodied Long-Horizon Loco-Manipulation",
+  "name": "Dex-S0",
+  "title": "Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions",
   "published": "2026-11-27",
-  "link": "https://arxiv.org/abs/2611.37700",
-  "carrier": "robot"
- },
- {
-  "id": "2611.36260",
-  "term": "ti:\"data generation\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"data generation\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "HuScale",
-  "title": "HuScale: Scalable Task-Level Data Generation for Humanoid Loco-Manipulation with KeypointVLA",
-  "published": "2026-11-26",
-  "link": "https://arxiv.org/abs/2611.36260",
-  "carrier": "manipulation"
+  "link": "https://arxiv.org/abs/2611.38281",
+  "carrier": "robotic"
  }
 ]

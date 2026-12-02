@@ -16,7 +16,7 @@
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · 27 词 · **12-01 第 63 轮 `DEGRADED`：本 runner 出口被 arXiv 硬 403**（200 带 `x-cache: HIT`、403 带 `MISS`，加 `&cb=` 即 403；`WebFetch` 同 URL 正常 ⇒ 只封本段 IP，非词表问题），27 词全未测。第 62 轮「零知识四词一次性批」已旁证结案。→ [lessons](/topics/lessons.md) [source: logs/2026-12-01#arxiv-radar]
+- `arxiv-radar` ✅ 07:30 · 27 词 · **12-02 第 64 轮自愈恢复**：原始 97 → 幸存 **12**，查询失败 0 / 未测到 0 / 未尝试 0。第 63 轮 `DEGRADED`（本 runner 出口被 arXiv 硬 403，`x-cache` HIT/MISS 差分，`WebFetch` 同 URL 正常）已过，词表未动。**零命中 10 词全部跨窗有命中 ⇒ 非真零别删**；饱和 9 词 raw 最新均 <30d ⇒ 话题活着。双响：ZKML 一攻（`ZKCache`）一防（`zk-Sable`）；手-物/灵巧单轮 4 条最大簇。→ [lessons](/topics/lessons.md) [source: logs/2026-12-02#arxiv-radar]
 - `defillama-radar` ✅ `dl-v1` · 12-02 第 37 轮 9149 / +8 / 可报 **2**（`ZEUS`+`BasketCoin`，Base）。**同秒批量第四形态 = 跨母协议 RWA 整段录入（4 条裸 TVL 进不了报告）；`only_seen` 尖括号 id = 键空间垃圾非下架；三窗配平首次失败（30d 高 9）** → [topic](/topics/defillama-radar.md) [source: logs/2026-12-02#defillama-radar]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-01 第 42 轮（`days:7`）571→49→**15**：**幸存 +10 而报告级持平 = 长尾扩张不转化**；加密侧连续第三轮零产出；★上界 ★63（`CleanJepa`）仍无判别力。→ [topic](/topics/github-radar.md) [source: logs/2026-12-01#github-radar]
 

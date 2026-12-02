@@ -1,0 +1,232 @@
+{
+  "root": "root",
+  "state": {},
+  "elements": {
+    "root": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar",
+        "description": "第 64 轮 · 窗口 30 天 · 幸存 12"
+      },
+      "children": [
+        "meta-stats",
+        "sep-1",
+        "h-hoi",
+        "hoi-1",
+        "hoi-2",
+        "hoi-3",
+        "hoi-4",
+        "sep-2",
+        "h-emb",
+        "emb-1",
+        "emb-2",
+        "sep-3",
+        "h-zk",
+        "zk-1",
+        "zk-2",
+        "sep-4",
+        "h-single",
+        "s-1",
+        "s-2",
+        "s-3",
+        "s-4"
+      ]
+    },
+    "meta-stats": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat-round",
+        "stat-window",
+        "stat-survivors"
+      ]
+    },
+    "stat-round": {
+      "type": "Stat",
+      "props": {
+        "label": "轮次",
+        "value": "64",
+        "trend": "neutral"
+      }
+    },
+    "stat-window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天",
+        "trend": "neutral"
+      }
+    },
+    "stat-survivors": {
+      "type": "Stat",
+      "props": {
+        "label": "幸存",
+        "value": "12",
+        "trend": "neutral"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-hoi": {
+      "type": "Heading",
+      "props": {
+        "text": "灵巧操作 / hand-object（4）",
+        "level": "h2"
+      }
+    },
+    "hoi-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Dex-S0",
+        "href": "https://arxiv.org/abs/2611.38281",
+        "source": "arXiv",
+        "score": "把手-物交互的粗行为映射成细粒度动作的控制器"
+      }
+    },
+    "hoi-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "DexMimicAnything",
+        "href": "https://arxiv.org/abs/2611.39288",
+        "source": "arXiv",
+        "score": "从人类演示学可泛化的 in-hand 操作"
+      }
+    },
+    "hoi-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "DexHOI",
+        "href": "https://arxiv.org/abs/2611.39826",
+        "source": "arXiv",
+        "score": "高速手-物交互数据集"
+      }
+    },
+    "hoi-4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Dexify",
+        "href": "https://arxiv.org/abs/2611.41056",
+        "source": "arXiv",
+        "score": "用可微世界模型做灵巧手-物重定向"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-emb": {
+      "type": "Heading",
+      "props": {
+        "text": "具身数据 / 世界模型（2）",
+        "level": "h2"
+      }
+    },
+    "emb-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "CueBridge-WAM",
+        "href": "https://arxiv.org/abs/2612.01901",
+        "source": "arXiv",
+        "score": "从机器人侧任务上下文学跟随人类演示（world-action model）"
+      }
+    },
+    "emb-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "3D Manipulation Sketches",
+        "href": "https://arxiv.org/abs/2612.01057",
+        "source": "arXiv",
+        "score": "用 3D 操作草图让机器人数据生成可控"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-zk": {
+      "type": "Heading",
+      "props": {
+        "text": "零知识 / 可验证计算（2）",
+        "level": "h2"
+      }
+    },
+    "zk-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "zk-Sable",
+        "href": "https://arxiv.org/abs/2612.01392",
+        "source": "arXiv",
+        "score": "批量、位精确 LLM 推理的按客户端 ZK 证明（开放权重）"
+      }
+    },
+    "zk-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "ZKCache",
+        "href": "https://arxiv.org/abs/2611.39602",
+        "source": "arXiv",
+        "score": "ZKML 系统的缓存侧信道攻击"
+      }
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-single": {
+      "type": "Heading",
+      "props": {
+        "text": "单条",
+        "level": "h2"
+      }
+    },
+    "s-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "RIVEN",
+        "href": "https://arxiv.org/abs/2612.02003",
+        "source": "arXiv",
+        "score": "第一视角反应动作生成的意图向量与证据网络"
+      }
+    },
+    "s-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Optimal Signature-Free Consensus Made Simple",
+        "href": "https://arxiv.org/abs/2611.41761",
+        "source": "arXiv",
+        "score": "无签名的拜占庭共识简化构造"
+      }
+    },
+    "s-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Fast-Encodable LTCs",
+        "href": "https://arxiv.org/abs/2611.39309",
+        "source": "arXiv",
+        "score": "面向集体数据可用性采样的快速可编码局部可测码"
+      }
+    },
+    "s-4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Screen2Bench",
+        "href": "https://arxiv.org/abs/2611.39246",
+        "source": "arXiv",
+        "score": "从屏幕录像到可验证的 computer-use agent 基准"
+      }
+    }
+  }
+}

@@ -1,5 +1,33 @@
-arxiv-radar vN · preflight 失败 · 窗口 30 天
-原因: HTTP 403
-未测到（试过但失败）: 全部 27 词
-未尝试（熔断跳过）: 0
-判据: arXiv 侧降级，不是词的问题，别据此改词表。
+arxiv-radar vN · 窗口 30 天 · 词 27 · 原始 97 · 幸存 12 · var=''
+丢弃 seen(记忆)=84 · seen(本轮重复)=1 · EXCL=0 · carrier=0 · 查询失败=0
+窗口内最新收录日期: 2026-12-01（周二，距今 1 天）— 正常
+六分类（单位=词）: 未测到(试过失败)=0 · 未尝试(熔断跳过)=0 · 窗口内零命中=10 · 低频探针=0 · 全已见(饱和)=9 · 有新增=8
+未配 carrier 表的词 15 个（走默认 crypto 表，仅登记不报错）: verifiable inference · verifiable computation · verifiable training · auditable training · proof of training · proof-of-useful-work · light client · zero-knowledge · consensus · data availability sampling · restaking · staking · RWA · latent dynamics · EIP-1559
+   auditable training: win=0 60d=2 90d=3
+   proof of training: win=0 60d=1 90d=1
+   light client: win=0 60d=0 90d=1
+   ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN): win=0 60d=1 90d=1
+   cat:cs.CR AND ti:"MEV": win=0 60d=0 90d=3
+   automated market maker: win=0 60d=1 90d=2
+   RWA: win=0 60d=0 90d=1
+   embodied data: win=0 60d=1 90d=2
+   robot manipulation data: win=0 60d=0 90d=2
+   ti:"EIP-1559": win=0 60d=2 90d=2
+   └ 窗口太短（跨窗有命中）→ **非真零，别删** 10 个: auditable training · proof of training · light client · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN) · cat:cs.CR AND ti:"MEV" · automated market maker · RWA · embodied data · robot manipulation data · ti:"EIP-1559"
+全已见（饱和，**别删**）: verifiable inference(raw=1) · verifiable training(raw=1) · proof-of-useful-work(raw=1) · restaking(raw=1) · embodied AI(raw=9) · ti:"data engine" AND cat:cs.RO(raw=2) · ti:"human data" AND cat:cs.RO(raw=2) · ti:"data generation" AND cat:cs.RO(raw=5) · ti:"latent dynamics" AND cat:cs.RO(raw=3)
+   饱和词 raw 命中的最新发布日期: verifiable inference=11-25 · verifiable training=11-24 · proof-of-useful-work=11-09 · restaking=11-23 · embodied AI=11-27 · ti:"data engine" AND cat:cs.RO=11-26 · ti:"human data" AND cat:cs.RO=11-18 · ti:"data generation" AND cat:cs.RO=12-01 · ti:"latent dynamics" AND cat:cs.RO=11-25
+   读法: 最新发布日期在近 30 天内 → 话题活着，是 seen 饱和（**别删**）；停在 60 天前 → 才考虑降温，且需再一轮确认
+词表原始/新收: ti:"egocentric" AND cat:cs.RO=27/1 · zero-knowledge=14/2 · ti:"consensus" AND cat:cs.DC=9/1 · embodied AI=9/0 · ti:"hand-object" AND cat:cs.RO=8/3 · ti:"human demonstration" AND cat:cs.RO=6/2 · robot data=5/1 · ti:"data generation" AND cat:cs.RO=5/0 · ti:"latent dynamics" AND cat:cs.RO=3/0 · verifiable computation=2/1 · ti:"data engine" AND cat:cs.RO=2/0 · ti:"human data" AND cat:cs.RO=2/0 · verifiable inference=1/0 · verifiable training=1/0 · proof-of-useful-work=1/0 · data availability sampling=1/1 · restaking=1/0 · auditable training=0/0 · proof of training=0/0 · light client=0/0 · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)=0/0 · cat:cs.CR AND ti:"MEV"=0/0 · automated market maker=0/0 · RWA=0/0 · embodied data=0/0 · robot manipulation data=0/0 · ti:"EIP-1559"=0/0
+  2026-11-29 [verifiable computation] Screen2Bench: From Screen Recordings to Faithful and Verifiable Computer-Use Benchmarks · 名字=Screen2Bench
+  2026-12-01 [zero-knowledge] zk-Sable: Per-Client Zero-Knowledge Proofs of Batched, Bit-Exact LLM Inference with Open · 名字=LLM
+  2026-11-29 [zero-knowledge] ZKCache: Cache Side-Channel Attacks on Zero-Knowledge Machine Learning Systems · 名字=ZKCache
+  2026-11-30 [ti:"consensus" AND cat:cs.DC] Optimal Signature-Free Consensus Made Simple
+  2026-11-29 [data availability sampling] Fast-Encodable Locally Testable Codes for Collective Data Availability Sampling
+  2026-12-01 [robot data+ti:"data generation" AND cat:cs.RO] 3D Manipulation Sketches Make Robot Data Generation Controllable
+  2026-12-01 [ti:"egocentric" AND cat:cs.RO] RIVEN: Reaction Intent Vector and Evidence Network for Egocentric Reaction Motion Genera · 名字=RIVEN
+  2026-12-01 [ti:"human demonstration" AND cat:cs.RO] CueBridge-WAM: Learning to Follow Human Demonstrations from Robot-Derived Task Contexts
+  2026-11-29 [ti:"human demonstration" AND cat:cs.RO] DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstr · 名字=DexMimicAnything
+  2026-11-30 [ti:"hand-object" AND cat:cs.RO] Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model
+  2026-11-29 [ti:"hand-object" AND cat:cs.RO] DexHOI: A Dataset of High-Speed Hand-Object Interactions for Understanding and Learning  · 名字=DexHOI
+  2026-11-27 [ti:"hand-object" AND cat:cs.RO] Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained A · 名字=Dex-S0
+hits 流水: 追加 12 行（列序 日期/键/名字/窗口，窗口=30）
