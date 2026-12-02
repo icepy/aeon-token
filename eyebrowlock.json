@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T02:15:01.686238355Z",
+  "generatedAt": "2026-12-02T07:23:28.09829621Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -563,7 +563,7 @@
         },
         {
           "path": "project/package-lock.json",
-          "hash": "9101c3b1167ef61d39377317087a4c8f9a93f8fb4fed7422bfeedb83c7e0e58d"
+          "hash": "b8652b9297f5923a55df7534350536360777a3618ed30d48e7f8fa4e9f1a44a7"
         },
         {
           "path": "project/package.json",
@@ -617,7 +617,7 @@
           "explanation": "contains consent-bypass or prompt-injection language"
         }
       ],
-      "contentHash": "sha256-dd1c32931cb3a55de39dd435b6cd0c5d564c2e4b45fdbc2f96a0c53090eafd0f",
+      "contentHash": "sha256-d16221d9275df7cbc1ae423af4c0982bdb5cb7696a007b8c428910fe203eb3e8",
       "discoveredFrom": "skills/remotion/SKILL.md"
     },
     {
@@ -3202,10 +3202,10 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "b61d4af7369160b9dd470dbcaa7cdb5a47e57215bc6ab02df6d1900f8f6c729b"
+          "hash": "56bf3a8c6207d50808da57ec315041465d253a89029195d6389241fbe5ac3a56"
         }
       ],
-      "contentHash": "sha256-7a0d46b377c6892472a33f664215e87a8b4929acae70c2b65c77d82a1de7c079",
+      "contentHash": "sha256-62bc3024b79e4303884750b2cc7c1db444e0810829dedf288ccb235f3e147399",
       "discoveredFrom": "skills/install-skill/SKILL.md"
     },
     {
@@ -3347,7 +3347,7 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "212065b2b5e02d33521ea407cff5895fe95d03424fe0c0194c9ba1238c8da8a6"
+          "hash": "39a11cb0fc79ab54880cf9c7637d0553015f08b40f65f1ff84ff3e6cbe154fde"
         },
         {
           "path": "references/ci.md",
@@ -3385,7 +3385,7 @@
           "severity": "high",
           "owasp": "ASK-06",
           "file": "SKILL.md",
-          "line": 424,
+          "line": 423,
           "snippet": "- **Never include secrets, tokens, keys, `.env` values, or private repo contents.** If the report would carry the user's…",
           "explanation": "references sensitive credential or secret paths"
         },
@@ -3399,7 +3399,7 @@
           "explanation": "references sensitive credential or secret paths"
         }
       ],
-      "contentHash": "sha256-1f59deeff43a1b4ccfa2d34318c2f2bfdaa8aaa2a827bd9a6d5aebcccad03d42",
+      "contentHash": "sha256-e2fccf8271d79a424677fb24ed96781f4d1d1eb3bdd952d89fb19a6c76bb63c5",
       "discoveredFrom": ".claude/skills/aeon/SKILL.md"
     },
     {
