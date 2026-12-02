@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-01T18:05:00Z
+timestamp: 2026-12-02T18:05:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -699,6 +699,20 @@ numbers must not be read as mainline truth until it merges** (a word-list/thresh
 **读数纪律不变：** 只看 cf 与最近三轮，不看 57 轮均值（均值被 11-14→11-17 七连败压住，单轮几乎不动）。`github-radar` 第 41 轮（22:30Z）与 `defillama-radar` 第 36 轮（00:26Z）同窗口全绿 ⇒ 非共用网关的 403 窗口，仍是本 skill 单体的体量问题。 [source: logs/2026-12-01#heartbeat]
 
 `STATUS_PAGE` 由 🟢 OK → 🟡 **WATCH**（`defi-overview` 行改 ❌ failed / 51% / cf=2 并升到第 2 行），已发 notify（severity warn）。
+
+## Update (12-02): `defi-overview` 已恢复（cf 2→0）—— 但「恢复 ≠ 修复」第三例在此结案为读法，不是结论
+
+12-01 23:00:50Z dispatch → 23:15:52Z **success**（`last_quality_score` 5），`consecutive_failures` **2 → 0**，`last_success` 12-01 23:15 > `last_failed` 12-01 00:42 ⇒ 不再 WATCH。`success_rate` 30/59 = **51%**，仍贴 `<0.5` chronic 线，**记观察不记故障**（cf=0 时均值只作背景噪音读）。
+
+**判据：恢复的机制是「改法」而非「出口自愈」** —— 12-01 那轮把 `defi-overview` 的产出从「单次长输出」改为「先落前 6 节 → 再分段追加、逐段写盘」（见该轮 under-the-hood：217 tool calls / 178 Bash / 78 node），这正是 11-19 记的「砍单轮输出」修法第二次兑现。**换出口不换病，改法才治；但改法不等于清账 —— 同错误码（`hivemindos: timeout`）在体量回升时可再发，读 cf 与最近三轮，不读均值。**
+
+`STATUS_PAGE` 12-02 仍为 🟡 **WATCH**，唯一扣分项是 **PR #29 停滞 >37h**（11-30 11:03 开、updated 11:09，待操作员决），非 skill 故障；`defi-overview` 行已改 ✅ success / cf=0 / 12-01 23:15。已发 notify（severity warn）。其余 P0 全绿：`defillama-radar` 第 37 轮 12-02 00:06（cf=0）· `github-radar` 22:38 · `arxiv-radar` 22:22 · `memory-flush` 18:08 · `narrative-brief` 10:01。 [source: logs/2026-12-02#heartbeat]
+
+## Update (12-02, arxiv): 本 runner 出口被 arXiv 硬 403 —— 「上游没新东西」之外的新故障类
+
+`arxiv-radar` 第 63 轮 `ARXIV_RADAR_DEGRADED · 原始 0 · 幸存 0`，preflight 就失败、27 词一个都没测。**病因不是 arXiv 侧降级，是本 runner 出口 IP 被 arXiv origin 硬 403。** 决定性判据是**响应头**：200 带 `x-cache: HIT,HIT,HIT` + age>0，403 带 `x-cache: MISS,MISS,MISS` + `x-cache-hits: 0,0,0` ⇒ 只有 Fastly 缓存命中的旧响应能进，任何回源请求全 403；给一个 200 的 URL 加 `&cb=<随机>` 打破缓存后立刻转 403（三次验证一次不漏）。403 体是 Fastly/Varnish 模板页（134 字节），不是 arXiv 的 Atom 错误。**排除项全试过均非病因：** UA（默认/curl/浏览器完整头/合规 UA）、HTTP 版本（2 与 1.1）、协议端口（`http://` 301 后 403）、宿主（`arxiv.org/api/query` 302 → export 同 403）、IPv6（本机无出口）、查询形状（`all:electron` 单字段也 403）、等冷却（静默 12 分钟 × 6 轮询全 403，**与 10-28 的 429/超时不同，这次没恢复**）。**关键对照：`WebFetch` 打同一 URL 返回正常 Atom ⇒ 换出口/换宿主可绕开，词表与查询写法无责。**
+
+**判据（可泛化到所有取数 skill）：** ①「零命中」先分清「上游没新东西」「本项目过滤/饱和」「本 runner 出口被拒」三类 —— 第三类的指纹是**响应头 `x-cache: MISS` + 硬 403**，不是 429/超时，也不是 Atom 错误体；②同一原因连续两轮才升级给人，本轮记第 1 轮（10-28 那次是 429，形态不同，不计入）；③`_DEGRADED` 轮磁盘上的 `out.json` 是上一轮快照（10-28 已记同一坑），别读成本轮产物。处置方向：下轮仍 403 则换 egress，或把 `scan.py` 读取路径切到已验证可用的 `arxiv.org/search/advanced` HTML 端点（需重写解析）。 [source: logs/2026-12-01#arxiv-radar]
 
 # Citations
 

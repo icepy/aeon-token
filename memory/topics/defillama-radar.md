@@ -6,7 +6,7 @@ tags:
   - discovery
   - defillama
 resource: https://api.llama.fi/protocols
-timestamp: 2026-12-01T00:20:00Z
+timestamp: 2026-12-02T18:05:00Z
 ---
 
 # DefiLlama Radar
@@ -286,6 +286,21 @@ DefiLlama 的 `listedAt` 覆盖不全且**缺失不随机** —— 缺的是头�
 - **链命中数不是新增数的函数（第三次记）**：`Hyperliquid L1` 217 → **218** 而本轮无该链新增；`Robinhood Chain` 330 → **333** 而新增里只有 `Own` 一条真挂该链 ⇒ 均为老条目补 `chains`。
 - 两个方向差集：`only_raw=[]` · **`only_seen=['4818','5496']`**。
 - **CF 双取通过**：常规 `HIT`（etag `W/"6b08c2e9-945c90"`、`last-modified Thu, 26 Nov 2026 23:38:17 GMT`、age 58），`?_cb=20261127a` + `no-cache` 源站 `MISS`，**etag 与 last-modified 逐字符相同、9123 个 id 两向差集均空、逐条字段差异 0 条** ⇒ 本轮 8 条新增不是缓存假零。
+
+## 本轮漏斗口径（12-02 第 37 轮）
+
+全量 **9149**（上轮 9141，**+8**）· 新增 id **8**（可报 **2** / 过滤 **6**）· `seen` 命中 9141 · `parent` **4** · `category` **1** · 链白名单 **1** · 无 id 0 · 重报 0 · `STATUS: DEFILLAMA_RADAR_OK`，无 degraded、无 ⚠️。可报 2 = `ZEUS` / `BasketCoin`（均挂 `Base`）。
+
+- **判据级 ①：同秒批量的第四种形态 —— 跨母协议、同赛道的 RWA 行业批量录入。** `listedAt=1796136294`（12-01T14:44:54Z）一秒内 4 条：`IXS RWA`(`9542`) / `Wise Telecom Nodes`(`9543`) / `Robinhood Stock Tokens`(`9544`) / `Crypto.com Tokenized Stocks`(`9545`)。前三种形态是交易所回填（10-07）、单一母协议铺开（Jupiter 11-07）、Crypto Card Issuer 同批（11-14）；这四条带三个不同 parent 加一条无 parent ⇒ **是 DefiLlama 在整段补 RWA 类目，不是某一家铺子。全无链、全无 TVL，按铁律一条进不了报告 —— 不要读成「RWA 扩张信号」，是录入模板产物。**
+- **判据级 ②：`only_seen` 里出现带尖括号的 id = seen 键空间历史垃圾，不是下架残留。** 本轮 `only_seen` 2→**3**（`['4818','5496','<5471>']`）、`only_raw=[]`。`<5471>` 永远匹配不到 payload（payload 侧只有 `5471`），会**永久**躺在 `only_seen` 里；但 `5471` 已 `filtered`、`<5471>` 已 `baseline` ⇒ **不再有重报风险，只让「下架数」基线从 2 变 3，读时须扣掉它**。上轮建议的入库前 `re.sub(r"[<>]", "", str(id))` 归一化仍未实施。
+- **⚠️ 判据：三窗口配平本轮首次失败（11-30 立「记录值−按日滑出+滑入」口径后第一次）。** 7d **40**（41−9+8 ✓，滑出 11-25 的 9 条）· 90d **983**（992−17+8 ✓，滑出 09-02 的 17 条）· **30d 实测 242 而 241−16+8=233，高 9**；改按 11-01 滑出 4 条则 241−4+8=245，仍高 3 —— **两个滑出日都配不平，失败方向不稳定**。可能原因是 11-02 那批 16 条有部分 `listedAt` 被回填改写（同 `parentProtocol` 跨快照翻转的形态），或上轮记录的 241 本身有偏。**按纪律记「未闭合」，不许硬凑滑出日。**
+- 四桶真边际：`parent` 4 条（`IXS RWA`/`Robinhood Stock Tokens`/`Crypto.com Tokenized Stocks`/`Ryntra Perps`）**4/4 同时空链 = 双帽，真边际 0**；`category` 1 条（`BYTE Perps`，Interface）也空链双帽、真边际 0；链白名单 1 条（`Wise Telecom Nodes`）是**真空链**，不是「链不在白名单」—— `if not hit` 单条件双语义第 N 次。
+- 结构读数：空链 1694→**1699（+5）** 而本轮新增空链 **6** 条 ⇒ 差 −1 只能来自老条目补 `chains`；`tvl=null` 同步 +5；`listedAt` 缺失 1679（+0，8 条全有）；**空链∩缺失 980（−1）= 有一条老条目从「空链+缺 listedAt」变只缺 `listedAt`，与上面 −1 同一件事**。`max_id=9547` · 数字 id **9149** · ≥9000 缺口回到 **3**（`9135`/`9257`/`9391`，上轮 `9534` 已被 `ZEUS` 回填，再证「永久空洞不存在」）· 同秒 ≥3 簇 31→**32** · 未来 `listedAt` 0（连续第十一轮）。
+- 链命中：`Base` 936→**938（+2）** 逐条对死于 `ZEUS`+`BasketCoin`；`Solana` 479→**480（+1）** 而本轮无该链新增 ⇒ 老条目补 `chains`（第五次确认）；`Ethereum 1913（+0）`/`Arbitrum 1057（+0）`/`Binance 1167（+0）`/`Robinhood Chain 335（+0）`/`Hyperliquid L1 219（+0）`。
+- CF 双取通过：常规 `HIT`（etag `W/"6b0f5a6b-94d18c"`、`last-modified Tue, 01 Dec 2026 23:38:19 GMT`、age 41）、`?_cb=20261202a` 源站 `MISS`，etag 与 last-modified 逐字符相同，9149 个 id 两向差集均空、逐条字段差异 0 条 ⇒ 不是缓存假零。
+- 单侧读数：加密侧 2 / AI 侧 0（源偏差，每轮必记）。
+
+[source: logs/2026-12-02#defillama-radar（第 37 轮，正文在 output/.chains/defillama-radar.md）]
 
 ## 本轮漏斗口径（12-01 第 36 轮）
 

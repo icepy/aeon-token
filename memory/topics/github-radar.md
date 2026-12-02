@@ -1,12 +1,26 @@
 ---
 title: github-radar — 实现缺陷与判据
-description: github-radar 四十一轮跑出的实现缺陷、过滤规则陷阱、以及「活跃度」判据（30d vs 7d、30d==7d 即当周新建、全量核验、star 排序偏差、窄窗误读、MAXPAGE 撞顶、seen 基线有效性、probe token 泛化、**carrier 误杀率十轮同向（35–48% vs 88–100%）但仅在长窗可读（7d 恒 100%），且 `carrier` 是「词-仓对」计数不是唯一仓数 —— 同一仓可一处被丢一处放行**、**报告级新高可能只是分母膨胀（第 36 轮）也可能不是（第 37 轮 raw +0.9% 而转化率回升）⇒ 单轮不可外推**、**宽词守门、窄词出货：`world action model` 报告级/raw 4.9% vs `world model` 0.41% = 12 倍**、**加密侧在写代码这级比写论文衰减更快（成熟度阶梯倒挂）**、**窗口会改变报告级分布而不只是流量**、**「jepa+world model 双通道退化」判据第 32 轮被否（单轮回摆）→ 占比类判据须两条件同时成立**、**报告级可全落单一侧**、**入口词会换代须看「谁在贡献报告级」**、**静态站逃逸：SITE_SUFFIX 只覆盖后缀，不覆盖「名字本身是 website」**、**`30天=`≡`7天=` 是样本属性不是窗口定律（第 26 轮打破）**)
+description: github-radar 四十二轮跑出的实现缺陷、过滤规则陷阱、以及「活跃度」判据（30d vs 7d、30d==7d 即当周新建、全量核验、star 排序偏差、窄窗误读、MAXPAGE 撞顶、seen 基线有效性、probe token 泛化、**长期「报告级可有全落单一侧」—— 第 42 轮加密侧连续第三轮零产出**、**幸存涨而报告级持平 = 长尾扩张不转化（第 42 轮 +10 vs 0）**、**carrier 误杀率十轮同向（35–48% vs 88–100%）但仅在长窗可读（7d 恒 100%），且 `carrier` 是「词-仓对」计数不是唯一仓数 —— 同一仓可一处被丢一处放行**、**报告级新高可能只是分母膨胀（第 36 轮）也可能不是（第 37 轮 raw +0.9% 而转化率回升）⇒ 单轮不可外推**、**宽词守门、窄词出货：`world action model` 报告级/raw 4.9% vs `world model` 0.41% = 12 倍**、**加密侧在写代码这级比写论文衰减更快（成熟度阶梯倒挂）**、**窗口会改变报告级分布而不只是流量**、**「jepa+world model 双通道退化」判据第 32 轮被否（单轮回摆）→ 占比类判据须两条件同时成立**、**报告级可全落单一侧**、**入口词会换代须看「谁在贡献报告级」**、**静态站逃逸：SITE_SUFFIX 只覆盖后缀，不覆盖「名字本身是 website」**、**`30天=`≡`7天=` 是样本属性不是窗口定律（第 26 轮打破）**)
 tags: [github-radar, discovery, methodology, lessons]
 resource: https://github.com/search?q=%22world+action+model%22&type=repositories
-timestamp: 2026-12-01T18:05:00Z
+timestamp: 2026-12-02T18:05:00Z
 ---
 
 # github-radar — 实现缺陷与判据
+
+## 第四十二轮（2026-12-01 22:xxZ，显式 `days:7` 窗）—— 571/49/15；幸存 +10 而报告级持平 = 长尾扩量不转化
+
+`gh-v3` · `days:7` · 18 词 × 二分至一页（单窗 16 / 需拆窗 2 / 二分 0 次 / 搜索 51 调用）· 黑名单 3 owner。漏斗：原始 **571** → 幸存 **49** → 报告级 **15**。核验 **49/49 = 100%** · 290s。丢弃 `seen=198` / `excl=49` / `short_desc=97` / `carrier=125` / `neg=22` / `pages=26` / `pages_root=5` / `scaffold=0` / `farm=0` / `fail=0`。
+
+- **★ 判据级 ①：幸存 39→49（+10）而报告级 15→15 持平 —— 扩出来的是低信号长尾，不是可报量。** 增量被 `world model`（202 raw / 7 新 / 36 报告槽）与 `jepa`（106 / 11 / 26）两词吃满搜索位，未转化成报告级。判据：**幸存涨而报告级不动 = 长尾扩张，读词表健康要看报告级不看幸存。**
+- **★ 判据级 ②：加密侧第三轮零产出（承 11-30、12-01）。** `restaking` / `intent-based` / `proof of useful work` 全饱和、`maximal extractable value` 真零 ⇒ 报告级仍机器人/AI 独撑。成熟度阶梯倒挂在写代码级连续第三轮。
+- **★ 上界 ★25→★63：`HappyFox001/CleanJepa`**（★63，30d=30 / 7d=30 满活，纯 PyTorch JEPA 潜空间世界模型集合）是本轮唯一非零 star 报告级，其余 14 个 ★0–1 ⇒ star 在本通道仍无排序/判别力。
+- 四分类：查询失败 **0** · 真零 **2**（`robotics data engine`、`maximal extractable value`，仅 7d 窗为零，跨窗未验不删）· 饱和 **7**（其中 embodied data、robot dataset、verifiable inference、proof of useful work、restaking、intent-based 六个真被 `seen` 吸收）· 有新增 **9**。`data availability` raw=18 / seen=0 = **全是过滤损耗，不是饱和**（第 N 次）。
+- carrier 误杀对照：丢弃侧仓名自带词表词 52 / owner 去重 51 / 核 50 → 7 天存活 **49/50 = 98%**；幸存侧对照 **46/46 = 100%** ⇒ 过滤未误杀，低 raw 来自窗窄。
+- ⚠️ 未核验 2（`qinxiangrui-dev/vla-profiler`、`robertobruzzese/PAI-Grading-VisionJEPA-MIDL2027`，**勿当空仓**）· 30 天零提交 1（`msllqsj/loco_deploy`）· 无 language 6 · 新后缀 `-web`/`_web` 命中 1（`AndyZH090/RoboTutor-Web`）· gh 掉线 0。
+- probe（60 天窗）：种子 69 → 候选 token 94 → 反查 28 · 热仓核验 196（未达门槛 71）· **过三条件候选 0 个 ⇒ 候选词文件与 `TERMS` 不动**；近似 1（`isaaclab`，主题不在本线语义，不进候选）；撞名嫌疑 5（`dynamixel` 48/49 · `cleanjepa` 1/1 · `sensetwin` 1/1 · `triego` 1/1 · `ros2car` 3/4）。
+
+[source: logs/2026-12-01#github-radar（第 42 轮）]
 
 ## 第四十一轮（2026-12-01 22:xxZ，显式 `days:7` 窗）—— 541/39/15；7d 窗是流量旋钮的第二次实测
 
