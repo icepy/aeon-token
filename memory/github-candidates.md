@@ -909,3 +909,33 @@
 - [maxvell-arulraj/adaptive-world-model-reasoning-for-robotics](https://github.com/maxvell-arulraj/adaptive-world-model-reasoning-for-robotics) ★0 · 30天=6 · 7天=6 · `world model` · Adaptive reasoning for robot control: a fast language model handles routine steps of a simulated rob
 - [Antix5/ChessJEPA](https://github.com/Antix5/ChessJEPA) ★0 · 30天=6 · 7天=6 · `jepa` · Learning latent representation of chess through JEPA
 - [ekbrownie/foundations-of-robotics](https://github.com/ekbrownie/foundations-of-robotics) ★0 · 30天=5 · 7天=5 · `robot manipulation` · Graduate robotics projects at NYU Tandon exploring robotic manipulation, kinematics, localization, c
+
+## 2026-12-02 · github-radar（报告级 28）
+- [NickG-NZ/elbows](https://github.com/NickG-NZ/elbows) ★0 · 30天=≥100 · 7天=89 · `sim-to-real` · Sim to real for learning highly dexterous robot control
+- [zixi-reasoning/lit-operator](https://github.com/zixi-reasoning/lit-operator) ★1 · 30天=≥100 · 7天=70 · `world model` · LITOperator is an exact robot model and robot world model. A small C operator turns an observation a
+- [gaosc025-beep/jevrobot](https://github.com/gaosc025-beep/jevrobot) ★0 · 30天=32 · 7天=32 · `robot manipulation` · Reason Where It Matters: Heterogeneous Reasoning for Efficient Robotic Manipulation
+- [harshu-29-hr/robolake](https://github.com/harshu-29-hr/robolake) ★0 · 30天=28 · 7天=28 · `robot dataset` · Ingest, time-align, validate and export multimodal robot data (ROS 2 / MCAP → LeRobot v3). Peek at p
+- [wzh0310/vla-world-model-lab](https://github.com/wzh0310/vla-world-model-lab) ★0 · 30天=54 · 7天=25 · `world model` · 
+- [ByteDriveTeam/ByteDrive-JEPAGenie](https://github.com/ByteDriveTeam/ByteDrive-JEPAGenie) ★0 · 30天=41 · 7天=24 · `jepa` · JEPABase WorldModel Develop ToolKit.
+- [faresZzz/least-action-wm](https://github.com/faresZzz/least-action-wm) ★0 · 30天=72 · 7天=20 · `world model` · Least-action planning in a mechanical JEPA world model (work in progress)
+- [iMaker-Lab/lerobot](https://github.com/iMaker-Lab/lerobot) ★1 · 30天=45 · 7天=20 · `teleoperation` · SO-ARM101 6-DOF Embodied AI & LeRobot v0.7.1 Web Studio — Windows/Linux teleoperation, 3D FK/IK simu
+- [pawarpavankumar/robotics-vla-world-model](https://github.com/pawarpavankumar/robotics-vla-world-model) ★1 · 30天=16 · 7天=16 · `world model` · Simulation-based Vision-Language-Action robotics system with predictive world modeling, robotic data
+- [PuzhenYuan/EgoStudy](https://github.com/PuzhenYuan/EgoStudy) ★1 · 30天=20 · 7天=14 · `egocentric` · EgoStudy: How Does Scaling Egocentric Data Affect VLA and WAM Pretraining?
+- [Aniket-Gujarathi/robotic-world-models](https://github.com/Aniket-Gujarathi/robotic-world-models) ★0 · 30天=14 · 7天=14 · `world model` · Exploring learned dynamics, latent world models and model-based robotic autonomy
+- [MetaRobo/NeuRobot](https://github.com/MetaRobo/NeuRobot) ★0 · 30天=13 · 7天=13 · `robot manipulation` · NeuRobot explores cognitive recursive self-improvement (RSI) in robot manipulation policies through 
+- [lywang1016/JEPA-World-Model-MPC](https://github.com/lywang1016/JEPA-World-Model-MPC) ★0 · 30天=9 · 7天=9 · `world model` · A reproducible implementation of JEPA-based world modeling and model predictive control for robot na
+- [digitaltumors/mol-jepa-embedding-pipeline](https://github.com/digitaltumors/mol-jepa-embedding-pipeline) ★0 · 30天=19 · 7天=8 · `jepa` · Pipeline for Generating Mol-JEPA Embeddings from HDD Compounds
+- [Sayed-Jobaer/Physical-AI-Learning-Hub](https://github.com/Sayed-Jobaer/Physical-AI-Learning-Hub) ★0 · 30天=8 · 7天=8 · `world model` · An open-source learning hub for Physical AI, 3D Computer Vision, World Models, Embodied Intelligence
+- [dae-wzs2004/World-Model-Multimodal-Data-Platform](https://github.com/dae-wzs2004/World-Model-Multimodal-Data-Platform) ★2 · 30天=7 · 7天=7 · `world model` · A world-model-driven platform for multimodal synthetic data, bringing together scenario editing, con
+- [coolwkx/causal-visual-grid](https://github.com/coolwkx/causal-visual-grid) ★0 · 30天=6 · 7天=6 · `world model` · CausalGrid (CVGE): Real-time 64x64 Causal Visual Grid World Model, 360-deg Defensive Autonomous Driv
+- [Lexie-YU/LeanWAM](https://github.com/Lexie-YU/LeanWAM) ★24 · 30天=5 · 7天=5 · `world action model` · [Preprint] LeanWAM: Lean Imagination for Efficient World Action Model Training
+- [JingjingHe-HUST/BeatAnchor](https://github.com/JingjingHe-HUST/BeatAnchor) ★0 · 30天=5 · 7天=5 · `jepa` · Physiologically aligned Global-Heartbeat JEPA for self-supervised 12-lead ECG representation learnin
+- [build-the-future-11/CA-JEPA](https://github.com/build-the-future-11/CA-JEPA) ★0 · 30天=10 · 7天=4 · `jepa` · JEPA Project for Cellular Prediction
+- [zyshan0929/WAtcher](https://github.com/zyshan0929/WAtcher) ★4 · 30天=11 · 7天=3 · `robot manipulation` · Official repo of paper titled "WAtcher: Watching Ahead for Safe Robotic Manipulation with Efficient 
+- [phai-lab/EgoSpace](https://github.com/phai-lab/EgoSpace) ★0 · 30天=18 · 7天=2 · `world model` · EgoSpace Egocentric World Modeling with Geometry-Aligned Actions and Physics-Based Verification
+- [jiduster/DexLaWAM](https://github.com/jiduster/DexLaWAM) ★0 · 30天=12 · 7天=2 · `world action model` · Official code implementation for "DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterou
+- [timeflowsinyou/Physics-Based-Impedance-Simulation-and-Sim-to-Real](https://github.com/timeflowsinyou/Physics-Based-Impedance-Simulation-and-Sim-to-Real) ★0 · 30天=5 · 7天=2 · `sim-to-real` · Simulation and machine learning research code
+- [ramtin-tabatabaei/CoMET](https://github.com/ramtin-tabatabaei/CoMET) ★0 · 30天=17 · 7天=1 · `robot manipulation` · Condition-Based Monitoring of Execution with Behaviour Trees for Failure Detection in Robotic Manipu
+- [Squared-Sense/Squared-Sense-World-Model](https://github.com/Squared-Sense/Squared-Sense-World-Model) ★0 · 30天=53 · 7天=0 [爆完即停] · `world model` · Squared-Sense-World-Model: Multi-LOD 3D voxel representation learning and JEPA world model in JAX (f
+- [Zhuang0v0/VLA-JEPA-robotwin](https://github.com/Zhuang0v0/VLA-JEPA-robotwin) ★0 · 30天=31 · 7天=0 [爆完即停] · `jepa` · 对VLA-JEPA做改动，让它能适配robotwin
+- [dreamerarun/g1-cup-replays](https://github.com/dreamerarun/g1-cup-replays) ★0 · 30天=8 · 7天=0 [爆完即停] · `egocentric` · Egocentric cup-to-saucer videos retargeted to a Unitree G1 in Isaac Sim 5.1 (SimReady assets)

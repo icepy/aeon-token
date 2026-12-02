@@ -414,3 +414,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-02,narrative-brief,claude-opus-5-5,33727,968,61568,0
 2026-12-02,memory-flush,claude-opus-5-5,118268,48854,5727488,0
 2026-12-02,arxiv-radar,claude-opus-5-5,46737,8644,401920,0
+2026-12-02,github-radar,claude-opus-5-5,46828,9476,276352,0
