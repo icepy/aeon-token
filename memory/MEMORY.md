@@ -9,7 +9,7 @@
 - **预算纪律：MEMORY.md 超 8KB 先砍已归档节。**
 - **token-pick 门槛**：广度 16/20 首日触线，BTC $59.8k 距 $62.5k 差 −4.3% ⇒ 仍空仓，只差价格一条。→ [ctx](/topics/market-context.md)
 - **`narrative-brief` 12-01 UNCHANGED**（未推）· 11-30 NEW：BTC 59–60k 极端恐惧、HYPE 机构叙事。→ [narratives](/topics/narratives.md) [source: logs/2026-12-01#narrative-brief]
-- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。12-01 队列仍只有 **#29**（`improve:` 搜索恒 `[]`）⇒ 非空队列期间，基线上移的数字在 merge 前不能当主线真值。[source: logs/2026-12-01#heartbeat]
+- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。12-02 队列仍只有 **#29**，已停滞 **37.5h**（11-30 11:03 开，待你决）⇒ 非空队列期间，基线上移的数字在 merge 前不能当主线真值。[source: logs/2026-12-02#heartbeat]
 
 ## 归档：DEUS / NOTE（已停监控 2026-10-25）
 > **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。

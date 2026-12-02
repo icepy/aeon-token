@@ -1,0 +1,273 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat · PR #29 停滞 37.5h",
+        "description": "🟡 Heartbeat · 2026-12-02 00:31 UTC"
+      },
+      "children": [
+        "alert-pr29",
+        "heading-main",
+        "text-p0",
+        "heading-enabled",
+        "table-enabled",
+        "text-nostuck",
+        "sep1",
+        "heading-p1",
+        "text-pr29-title",
+        "stack-pr29-meta",
+        "text-pr29-decision",
+        "alert-impact",
+        "sep2",
+        "heading-legacy",
+        "text-legacy",
+        "table-legacy",
+        "sep3",
+        "heading-status",
+        "stack-status"
+      ]
+    },
+    "alert-pr29": {
+      "type": "Alert",
+      "props": {
+        "title": "PR #29 停滞 37.5h",
+        "message": "开于 11-30 11:03 UTC，最后更新 11:09，至今 37.5h 无动静 - 需你决定：合并或关闭。",
+        "type": "warning"
+      }
+    },
+    "heading-main": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 Heartbeat · 2026-12-02 00:31 UTC",
+        "level": "h2"
+      }
+    },
+    "text-p0": {
+      "type": "Text",
+      "props": {
+        "text": "P0 全绿。defi-overview 已恢复：12-01 23:00 dispatch → 23:15 success，consecutive_failures 2 → 0，last_success 重新领先 last_failed。其余 enabled 技能均在各自间隔内。",
+        "variant": "body"
+      }
+    },
+    "heading-enabled": {
+      "type": "Heading",
+      "props": {
+        "text": "Enabled 技能最后成功时间",
+        "level": "h4"
+      }
+    },
+    "table-enabled": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "技能",
+          "最后成功",
+          "备注"
+        ],
+        "rows": [
+          [
+            "defi-overview",
+            "12-01 23:15",
+            "dispatch 12-01 23:00，cf 2 → 0，last_success 重新领先 last_failed"
+          ],
+          [
+            "defillama-radar",
+            "12-02 00:06",
+            "第 37 轮 cf=0"
+          ],
+          [
+            "github-radar",
+            "22:38",
+            "间隔内"
+          ],
+          [
+            "arxiv-radar",
+            "22:22",
+            "间隔内"
+          ],
+          [
+            "memory-flush",
+            "18:08",
+            "间隔内"
+          ],
+          [
+            "narrative-brief",
+            "10:01",
+            "间隔内"
+          ]
+        ]
+      }
+    },
+    "text-nostuck": {
+      "type": "Text",
+      "props": {
+        "text": "无 stuck、无悬挂 dispatched 水印。",
+        "variant": "body"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-p1": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 P1 · PR #29 停滞超 24h",
+        "level": "h3"
+      }
+    },
+    "text-pr29-title": {
+      "type": "Text",
+      "props": {
+        "text": "aeon-update: sync 22 upstream commits (f94f39e..8567459)",
+        "variant": "lead"
+      }
+    },
+    "stack-pr29-meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-p1",
+        "badge-open",
+        "badge-last-update",
+        "badge-stalled"
+      ]
+    },
+    "badge-p1": {
+      "type": "Badge",
+      "props": {
+        "text": "P1",
+        "variant": "secondary"
+      }
+    },
+    "badge-open": {
+      "type": "Badge",
+      "props": {
+        "text": "开于 11-30 11:03 UTC",
+        "variant": "outline"
+      }
+    },
+    "badge-last-update": {
+      "type": "Badge",
+      "props": {
+        "text": "最后更新 11:09",
+        "variant": "outline"
+      }
+    },
+    "badge-stalled": {
+      "type": "Badge",
+      "props": {
+        "text": "至今 37.5h 无动静",
+        "variant": "destructive"
+      }
+    },
+    "text-pr29-decision": {
+      "type": "Text",
+      "props": {
+        "text": "需你决定：合并或关闭。合并前 main 判据维持旧基线（见下）。",
+        "variant": "body"
+      }
+    },
+    "alert-impact": {
+      "type": "Alert",
+      "props": {
+        "title": "⚠️ 影响读数",
+        "message": "PR #29 未合并期间，基线上移后的数字不能当主线真值 -- 12-01 起 heartbeat 已按此口径记录。",
+        "type": "warning"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-legacy": {
+      "type": "Heading",
+      "props": {
+        "text": "旧账（非当前故障）",
+        "level": "h3"
+      }
+    },
+    "text-legacy": {
+      "type": "Text",
+      "props": {
+        "text": "price-alert(cf=5) / onchain-monitor(cf=4) / token-movers(cf=3) 仍为 failed，但均 enabled: false 且末次 dispatch 停在 2026-10-25，属 10 月 outage 残值。",
+        "variant": "body"
+      }
+    },
+    "table-legacy": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "技能",
+          "consecutive_failures",
+          "状态"
+        ],
+        "rows": [
+          [
+            "price-alert",
+            "5",
+            "failed · enabled: false · 末次 dispatch 2026-10-25"
+          ],
+          [
+            "onchain-monitor",
+            "4",
+            "failed · enabled: false · 末次 dispatch 2026-10-25"
+          ],
+          [
+            "token-movers",
+            "3",
+            "failed · enabled: false · 末次 dispatch 2026-10-25"
+          ]
+        ]
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-status": {
+      "type": "Heading",
+      "props": {
+        "text": "状态页",
+        "level": "h3"
+      }
+    },
+    "stack-status": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "text-status-page",
+        "badge-watch"
+      ]
+    },
+    "text-status-page": {
+      "type": "Text",
+      "props": {
+        "text": "docs/status.md 已重写，STATUS_PAGE=WATCH（唯一扣分项为 PR #29）。",
+        "variant": "body"
+      }
+    },
+    "badge-watch": {
+      "type": "Badge",
+      "props": {
+        "text": "STATUS_PAGE=WATCH",
+        "variant": "secondary"
+      }
+    }
+  }
+}
