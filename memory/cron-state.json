@@ -1,6 +1,6 @@
 {
   "heartbeat": {
-    "last_status": "success",
+    "last_status": "dispatched",
     "last_failed": "2026-10-21T06:54:07Z",
     "total_runs": 49,
     "total_successes": 47,
@@ -9,7 +9,7 @@
     "success_rate": 0.96,
     "last_error": null,
     "last_success": "2026-12-01T00:36:44Z",
-    "last_dispatch": "2026-12-01T00:30:52Z"
+    "last_dispatch": "2026-12-02T00:30:46Z"
   },
   "onchain-monitor": {
     "last_status": "failed",
