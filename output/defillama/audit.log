@@ -1,9 +1,8 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9134 · parent=1 · category=1 · 链白名单=2 · 拉取失败=0
-全量 9141 · 新增 id 7（可报 3 / 过滤标记 4）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9141 · parent=4 · category=1 · 链白名单=1 · 拉取失败=0
+全量 9149 · 新增 id 8（可报 2 / 过滤标记 6）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1913 · Base=936 · Solana=479 · Arbitrum=1057 · Ink=34 · Binance=1167 · BSC=0 · Optimism=395 · OP Mainnet=0 · Hyperliquid L1=219 · Robinhood Chain=335
-单侧读数: 加密侧 3 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-  HadronFi · Solana · tvl=2135855.7818341497 · Dexs · 1796065069
-  Goldstein Group · Robinhood Chain · tvl=352353.78217427724 · Indexes · 1796047966
-  Tessel · Robinhood Chain · tvl=4191.257034169553 · Dexs · 1796057884
+链命中: Ethereum=1913 · Base=938 · Solana=480 · Arbitrum=1057 · Ink=34 · Binance=1167 · BSC=0 · Optimism=395 · OP Mainnet=0 · Hyperliquid L1=219 · Robinhood Chain=335
+单侧读数: 加密侧 2 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
+  ZEUS · Base · tvl=3025.5299231348226 · Derivatives · 1795992107
+  BasketCoin · Base · tvl=2798.6995369921096 · Indexes · 1796109133

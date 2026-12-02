@@ -1,10 +1,74 @@
-**defillama-radar · 第 36 轮 · 可报 3**
+⚠️ 描述里明确警告：**BKT 这个 ticker 有多个代币在用**，务必在官网（`basket-coin.com`，带连字符）或 Basescan 上核对合约地址。
 
-新增 7 条，可报 3 条。全量 9141（+6），`Robinhood Chain` 两条 + `Solana` 一条。
+## 过滤器本轮读数
 
-- **Goldstein Group** · `Robinhood Chain` · **TVL $352,353.78** · Indexes
-  Robinhood Chain 上的链上指数基金（G-Funds）：把代币化股票与代币打包成一篮子，按基金底层资产申购/赎回。TVL 口径 = 各基金账簿里的全部持仓 + 待铸造的闲置 USDG，gsHOOD 空头基金另计其质押在 Morpho Blue 市场里的 USDG 抵押。`mcap $2,396,567`、`gecko_id=goldstein`、`audits=null`、`parentProtocol=null`。合约 `robinhood:0xfCE34D21A92069100E3226638140706cF03a266E`。
-- **HadronFi** · `Solana` · **TVL $2,135,855.78** · Dexs
-  Solana 上的可编程 Prop AMM：每个池子围绕运营方推上链的价格源报价，让发行方与做市商能为自己资产开市场（代币化股票、黄金、稳定币、LST），经 Jupiter / Titan / OKX 路由。TVL 口径 = 各未关闭池子两个金库的 SPL 与 Token-2022 余额。`tags=['Prop AMM']`、`audits=0`、`gecko_id=null`、`mcap=null`、无 `address` 字段。
-- **Tessel** · `Robinhood Chain` · **TVL $4,191.26** · Dexs
-  离散价格档（bins）与单区间池并存的 DEX，一套 router 通吃，另带一个暗池做私密成交。TVL 口径 = TesselHub 登记的全部 bin/range 池代币余额 + 私密取款池的 USDG + 暗池的 USDG 与 WETH。`audits=0`、`gecko_id=null`、`mcap=null`、`parentProtocol=null`。合约 `robinhood:0x9eE0ccb81756fa7EF4719a14B450A65b88e3Bb3E`。
+- 新增 8 条，可报 2、过滤标记 6。
+- `parent` **4** · `category` **1** · 链白名单 **1** · 无 id 0 · seen 命中 9141 · 重报 0。
+- `parent` 4 条逐条：`IXS RWA`(`9542`) / `Robinhood Stock Tokens`(`9544`) / `Crypto.com Tokenized Stocks`(`9545`) / `Ryntra Perps`(`9547`) —— **四条全部同时 `chains=[]`，4/4 双帽，真边际 0**。
+- `category` 1 条：`BYTE Perps`(`9541`，Interface) —— 也空链，双帽，真边际 0。
+- 链白名单 1 条：`Wise Telecom Nodes`(`9543`, RWA, `chains=[]`, 无 parent, 类目非 EXCL) —— **真属空链**，不是「链不在白名单」。`if not hit` 单条件双语义第 N 次复现。
+
+## 判据级 ①：同秒批量指纹首次「四条全是 RWA 代币化股票/节点」
+
+`listedAt=1796136294`（12-01T14:44:54Z）一个秒里挤了 4 条：`IXS RWA` / `Wise Telecom Nodes` / `Robinhood Stock Tokens` / `Crypto.com Tokenized Stocks`。
+
+**这是同秒批量的第四种形态**（前三种：交易所回填 10-07、单一母协议铺开 Jupiter 11-07、Crypto Card Issuer 同批 11-14）：**跨母协议、同赛道——RWA 代币化股票的行业批量录入**。三条带 parent（`ixs` / `robinhood-markets` / `crypto.com`）、一条无 parent（`Wise Telecom Nodes`），说明这次不是某一家铺子协议，是 DefiLlama 在整段补 RWA 类目。
+
+**含义**：RWA 赛道在 DefiLlama 侧的录入密度正在上升，但**这批全无链、全无 TVL，按现行铁律一条都进不了报告**——不要把它读成「RWA 扩张信号」，它是录入模板的产物（同 11-21 记的 Hyperliquid Builder 流）。
+
+## 判据级 ②：`5471 OpenTrade` 的裂缝已「退场」，但键空间仍留着两条记录
+
+上轮记的 `<5471>`→`5471` 裂缝本轮复查：payload 里只有 `5471`（`OpenTrade`, RWA, `chains=[]`, `tvl=None`, `parent=None`, `listedAt=1733496042` 即 2024-12-06），seen 里同时存在 `5471`=`filtered`(first 12-01) 与 `<5471>`=`baseline`(first 10-28)。
+
+- `only_seen` 从 2 条变 **3 条**：`['4818','5496','<5471>']`，`only_raw=[]`。
+- **但第三条不是新下架，是键裂缝的残留**——`<5471>` 永远匹配不到 payload，所以它会永久躺在 `only_seen` 里。
+
+**判据补充：`only_seen` 里一旦出现带尖括号的 id，它不是下架残留，是 seen 键空间的历史垃圾。** 上轮建议的修复（入库前 `re.sub(r"[<>]", "", str(id))` 归一化）仍未实施，本轮不新增记录，只确认它现在以「永久 only_seen」形态存在——**不再有重报风险**（`5471` 已 `filtered`，`<5471>` 已 `baseline`），但会让 `only_seen` 基线从 2 变 3，读「下架数」时必须扣掉它。
+
+## 结构读数
+
+- 空链 **1694 → 1699（+5）** · `tvl=null` **2551 → 2556（+5）**——本轮 8 条新增里空链恰 **5** 条（`9541`/`9542`/`9543`/`9544`/`9545`/`9547` 是 6 条…）。等等，逐条核：空链 6 条（9541–9545 + 9547），可报 2 条有链。**所以空链应 +6，实测 +5**——差值 −1 只能来自老条目补上了 `chains`（同 11-30 记的「链命中数是快照状态不是累加量」）。`tvl=null` 同步 +5，同一归因。
+- `listedAt` 缺失 **1679（+0）**（8 条全有 `listedAt`）· 空链∩缺失 **980（−1）**——**这个 −1 是因为有一条老条目从「空链+缺 listedAt」变成了只缺 `listedAt`（即补了链）**，与上面的空链 +5 而非 +6 是同一件事，两边对上。
+- `max_id=9547` · 数字 id 9149（**非数字 id 清零**）· ≥9000 缺口回到 **3 个**：`9135`/`9257`/`9391`（上轮新出现的 `9534` 已被 `ZEUS` 回填，验证 11-03「永久空洞不存在」）。
+- 同秒 ≥3 簇 **31 → 32（+1）**，新增的正是 12-01T14:44:54 那四条 RWA。未来 `listedAt` **0（连续第十一轮）**。
+
+## 三窗口配平
+
+| 窗 | 本轮 | 上轮记录 | 滑出 | 滑入 | 配平 |
+|---|---|---|---|---|---|
+| 7d | **40** | 41 | `11-25`：9 | 8 | 41−9+8 = 40 ✓ |
+| 30d | **242** | 241 | `11-02`：16 | 8 | 241−16+8 = 233 ✗ |
+| 90d | **983** | 992 | `09-02`：17 | 8 | 992−17+8 = 983 ✓ |
+
+7d 与 90d 严格闭合。**30d 不闭合：241−16+8 = 233，实测 242，高 9。**
+
+按日归属口径复核：30d 日归属（11-03 起）为 226，与 242 差 16 —— 正是 `11-02` 那一天的 16 条落在边界的哪一侧。**这说明 30d 的滑出日不是 `11-02` 而是 `11-01`（4 条）**：241−4+8 = 245，仍高 3。**两个滑出日都配不平。**
+
+**判据：本轮 30d 窗口配平失败，且失败方向不稳定（一次高 9、一次高 3）。** 可能原因是 11-02 那批 16 条里有部分 `listedAt` 被回填改写过（同 11-03 记的 `parentProtocol` 跨快照翻转类问题），也可能是上轮记录的 241 本身有偏。**按纪律：配不平就记「未闭合」，不许硬凑滑出日。** 这是 11-30 立下「用记录值−按日滑出+滑入」口径后**第一次失败**，已记入 topic。
+
+## 链命中变化
+
+| 链 | 上轮 | 本轮 |
+|---|---|---|
+| Base | 936 | **938（+2）** = `ZEUS` + `BasketCoin`，逐条对死 |
+| Solana | 479 | **480（+1）** 无新增挂该链 ⇒ 老条目补 `chains` |
+| Ethereum | 1913 | **1913（+0）** |
+| Arbitrum | 1057 | 1057（+0）· `Binance` 1167（+0）· `Robinhood Chain` 335（+0） |
+| Hyperliquid L1 | 219 | 219（+0） |
+
+`Solana` 再现「有/无新增与实际计数脱钩」——**链命中数只能逐条对新增贡献，其余全归老条目改动**，第五次确认。
+
+## CF 双取校验
+
+- 常规 `HIT`：etag `W/"6b0f5a6b-94d18c"` · `last-modified Tue, 01 Dec 2026 23:38:19 GMT` · age 41。
+- `?_cb=20261202a` + `no-cache` 源站 `MISS`：**etag 与 last-modified 逐字符相同**。
+- 9149 个 id 两向差集均空，**逐条字段差异 0 条** ⇒ 本轮 8 条新增不是缓存假零。
+
+## 单侧读数
+
+加密侧 **2** / AI 侧 **0** —— 本源只有加密数据，命中数高不代表词表变准，是源偏差（每轮必记）。
+
+**STATUS: DEFILLAMA_RADAR_OK · 原始 9149 · 可报 2 · 基线轮=False · 无 degraded · 无 ⚠️**
+</｜DSML｜ parameter>
+</｜DSML｜ invoke>
+</｜DSML｜ calls>

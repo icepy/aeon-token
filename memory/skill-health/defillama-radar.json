@@ -1,17 +1,13 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-01T00:25:59Z",
-  "quality_score": 4,
-  "assessment": "Solid discovery output: three new protocols with names, chains, TVL floor values, and consistent DefiLlama API fields (gecko_id, mcap, audits, parentProtocol), well-structured and specific; minor scope creep beyond 'names + floor fields' with elaborate TVL methodology prose and an unverifiable 9141/+6 inventory delta.",
-  "flags": [],
-  "avg_score": 3.9,
+  "last_analyzed": "2026-12-02T00:06:17Z",
+  "quality_score": 2,
+  "assessment": "Ran and produced dense output, but it is a self-referential diagnostics log rather than the skill's deliverable (new protocol names plus floor fields) — only ZEUS and BasketCoin are named with no fields, and the text leaks unedited reasoning ('等等，逐条核'), admits an unresolved 30d window imbalance, and opens on a truncated BKT fragment, so it neither completes the discovery job nor stands as a clean report.",
+  "flags": [
+    "low_quality"
+  ],
+  "avg_score": 3.83,
   "history": [
-    {
-      "date": "2026-11-01",
-      "score": 4,
-      "ts": "2026-11-01T00:04:51Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-02",
       "score": 4,
@@ -184,6 +180,12 @@
       "date": "2026-12-01",
       "score": 4,
       "ts": "2026-12-01T00:25:59Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-02",
+      "score": 2,
+      "ts": "2026-12-02T00:06:17Z",
       "harness": "claude"
     }
   ]

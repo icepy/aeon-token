@@ -1,48 +1,32 @@
 [
  {
-  "id": "9539",
-  "name": "HadronFi",
-  "slug": "hadronfi",
+  "id": "9534",
+  "name": "ZEUS",
+  "slug": "zeus",
   "chains": [
-   "Solana"
+   "Base"
   ],
-  "tvl": 2135855.7818341497,
-  "category": "Dexs",
-  "listedAt": 1796065069,
+  "tvl": 3025.5299231348226,
+  "category": "Derivatives",
+  "listedAt": 1795992107,
   "url": "",
-  "description": "HadronFi is a Programmable Prop AMM on Solana. Each pool quotes around a price feed its operator pushes on-cha",
+  "description": "ZEUS is a perpetuals exchange on Base for crypto and US stocks, backed by the ZLP liquidity pool.",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9536",
-  "name": "Goldstein Group",
-  "slug": "goldstein-group",
+  "id": "9546",
+  "name": "BasketCoin",
+  "slug": "basketcoin",
   "chains": [
-   "Robinhood Chain"
+   "Base"
   ],
-  "tvl": 352353.78217427724,
+  "tvl": 2798.6995369921096,
   "category": "Indexes",
-  "listedAt": 1796047966,
+  "listedAt": 1796109133,
   "url": "",
-  "description": "On-chain index funds (G-Funds) on Robinhood Chain: baskets of tokenized stocks and tokens, minted and redeemed",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- },
- {
-  "id": "9537",
-  "name": "Tessel",
-  "slug": "tessel",
-  "chains": [
-   "Robinhood Chain"
-  ],
-  "tvl": 4191.257034169553,
-  "category": "Dexs",
-  "listedAt": 1796057884,
-  "url": "",
-  "description": "Tessel is a DEX with discrete price bins for steady markets, single-range pools for new ones, one router acros",
+  "description": "BasketCoin (BKT) is a token on Base designed around inflation and purchasing power. When the average purchasin",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
