@@ -1,10 +1,10 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-01T23:15:07Z",
+  "last_analyzed": "2026-12-02T23:13:13Z",
   "quality_score": 5,
-  "assessment": "Complete one-pass crypto read covering regime take, tracked positions with health math (price/threshold distances internally consistent), DeFi TVL/movers/fees/stables, yields, breadth, F&G, and prediction markets; insightful with flagged anomalies (45% stablecoin yield, single-round divergence rule) and clear sourcing line.",
+  "assessment": "Comprehensive one-pass crypto read covering regime, breadth, movers, fees, yields, stables, macro and prediction markets with source status; genuine analytical insight (liquidation-driven fee spikes vs. real demand, settled-vs-live TVL bias, prior macro-noise confirmation).",
   "flags": [],
-  "avg_score": 3.69,
+  "avg_score": 3.73,
   "history": [
     {
       "date": "2026-10-23",
@@ -178,6 +178,12 @@
       "date": "2026-12-01",
       "score": 5,
       "ts": "2026-12-01T23:15:07Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-02",
+      "score": 5,
+      "ts": "2026-12-02T23:13:13Z",
       "harness": "claude"
     }
   ]

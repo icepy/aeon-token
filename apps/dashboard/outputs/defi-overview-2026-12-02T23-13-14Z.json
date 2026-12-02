@@ -1,0 +1,737 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "DeFi Overview - 2026-12-02",
+        "description": "Crypto - 2026-12-02 - risk-off (conviction medium) | DeFi Risk-off: 广度塌到 3/20 但恐慌未跟"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "alert-riskoff",
+        "sep-1",
+        "h-signal",
+        "stats-signal",
+        "text-breadth",
+        "text-redpillars",
+        "sep-2",
+        "h-tvl",
+        "stat-tvl",
+        "alert-tvl",
+        "sep-3",
+        "h-topchains",
+        "table-topchains",
+        "sep-4",
+        "h-movers",
+        "table-movers",
+        "sep-5",
+        "h-fees",
+        "table-fees",
+        "h-fees-tvl",
+        "table-fees-tvl",
+        "sep-6",
+        "h-dex",
+        "stat-dex",
+        "text-dex-top",
+        "sep-7",
+        "h-stables",
+        "stat-stables",
+        "table-stables",
+        "sep-8",
+        "h-realyield",
+        "table-realyield",
+        "sep-9",
+        "h-incentive",
+        "table-incentive",
+        "sep-10",
+        "h-macro",
+        "stats-macro",
+        "table-macro-yields",
+        "sep-11",
+        "h-positions",
+        "text-positions",
+        "text-deus",
+        "sep-12",
+        "h-sources",
+        "table-sources"
+      ]
+    },
+    "alert-riskoff": {
+      "type": "Alert",
+      "props": {
+        "title": "⚠️ Crypto 2026-12-02 risk-off",
+        "message": "risk-off (conviction medium)",
+        "type": "warning"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-signal": {
+      "type": "Heading",
+      "props": {
+        "text": "Signal",
+        "level": "h2"
+      }
+    },
+    "stats-signal": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat-btc",
+        "stat-eth",
+        "stat-fng",
+        "stat-mcap",
+        "stat-dexvol",
+        "stat-dominance"
+      ]
+    },
+    "stat-btc": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$59,161",
+        "delta": "−1.18% 24h / −1.71% 7d",
+        "trend": "down"
+      }
+    },
+    "stat-eth": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,657",
+        "delta": "−0.39%",
+        "trend": "down"
+      }
+    },
+    "stat-fng": {
+      "type": "Stat",
+      "props": {
+        "label": "Fear & Greed",
+        "value": "12 (Extreme Fear)",
+        "delta": "连续第 2 日 · 序列 19→12→12",
+        "trend": "down"
+      }
+    },
+    "stat-mcap": {
+      "type": "Stat",
+      "props": {
+        "label": "Total mcap",
+        "value": "$2.067T",
+        "delta": "−1.07%",
+        "trend": "down"
+      }
+    },
+    "stat-dexvol": {
+      "type": "Stat",
+      "props": {
+        "label": "DEX vol",
+        "value": "$7.64B",
+        "delta": "−2.92%",
+        "trend": "down"
+      }
+    },
+    "stat-dominance": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC dominance",
+        "value": "57.57%",
+        "delta": "−0.14pp",
+        "trend": "down"
+      }
+    },
+    "text-breadth": {
+      "type": "Text",
+      "props": {
+        "text": "广度 24h: 16/20 → 3/20（非稳定币 3/16）-- 只有 figr_heloc +0.56%、TRX +0.87%、XMR +1.48% 绿",
+        "variant": "body"
+      }
+    },
+    "text-redpillars": {
+      "type": "Text",
+      "props": {
+        "text": "昨日领涨三本柱同时转红: ZEC −6.88%、HYPE −3.50%、SOL −1.87%",
+        "variant": "body"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-tvl": {
+      "type": "Heading",
+      "props": {
+        "text": "TVL",
+        "level": "h2"
+      }
+    },
+    "stat-tvl": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL (12-01 bucket)",
+        "value": "$67.03B",
+        "delta": "−1.35% 1d / −3.18% 7d / −17.91% 30d",
+        "trend": "down"
+      }
+    },
+    "alert-tvl": {
+      "type": "Alert",
+      "props": {
+        "title": "TVL revision",
+        "message": "上轮引用的 12-01 live $67.72B 被定稿改写为 $67.03B（−1.02%）-- live 偏高实证",
+        "type": "info"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-topchains": {
+      "type": "Heading",
+      "props": {
+        "text": "Top chains (已结算 12-01 桶)",
+        "level": "h2"
+      }
+    },
+    "table-topchains": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Chain",
+          "TVL",
+          "1d",
+          "7d",
+          "Note"
+        ],
+        "rows": [
+          [
+            "1. Ethereum",
+            "$36.18B",
+            "−0.22%",
+            "−0.25%",
+            "最抗跌"
+          ],
+          [
+            "2. Solana",
+            "$4.64B",
+            "+1.10%",
+            "+0.09%",
+            "唯一 1d 正的大链"
+          ],
+          [
+            "3. Base",
+            "$4.63B",
+            "−7.40%",
+            "−9.14%",
+            ""
+          ]
+        ]
+      }
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-movers": {
+      "type": "Heading",
+      "props": {
+        "text": "Movers",
+        "level": "h2"
+      }
+    },
+    "table-movers": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Dir",
+          "Chain",
+          "Change",
+          "TVL",
+          "7d",
+          "Note"
+        ],
+        "rows": [
+          [
+            "↓",
+            "Base",
+            "−7.40%",
+            "$5.00B→$4.63B",
+            "",
+            "11-30 +8.60% 尖峰次日全额回吐"
+          ],
+          [
+            "↓",
+            "Bitcoin 链",
+            "−31.50%",
+            "$2.05B→$1.40B",
+            "−54.18%",
+            "Babylon 系存款继续撤离"
+          ],
+          [
+            "↑",
+            "Ink",
+            "+8.60%",
+            "$0.51B→$0.56B",
+            "+20.54%",
+            "无明确催化"
+          ],
+          [
+            "↑",
+            "Sui",
+            "+5.76%",
+            "$0.41B",
+            "+16.95%",
+            "无明确催化"
+          ]
+        ]
+      }
+    },
+    "sep-5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-fees": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees leaders (24h)",
+        "level": "h2"
+      }
+    },
+    "table-fees": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Rank",
+          "Protocol",
+          "Fees 24h",
+          "1d",
+          "7d"
+        ],
+        "rows": [
+          [
+            "1",
+            "Tether",
+            "$17.08M",
+            "+0.75%",
+            "−0.17%"
+          ],
+          [
+            "2",
+            "Circle USDC",
+            "$6.87M",
+            "+0.84%",
+            ""
+          ],
+          [
+            "3",
+            "Hyperliquid Perps",
+            "$3.83M",
+            "+3.04%",
+            "+15.75%"
+          ]
+        ]
+      }
+    },
+    "h-fees-tvl": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees beating TVL (5 条)",
+        "level": "h3"
+      }
+    },
+    "table-fees-tvl": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Protocol",
+          "Fees",
+          "TVL (7d)",
+          "Note"
+        ],
+        "rows": [
+          [
+            "Aave V3",
+            "+194%",
+            "−4.19%",
+            "清算费脉冲，非需求"
+          ],
+          [
+            "Uniswap V4",
+            "+102%",
+            "−24.34%",
+            ""
+          ],
+          [
+            "Raydium AMM",
+            "+41%",
+            "+0.65%",
+            ""
+          ]
+        ]
+      }
+    },
+    "sep-6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-dex": {
+      "type": "Heading",
+      "props": {
+        "text": "DEX vol (24h)",
+        "level": "h2"
+      }
+    },
+    "stat-dex": {
+      "type": "Stat",
+      "props": {
+        "label": "DEX vol 24h",
+        "value": "$7.64B",
+        "delta": "−2.92% · 7dover7d −20.34%",
+        "trend": "down"
+      }
+    },
+    "text-dex-top": {
+      "type": "Text",
+      "props": {
+        "text": "top: Aero $0.82B、Uni V4 $0.81B、Uni V3 $0.71B（−25.23%）",
+        "variant": "body"
+      }
+    },
+    "sep-7": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-stables": {
+      "type": "Heading",
+      "props": {
+        "text": "Stables",
+        "level": "h2"
+      }
+    },
+    "stat-stables": {
+      "type": "Stat",
+      "props": {
+        "label": "Stables supply",
+        "value": "$281.03B",
+        "delta": "+0.19% 1d / −0.40% 7d / −4.74% 30d",
+        "trend": "up"
+      }
+    },
+    "table-stables": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Asset",
+          "Value",
+          "1d",
+          "7d",
+          "Note"
+        ],
+        "rows": [
+          [
+            "USDS",
+            "$3.83B",
+            "+23.29%",
+            "+21.33%",
+            "第三日维持，唯一真新增流动性"
+          ],
+          [
+            "USD1",
+            "",
+            "",
+            "−15.40%",
+            "第四轮缩表"
+          ],
+          [
+            "USDf",
+            "折价 −45.0bp",
+            "",
+            "",
+            "第四轮走阔"
+          ]
+        ]
+      }
+    },
+    "sep-8": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-realyield": {
+      "type": "Heading",
+      "props": {
+        "text": "Real yield (sustainable, ≥$10M, filtered) - 311 条",
+        "level": "h2"
+      }
+    },
+    "table-realyield": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Pool",
+          "APY base",
+          "TVL",
+          "Note"
+        ],
+        "rows": [
+          [
+            "STUSDS (Sky Lending, ETH)",
+            "40.00%",
+            "$213M",
+            "⚠️ 从 45% 回落，仍偏高"
+          ],
+          [
+            "WBTC-USDT (Uniswap V3)",
+            "32.21%",
+            "$29M",
+            ""
+          ],
+          [
+            "WETH-USDT (Uniswap V3)",
+            "20.50%",
+            "$61M",
+            ""
+          ]
+        ]
+      }
+    },
+    "sep-9": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-incentive": {
+      "type": "Heading",
+      "props": {
+        "text": "Incentive yield (points / emissions, ≥$25M) - 45 条",
+        "level": "h2"
+      }
+    },
+    "table-incentive": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Pool",
+          "APY",
+          "TVL",
+          "Note"
+        ],
+        "rows": [
+          [
+            "CVXCRV (Convex)",
+            "35.64%",
+            "$26M",
+            "纯 $CVX 奖励"
+          ],
+          [
+            "SKY (Sky Lending)",
+            "12.96%",
+            "$310M",
+            "纯排放 · ⚠️ 与 STUSDS 同生态"
+          ]
+        ]
+      }
+    },
+    "sep-10": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-macro": {
+      "type": "Heading",
+      "props": {
+        "text": "Macro",
+        "level": "h2"
+      }
+    },
+    "stats-macro": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat-macro-btc",
+        "stat-macro-eth",
+        "stat-macro-fng",
+        "stat-macro-breadth",
+        "stat-macro-fed"
+      ]
+    },
+    "stat-macro-btc": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$59,161"
+      }
+    },
+    "stat-macro-eth": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,657"
+      }
+    },
+    "stat-macro-fng": {
+      "type": "Stat",
+      "props": {
+        "label": "F&G",
+        "value": "12"
+      }
+    },
+    "stat-macro-breadth": {
+      "type": "Stat",
+      "props": {
+        "label": "breadth",
+        "value": "3/20"
+      }
+    },
+    "stat-macro-fed": {
+      "type": "Stat",
+      "props": {
+        "label": "Fed 12月加息 25bp (YES)",
+        "value": "95.5%",
+        "delta": "上轮 94.0% (+1.5pp)",
+        "trend": "up"
+      }
+    },
+    "table-macro-yields": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Injection",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "12-08/09 FOMC",
+            "鹰派共识 95.5%"
+          ],
+          [
+            "50+ 加息档",
+            "4.5%→3.4% ⇒ 上轮「鹰尾异动」确认噪声"
+          ]
+        ]
+      }
+    },
+    "sep-11": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-positions": {
+      "type": "Heading",
+      "props": {
+        "text": "Positions",
+        "level": "h2"
+      }
+    },
+    "text-positions": {
+      "type": "Text",
+      "props": {
+        "text": "_positions: DEFI_MONITOR_NO_CONFIG（无 pool/position watch）_",
+        "variant": "muted"
+      }
+    },
+    "text-deus": {
+      "type": "Text",
+      "props": {
+        "text": "DEUS $0.010167（−1.18% / 7d −4.64%，量 $17.7k 腰斩）· 距 $0.012 恐慌位 −15.3% · 距 ATL 仅 +1.84% · 距 unstake 20% 差 17.1pp · 动作：无",
+        "variant": "body"
+      }
+    },
+    "sep-12": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-sources": {
+      "type": "Heading",
+      "props": {
+        "text": "Sources",
+        "level": "h3"
+      }
+    },
+    "table-sources": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Source",
+          "Status"
+        ],
+        "rows": [
+          [
+            "llama_tvl",
+            "ok"
+          ],
+          [
+            "llama_dex",
+            "ok"
+          ],
+          [
+            "llama_fees",
+            "ok"
+          ],
+          [
+            "llama_stables",
+            "ok"
+          ],
+          [
+            "llama_yields",
+            "ok"
+          ],
+          [
+            "coingecko",
+            "ok"
+          ],
+          [
+            "fng",
+            "ok"
+          ],
+          [
+            "polymarket",
+            "ok"
+          ],
+          [
+            "websearch",
+            "fail"
+          ]
+        ]
+      }
+    }
+  }
+}

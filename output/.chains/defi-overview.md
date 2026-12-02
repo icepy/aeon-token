@@ -1,36 +1,57 @@
-ℹ️ Crypto 2026-12-01 · rotation
+⚠️ Crypto 2026-12-02 risk-off
 
-## Crypto - 2026-12-01 · rotation（conviction medium）｜ DeFi Mixed
+*Crypto - 2026-12-02* - risk-off (conviction medium) | DeFi Risk-off: 广度塌到 3/20 但恐慌未跟
 
-**Take：** 上轮「资金向 BTC 单向收缩」本轮**完整反转**。dominance **58.61% → 57.71%（−0.90pp）**，24h 广度 **7/20 → 16/20**（非稳定币 3/15 → **12/16**），而 BTC 只 **+0.96%**、SOL 7d **+4.39%**、HYPE 7d **+12.73%**、ZEC 7d **+13.44%** -- 钱从头部回到尾部。上轮那个 +0.90pp 只成立了一天。
+*Signal*
+・广度 24h: 16/20 → **3/20**（非稳定币 3/16）-- 只有 figr_heloc +0.56%、TRX +0.87%、XMR +1.48% 绿
+・昨日领涨三本柱同时转红: ZEC −6.88%、HYPE −3.50%、SOL −1.87%
+・BTC $59,161（−1.18% 24h / −1.71% 7d）· dominance 57.57%（−0.14pp）
+・ETH $1,657（−0.39%）· ETH/BTC 0.028011（+0.82%）
+・F&G **12（Extreme Fear）连续第 2 日**，序列 19→12→12
+・Total mcap $2.067T（−1.07%）· DEX vol $7.64B（−2.92%）
 
-**但不追。** 三条独立证据都说反弹没承接：F&G **19 → 12**（涨而情绪跌）、稳定币 30d **−5.01%** 仍在缩表、链上 **3 正 / 12 负**（现货 16/20 绿，TVL 12/15 跌）。
+*TVL:* $67.03B 已结算 12-01 桶（−1.35% 1d / −3.18% 7d / −17.91% 30d）
+⚠️ 上轮引用的 12-01 live $67.72B 被定稿改写为 $67.03B（−1.02%）-- live 偏高实证
 
-## 仓位（DEUS / XMAQUINA）
-**无动作。** $0.010289（24h −3.69%，7d −3.69%，1h −0.85%），mcap $5.93M，24h 量仅 $39.9k。
-- 恐慌位 $0.012 上方 **−14.3%**（上轮 −15.2%）· 距 ATL 仅 **+3.06%**
-- 7d 内 1h 最大波动 **+2.90%** → 距二级 unstake 20% 门槛差 **17.1pp**，xDEUS 无需启动冷却
-- 距卖出位 $0.025 **+143.0%** · $0.032 **+211.5%** · 回本线 $0.041 **+298.5%**
+*Top chains*（已结算 12-01 桶）
+1. Ethereum - $36.18B（−0.22% / 7d −0.25%，最抗跌）
+2. Solana - $4.64B（**+1.10%** / 7d +0.09%，唯一 1d 正的大链）
+3. Base - $4.63B（**−7.40%** / 7d **−9.14%**）
 
-## DeFi 读
-- **TVL $67.17B**（settled 11-29，1d −1.07% / 7d −0.93%）· DEX 量 **$7.86B**（+31.83%，按纪律不作判定）
-- **Top chains**：Ethereum $36.03B（1d −0.90% / **7d +1.01%**）· Base $4.60B（−0.35%）· Solana $4.54B（−1.44%）
-- **Movers**：↑ **Ink +10.33%**（Uniswap V4 1d +6.61%）、**Sky Lending +25.27%**（7d +35.79%）｜ ↓ **Bitcoin 链 −9.24%**（7d −33.12%，Babylon −63.24% + uniBTC −54.19% 为主因）、USD AI −15.11%
-- **Fees**：Tether $16.95M · Circle $6.81M · **Hyperliquid Perps $3.71M（1d +24.57% 但 7d −24.50%）**
-- **Fees 跑赢 TVL（3 条）**：Rocket Pool +150.1% / −0.37% · PancakeSwap AMM +22.9% / −0.10% · Convex +262.3% / +0.82%
-- **Stables**：$281.65B（1d 0.00% / 7d −0.61%）-- **USDS +23.83% 1d / +21.33% 7d** 是唯一两位数扩张；USD1 第三轮缩表（−3.78%）
+*Movers*
+↓ Base −7.40%（$5.00B→$4.63B）- 11-30 +8.60% 尖峰次日全额回吐
+↓ Bitcoin 链 −31.50%（$2.05B→$1.40B / 7d −54.18%）- Babylon 系存款继续撤离
+↑ Ink +8.60%（$0.51B→$0.56B / 7d +20.54%）- 无明确催化
+↑ Sui +5.76%（$0.41B，7d +16.95%）- 无明确催化
 
-## 值得单独记的两条
-1. **USDS 铸币与 Sky 协议 TVL 同向同幅放大**（Sky Lending +25.27% 1d / +35.79% 7d，Spark Savings +17.78%）⇒ **本轮唯一真新增流动性**。USDT/USDC 7d 合计只减 $2.2B，够不上 USDS 增量的 40%，不同源。
-2. **real-yield 榜首首次「高收益 + 可用容量 + 纯真实收益」三者同现**：STUSDS/sky-lending **45.00% apyBase，$212M 容量**（上轮榜首仅 $20M 容量）。**但 45% 稳定币收益反常，可能激励伪装成 apyBase，下轮复核前不要当无风险读。**
+*Fees leaders (24h)*
+1. Tether - $17.08M（+0.75% / 7d −0.17%）
+2. Circle USDC - $6.87M（+0.84%）
+3. Hyperliquid Perps - $3.83M（1d +3.04% / 7d +15.75%）
 
-## 宏观
-BTC **$59,804**（+0.96% / 7d −0.09%）· ETH **$1,661.68**（+0.23%）· Total mcap **$2.081T**（−1.59%）· F&G **12 Extreme Fear**（昨 19）
-**Polymarket 唯一方向性读数**：Fed 12 月 **50+bps 加息 1.65% → 4.5%（+2.85pp）**，该档 24h 成交 $1.81M 全场最高 -- 鹰派尾部在被重新定价，与缩表 + 情绪跌同向。
+*Fees beating TVL (5 条)*
+• Aave V3 - fees +194% / TVL −4.19%（7d）- **清算费脉冲，非需求**
+• Uniswap V4 - fees +102% / TVL −24.34%
+• Raydium AMM - fees +41% / TVL +0.65%
 
-## 结案（上轮两处悬案）
-- **Hyperliquid Perps fees 趋势衰减 → 推翻。** 1d 从 −58.45% 翻到 +24.57%，仍属高频翻转。
-- **Aave V3「TVL 稳、收入塌」→ 未延续。** fees 转正（1d +2.60% / 7d +5.35%）。
-- 通用：**单轮背离不足以称趋势，须连续 2 轮同向。**
+*DEX vol (24h):* $7.64B（−2.92%，`7dover7d` −20.34%）top: Aero $0.82B、Uni V4 $0.81B、Uni V3 $0.71B（**−25.23%**）
 
-_sources: coingecko=ok defillama=ok fng=ok polymarket=ok websearch=ok（内容 n/a）| var: none_
+*Stables:* $281.03B（+0.19% 1d / −0.40% 7d / −4.74% 30d）
+• USDS $3.83B **+23.29% 1d / +21.33% 7d** -- 第三日维持，唯一真新增流动性
+• USD1 7d **−15.40%**（第四轮缩表）· USDf 折价 **−45.0bp**（第四轮走阔）
+
+*Real yield (sustainable, ≥$10M, filtered) - 311 条*
+• STUSDS (Sky Lending, ETH) - 40.00% apyBase ($213M) ⚠️ 从 45% 回落，仍偏高
+• WBTC-USDT (Uniswap V3) - 32.21% ($29M)
+• WETH-USDT (Uniswap V3) - 20.50% ($61M)
+
+*Incentive yield (points / emissions, ≥$25M) - 45 条*
+• CVXCRV (Convex) - 35.64% 纯 $CVX 奖励 ($26M)
+• SKY (Sky Lending) - 12.96% 纯排放 ($310M) ⚠️ 与 STUSDS 同生态
+
+*Macro:* BTC $59,161 / ETH $1,657 · F&G 12 · breadth 3/20 · hot market: "Fed 12 月加息 25bp" YES 95.5%（上轮 94.0%，+1.5pp）
+注入: 12-08/09 FOMC 鹰派共识 95.5%；50+ 加息档 4.5%→3.4% ⇒ 上轮「鹰尾异动」确认噪声
+
+_positions: DEFI_MONITOR_NO_CONFIG（无 pool/position watch）_
+_DEUS $0.010167（−1.18% / 7d −4.64%，量 $17.7k 腰斩）· 距 $0.012 恐慌位 −15.3% · 距 ATL 仅 +1.84% · 距 unstake 20% 差 17.1pp · 动作：无_
+_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail_
