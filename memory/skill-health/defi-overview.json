@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-02T23:13:13Z",
-  "quality_score": 5,
-  "assessment": "Comprehensive one-pass crypto read covering regime, breadth, movers, fees, yields, stables, macro and prediction markets with source status; genuine analytical insight (liquidation-driven fee spikes vs. real demand, settled-vs-live TVL bias, prior macro-noise confirmation).",
+  "last_analyzed": "2026-12-03T23:14:05Z",
+  "quality_score": 4,
+  "assessment": "Comprehensive, well-structured crypto read covering every element of the skill's job (regime take, DeFi verdict, movers, yields, fees, breadth, F&G, Polymarket); specific and internally consistent, with honest self-flagging of the failed websearch and the conflicting DEX-volume signage rather than hiding them. Substantive and analytical (fee spikes identified as liquidation pulses, not demand), though the BTC crash attribution gap keeps it short of 5.",
   "flags": [],
-  "avg_score": 3.73,
+  "avg_score": 3.77,
   "history": [
-    {
-      "date": "2026-10-23",
-      "score": 3,
-      "ts": "2026-10-23T12:16:07Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-24",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-02",
       "score": 5,
       "ts": "2026-12-02T23:13:13Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-03",
+      "score": 4,
+      "ts": "2026-12-03T23:14:05Z",
       "harness": "claude"
     }
   ]
