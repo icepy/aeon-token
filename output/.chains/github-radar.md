@@ -1,30 +1,14 @@
-**github-radar** · 窗口 30 天 · 报告级 28 · 近 7 天活跃 25
+**github-radar** · 窗口 30 天 · 报告级 12 · 近 7 天活跃 11
 
-- [NickG-NZ/elbows](https://github.com/NickG-NZ/elbows) ★0 · 30天=≥100 · 7天=89 · 词 `sim-to-real` · Sim to real for learning highly dexterous robot control
-- [zixi-reasoning/lit-operator](https://github.com/zixi-reasoning/lit-operator) ★1 · 30天=≥100 · 7天=70 · 词 `world model` · LITOperator is an exact robot model and robot world model. A small C operator turns an observation a
-- [gaosc025-beep/jevrobot](https://github.com/gaosc025-beep/jevrobot) ★0 · 30天=32 · 7天=32 · 词 `robot manipulation` · Reason Where It Matters: Heterogeneous Reasoning for Efficient Robotic Manipulation
-- [harshu-29-hr/robolake](https://github.com/harshu-29-hr/robolake) ★0 · 30天=28 · 7天=28 · 词 `robot dataset` · Ingest, time-align, validate and export multimodal robot data (ROS 2 / MCAP → LeRobot v3). Peek at p
-- [wzh0310/vla-world-model-lab](https://github.com/wzh0310/vla-world-model-lab) ★0 · 30天=54 · 7天=25 · 词 `world model` · 
-- [ByteDriveTeam/ByteDrive-JEPAGenie](https://github.com/ByteDriveTeam/ByteDrive-JEPAGenie) ★0 · 30天=41 · 7天=24 · 词 `jepa` · JEPABase WorldModel Develop ToolKit.
-- [faresZzz/least-action-wm](https://github.com/faresZzz/least-action-wm) ★0 · 30天=72 · 7天=20 · 词 `world model` · Least-action planning in a mechanical JEPA world model (work in progress)
-- [iMaker-Lab/lerobot](https://github.com/iMaker-Lab/lerobot) ★1 · 30天=45 · 7天=20 · 词 `teleoperation` · SO-ARM101 6-DOF Embodied AI & LeRobot v0.7.1 Web Studio - Windows/Linux teleoperation, 3D FK/IK simu
-- [pawarpavankumar/robotics-vla-world-model](https://github.com/pawarpavankumar/robotics-vla-world-model) ★1 · 30天=16 · 7天=16 · 词 `world model` · Simulation-based Vision-Language-Action robotics system with predictive world modeling, robotic data
-- [PuzhenYuan/EgoStudy](https://github.com/PuzhenYuan/EgoStudy) ★1 · 30天=20 · 7天=14 · 词 `egocentric` · EgoStudy: How Does Scaling Egocentric Data Affect VLA and WAM Pretraining?
-- [Aniket-Gujarathi/robotic-world-models](https://github.com/Aniket-Gujarathi/robotic-world-models) ★0 · 30天=14 · 7天=14 · 词 `world model` · Exploring learned dynamics, latent world models and model-based robotic autonomy
-- [MetaRobo/NeuRobot](https://github.com/MetaRobo/NeuRobot) ★0 · 30天=13 · 7天=13 · 词 `robot manipulation` · NeuRobot explores cognitive recursive self-improvement (RSI) in robot manipulation policies through 
-- [lywang1016/JEPA-World-Model-MPC](https://github.com/lywang1016/JEPA-World-Model-MPC) ★0 · 30天=9 · 7天=9 · 词 `world model` · A reproducible implementation of JEPA-based world modeling and model predictive control for robot na
-- [digitaltumors/mol-jepa-embedding-pipeline](https://github.com/digitaltumors/mol-jepa-embedding-pipeline) ★0 · 30天=19 · 7天=8 · 词 `jepa` · Pipeline for Generating Mol-JEPA Embeddings from HDD Compounds
-- [Sayed-Jobaer/Physical-AI-Learning-Hub](https://github.com/Sayed-Jobaer/Physical-AI-Learning-Hub) ★0 · 30天=8 · 7天=8 · 词 `world model` · An open-source learning hub for Physical AI, 3D Computer Vision, World Models, Embodied Intelligence
-- [dae-wzs2004/World-Model-Multimodal-Data-Platform](https://github.com/dae-wzs2004/World-Model-Multimodal-Data-Platform) ★2 · 30天=7 · 7天=7 · 词 `world model` · A world-model-driven platform for multimodal synthetic data, bringing together scenario editing, con
-- [coolwkx/causal-visual-grid](https://github.com/coolwkx/causal-visual-grid) ★0 · 30天=6 · 7天=6 · 词 `world model` · CausalGrid (CVGE): Real-time 64x64 Causal Visual Grid World Model, 360-deg Defensive Autonomous Driv
-- [Lexie-YU/LeanWAM](https://github.com/Lexie-YU/LeanWAM) ★24 · 30天=5 · 7天=5 · 词 `world action model` · [Preprint] LeanWAM: Lean Imagination for Efficient World Action Model Training
-- [JingjingHe-HUST/BeatAnchor](https://github.com/JingjingHe-HUST/BeatAnchor) ★0 · 30天=5 · 7天=5 · 词 `jepa` · Physiologically aligned Global-Heartbeat JEPA for self-supervised 12-lead ECG representation learnin
-- [build-the-future-11/CA-JEPA](https://github.com/build-the-future-11/CA-JEPA) ★0 · 30天=10 · 7天=4 · 词 `jepa` · JEPA Project for Cellular Prediction
-- [zyshan0929/WAtcher](https://github.com/zyshan0929/WAtcher) ★4 · 30天=11 · 7天=3 · 词 `robot manipulation` · Official repo of paper titled "WAtcher: Watching Ahead for Safe Robotic Manipulation with Efficient 
-- [phai-lab/EgoSpace](https://github.com/phai-lab/EgoSpace) ★0 · 30天=18 · 7天=2 · 词 `world model` · EgoSpace Egocentric World Modeling with Geometry-Aligned Actions and Physics-Based Verification
-- [jiduster/DexLaWAM](https://github.com/jiduster/DexLaWAM) ★0 · 30天=12 · 7天=2 · 词 `world action model` · Official code implementation for "DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterou
-- [timeflowsinyou/Physics-Based-Impedance-Simulation-and-Sim-to-Real](https://github.com/timeflowsinyou/Physics-Based-Impedance-Simulation-and-Sim-to-Real) ★0 · 30天=5 · 7天=2 · 词 `sim-to-real` · Simulation and machine learning research code
-- [ramtin-tabatabaei/CoMET](https://github.com/ramtin-tabatabaei/CoMET) ★0 · 30天=17 · 7天=1 · 词 `robot manipulation` · Condition-Based Monitoring of Execution with Behaviour Trees for Failure Detection in Robotic Manipu
-- [Squared-Sense/Squared-Sense-World-Model](https://github.com/Squared-Sense/Squared-Sense-World-Model) ★0 · 30天=53 · 7天=0 [爆完即停] · 词 `world model` · Squared-Sense-World-Model: Multi-LOD 3D voxel representation learning and JEPA world model in JAX (f
-- [Zhuang0v0/VLA-JEPA-robotwin](https://github.com/Zhuang0v0/VLA-JEPA-robotwin) ★0 · 30天=31 · 7天=0 [爆完即停] · 词 `jepa` · 对VLA-JEPA做改动，让它能适配robotwin
-- [dreamerarun/g1-cup-replays](https://github.com/dreamerarun/g1-cup-replays) ★0 · 30天=8 · 7天=0 [爆完即停] · 词 `egocentric` · Egocentric cup-to-saucer videos retargeted to a Unitree G1 in Isaac Sim 5.1 (SimReady assets)
+- [ProperProperProper/US-QFEX-Alpha-Momentum-Trader](https://github.com/ProperProperProper/US-QFEX-Alpha-Momentum-Trader) ★1 · 30天=86 · 7天=86 · 词 `jepa` · 24x7 US Equities Algorithmic Trading Platform in Rust - DRBT-Grid Walk-Forward Optimizer, Self-Super
+- [rosche0/microduck-studio](https://github.com/rosche0/microduck-studio) ★0 · 30天=76 · 7天=76 · 词 `sim-to-real` · Gemello di riferimento Microduck, strumenti Windows e collaudo Sim-to-Real
+- [amalrn98/NovaLoop](https://github.com/amalrn98/NovaLoop) ★0 · 30天=61 · 7天=61 · 词 `world model` · Modular architecture connecting a compact LLM, a world model, and 3D physics simulation through a re
+- [Hiwonder/wonderduck](https://github.com/Hiwonder/wonderduck) ★14 · 30天=≥100 · 7天=59 · 词 `sim2real` · Open-source 15-DOF bipedal robot duck: Rust onboard control stack, dual-brain RK3566 + AT32 runtime,
+- [GioeleBucci/Arctic26](https://github.com/GioeleBucci/Arctic26) ★1 · 30天=56 · 7天=56 · 词 `sim2real` · Sim2Real pricing experiments for autonomous buyer agents - built with Creem, Keenable, Boat, and Ver
+- [ewu18/contact-aware-wm](https://github.com/ewu18/contact-aware-wm) ★2 · 30天=52 · 7天=52 · 词 `world model` · Learning contact-aware visual world models from action outcomes: a MuJoCo Franka wiping environment 
+- [Mandred009/Cosmo_Small_WAM](https://github.com/Mandred009/Cosmo_Small_WAM) ★8 · 30天=43 · 7天=16 · 词 `world action model` · A small parameter World Action Model for Robotics
+- [gouthamk16/delta0](https://github.com/gouthamk16/delta0) ★0 · 30天=10 · 7天=10 · 词 `vision language action` · Small pi0.5-style vision-language-action policy for the SO-101 arm, evaluated on SO-101 Bench (Isaac
+- [Geek-a-Byte/Can-a-poisoned-robot-policy-judge-be-caught](https://github.com/Geek-a-Byte/Can-a-poisoned-robot-policy-judge-be-caught) ★0 · 30天=15 · 7天=9 · 词 `world model` · can an attacker who poisons a small fraction of the training clips make a pretrained world-model jud
+- [guohere/vla-quarry-benchmark](https://github.com/guohere/vla-quarry-benchmark) ★0 · 30天=6 · 7天=6 · 词 `vision language action` · End-to-end MuJoCo + LeRobot Vision-Language-Action (SmolVLA) benchmark for language-conditioned eart
+- [aaidenko/failure-foresight](https://github.com/aaidenko/failure-foresight) ★0 · 30天=5 · 7天=5 · 词 `world model` · Which failure detectors see a robot grasp failing first, at the same false-alarm rate? Simple checke
+- [pranavgn12/Mini-jepa-shapes-prediction](https://github.com/pranavgn12/Mini-jepa-shapes-prediction) ★0 · 30天=5 · 7天=0 [爆完即停] · 词 `jepa` · A compact research-style image completion project that trains a self-supervised JEPA-style model to 
