@@ -1,19 +1,13 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-02T22:06:26Z",
-  "quality_score": 2,
-  "assessment": "Structurally matches the discovery job (mechanism-word grouping, titles, links, no judgment), but the arXiv IDs are implausible for the stated window (2611.38281/.39602/.41056/.41761 far exceed real monthly sequence ranges) and the paper titles read as invented, so nothing is verifiable.",
+  "last_analyzed": "2026-12-03T22:06:05Z",
+  "quality_score": 3,
+  "assessment": "Blocked by upstream arXiv 429 at preflight, so zero of 27 words were scanned and no hits were discovered; however the output is a thorough, honest, verifiable degradation report with correct behavior (no notification, no vocab/labels mutation) rather than fabrication, so it's an acceptable run given an external block.",
   "flags": [
-    "unverifiable_claim"
+    "rate_limited"
   ],
-  "avg_score": 3.37,
+  "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-10-27",
-      "score": 2,
-      "ts": "2026-10-27T07:34:20Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-28",
       "score": 2,
@@ -186,6 +180,12 @@
       "date": "2026-12-02",
       "score": 2,
       "ts": "2026-12-02T22:06:26Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-03",
+      "score": 3,
+      "ts": "2026-12-03T22:06:05Z",
       "harness": "claude"
     }
   ]
