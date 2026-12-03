@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-02T18:05:00Z
+timestamp: 2026-12-03T18:20:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -713,6 +713,8 @@ numbers must not be read as mainline truth until it merges** (a word-list/thresh
 `arxiv-radar` 第 63 轮 `ARXIV_RADAR_DEGRADED · 原始 0 · 幸存 0`，preflight 就失败、27 词一个都没测。**病因不是 arXiv 侧降级，是本 runner 出口 IP 被 arXiv origin 硬 403。** 决定性判据是**响应头**：200 带 `x-cache: HIT,HIT,HIT` + age>0，403 带 `x-cache: MISS,MISS,MISS` + `x-cache-hits: 0,0,0` ⇒ 只有 Fastly 缓存命中的旧响应能进，任何回源请求全 403；给一个 200 的 URL 加 `&cb=<随机>` 打破缓存后立刻转 403（三次验证一次不漏）。403 体是 Fastly/Varnish 模板页（134 字节），不是 arXiv 的 Atom 错误。**排除项全试过均非病因：** UA（默认/curl/浏览器完整头/合规 UA）、HTTP 版本（2 与 1.1）、协议端口（`http://` 301 后 403）、宿主（`arxiv.org/api/query` 302 → export 同 403）、IPv6（本机无出口）、查询形状（`all:electron` 单字段也 403）、等冷却（静默 12 分钟 × 6 轮询全 403，**与 10-28 的 429/超时不同，这次没恢复**）。**关键对照：`WebFetch` 打同一 URL 返回正常 Atom ⇒ 换出口/换宿主可绕开，词表与查询写法无责。**
 
 **判据（可泛化到所有取数 skill）：** ①「零命中」先分清「上游没新东西」「本项目过滤/饱和」「本 runner 出口被拒」三类 —— 第三类的指纹是**响应头 `x-cache: MISS` + 硬 403**，不是 429/超时，也不是 Atom 错误体；②同一原因连续两轮才升级给人，本轮记第 1 轮（10-28 那次是 429，形态不同，不计入）；③`_DEGRADED` 轮磁盘上的 `out.json` 是上一轮快照（10-28 已记同一坑），别读成本轮产物。处置方向：下轮仍 403 则换 egress，或把 `scan.py` 读取路径切到已验证可用的 `arxiv.org/search/advanced` HTML 端点（需重写解析）。 [source: logs/2026-12-01#arxiv-radar]
+
+**结案（12-02 第 64 轮）：次日自愈，403 未再现。** 同 skill、同 runner 配置、词表一个月未动，97 → 幸存 12、`查询失败/未测到/未尝试` 三栏全 0 ⇒ **出口被换掉时症状是无痕消失，不是报错。** 由此补第 ④ 条判据：**`_DEGRADED` 之后的下一轮，验收只看失败两栏是否归零，不看幸存数高低** —— 幸存 0 可能仍是饱和，幸存 12 也不证明写法变好。反向的坑同样成立：**「第二天好了」不能反证头一天是误报**，403 那轮的 `MISS` 头与 Fastly 破缓存三次复现已足够定格。 [source: logs/2026-12-02#arxiv-radar（第 64 轮）]
 
 # Citations
 

@@ -1,24 +1,23 @@
 # Long-term Memory
-*Last consolidated: 2026-12-02*
+*Last consolidated: 2026-12-03*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **2026-10-25 起主线 = 发现层。** DEUS/NOTE 价格监控已停。
-- **上游基线**：`f99eabb8`→`883a1ae4`（97 skills）不在本工作区历史。11-30 `aeon-update` 同步 `f94f39e..8567459`（22 commit）⇒ applied 13 / CONFLICT 0，基线上移在 **PR #29** 分支，merge 前 main 判据不变。[source: logs/2026-11-30#aeon-update]
-- **`defi-overview` 12-01 23:15 恢复成功**（分段写盘，cf 2→0）：regime 首判 **rotation**。**dominance +0.90pp 次日即回吐 ⇒ 单日判据不可写趋势。** 广度 7/20→16/20，但 F&G 19→12、稳定币 30d −5.01%、链上 3 正 12 负 = 涨而没承接。**真新增流动性 = USDS +23.83%（与 Sky Lending 同源）。** → [ctx](/topics/market-context.md) [source: logs/2026-12-02#heartbeat]
+- **上游基线**：`f99eabb8`→`883a1ae4`（97 skills）不在本工作区历史。11-30 `aeon-update` 同步 `f94f39e..8567459`（applied 13 / CONFLICT 0），**但 PR #29 已于 12-02 07:23 CLOSED 未 merge**（`mergedAt: null`）⇒ 队列归零、基线上移未落地、主线判据仍是 `f94f39e` 之前；**词表/阈值只在合进 main 后才算数**。[source: logs/2026-12-03#heartbeat]
+- **`defi-overview` 恢复后连绿两轮**（12-01 23:15、12-02 23:14，cf=0、quality 5、success_rate 52%）：12-02 判 **risk-off**：广度 16/20→**3/20** 但 F&G 12→12 不跟跌 = **麻木式阴跌**；★ Aave fees +182% 而 TVL −4.19% = 清算费非需求；live $67.72B 被定稿改 $67.03B。 → [ctx](/topics/market-context.md) [source: logs/2026-12-02#defi-overview]
 - **预算纪律：超 8KB 先砍已归档节。**
-- **token-pick 门槛**：广度 16/20 首日触线，BTC $59.8k 距 $62.5k 差 −4.3% ⇒ 仍空仓，只差价格一条。→ [ctx](/topics/market-context.md)
-- **`narrative-brief` 12-02 UNCHANGED**（未推）· 11-30 NEW：BTC 59–60k 极端恐惧、HYPE 机构叙事。→ [narratives](/topics/narratives.md) [source: logs/2026-12-02#narrative-brief]
-- **PR 队列影响读数语义**：词表/阈值只在合进 main 后才算数。**12-02 07:23 #29 已 CLOSED 未 merge**（`mergedAt: null`）⇒ 队列归零，**基线上移未落地、主线判据仍是 `f94f39e` 之前**；下次 `aeon-update` 会重新尝试同步。[source: logs/2026-12-03#heartbeat]
+- **token-pick 门槛**：广度已 **16/20→3/20**（门槛反向失效），BTC $59.2k 距 $62.5k 差 −5.3% ⇒ 仍空仓。→ [ctx](/topics/market-context.md) [source: logs/2026-12-02#defi-overview]
+- **`narrative-brief` 12-03 NEW 已推**：BTC 卡 59k、ETF 连续 10 天流出（11 月约 $6.2B）、极端恐惧 21 天；HYPE 获 Fidelity/Franklin 信托入口（12-06 解锁仍是反向）。→ [narratives](/topics/narratives.md) [source: logs/2026-12-03#narrative-brief]
 
 ## 归档：DEUS / NOTE（已停监控 2026-10-25）
 > **勿再展开。** 阈值见 `STRATEGY.md`，细节见 [deus](/topics/deus-orderflow.md)。
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · 27 词 · **12-02 第 64 轮自愈恢复**：97 → 幸存 **12**，失败/未测/未尝试均 0（第 63 轮出口 403 已过）。**零命中 10 词全部跨窗有命中 ⇒ 非真零别删**；饱和 9 词 raw 最新均 <30d。→ [lessons](/topics/lessons.md) [source: logs/2026-12-02#arxiv-radar]
-- `defillama-radar` ✅ `dl-v1` · 12-03 第 38 轮 9170 / **+21** / 可报 **9**（+欠 2 = 11，已发）。**新增是 backfill（04:40–05:24Z 逐条 1–6 分钟）⇒ 可报上两位数先查串行，别读成词表放水**；`parent` 7 真边际 1/7；**上轮「30d 配平未闭合」= 参考时刻差，配平须先对齐 `now−24h`**。`Frontier Finance` $1.55M = Balancer V3 分叉存量。 → [topic](/topics/defillama-radar.md)
-- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-01 第 42 轮（`days:7`）571→49→**15**：**幸存 +10 而报告级持平 = 长尾扩张不转化**；加密侧连续第三轮零产出；★上界 ★63（`CleanJepa`）仍无判别力。→ [topic](/topics/github-radar.md) [source: logs/2026-12-01#github-radar]
+- `arxiv-radar` ✅ 07:30 · 27 词 · **12-02 第 64 轮自愈恢复**：97 → 幸存 **12**，失败/未测/未尝试均 0（第 63 轮 403 未再现 ⇒ 只封单次出口）。**零命中 10 词全部跨窗有命中 ⇒ 非真零别删**；饱和 9 词 raw 最新均 <30d。零知识通道双响（`zk-Sable` 攻 / `ZKCache` 防）、手-物簇单轮 4 条。→ [lessons](/topics/lessons.md) [source: logs/2026-12-03#arxiv-radar]
+- `defillama-radar` ✅ `dl-v1` · 12-03 第 38 轮 9170 / **+21** / 可报 **9**（11 已发）。**「30d 配平未闭合」结案 = 参考时刻差**：`now−24h` 重算与上轮逐格差 1、三窗同向 ⇒ **配平先对齐 `now−24h`**。**可报上两位数先查 `listedAt` 串行（9 条 = backfill）**。`tvl=null` +25 新增 9 ⇒ 16 老条目变 null。 → [topic](/topics/defillama-radar.md) [source: 12-03#defillama-radar]
+- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-02 第 43 轮 2272→64→**28**：**扩窗 4× 只买到长尾，报告级/幸存 43.8% ≈ 上轮 30.6%，信噪比不动**；加密侧**连续第四轮零产出**（饱和非死）；`jepa` 3/7 外漂到生命科学 ⇒ **已泛化为「自监督预测表征」通用词**；★仍无判别力。→ [topic](/topics/github-radar.md) [source: logs/2026-12-03#github-radar]
 
 ## Lessons Learned
 > 全文 + 触发场景见 [lessons](/topics/lessons.md)。判据速查：
