@@ -1,12 +1,77 @@
 [
  {
+  "id": "9568",
+  "name": "Frontier Finance",
+  "slug": "frontier-finance",
+  "chains": [
+   "Ethereum",
+   "Base"
+  ],
+  "tvl": 1545685.2304655768,
+  "category": "Dexs",
+  "listedAt": 1796189074,
+  "url": "",
+  "description": "The official fork of the Balancer V3 protocol. New smart contract addresses, same audited bytecode.",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9554",
+  "name": "NuWealth.ai",
+  "slug": "nuwealth.ai",
+  "chains": [
+   "Hyperliquid L1"
+  ],
+  "tvl": 13566.9841,
+  "category": "Yield",
+  "listedAt": 1796186418,
+  "url": "",
+  "description": "NuWealth.ai runs automated crypto trading strategies as public Hyperliquid vaults.",
+  "misrepresentedTokens": true,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9562",
+  "name": "ZLP",
+  "slug": "zlp",
+  "chains": [
+   "Base"
+  ],
+  "tvl": 12342.177711694067,
+  "category": "Liquidity Manager",
+  "listedAt": 1796187916,
+  "url": "",
+  "description": "Zero-fee (0% forever), 100% immutable autonomous concentrated liquidity vaults on Aerodrome Slipstream with du",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9556",
+  "name": "realize",
+  "slug": "realize",
+  "chains": [
+   "Solana"
+  ],
+  "tvl": 5749.142022363532,
+  "category": "Launchpad",
+  "listedAt": 1796186722,
+  "url": "",
+  "description": "realize is a Solana launchpad where Partner launches on Pump.fun are backed by the realize Launch Reserve, a S",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
   "id": "9534",
   "name": "ZEUS",
   "slug": "zeus",
   "chains": [
    "Base"
   ],
-  "tvl": 3025.5299231348226,
+  "tvl": 3019.977606461394,
   "category": "Derivatives",
   "listedAt": 1795992107,
   "url": "",
@@ -22,11 +87,97 @@
   "chains": [
    "Base"
   ],
-  "tvl": 2798.6995369921096,
+  "tvl": 2798.558467673334,
   "category": "Indexes",
   "listedAt": 1796109133,
   "url": "",
   "description": "BasketCoin (BKT) is a token on Base designed around inflation and purchasing power. When the average purchasin",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9555",
+  "name": "Tidewell",
+  "slug": "tidewell",
+  "chains": [
+   "Robinhood Chain"
+  ],
+  "tvl": 2190.2350236133584,
+  "category": "Liquidity Manager",
+  "listedAt": 1796186669,
+  "url": "",
+  "description": "Automated Uniswap v3/v4 liquidity on Robinhood Chain: every user gets their own vault that keeps positions in ",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9558",
+  "name": "DISCIPLE",
+  "slug": "disciple",
+  "chains": [
+   "Robinhood Chain"
+  ],
+  "tvl": 390.3863459303519,
+  "category": "Launchpad",
+  "listedAt": 1796187055,
+  "url": "",
+  "description": "Disciple is a launchpad on Robinhood Chain with multiplayer memecoins and 1v1 trading duels. Every coin is a r",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9567",
+  "name": "PUNZI WARS",
+  "slug": "punzi-wars",
+  "chains": [
+   "Ethereum",
+   "Base",
+   "Binance",
+   "Optimism",
+   "Arbitrum",
+   "Hyperliquid L1"
+  ],
+  "tvl": 388.3798613249737,
+  "category": "Gaming",
+  "listedAt": 1796188929,
+  "url": "",
+  "description": "64 immutable, ownerless bonding-curve token markets on 21 chains (plus Base), competing on one leaderboard for",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9566",
+  "name": "Reinvote",
+  "slug": "reinvote",
+  "chains": [
+   "Arbitrum"
+  ],
+  "tvl": 83.80683542527501,
+  "category": "Luck Games",
+  "listedAt": 1796188816,
+  "url": "",
+  "description": "A community prize pool on Arbitrum. Buy shares with ETH; Chainlink VRF draws 8 finalists, who vote to split or",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9557",
+  "name": "Untarred",
+  "slug": "untarred",
+  "chains": [
+   "Base",
+   "Robinhood Chain"
+  ],
+  "tvl": 0.103695740821316,
+  "category": "Yield",
+  "listedAt": 1796186892,
+  "url": "",
+  "description": "On-chain vault funds and Earn on Robinhood Chain. Funds mark NAV from cash plus hedged equity book value; Earn",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false

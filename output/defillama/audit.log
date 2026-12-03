@@ -1,8 +1,17 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9141 · parent=4 · category=1 · 链白名单=1 · 拉取失败=0
-全量 9149 · 新增 id 8（可报 2 / 过滤标记 6）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9149 · parent=7 · category=2 · 链白名单=3 · 拉取失败=0
+全量 9170 · 新增 id 21（可报 9 / 过滤标记 12）· 重报（上轮未通知）2 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1913 · Base=938 · Solana=480 · Arbitrum=1057 · Ink=34 · Binance=1167 · BSC=0 · Optimism=395 · OP Mainnet=0 · Hyperliquid L1=219 · Robinhood Chain=335
-单侧读数: 加密侧 2 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-  ZEUS · Base · tvl=3025.5299231348226 · Derivatives · 1795992107
-  BasketCoin · Base · tvl=2798.6995369921096 · Indexes · 1796109133
+链命中: Ethereum=1915 · Base=942 · Solana=481 · Arbitrum=1059 · Ink=34 · Binance=1168 · BSC=0 · Optimism=396 · OP Mainnet=0 · Hyperliquid L1=221 · Robinhood Chain=339
+单侧读数: 加密侧 11 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
+  Frontier Finance · Ethereum/Base · tvl=1545685.2304655768 · Dexs · 1796189074
+  NuWealth.ai · Hyperliquid L1 · tvl=13566.9841 · Yield · 1796186418
+  ZLP · Base · tvl=12342.177711694067 · Liquidity Manager · 1796187916
+  realize · Solana · tvl=5749.142022363532 · Launchpad · 1796186722
+  ZEUS · Base · tvl=3019.977606461394 · Derivatives · 1795992107
+  BasketCoin · Base · tvl=2798.558467673334 · Indexes · 1796109133
+  Tidewell · Robinhood Chain · tvl=2190.2350236133584 · Liquidity Manager · 1796186669
+  DISCIPLE · Robinhood Chain · tvl=390.3863459303519 · Launchpad · 1796187055
+  PUNZI WARS · Ethereum/Base/Binance/Optimism/Arbitrum/Hyperliquid L1 · tvl=388.3798613249737 · Gaming · 1796188929
+  Reinvote · Arbitrum · tvl=83.80683542527501 · Luck Games · 1796188816
+  Untarred · Base/Robinhood Chain · tvl=0.103695740821316 · Yield · 1796186892

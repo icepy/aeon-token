@@ -6,7 +6,7 @@ tags:
   - discovery
   - defillama
 resource: https://api.llama.fi/protocols
-timestamp: 2026-12-02T18:05:00Z
+timestamp: 2026-12-03T00:10:00Z
 ---
 
 # DefiLlama Radar
@@ -286,6 +286,75 @@ DefiLlama 的 `listedAt` 覆盖不全且**缺失不随机** —— 缺的是头�
 - **链命中数不是新增数的函数（第三次记）**：`Hyperliquid L1` 217 → **218** 而本轮无该链新增；`Robinhood Chain` 330 → **333** 而新增里只有 `Own` 一条真挂该链 ⇒ 均为老条目补 `chains`。
 - 两个方向差集：`only_raw=[]` · **`only_seen=['4818','5496']`**。
 - **CF 双取通过**：常规 `HIT`（etag `W/"6b08c2e9-945c90"`、`last-modified Thu, 26 Nov 2026 23:38:17 GMT`、age 58），`?_cb=20261127a` + `no-cache` 源站 `MISS`，**etag 与 last-modified 逐字符相同、9123 个 id 两向差集均空、逐条字段差异 0 条** ⇒ 本轮 8 条新增不是缓存假零。
+
+## 本轮漏斗口径（12-03 第 38 轮）
+
+全量 **9170**（上轮 9149，**+21**）· 新增 id **21**（可报 **9** / 过滤 **12**）· `seen` 命中 9149 · `parent` **7** · `category` **2** · 链白名单 **3** · 无 id 0 · 重报 **2** · `STATUS: DEFILLAMA_RADAR_OK`，无 degraded、无 ⚠️、非基线轮。**可报 11（9 新 + 上轮欠 `9534 ZEUS` / `9546 BasketCoin`）→ 已发，11 条标 `notified=2026-12-03`，欠账归零。**
+
+### 判据级 ①：三窗配平「未闭合」结案 = 参考时刻差（上轮悬案的正面解法）
+
+上轮（第 37 轮）记「30d 实测 242 而 241−16+8=233，改 11-01 滑出仍高 3，失败方向不稳定」。**本轮同一份 payload 只用两个参考时刻重算，一次结案：**
+
+| 参考时刻 | 7d | 30d | 90d |
+|---|---|---|---|
+| `now−24h` | **41** | **243** | **984** |
+| `now` | 52 | 247 | 993 |
+
+`now−24h` 那行与上轮记录值（40 / 242 / 983）**逐格恰好差 1、且三窗同向**。**若 `listedAt` 真被批量回填改写，三个窗口不可能齐刷刷差 1。** 差的这 1 条是两次取数时刻之间滑入的边界条目。
+
+**由此定一条可执行口径：跨轮窗口配平必须先对齐参考时刻，`now−24h` 是可直接复用的口径（本轮实测与上轮记录逐格吻合）。** 混用两个参考时刻会让滑出日怎么凑都配不平 —— 上轮「两个滑出日都不配平」正是口径问题，不是数据问题。**没对齐参考时刻之前，不许记「配平失败」。**
+
+### 判据级 ②：同日三对同秒双条 = 单一母协议铺开形态的密集版
+
+本轮三对同秒、同 parent、各 2 条：
+
+| `listedAt` | n | 条目 | parent |
+|---|---|---|---|
+| 12-02T04:26:17Z | 2 | `Defiance Prediction` / `Defiance Perps` | `parent#defiance` |
+| 12-02T05:00:56Z | 2 | `NovaP2P DEX` / `Bridge Aggregator` | `parent#novap2p` |
+| 12-02T05:10:52Z | 2 | `Blueberry Matrix Vaults` / `Limit Orders` | `parent#blueberry-matrix` |
+
+**11-07 的 Jupiter 是「一次铺四条」，本轮是「三次各铺两条」—— 形态同族、粒度更细。** 关键读数纪律：**每对仅 2 条，不达「同秒 ≥3」簇阈值，所以簇计数 32（+0）与这三对并存不矛盾。** 判批量要看「同 parent + 同秒」，不能只看 ≥3 阈值 —— 阈值会漏掉双条铺开。
+
+### 判据级 ③：可报上两位数先查 backfill，别读成词表放水
+
+21 条新增落在 **12-01T20:40Z – 12-02T05:24Z**，其中 `NuWealth.ai`(04:40:18Z) → `Frontier Finance`(05:24:34Z) 共 9 条，**逐条间隔 1–6 分钟连续串行**。这是 DefiLlama 侧成段补录的形状，不是「某一天新协议暴增」、也不是词表/白名单变松。**判据：可报突然上两位数，先看 `listedAt` 是不是密集串行；是则记 backfill，不改任何过滤器。**
+
+### 四桶真边际
+
+- **`parent` 读 7，真边际 1/7。** 唯一能进的是 `9551 Defiance Prediction`（raw `chains=['Robinhood Chain']` 白名单内、`Prediction Market` 非 EXCL、TVL **$0** 刚登记）。`9563 Blueberry Matrix Vaults` 是 `['Fuse']` 被链白名单挡（非空链），其余 5 条 `chains=[]` 空链双帽。
+- **`category` 2 条**（`DeBox Perps` / `LUMIX Perps`，均 `Interface`）全空链双帽、真边际 **0**。
+- **链白名单 3 条里只有 1 条真属「非白名单链」**：`9550 Norce` → `['Elysium Kinetiq']`（$298）。`9553 ASER` / `9559 ALEF` 是空 `chains` —— `if not hit` 单条件双语义第 N 次复现。
+
+### 结构读数
+
+- 空链 1699 → **1708（+9）**，本轮新增空链恰 **9** 条 ⇒ 净增逐条对上、无老条目补链抵消（与第 37 轮的 −1 相反，本轮为干净样本）。
+- **空链 ⊂ `tvl=null` 再次成立**：1708 条空链里 `tvl` 非空 **0 条**。
+- **`tvl=null` 2540 → 2565（+25），但新增只贡献 9 ⇒ 另 16 条是老条目 `tvl` 从有值变 null。** 此前净增常与新增空链数同步，本轮首次脱钩 —— 记读数，不解释（可能是 DefiLlama 侧适配器失效，非本 skill 口径问题，待下轮观察是否回填）。
+- 空链∩`listedAt` 缺失 **980（+0）= 57.4%** —— 仍非等式。`listedAt` 缺失 **1679（+0）**，21 条新增全带 `listedAt`（backfill 与 `listedAt` 覆盖率无关）。
+- `max_id=9568` · 数字 id **9170** · 非数字 id **0**（`<5471>` 只在 seen 侧）· ≥9000 缺口仍 **3**（`9135`/`9257`/`9391`）· 同秒 ≥3 簇 **32（+0）** · 未来 `listedAt` **0（连续第十二轮）**。
+- 链命中：`Robinhood Chain` 335→**339（+4）** · `Base` 938→**942（+4）** · `Ethereum` 1913→**1915（+2）** · `Arbitrum` 1057→**1059（+2）** · `Hyperliquid L1` 219→**221（+2）** · `Solana` 480→**481（+1）** · `Binance` 1167→**1168（+1）** · `Optimism` 395→**396（+1）** · `Ink` 34（+0）。**本轮 +21 全部逐条对死，无「链数增而新增无该链」的反例** —— 与第 36/37 轮（老条目补链）相反，是正面样本。
+- 两个方向差集：`only_raw=[]` · **`only_seen=['4818','5496','<5471>']`（与上轮逐条一致，第七轮确认 `<5471>` 为键空间垃圾）**。
+- **CF 双取通过，但出现新形态：常规 `HIT` 的边缘响应本轮不回 `etag` / `last-modified` 头**（`age=244`），与 10-28 那批「etag 逐字符相同」的 `HIT` 形态不同。改按 **id 集合 + 7 个字段逐条比对**：9170 个 id 两向差集均空、`tvl`/`chains`/`category`/`parentProtocol`/`listedAt`/`name`/`url` 差异 **0 条** ⇒ 不是缓存假零。**纪律：CF 校验不能只认 etag 相同；头缺失时字段级比对是更强的判据，应保留。**
+- 单侧读数：加密侧 9 / AI 侧 0（源偏差，每轮必记）。
+
+### 可报 9 条（含第三层须注意的口径）
+
+| id | 名称 | 链 | TVL | 类目 | 口径提示 |
+|---|---|---|---|---|---|
+| 9568 | `Frontier Finance` | Ethereum/Base/Monad | **$1,545,685** | Dexs | **Balancer V3 官方分叉、字节码同审计版 ⇒ 大概率是迁移存量，不是新钱** |
+| 9554 | `NuWealth.ai` | Hyperliquid L1 | $13,567 | Yield | **`misrepresentedTokens=true`** |
+| 9562 | `ZLP` | Base | $12,342 | Liquidity Manager | **与 `ZEUS` 描述互指（ZEUS 原文 "backed by the ZLP liquidity pool"）⇒ TVL 重复计嫌疑** |
+| 9556 | `realize` | Solana | $5,749 | Launchpad | Pump.fun 上的 Partner 发行，Launch Reserve 托底 |
+| 9555 | `Tidewell` | Robinhood Chain | $2,190 | Liquidity Manager | Uniswap v3/v4 自动化做市，每用户独立 vault |
+| 9558 | `DISCIPLE` | Robinhood Chain | $390 | Launchpad | memecoin Launchpad + 1v1 对战 |
+| 9567 | `PUNZI WARS` | **22 链**（白名单 6） | $388 | Gaming | **链数是噪音不是规模** |
+| 9566 | `Reinvote` | Arbitrum | $84 | Luck Games | Chainlink VRF 抽 8 人投票分奖池 |
+| 9557 | `Untarred` | Base/Robinhood Chain | $0.10 | Yield | 金库基金 + Earn，NAV = 现金 + 对冲股票账面值 |
+
+可报集合计 **$1,580,396**；被挡 12 条合计仅 **$337**，最大一条 `Blueberry Matrix Vaults` $38.73。**「可报集 TVL ≠ 新增体量」本轮不成立**（可报侧含唯一百万级），与 11-27 同向、与 11-26 相反 —— 再次印证该差值只是「本轮最大新增是否恰落在被挡桶」的函数。
+
+[source: logs/2026-12-03#defillama-radar（第 38 轮）]
 
 ## 本轮漏斗口径（12-02 第 37 轮）
 
