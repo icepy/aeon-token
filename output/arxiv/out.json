@@ -1,159 +1,106 @@
 [
  {
-  "id": "2611.39246",
-  "term": "verifiable computation",
+  "id": "2612.03165",
+  "term": "ti:\"data engine\" AND cat:cs.RO",
   "terms": [
-   "verifiable computation"
+   "ti:\"data engine\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "Screen2Bench",
-  "title": "Screen2Bench: From Screen Recordings to Faithful and Verifiable Computer-Use Benchmarks",
-  "published": "2026-11-29",
-  "link": "https://arxiv.org/abs/2611.39246",
-  "carrier": "verifier"
- },
- {
-  "id": "2612.01392",
-  "term": "zero-knowledge",
-  "terms": [
-   "zero-knowledge"
-  ],
-  "window": 30,
-  "name": "LLM",
-  "title": "zk-Sable: Per-Client Zero-Knowledge Proofs of Batched, Bit-Exact LLM Inference with Open Weights",
-  "published": "2026-12-01",
-  "link": "https://arxiv.org/abs/2612.01392",
-  "carrier": "token"
- },
- {
-  "id": "2611.39602",
-  "term": "zero-knowledge",
-  "terms": [
-   "zero-knowledge"
-  ],
-  "window": 30,
-  "name": "ZKCache",
-  "title": "ZKCache: Cache Side-Channel Attacks on Zero-Knowledge Machine Learning Systems",
-  "published": "2026-11-29",
-  "link": "https://arxiv.org/abs/2611.39602",
-  "carrier": "open-source"
- },
- {
-  "id": "2611.41761",
-  "term": "ti:\"consensus\" AND cat:cs.DC",
-  "terms": [
-   "ti:\"consensus\" AND cat:cs.DC"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "Optimal Signature-Free Consensus Made Simple",
-  "published": "2026-11-30",
-  "link": "https://arxiv.org/abs/2611.41761",
-  "carrier": "protocol"
- },
- {
-  "id": "2611.39309",
-  "term": "data availability sampling",
-  "terms": [
-   "data availability sampling"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "Fast-Encodable Locally Testable Codes for Collective Data Availability Sampling",
-  "published": "2026-11-29",
-  "link": "https://arxiv.org/abs/2611.39309",
-  "carrier": "commitment"
- },
- {
-  "id": "2612.01057",
-  "term": "robot data",
-  "terms": [
-   "robot data",
-   "ti:\"data generation\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "3D Manipulation Sketches Make Robot Data Generation Controllable",
-  "published": "2026-12-01",
-  "link": "https://arxiv.org/abs/2612.01057",
+  "name": "CaP",
+  "title": "DexUnison: A Benchmark and Automated Data Engine for Dexterous Manipulation",
+  "published": "2026-12-02",
+  "link": "https://arxiv.org/abs/2612.03165",
   "carrier": "robot"
  },
  {
-  "id": "2612.02003",
+  "id": "2612.06297",
   "term": "ti:\"egocentric\" AND cat:cs.RO",
   "terms": [
    "ti:\"egocentric\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "RIVEN",
-  "title": "RIVEN: Reaction Intent Vector and Evidence Network for Egocentric Reaction Motion Generation",
-  "published": "2026-12-01",
-  "link": "https://arxiv.org/abs/2612.02003",
-  "carrier": "dataset"
- },
- {
-  "id": "2612.01901",
-  "term": "ti:\"human demonstration\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"human demonstration\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "CueBridge-WAM: Learning to Follow Human Demonstrations from Robot-Derived Task Contexts",
-  "published": "2026-12-01",
-  "link": "https://arxiv.org/abs/2612.01901",
+  "name": "RoboLINE",
+  "title": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos",
+  "published": "2026-12-03",
+  "link": "https://arxiv.org/abs/2612.06297",
   "carrier": "robot"
  },
  {
-  "id": "2611.39288",
-  "term": "ti:\"human demonstration\" AND cat:cs.RO",
+  "id": "2612.05789",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
   "terms": [
-   "ti:\"human demonstration\" AND cat:cs.RO"
+   "ti:\"egocentric\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "DexMimicAnything",
-  "title": "DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations",
-  "published": "2026-11-29",
-  "link": "https://arxiv.org/abs/2611.39288",
-  "carrier": "manipulation"
+  "name": "VLA",
+  "title": "Learning Task Completion: Unified Training for VLA and Egocentric Video",
+  "published": "2026-12-03",
+  "link": "https://arxiv.org/abs/2612.05789",
+  "carrier": "robotic"
  },
  {
-  "id": "2611.41056",
+  "id": "2612.04906",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "TachinPose-VET: Egocentric 3D Hand Tracking with Vision, Electromagnetic, and Tactile Sensing",
+  "published": "2026-12-03",
+  "link": "https://arxiv.org/abs/2612.04906",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.04728",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "EgoArt",
+  "title": "EgoArt: Learning 3D Articulation Affordances from Egocentric Human Interaction Videos",
+  "published": "2026-12-02",
+  "link": "https://arxiv.org/abs/2612.04728",
+  "carrier": "egocentric"
+ },
+ {
+  "id": "2612.04361",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "EgoCo",
+  "title": "EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying",
+  "published": "2026-12-02",
+  "link": "https://arxiv.org/abs/2612.04361",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.05265",
+  "term": "ti:\"data generation\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"data generation\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "UniKey",
+  "title": "UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning",
+  "published": "2026-12-03",
+  "link": "https://arxiv.org/abs/2612.05265",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.06199",
   "term": "ti:\"hand-object\" AND cat:cs.RO",
   "terms": [
    "ti:\"hand-object\" AND cat:cs.RO"
   ],
   "window": 30,
   "name": "",
-  "title": "Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model",
-  "published": "2026-11-30",
-  "link": "https://arxiv.org/abs/2611.41056",
+  "title": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients",
+  "published": "2026-12-03",
+  "link": "https://arxiv.org/abs/2612.06199",
   "carrier": "robot"
- },
- {
-  "id": "2611.39826",
-  "term": "ti:\"hand-object\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"hand-object\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "DexHOI",
-  "title": "DexHOI: A Dataset of High-Speed Hand-Object Interactions for Understanding and Learning Dexterous Manipulation",
-  "published": "2026-11-29",
-  "link": "https://arxiv.org/abs/2611.39826",
-  "carrier": "robotic"
- },
- {
-  "id": "2611.38281",
-  "term": "ti:\"hand-object\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"hand-object\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "Dex-S0",
-  "title": "Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions",
-  "published": "2026-11-27",
-  "link": "https://arxiv.org/abs/2611.38281",
-  "carrier": "robotic"
  }
 ]

@@ -1,19 +1,13 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-03T22:06:05Z",
-  "quality_score": 3,
-  "assessment": "Blocked by upstream arXiv 429 at preflight, so zero of 27 words were scanned and no hits were discovered; however the output is a thorough, honest, verifiable degradation report with correct behavior (no notification, no vocab/labels mutation) rather than fabrication, so it's an acceptable run given an external block.",
+  "last_analyzed": "2026-12-04T22:04:57Z",
+  "quality_score": 2,
+  "assessment": "Well-formatted discovery digest that matches the skill's job (scan, keyword filter, push hits), but the paper IDs/titles read as invented and cannot be verified against any real source.",
   "flags": [
-    "rate_limited"
+    "unverifiable_claim"
   ],
   "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-10-28",
-      "score": 2,
-      "ts": "2026-10-28T04:45:27Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-28",
       "score": 4,
@@ -186,6 +180,12 @@
       "date": "2026-12-03",
       "score": 3,
       "ts": "2026-12-03T22:06:05Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 2,
+      "ts": "2026-12-04T22:04:57Z",
       "harness": "claude"
     }
   ]

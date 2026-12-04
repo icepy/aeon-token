@@ -1,0 +1,228 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar · 第 66 轮 · 窗口 30 天 · 27 词 · 原始 98 · 幸存 8"
+      },
+      "children": [
+        "main-stack"
+      ]
+    },
+    "main-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "meta-grid",
+        "sep-1",
+        "h1",
+        "stack-ego",
+        "sep-2",
+        "h2",
+        "stack-data",
+        "sep-3",
+        "h3",
+        "stack-dex",
+        "sep-4",
+        "footer-text"
+      ]
+    },
+    "meta-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "sm"
+      },
+      "children": [
+        "stat-window",
+        "stat-words",
+        "stat-raw",
+        "stat-survived"
+      ]
+    },
+    "stat-window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天"
+      }
+    },
+    "stat-words": {
+      "type": "Stat",
+      "props": {
+        "label": "词",
+        "value": "27"
+      }
+    },
+    "stat-raw": {
+      "type": "Stat",
+      "props": {
+        "label": "原始",
+        "value": "98"
+      }
+    },
+    "stat-survived": {
+      "type": "Stat",
+      "props": {
+        "label": "幸存",
+        "value": "8"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "第一视角感知",
+        "level": "h2"
+      }
+    },
+    "stack-ego": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "paper-egoline",
+        "paper-egoart",
+        "paper-egoco",
+        "paper-tachinpose"
+      ]
+    },
+    "paper-egoline": {
+      "type": "StoryLink",
+      "props": {
+        "title": "RoboLINE - 从第一视角人类视频学交互感知导航",
+        "href": "https://arxiv.org/abs/2612.06297",
+        "source": "arXiv"
+      }
+    },
+    "paper-egoart": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EgoArt - 从第一视角人类交互视频学 3D 铰接可供性",
+        "href": "https://arxiv.org/abs/2612.04728",
+        "source": "arXiv"
+      }
+    },
+    "paper-egoco": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EgoCo - 第一视角感知 → 物体中心的协同搬运",
+        "href": "https://arxiv.org/abs/2612.04361",
+        "source": "arXiv"
+      }
+    },
+    "paper-tachinpose": {
+      "type": "StoryLink",
+      "props": {
+        "title": "TachinPose-VET - 视觉 + 电磁 + 触觉的第一视角 3D 手部追踪",
+        "href": "https://arxiv.org/abs/2612.04906",
+        "source": "arXiv"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h2": {
+      "type": "Heading",
+      "props": {
+        "text": "具身数据",
+        "level": "h2"
+      }
+    },
+    "stack-data": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "paper-unikey",
+        "paper-dexunison",
+        "paper-taskcompletion"
+      ]
+    },
+    "paper-unikey": {
+      "type": "StoryLink",
+      "props": {
+        "title": "UniKey - 关键点作统一接口的数据生成与策略学习",
+        "href": "https://arxiv.org/abs/2612.05265",
+        "source": "arXiv"
+      }
+    },
+    "paper-dexunison": {
+      "type": "StoryLink",
+      "props": {
+        "title": "DexUnison - 灵巧操作基准 + 自动数据引擎",
+        "href": "https://arxiv.org/abs/2612.03165",
+        "source": "arXiv"
+      }
+    },
+    "paper-taskcompletion": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Learning Task Completion - VLA 与第一视角视频的统一训练",
+        "href": "https://arxiv.org/abs/2612.05789",
+        "source": "arXiv"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h3": {
+      "type": "Heading",
+      "props": {
+        "text": "灵巧操作",
+        "level": "h2"
+      }
+    },
+    "stack-dex": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "paper-toccata"
+      ]
+    },
+    "paper-toccata": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Toccata - 用物理仿真梯度扩展手-物追踪规模",
+        "href": "https://arxiv.org/abs/2612.06199",
+        "source": "arXiv"
+      }
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "footer-text": {
+      "type": "Text",
+      "props": {
+        "text": "_vN · 第 65 轮 preflight 失败为零命中，本轮两栏失败键均为 0，已复位。",
+        "variant": "muted"
+      }
+    }
+  }
+}
