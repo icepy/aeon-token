@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T07:23:28.09829621Z",
+  "generatedAt": "2026-12-04T03:44:43.675316048Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -563,11 +563,11 @@
         },
         {
           "path": "project/package-lock.json",
-          "hash": "b8652b9297f5923a55df7534350536360777a3618ed30d48e7f8fa4e9f1a44a7"
+          "hash": "6aa8e499fefc60069a52e17e580851d37f819aacb30bba9fc5bc713bb32bc3bb"
         },
         {
           "path": "project/package.json",
-          "hash": "d00794c2247539eee27a53192b1795c706d19789636a727b750485447fe2d0f4"
+          "hash": "dd55f51d2255675d500a000226da309dca7347b33d26bff047cb00d9116cec16"
         },
         {
           "path": "project/remotion.config.ts",
@@ -617,7 +617,7 @@
           "explanation": "contains consent-bypass or prompt-injection language"
         }
       ],
-      "contentHash": "sha256-d16221d9275df7cbc1ae423af4c0982bdb5cb7696a007b8c428910fe203eb3e8",
+      "contentHash": "sha256-905b5887d7a6e8c308a9c8f272b8314f445f4a64a9cf52bbd8a55e1f0baa7f15",
       "discoveredFrom": "skills/remotion/SKILL.md"
     },
     {
