@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-03T10:02:28Z",
+  "last_analyzed": "2026-12-04T10:01:30Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured 3-line narrative brief with per-item account/tweet sources, explicit counterpoints, multi-axis scoring, plus change/reflexivity/holdings synthesis; distinct labels indicate the dedupe ran, though the sha256 step is not shown and several macro/institutional figures remain unverifiable from the output alone.",
+  "assessment": "Clean no-op dedupe run: 3 sections checked against stored sha256s, all previously pushed, result UNCHANGED with notify correctly skipped; verifiable hashes and fetch metadata provided, nothing invented.",
   "flags": [],
-  "avg_score": 3.4,
+  "avg_score": 3.43,
   "history": [
-    {
-      "date": "2026-11-04",
-      "score": 3,
-      "ts": "2026-11-04T10:16:31Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-05",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-03",
       "score": 4,
       "ts": "2026-12-03T10:02:28Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T10:01:30Z",
       "harness": "claude"
     }
   ]
