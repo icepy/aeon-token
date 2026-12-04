@@ -1,43 +1,40 @@
-P0/P1/P2/P3 检查完成，状态页已重写，日志已记。
+**HEARTBEAT_OK · STATUS_PAGE=OK**
 
-## 本轮结果
+## Ambient check — 2026-12-04 00:32 UTC
 
-**🟢 OK — 无 findings，未推 notify（干净轮次静默）**
+**P0 — 失败与卡死：全绿**
+- 无 `last_status: failed` 的已启用技能。
+- 无 stuck：所有 `dispatched` 水印均已结算；heartbeat 自身水印即本轮，按规则排除。
+- 无 `consecutive_failures ≥ 3` 的已启用技能。
+- `defi-overview` 长期成功率 52%（61 轮 / 32 成功），连续第三轮在 50% 线之上 —— 记观察，不记故障。它 12-03 23:15 成功、`consecutive_failures` 已归 0。
+- 三条 `last_status: failed` 残留（`price-alert` cf=5、`onchain-monitor` cf=4、`token-movers` cf=3）全部 `enabled: false`，末次 dispatch 停在 2026-10-25 ⇒ 10 月 outage 的结算残值，非当前故障。
 
-### P0 技能健康
-全部已启用技能都是 `success`，无 stuck、无 warming-up 悬挂、无 cf≥3、无 chronic：
+**P1 — PR / issue：空**
+- 开着的 PR：0 条。队列自 #29 于 12-02 07:23 未 merge 关闭后一直是空的。
+- 开着的 issue：9 条，带 label 的 0 条（无 urgent）；`memory/issues/INDEX.md` Open 表 0 行。
 
-| 技能 | dispatch → 结果 | cf | 备注 |
-|---|---|---|---|
-| defillama-radar | 12-03 00:00:49 → 00:08:33 | 0 | 第 38 轮，quality 4 |
-| defi-overview | 12-02 23:00:45 → 23:14:06 | 0 | 恢复态保持，quality 5 |
-| github-radar | 12-02 22:30:44 → 22:36:58 | 0 | — |
-| arxiv-radar | 12-02 22:00:52 → 22:06:40 | 0 | quality 2 |
-| memory-flush | 12-02 18:00:48 → 18:08:57 | 0 | — |
-| narrative-brief | 12-02 10:00:49 → 10:01:37 | 0 | UNCHANGED |
-| aeon-update | 11-30 11:00:50 → 11:04:13 | 0 | 周跑本周已完成 |
+**P2 — 记忆待办：无新增**
 
-`defi-overview` 长期成功率 31/60 = **52%**，贴着 50% 慢失败线但仍在线上，连续第二轮记观察不记故障。
+**P3 — 缺跑：无**
+| 技能 | 上次成功 | 周期 |
+|---|---|---|
+| defillama-radar | 12-04 00:05（第 39 轮，cf=0） | daily |
+| defi-overview | 12-03 23:15 | daily |
+| github-radar | 12-03 22:36 | daily |
+| arxiv-radar | 12-03 22:06 | daily |
+| memory-flush | 12-03 18:21 | daily |
+| narrative-brief | 12-03 10:03 | daily |
+| aeon-update | 11-30 11:04 | weekly（槽已跑） |
 
-**Self-check 未触发**：heartbeat 上次成功 12-02 00:32Z，距 NOW 24.0h < 36h 线。
+`investigation-report` / `tx-explain` 为 `workflow_dispatch`、无 cron，`not yet run` 属预期，不计缺跑。
 
-### P1 —— 本轮唯一实质变化
-**PR 队列归零。** #29 `aeon-update: sync 22 upstream commits (f94f39e..8567459)` 已 **12-02 07:23:36Z 关闭、未 merge**（`mergedAt: null`）。这是前两轮唯一 >24h 停滞项，现已结案，`gh pr list --state open` = 0。
+**Token pulse**：最新 `output/articles/token-report-*.md` 仍是 2026-10-24，超 24h ⇒ 页面渲染 `_No recent token data_`。
 
-9 条 open issue 全部无 label（无 urgent），`memory/issues/INDEX.md` Open 表 0 行。
-
-> 含义：上游基线上移**没有落地**，主线词表/阈值判据仍是 `f94f39e` 之前的那套，直到下一次 `aeon-update` 重新提 PR 并 merge。已在 MEMORY.md 更新这条。
-
-### P2 / P3
-均无 flag。所有带 cron 的启用技能都在 2x 间隔内。
-
-### 旧账核对
-`price-alert`(cf=5)、`onchain-monitor`(cf=4)、`token-movers`(cf=3) 仍挂着 `failed`，但三者 `enabled: false` 且末次 dispatch 停在 10-25 —— 10 月 outage 的结算残值，非当前故障，不红页面。
+**未推送**：无 findings，按规则静默。
 
 ## Summary
-- 执行 `heartbeat` ambient 检查（`var` 为空）：P0 全绿，唯一变化是 PR #29 已关闭未合并、队列归零。
-- 重写 `docs/status.md` —— 整体 **🟡 WATCH → 🟢 OK**，`Updated: 2026-12-03 00:31 UTC`，刷新 defillama-radar（轮 38）/ defi-overview（52%）/ github-radar / arxiv-radar / memory-flush / narrative-brief / heartbeat 各行时间，PR 段改写为「队列为空」，`Next scheduled run: narrative-brief 10:00 UTC`。Token pulse 因最新 report 龄 40 天 > 24h，按 staleness 规则保留 `_No recent token data (latest report 2026-10-24)._`。
-- 追加 `memory/logs/2026-12-03.md` 的 `### heartbeat` 条目（`mode: ambient`，含逐项读数与 `STATUS_PAGE=OK`）。
-- 更新 `memory/MEMORY.md` 中「PR 队列影响读数语义」一条：#29 已关闭未合并 ⇒ 基线上移未落地。
-- 未发通知 —— 本轮无异常，按策略静默。
-- 无后续动作需要你决策；下次 `aeon-update`（周一 11:00 UTC）会重提基线同步 PR。
+
+- 执行 `skills/heartbeat/SKILL.md` 的 **Ambient check** 分支（`${var}` 为空）。
+- 修改文件：`docs/status.md`（整页重写，Overall 🟢 OK，`Updated: 2026-12-04 00:32 UTC`）、`memory/logs/2026-12-04.md`（追加 `### heartbeat` 条目，`mode: ambient`）。
+- 未发送通知（无信号）。未创建分支/PR（本 skill 的 status 页由工作流自动提交到 main）。
+- 后续无需动作；下轮重点看 `defi-overview` 成功率是否跌破 50%、`arxiv-radar` 是否再现 `_DEGRADED`。
