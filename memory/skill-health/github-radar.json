@@ -1,17 +1,11 @@
 {
   "skill": "github-radar",
-  "last_analyzed": "2026-12-03T22:35:56Z",
+  "last_analyzed": "2026-12-04T22:34:48Z",
   "quality_score": 4,
-  "assessment": "Substantive discovery output listing 12 repos with stars, commit counts, matched keywords, and descriptions, well-structured for the radar job's discovery-only scope; verifiable via the listed GitHub repos though commit-count figures are self-reported by the skill.",
+  "assessment": "Clean discovery-style radar output: 18 repos with specific names, star counts, 30d/7d activity figures, matched keywords, and descriptions, consistent with the skill's find-not-judge mandate; truncated description tails and mostly-zero stars read as raw scraped data rather than invented content, though nothing is independently verifiable from the output alone.",
   "flags": [],
-  "avg_score": 3.67,
+  "avg_score": 3.73,
   "history": [
-    {
-      "date": "2026-11-01",
-      "score": 2,
-      "ts": "2026-11-01T22:34:18Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-02",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-03",
       "score": 4,
       "ts": "2026-12-03T22:35:56Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T22:34:48Z",
       "harness": "claude"
     }
   ]
