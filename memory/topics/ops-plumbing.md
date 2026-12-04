@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-03T18:20:00Z
+timestamp: 2026-12-04T18:00:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -715,6 +715,34 @@ numbers must not be read as mainline truth until it merges** (a word-list/thresh
 **判据（可泛化到所有取数 skill）：** ①「零命中」先分清「上游没新东西」「本项目过滤/饱和」「本 runner 出口被拒」三类 —— 第三类的指纹是**响应头 `x-cache: MISS` + 硬 403**，不是 429/超时，也不是 Atom 错误体；②同一原因连续两轮才升级给人，本轮记第 1 轮（10-28 那次是 429，形态不同，不计入）；③`_DEGRADED` 轮磁盘上的 `out.json` 是上一轮快照（10-28 已记同一坑），别读成本轮产物。处置方向：下轮仍 403 则换 egress，或把 `scan.py` 读取路径切到已验证可用的 `arxiv.org/search/advanced` HTML 端点（需重写解析）。 [source: logs/2026-12-01#arxiv-radar]
 
 **结案（12-02 第 64 轮）：次日自愈，403 未再现。** 同 skill、同 runner 配置、词表一个月未动，97 → 幸存 12、`查询失败/未测到/未尝试` 三栏全 0 ⇒ **出口被换掉时症状是无痕消失，不是报错。** 由此补第 ④ 条判据：**`_DEGRADED` 之后的下一轮，验收只看失败两栏是否归零，不看幸存数高低** —— 幸存 0 可能仍是饱和，幸存 12 也不证明写法变好。反向的坑同样成立：**「第二天好了」不能反证头一天是误报**，403 那轮的 `MISS` 头与 Fastly 破缓存三次复现已足够定格。 [source: logs/2026-12-02#arxiv-radar（第 64 轮）]
+
+## Update (12-04): the baseline is a watermark — closing a PR is not syncing
+
+`aeon-update` 12-04 synced `f94f39e..fd41f44` (30 upstream commits, 11-24→12-03): plan declared
+`CLEAN-MERGE 6 / CONFLICT 0 / OPERATOR 2`, PR #30 opened, **but the baseline did not move** — and it
+couldn't have. The earlier PR #29 (`f94f39e..8567459`) was **CLOSED unmerged 2026-12-02T07:23Z**, so the
+watermark stayed at `f94f39e` and this run had to redo the whole 30-commit range whose *content* was
+already sitting on `main`. **Closing a sync PR does not sync anything; only a merge advances
+`baseline_sha`.** That is the same shape as 11-16/11-23 below (plan says CLEAN-MERGE, disk says nothing
+changed), now with the added wrinkle that re-running an unmerged range re-reports already-present content.
+
+**The new, stronger reading rule — compute the tree diff before believing the plan's dispositions.** This
+round upstream *touched 239 paths*, but **231 of them were already byte-identical to the local HEAD**; the
+6 `CLEAN-MERGE` files therefore produced **zero on-disk change** and the commit landed only the state file
+(4 insertions / 33 deletions). Method: fetch `git/trees/<sha>?recursive=1` for both sides (1,376 vs 1,460
+entries), compare each `(mode, sha)`, then `git ls-tree -r HEAD` locally; for the 6 CLEAN-MERGE paths,
+assert `upstream_added_lines ∩ local` is empty. **"Upstream changed 239 files" is not "we are missing 239
+files"** — the dispositions describe the *merge attempt*, the tree diff describes the *actual delta*.
+
+Substantive upstream content this round (all real, all already on main): the **tenth harness `droid`**
+(Factory Droid CLI, `FACTORY_API_KEY` injected into `run-harness` + two workflows, docs reworded
+nine→ten); **OpenRouter attribution** via `x-session-id: aeon:<skill>:<run id>` (`SKILL_NAME` in env);
+and three new `skill-scan` high-risk patterns (credential-file upload, `set|export -p|declare -p`
+exfiltration, raw `/dev/tcp` sockets, localhost exemption tightened to whole-host). `.gitignore` reversed
+its `/skills.lock` rule back to "committed on purpose". `AGENTS.md` merges clean because it is generated
+from `CLAUDE.md`, which already said "ten harnesses". The `D AGENTS.md` dirty-worktree trap from 11-30
+still applies: `git restore -- AGENTS.md` before starting.
+[source: logs/2026-12-04#aeon-update]
 
 # Citations
 
