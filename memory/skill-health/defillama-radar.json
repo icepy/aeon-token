@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-03T00:08:14Z",
+  "last_analyzed": "2026-12-04T00:04:50Z",
   "quality_score": 4,
-  "assessment": "Delivers the skill's core job well — a clean table of 11 newly appearing protocols with name, chain, TVL, and category, source- and timestamp-cited; the added data-quality caveats (fork/migration stock, duplicate-TVL suspicion, misrepresentedTokens) are useful but exceed the 'discovery only, no judgment' remit, and the internal '读数' notes are partly garbled.",
+  "assessment": "Delivers the skill's core job: 3 newly-listed protocols with names, chains, TVL, category, and listedAt, backed by concrete cross-checks (chain-count deltas, window balancing, CF double-fetch consistency); heavier on structural/meta analysis than the 'names + floor fields only' scope, but substantive and internally verifiable.",
   "flags": [],
   "avg_score": 3.83,
   "history": [
-    {
-      "date": "2026-11-03",
-      "score": 4,
-      "ts": "2026-11-03T00:08:16Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-04",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-03",
       "score": 4,
       "ts": "2026-12-03T00:08:14Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T00:04:50Z",
       "harness": "claude"
     }
   ]

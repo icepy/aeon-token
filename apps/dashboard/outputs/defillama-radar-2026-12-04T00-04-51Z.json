@@ -1,0 +1,407 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "defillama-radar · 第 39 轮 · 可报 3",
+        "description": "logs/2026-12-04 · defillama-radar"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "stats-top",
+        "status-alert",
+        "text-summary",
+        "sep1",
+        "heading-three",
+        "table-three",
+        "text-desc-backyard",
+        "text-desc-lotus",
+        "text-desc-lengo",
+        "text-meta",
+        "sep2",
+        "heading-readings",
+        "text-r1",
+        "chain-table",
+        "text-r2",
+        "window-table",
+        "text-r3",
+        "text-histogram",
+        "sep3",
+        "heading-structural",
+        "struct-1",
+        "struct-2",
+        "struct-3",
+        "struct-4",
+        "struct-5",
+        "struct-6",
+        "struct-7",
+        "sep4",
+        "heading-tvl",
+        "text-tvl",
+        "sep5",
+        "text-source"
+      ]
+    },
+    "stats-top": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "sm"
+      },
+      "children": [
+        "stat-full",
+        "stat-new",
+        "stat-reportable",
+        "stat-filtered",
+        "stat-total"
+      ]
+    },
+    "stat-full": {
+      "type": "Stat",
+      "props": {
+        "label": "全量",
+        "value": "9173",
+        "delta": "+3",
+        "trend": "up"
+      }
+    },
+    "stat-new": {
+      "type": "Stat",
+      "props": {
+        "label": "新增 id",
+        "value": "3"
+      }
+    },
+    "stat-reportable": {
+      "type": "Stat",
+      "props": {
+        "label": "可报",
+        "value": "3"
+      }
+    },
+    "stat-filtered": {
+      "type": "Stat",
+      "props": {
+        "label": "过滤",
+        "value": "0"
+      }
+    },
+    "stat-total": {
+      "type": "Stat",
+      "props": {
+        "label": "可报合计",
+        "value": "$1,663,023.37"
+      }
+    },
+    "status-alert": {
+      "type": "Alert",
+      "props": {
+        "title": "STATUS: DEFILLAMA_RADAR_OK",
+        "message": "无重报 · 无 degraded、无 ⚠️。",
+        "type": "success"
+      }
+    },
+    "text-summary": {
+      "type": "Text",
+      "props": {
+        "text": "全量 9173（上轮 9170，+3）· 新增 id 3（可报 3 / 过滤 0）· 无重报 · STATUS: DEFILLAMA_RADAR_OK，无 degraded、无 ⚠️。",
+        "variant": "body"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-three": {
+      "type": "Heading",
+      "props": {
+        "text": "三条（都在白名单链上，都过了全部过滤）",
+        "level": "h3"
+      }
+    },
+    "table-three": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "id",
+          "名称",
+          "链",
+          "TVL",
+          "类目",
+          "listedAt"
+        ],
+        "rows": [
+          [
+            "9569",
+            "Backyard Finance",
+            "Solana",
+            "$1,663,004.83",
+            "Onchain Capital Allocator",
+            "12-02T23:42:30Z"
+          ],
+          [
+            "9571",
+            "Lotus",
+            "Ethereum",
+            "$11.22",
+            "Lending",
+            "12-03T16:57:38Z"
+          ],
+          [
+            "9570",
+            "Lengo",
+            "Robinhood Chain",
+            "$7.31",
+            "Lending",
+            "12-03T16:13:37Z"
+          ]
+        ]
+      }
+    },
+    "text-desc-backyard": {
+      "type": "Text",
+      "props": {
+        "text": "Backyard Finance - 收益提供方与风险策展人在 Solana 上开金库，用户把资金合并进同一金库。登记次日即 $1.66M，是本轮唯一有量的一条。",
+        "variant": "body"
+      }
+    },
+    "text-desc-lotus": {
+      "type": "Text",
+      "props": {
+        "text": "Lotus - 按风险曲线定价的借贷协议，每档风险各自一个利率，都在同一池内。",
+        "variant": "body"
+      }
+    },
+    "text-desc-lengo": {
+      "type": "Text",
+      "props": {
+        "text": "Lengo - 跨链借贷，在 Robinhood Chain 上做隔离市场，用户抵押代币化股票借 USDG。",
+        "variant": "body"
+      }
+    },
+    "text-meta": {
+      "type": "Text",
+      "props": {
+        "text": "可报合计 $1,663,023.37。三条 misrepresentedTokens=false、wrongLiquidity=null、url 均为空。",
+        "variant": "muted"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-readings": {
+      "type": "Heading",
+      "props": {
+        "text": "读数（判据级）",
+        "level": "h3"
+      }
+    },
+    "text-r1": {
+      "type": "Text",
+      "props": {
+        "text": "① 链命中逐条对死，无老条目补链干扰。 Ethereum 1915→1916、Solana 481→482、Robinhood Chain 339→340，各 +1；其余八条链全部 +0。恰对应三条新增各自的链，连续第二轮干净样本（第 36/37 轮曾出现「链数增而新增无该链」）。",
+        "variant": "body"
+      }
+    },
+    "chain-table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "链",
+          "上轮",
+          "本轮",
+          "变化"
+        ],
+        "rows": [
+          [
+            "Ethereum",
+            "1915",
+            "1916",
+            "+1"
+          ],
+          [
+            "Solana",
+            "481",
+            "482",
+            "+1"
+          ],
+          [
+            "Robinhood Chain",
+            "339",
+            "340",
+            "+1"
+          ],
+          [
+            "其余八条链",
+            "-",
+            "-",
+            "+0"
+          ]
+        ]
+      }
+    },
+    "text-r2": {
+      "type": "Text",
+      "props": {
+        "text": "② 窗口配平第二次验证成功。本轮 now−24h = 7d 53 / 30d 248 / 90d 994；上轮记录的 now 值 = 52 / 247 / 993 ⇒ 逐格 +1、三窗同向。这正是第 38 轮定下的口径：跨轮配平先对齐参考时刻，now−24h 可直接复用。若 listedAt 真被批量改写，三窗不可能整齐地各差 1。",
+        "variant": "body"
+      }
+    },
+    "window-table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "窗口",
+          "上轮 now",
+          "本轮 now−24h",
+          "变化"
+        ],
+        "rows": [
+          [
+            "7d",
+            "52",
+            "53",
+            "+1"
+          ],
+          [
+            "30d",
+            "247",
+            "248",
+            "+1"
+          ],
+          [
+            "90d",
+            "993",
+            "994",
+            "+1"
+          ]
+        ]
+      }
+    },
+    "text-r3": {
+      "type": "Text",
+      "props": {
+        "text": "③ 12 日桶直方图 [3,5,4,9,9,7,5,4,2,7,7,21]。最后一桶 21 条即上轮那一批 backfill（12-01T20:40Z-12-02T05:24Z），落在 now−24h 的桶边外沿；本桶 21 条不进本轮新增（已在 seen），与「配平只差 1」不矛盾--差的那 1 条是边界滑入项。",
+        "variant": "body"
+      }
+    },
+    "text-histogram": {
+      "type": "Text",
+      "props": {
+        "text": "12 日桶直方图：[3, 5, 4, 9, 9, 7, 5, 4, 2, 7, 7, 21]",
+        "variant": "caption"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-structural": {
+      "type": "Heading",
+      "props": {
+        "text": "结构读数",
+        "level": "h3"
+      }
+    },
+    "struct-1": {
+      "type": "Text",
+      "props": {
+        "text": "空链 1708（上轮 1708，+0）· tvl=null 2565（+0）-- 上轮「tvl=null +25 而新增仅 9」的脱钩，本轮停止扩大，未回填也未继续恶化。待下轮再看。",
+        "variant": "body"
+      }
+    },
+    "struct-2": {
+      "type": "Text",
+      "props": {
+        "text": "空链 ⊂ tvl=null 第十二轮成立：1708 条空链里 tvl 非空 0 条。",
+        "variant": "body"
+      }
+    },
+    "struct-3": {
+      "type": "Text",
+      "props": {
+        "text": "listedAt 缺失 1679（+0）· 空链∩listedAt 缺失 980（+0）= 57.4% -- 仍非等式。",
+        "variant": "body"
+      }
+    },
+    "struct-4": {
+      "type": "Text",
+      "props": {
+        "text": "同秒 ≥3 簇 32（+0）· 未来 listedAt 0（连续第十三轮）· max_id=9571 · 数字 id 9173 · 非数字 id 0 · ≥9000 缺口仍 3（9135/9257/9391）。",
+        "variant": "body"
+      }
+    },
+    "struct-5": {
+      "type": "Text",
+      "props": {
+        "text": "两向差集：only_raw=[] · only_seen=['4818','5496','<5471>']（与上两轮逐条一致，第八轮确认）。",
+        "variant": "body"
+      }
+    },
+    "struct-6": {
+      "type": "Text",
+      "props": {
+        "text": "CF 双取通过：常规 HIT（etag W/\"6b11f4ff-953d6e\"、last-modified Thu, 03 Dec 2026 23:02:23 GMT），?_cb=20261204a + no-cache 源站 MISS 拿到逐字符相同的 etag 与 last-modified；9173 个 id 两向差集均空、七个字段（name/chains/tvl/category/listedAt/parentProtocol/url）逐条差异 0 条 ⇒ 本轮 3 条新增不是缓存假零。",
+        "variant": "body"
+      }
+    },
+    "struct-7": {
+      "type": "Text",
+      "props": {
+        "text": "单侧读数：加密侧 3 / AI 侧 0（源偏差，每轮必记）。",
+        "variant": "body"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-tvl": {
+      "type": "Heading",
+      "props": {
+        "text": "可报集 TVL 与新增体量的关系",
+        "level": "h3"
+      }
+    },
+    "text-tvl": {
+      "type": "Text",
+      "props": {
+        "text": "本轮 不成立（可报 3 条里含唯一百万级的 Backyard Finance）--被挡侧 0 条、无对比量。与 11-27、12-03 同向，再次印证该差值只是「本轮最大新增是否恰落在被挡桶」的函数，不是固定偏差。",
+        "variant": "body"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "text-source": {
+      "type": "Text",
+      "props": {
+        "text": "[source: logs/2026-12-04#defillama-radar（第 39 轮）]",
+        "variant": "caption"
+      }
+    }
+  }
+}

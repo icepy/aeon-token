@@ -1,27 +1,41 @@
-**defillama-radar** · 第 38 轮 · 可报 11（本轮 9 + 上轮欠 2）
+## defillama-radar · 第 39 轮 · 可报 3
 
-全量 9170（+21）· 新增 21（可报 9 / 过滤 12）· OK · 无 degraded
+全量 **9173**（上轮 9170，**+3**）· 新增 id **3**（可报 **3** / 过滤 **0**）· 无重报 · `STATUS: DEFILLAMA_RADAR_OK`，无 degraded、无 ⚠️。
 
-| 名称 | 链 | TVL | 类目 |
-|---|---|---|---|
-| Frontier Finance | ETH/Base/Monad | **$1,545,685** | Dexs |
-| NuWealth.ai | Hyperliquid L1 | $13,567 | Yield |
-| ZLP | Base | $12,342 | Liquidity Manager |
-| realize | Solana | $5,749 | Launchpad |
-| Tidewell | Robinhood Chain | $2,190 | Liquidity Manager |
-| DISCIPLE | Robinhood Chain | $390 | Launchpad |
-| PUNZI WARS | 22 链 | $388 | Gaming |
-| Reinvote | Arbitrum | $84 | Luck Games |
-| Untarred | Base/Robinhood | $0.10 | Yield |
-| ZEUS（上轮欠） | Base | $3,020 | Derivatives |
-| BasketCoin（上轮欠） | Base | $2,799 | Indexes |
+### 三条（都在白名单链上，都过了全部过滤）
 
-**三条要当心的口径**
+| id | 名称 | 链 | TVL | 类目 | `listedAt` |
+|---|---|---|---|---|---|
+| 9569 | **Backyard Finance** | Solana | **$1,663,004.83** | Onchain Capital Allocator | 12-02T23:42:30Z |
+| 9571 | **Lotus** | Ethereum | $11.22 | Lending | 12-03T16:57:38Z |
+| 9570 | **Lengo** | Robinhood Chain | $7.31 | Lending | 12-03T16:13:37Z |
 
-1. **Frontier Finance = Balancer V3 分叉**，占可报 TVL 的 97.8%。$1.55M 大概率是迁移存量，不是新钱。
-2. **ZLP ↔ ZEUS 描述互指**，TVL 重复计嫌疑。
-3. **NuWealth.ai `misrepresentedTokens=true`**，TVL 引用要打折。
+- **Backyard Finance** - 收益提供方与风险策展人在 Solana 上开金库，用户把资金合并进同一金库。登记次日即 **$1.66M**，是本轮唯一有量的一条。
+- **Lotus** - 按风险曲线定价的借贷协议，每档风险各自一个利率，都在同一池内。
+- **Lengo** - 跨链借贷，在 Robinhood Chain 上做隔离市场，用户抵押代币化股票借 USDG。
 
-**读数**：`parent` 读 7 真边际仅 1/7（`Defiance Prediction`，TVL $0）；链白名单 3 条里只有 `Norce`→`Elysium Kinetiq` 一条是真空链，另两条是空链。21 条是一段 backfill（04:40Z-05:24Z 逐条间隔 1-6 分钟），不是词表放水。上轮"30d 配平未闭合"已结案 = 参考时刻差（`now−24h` 三窗逐格差 1）。
+可报合计 **$1,663,023.37**。三条 `misrepresentedTokens=false`、`wrongLiquidity=null`、`url` 均为空。
 
-[source: api.llama.fi/protocols · 2026-12-03T00:03Z]
+### 读数（判据级）
+
+**① 链命中逐条对死，无老条目补链干扰。** `Ethereum` 1915→**1916**、`Solana` 481→**482**、`Robinhood Chain` 339→**340**，各 +1；其余八条链全部 +0。恰对应三条新增各自的链，**连续第二轮干净样本**（第 36/37 轮曾出现「链数增而新增无该链」）。
+
+**② 窗口配平第二次验证成功。** 本轮 `now−24h` = 7d **53** / 30d **248** / 90d **994**；上轮记录的 `now` 值 = 52 / 247 / 993 ⇒ **逐格 +1、三窗同向**。这正是第 38 轮定下的口径：跨轮配平先对齐参考时刻，`now−24h` 可直接复用。若 `listedAt` 真被批量改写，三窗不可能整齐地各差 1。
+
+**③ 12 日桶直方图 `[3,5,4,9,9,7,5,4,2,7,7,21]`。** 最后一桶 21 条即上轮那一批 backfill（12-01T20:40Z-12-02T05:24Z），落在 `now−24h` 的桶边外沿；**本桶 21 条不进本轮新增（已在 seen）**，与「配平只差 1」不矛盾--差的那 1 条是边界滑入项。
+
+### 结构读数
+
+- 空链 **1708**（上轮 1708，**+0**）· `tvl=null` **2565（+0）** -- 上轮「`tvl=null` +25 而新增仅 9」的脱钩，**本轮停止扩大，未回填也未继续恶化**。待下轮再看。
+- **空链 ⊂ `tvl=null` 第十二轮成立**：1708 条空链里 `tvl` 非空 **0 条**。
+- `listedAt` 缺失 **1679（+0）** · 空链∩`listedAt` 缺失 **980（+0）= 57.4%** -- 仍非等式。
+- 同秒 ≥3 簇 **32（+0）** · 未来 `listedAt` **0（连续第十三轮）** · `max_id=9571` · 数字 id **9173** · 非数字 id **0** · ≥9000 缺口仍 3（`9135`/`9257`/`9391`）。
+- 两向差集：`only_raw=[]` · `only_seen=['4818','5496','<5471>']`（与上两轮逐条一致，**第八轮确认**）。
+- **CF 双取通过**：常规 `HIT`（etag `W/"6b11f4ff-953d6e"`、`last-modified Thu, 03 Dec 2026 23:02:23 GMT`），`?_cb=20261204a` + `no-cache` 源站 `MISS` 拿到**逐字符相同的 etag 与 last-modified**；9173 个 id 两向差集均空、七个字段（name/chains/tvl/category/listedAt/parentProtocol/url）**逐条差异 0 条** ⇒ 本轮 3 条新增不是缓存假零。
+- 单侧读数：加密侧 **3** / AI 侧 **0**（源偏差，每轮必记）。
+
+### 可报集 TVL 与新增体量的关系
+
+本轮 **不成立**（可报 3 条里含唯一百万级的 `Backyard Finance`）--被挡侧 0 条、无对比量。与 11-27、12-03 同向，再次印证该差值只是「本轮最大新增是否恰落在被挡桶」的函数，不是固定偏差。
+
+[source: logs/2026-12-04#defillama-radar（第 39 轮）]
