@@ -1,0 +1,256 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "aeon-update - 2026-12-04"
+      },
+      "children": [
+        "root_stack"
+      ]
+    },
+    "root_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "subtitle",
+        "stats_grid",
+        "sep1",
+        "h_summary",
+        "p_upstream",
+        "p_essence",
+        "p_reason",
+        "sep2",
+        "h_highlights",
+        "highlights",
+        "sep3",
+        "h_todo",
+        "alert_1",
+        "alert_2",
+        "sep4",
+        "link_pr"
+      ]
+    },
+    "subtitle": {
+      "type": "Text",
+      "props": {
+        "text": "同步 30 个上游 commit → PR #30",
+        "variant": "lead"
+      }
+    },
+    "stats_grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "sm"
+      },
+      "children": [
+        "stat_commits",
+        "stat_clean",
+        "stat_conflicts"
+      ]
+    },
+    "stat_commits": {
+      "type": "Stat",
+      "props": {
+        "label": "上游领先 Commits",
+        "value": "30"
+      }
+    },
+    "stat_clean": {
+      "type": "Stat",
+      "props": {
+        "label": "CLEAN-MERGE 文件",
+        "value": "6"
+      }
+    },
+    "stat_conflicts": {
+      "type": "Stat",
+      "props": {
+        "label": "需人工冲突",
+        "value": "0"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_summary": {
+      "type": "Heading",
+      "props": {
+        "text": "概要",
+        "level": "h3"
+      }
+    },
+    "p_upstream": {
+      "type": "Text",
+      "props": {
+        "text": "上游 `aeonfun/aeon` 领先 30 个 commit（`f94f39e..fd41f44`，11-24 → 12-03）。6 个文件 CLEAN-MERGE，0 个冲突需人工。",
+        "variant": "body"
+      }
+    },
+    "p_essence": {
+      "type": "Text",
+      "props": {
+        "text": "这轮的实质是\"上移水位线\"，不是搬内容：上游改动 239 个路径，本仓已有 231 个与上游 HEAD 逐字节相同--6 个 merge 文件在盘上零改动，PR 里只有 state 文件（4 增 33 删）和基线 `f94f39e → fd41f44`。",
+        "variant": "body"
+      }
+    },
+    "p_reason": {
+      "type": "Text",
+      "props": {
+        "text": "原因：上一轮 PR #29 在 12-02 07:23 被关闭、未 merge，基线没动，所以这 30 段要重走一遍。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_highlights": {
+      "type": "Heading",
+      "props": {
+        "text": "值得看的三类内容（都已在 main 上）",
+        "level": "h3"
+      }
+    },
+    "highlights": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "hl_1",
+        "hl_2",
+        "hl_3"
+      ]
+    },
+    "hl_1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "hl_1_badge",
+        "hl_1_text"
+      ]
+    },
+    "hl_1_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "harness",
+        "variant": "default"
+      }
+    },
+    "hl_1_text": {
+      "type": "Text",
+      "props": {
+        "text": "第十个 harness `droid`（Factory Droid CLI）--`run-harness` + 两个 workflow 注入 `FACTORY_API_KEY`",
+        "variant": "body"
+      }
+    },
+    "hl_2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "hl_2_badge",
+        "hl_2_text"
+      ]
+    },
+    "hl_2_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "归因",
+        "variant": "secondary"
+      }
+    },
+    "hl_2_text": {
+      "type": "Text",
+      "props": {
+        "text": "OpenRouter 归因：请求带 `x-session-id: aeon:<skill>:<run id>`",
+        "variant": "body"
+      }
+    },
+    "hl_3": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "hl_3_badge",
+        "hl_3_text"
+      ]
+    },
+    "hl_3_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "安全",
+        "variant": "destructive"
+      }
+    },
+    "hl_3_text": {
+      "type": "Text",
+      "props": {
+        "text": "`skill-scan` 三项新高危模式：凭证文件上传 / `set|export -p` 外传 / `/dev/tcp` 裸 socket",
+        "variant": "body"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_todo": {
+      "type": "Heading",
+      "props": {
+        "text": "需要你动手的",
+        "level": "h3"
+      }
+    },
+    "alert_1": {
+      "type": "Alert",
+      "props": {
+        "title": "aeon.yml",
+        "message": "上游只改了注释（加 `droid`、\"All ten run through\"），想一致就手合，无功能影响。",
+        "type": "info"
+      }
+    },
+    "alert_2": {
+      "type": "Alert",
+      "props": {
+        "title": "老冲突未解",
+        "message": "`docs/examples/README.md`、`docs/skill-packs.md` 两条老冲突仍未解--反复出现的话加进 state 文件的 `keep_local` 就永久消掉。",
+        "type": "warning"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "link_pr": {
+      "type": "Link",
+      "props": {
+        "label": "PR #30",
+        "href": "https://github.com/icepy/aeon-token/pull/30"
+      }
+    }
+  }
+}

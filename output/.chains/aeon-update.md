@@ -1,24 +1,20 @@
-ℹ️ aeon-update: 22 commits synced → PR #29
+ℹ️ aeon-update: 30 commits → PR #30
 
-**aeon-update · 2026-11-30**
+**aeon-update - 2026-12-04**
 
-已同步上游 `aeonfun/aeon` **22 个 commit**（11-24 → 11-29），**13 个文件干净落地，0 冲突**。
+同步 30 个上游 commit → [PR #30](https://github.com/icepy/aeon-token/pull/30)
 
-**本轮实质只有两块：**
-- **skill-scan 安全检测加三项**（`scripts/skill-scan.sh`）：
-  - 凭证文件外传（`~/.ssh/id_rsa`、`~/.aws/credentials`、`.env` 当上传/请求体）
-  - `set` / `export -p` / `declare -p` 整体环境变量管道外传
-  - `/dev/tcp`、`/dev/udp` 裸 socket；localhost 豁免已收紧到整个 host
-- **rebrand + glass 视觉改版**（README / dashboard / weekly card / plugin 改名 `aeon-agent`）--纯文档层，不影响运行
+上游 `aeonfun/aeon` 领先 **30** 个 commit（`f94f39e..fd41f44`，11-24 → 12-03）。6 个文件 CLEAN-MERGE，**0 个冲突需人工**。
 
-**无新技能、无 harness 代码改动**，所以没触发 eyebrowlock 重扫。
+**这轮的实质是"上移水位线"，不是搬内容：** 上游改动 239 个路径，本仓已有 **231 个与上游 HEAD 逐字节相同**--6 个 merge 文件在盘上零改动，PR 里只有 state 文件（4 增 33 删）和基线 `f94f39e → fd41f44`。
 
-**需要你手工看两处（未自动改）：**
-- `aeon.yml`：上游新增第十个 harness `droid`（`FACTORY_API_KEY`，无 OpenRouter 兜底）。不改不影响现有技能，想跟上就同步那两行注释。
-- `catalog/skills.json`：生成物，apply 已从源码重生成，不用管。
+原因：上一轮 PR #29 在 **12-02 07:23 被关闭、未 merge**，基线没动，所以这 30 段要重走一遍。
 
-另外 `docs/examples/README.md`、`docs/skill-packs.md` 是你之前的本地定制，本轮上游没碰，继续挂着；若打算长期保持自己的写法，可以加进 `keep_local`。
+**值得看的三类内容**（都已在 main 上）：
+- **第十个 harness `droid`**（Factory Droid CLI）--`run-harness` + 两个 workflow 注入 `FACTORY_API_KEY`
+- **OpenRouter 归因**：请求带 `x-session-id: aeon:<skill>:<run id>`
+- **`skill-scan` 三项新高危模式**：凭证文件上传 / `set|export -p` 外传 / `/dev/tcp` 裸 socket
 
-PR: https://github.com/icepy/aeon-token/pull/29
+**需要你动手的：** `aeon.yml` 上游只改了注释（加 `droid`、"All ten run through"），想一致就手合，无功能影响。`docs/examples/README.md`、`docs/skill-packs.md` 两条老冲突仍未解--反复出现的话加进 state 文件的 `keep_local` 就永久消掉。
 
-🔗 https://github.com/icepy/aeon-token/pull/29
+🔗 https://github.com/icepy/aeon-token/pull/30
