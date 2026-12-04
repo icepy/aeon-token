@@ -1,0 +1,792 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "defi-overview",
+        "description": "Crypto 2026-12-04 · capitulation（全市场，conviction high）| DeFi Risk-off"
+      },
+      "children": [
+        "a1",
+        "hdr-take",
+        "g-px",
+        "t-take",
+        "s1",
+        "hdr-tvl",
+        "g-tvl",
+        "a-tvl",
+        "s2",
+        "hdr-chains",
+        "tbl-chains",
+        "s3",
+        "hdr-movers",
+        "tbl-movers",
+        "t-movers",
+        "s4",
+        "hdr-dex",
+        "g-dex",
+        "t-dex",
+        "s5",
+        "hdr-fees",
+        "tbl-fees",
+        "a-fees",
+        "s6",
+        "hdr-stables",
+        "g-stab",
+        "t-stab",
+        "s7",
+        "hdr-yields",
+        "t-real",
+        "t-inc",
+        "s8",
+        "hdr-macro",
+        "g-macro",
+        "t-macro",
+        "a-macro",
+        "s9",
+        "hdr-deus",
+        "g-deus",
+        "t-deus",
+        "a-deus"
+      ]
+    },
+    "a1": {
+      "type": "Alert",
+      "props": {
+        "title": "Crypto 2026-12-04 · capitulation",
+        "message": "全市场，conviction high | DeFi Risk-off",
+        "type": "warning"
+      }
+    },
+    "hdr-take": {
+      "type": "Heading",
+      "props": {
+        "text": "Take",
+        "level": "h2"
+      }
+    },
+    "g-px": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "st-btc",
+        "st-eth",
+        "st-sol",
+        "st-bnb",
+        "st-xrp",
+        "st-fg",
+        "st-breadth"
+      ]
+    },
+    "st-btc": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$44,864",
+        "delta": "−14.88% / 7d −23.12%",
+        "trend": "down"
+      }
+    },
+    "st-eth": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,408.73",
+        "delta": "−12.54%",
+        "trend": "down"
+      }
+    },
+    "st-sol": {
+      "type": "Stat",
+      "props": {
+        "label": "SOL",
+        "value": "−16.94%",
+        "trend": "down"
+      }
+    },
+    "st-bnb": {
+      "type": "Stat",
+      "props": {
+        "label": "BNB",
+        "value": "−17.39%",
+        "trend": "down"
+      }
+    },
+    "st-xrp": {
+      "type": "Stat",
+      "props": {
+        "label": "XRP",
+        "value": "−16.68%",
+        "trend": "down"
+      }
+    },
+    "st-fg": {
+      "type": "Stat",
+      "props": {
+        "label": "F&G",
+        "value": "6",
+        "delta": "13 → 6（腰斩到地板）",
+        "trend": "down"
+      }
+    },
+    "st-breadth": {
+      "type": "Stat",
+      "props": {
+        "label": "广度",
+        "value": "5/20",
+        "delta": "全是稳定币，非稳定币仅 1 个",
+        "trend": "down"
+      }
+    },
+    "t-take": {
+      "type": "Text",
+      "props": {
+        "text": "上轮「BTC 单体投降、alt 换仓」被推翻：alt 本轮全面补跌（SOL −16.94%、BNB −17.39%、XRP −16.68%）。反向一项：稳定币总量 −0.46%、USDT −0.39% ⇒ 两日跌 22% 仍无赎回潮，钱没离开加密。",
+        "variant": "body"
+      }
+    },
+    "s1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-tvl": {
+      "type": "Heading",
+      "props": {
+        "text": "TVL",
+        "level": "h2"
+      }
+    },
+    "g-tvl": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "st-tvl",
+        "st-tvl-1d",
+        "st-tvl-7d",
+        "st-tvl-30d"
+      ]
+    },
+    "st-tvl": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL 总量",
+        "value": "$60.33B",
+        "trend": "down"
+      }
+    },
+    "st-tvl-1d": {
+      "type": "Stat",
+      "props": {
+        "label": "1d",
+        "value": "−9.26%",
+        "trend": "down"
+      }
+    },
+    "st-tvl-7d": {
+      "type": "Stat",
+      "props": {
+        "label": "7d",
+        "value": "−11.52%",
+        "trend": "down"
+      }
+    },
+    "st-tvl-30d": {
+      "type": "Stat",
+      "props": {
+        "label": "30d",
+        "value": "−25.71%",
+        "trend": "down"
+      }
+    },
+    "a-tvl": {
+      "type": "Alert",
+      "props": {
+        "title": "live 读数被打脸",
+        "message": "昨日 live 读数（$64.23B / −4.51%）被定稿桶打脸：实际 12-03 为 $66.48B（−1.17%）--live 高估跌幅 3.3pp。已定稿桶。",
+        "type": "warning"
+      }
+    },
+    "s2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-chains": {
+      "type": "Heading",
+      "props": {
+        "text": "Top chains（12-04 定稿桶）",
+        "level": "h2"
+      }
+    },
+    "tbl-chains": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "Chain",
+          "TVL",
+          "1d"
+        ],
+        "rows": [
+          [
+            "1",
+            "Ethereum",
+            "$33.23B",
+            "−7.95%"
+          ],
+          [
+            "2",
+            "Solana",
+            "$4.09B",
+            "−11.44%"
+          ],
+          [
+            "3",
+            "Tron",
+            "$3.93B",
+            "−7.26%"
+          ],
+          [
+            "★",
+            "Base",
+            "$3.82B",
+            "−17.19%（连续两轮链级最差）"
+          ]
+        ]
+      }
+    },
+    "s3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-movers": {
+      "type": "Heading",
+      "props": {
+        "text": "Movers",
+        "level": "h2"
+      }
+    },
+    "tbl-movers": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "方向",
+          "项目",
+          "规模",
+          "变化",
+          "说明"
+        ],
+        "rows": [
+          [
+            "↓",
+            "Lido",
+            "$12.96B",
+            "1d −18.15%",
+            "跌幅倍于 BTC，LSD 双重打击"
+          ],
+          [
+            "↓",
+            "Coinbase Bridge",
+            "$3.68B",
+            "1d −38.59%",
+            "BTC-beta 最极端"
+          ],
+          [
+            "↓",
+            "Bitcoin 链",
+            "$0.61B",
+            "1d −29.40% / 7d −72.94%",
+            "BTC 储备加速外逃"
+          ],
+          [
+            "↑",
+            "无",
+            "-",
+            "-",
+            "tvl≥$100M 中涨幅最大仅 +7.9%"
+          ]
+        ]
+      }
+    },
+    "t-movers": {
+      "type": "Text",
+      "props": {
+        "text": "↑ 无（tvl≥$100M 中涨幅最大仅 +7.9%）",
+        "variant": "muted"
+      }
+    },
+    "s4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-dex": {
+      "type": "Heading",
+      "props": {
+        "text": "DEX 量",
+        "level": "h2"
+      }
+    },
+    "g-dex": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "st-dex",
+        "st-dex-agg",
+        "st-dex-parent",
+        "st-uni"
+      ]
+    },
+    "st-dex": {
+      "type": "Stat",
+      "props": {
+        "label": "DEX 量",
+        "value": "$15.56B",
+        "delta": "+126.82%",
+        "trend": "up"
+      }
+    },
+    "st-dex-agg": {
+      "type": "Stat",
+      "props": {
+        "label": "聚合口径",
+        "value": "+127%",
+        "trend": "up"
+      }
+    },
+    "st-dex-parent": {
+      "type": "Stat",
+      "props": {
+        "label": "parent 求和",
+        "value": "+91%",
+        "trend": "up"
+      }
+    },
+    "st-uni": {
+      "type": "Stat",
+      "props": {
+        "label": "Uniswap V3 24h",
+        "value": "$1.76B"
+      }
+    },
+    "t-dex": {
+      "type": "Text",
+      "props": {
+        "text": "双口径首次同向（聚合 +127% / parent 求和 +91%）⇒ 恐慌成交真实爆发，非口径误差。24h 头部：Uniswap V3 $1.76B、PancakeSwap $1.14B、Hyperliquid Spot $0.72B（+680%）。",
+        "variant": "body"
+      }
+    },
+    "s5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-fees": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees（24h，vs 7d 均）",
+        "level": "h2"
+      }
+    },
+    "tbl-fees": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "协议",
+          "费用",
+          "倍数"
+        ],
+        "rows": [
+          [
+            "1",
+            "Tether",
+            "$17.12M",
+            "1.01x（纹丝不动）"
+          ],
+          [
+            "2",
+            "Hyperliquid Perps",
+            "$11.69M",
+            "2.73x"
+          ],
+          [
+            "3",
+            "Circle USDC",
+            "$6.82M",
+            "1.00x"
+          ]
+        ]
+      }
+    },
+    "a-fees": {
+      "type": "Alert",
+      "props": {
+        "title": "强平费脉冲（第四条实证）",
+        "message": "Hyperliquid +336% / Morpho +566% / Titan +611% 而 TVL 全跌 = 强平费脉冲，不读成需求。稳定币费 1.00x = 链上真实需求未变，动的全是杠杆。",
+        "type": "warning"
+      }
+    },
+    "s6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-stables": {
+      "type": "Heading",
+      "props": {
+        "text": "Stables",
+        "level": "h2"
+      }
+    },
+    "g-stab": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "st-stab",
+        "st-usdt",
+        "st-usd1",
+        "st-ousd",
+        "st-usdf",
+        "st-usdt-depeg"
+      ]
+    },
+    "st-stab": {
+      "type": "Stat",
+      "props": {
+        "label": "稳定币总量",
+        "value": "$279.64B",
+        "delta": "−0.46%",
+        "trend": "down"
+      }
+    },
+    "st-usdt": {
+      "type": "Stat",
+      "props": {
+        "label": "USDT",
+        "value": "−0.39%",
+        "trend": "down"
+      }
+    },
+    "st-usd1": {
+      "type": "Stat",
+      "props": {
+        "label": "USD1",
+        "value": "−10.58%",
+        "delta": "连续第六轮，加速",
+        "trend": "down"
+      }
+    },
+    "st-ousd": {
+      "type": "Stat",
+      "props": {
+        "label": "OUSD",
+        "value": "+41.0%",
+        "delta": "Open USD 多链铺量，非买入",
+        "trend": "up"
+      }
+    },
+    "st-usdf": {
+      "type": "Stat",
+      "props": {
+        "label": "脱锚 USDf",
+        "value": "−50.0bp",
+        "delta": "最差",
+        "trend": "down"
+      }
+    },
+    "st-usdt-depeg": {
+      "type": "Stat",
+      "props": {
+        "label": "脱锚 USDT",
+        "value": "−18.7bp",
+        "delta": "再走阔 4.5bp，两日累计是最早的系统性痕迹",
+        "trend": "down"
+      }
+    },
+    "t-stab": {
+      "type": "Text",
+      "props": {
+        "text": "• USD1 −10.58%（连续第六轮，加速）· OUSD +41.0%（Open USD 多链铺量，非买入）• 脱锚：USDf −50.0bp 最差；USDT −18.7bp（再走阔 4.5bp，两日累计是最早的系统性痕迹）",
+        "variant": "body"
+      }
+    },
+    "s7": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-yields": {
+      "type": "Heading",
+      "props": {
+        "text": "Yields",
+        "level": "h2"
+      }
+    },
+    "t-real": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Real yield（可持续，≥$10M，已剔波动定价）",
+          "池",
+          "apyBase",
+          "TVL"
+        ],
+        "rows": [
+          [
+            "STUSDS (Sky, ETH)",
+            "连续四轮第一档，已从 40% 降到 25%",
+            "25.00%",
+            "$182M"
+          ],
+          [
+            "USDC (Midas RWA, ETH)",
+            "-",
+            "18.30%",
+            "$20M"
+          ],
+          [
+            "APXUSD (apyx, ETH)",
+            "-",
+            "14.08%",
+            "$111M"
+          ]
+        ]
+      }
+    },
+    "t-inc": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Incentive yield（排放）",
+          "池",
+          "apy",
+          "TVL"
+        ],
+        "rows": [
+          [
+            "SKY (Sky, ETH)",
+            "16.02% 全排放（apyBase=null，第 14 轮）",
+            "16.02%",
+            "$251M"
+          ],
+          [
+            "PYUSD (Kamino, SOL)",
+            "-",
+            "9.33%",
+            "$101M"
+          ]
+        ]
+      }
+    },
+    "s8": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-macro": {
+      "type": "Heading",
+      "props": {
+        "text": "Macro",
+        "level": "h2"
+      }
+    },
+    "g-macro": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "st-m-btc",
+        "st-m-eth",
+        "st-m-fg",
+        "st-m-breadth",
+        "st-m-dex",
+        "st-fed",
+        "st-btc40k"
+      ]
+    },
+    "st-m-btc": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$44,864"
+      }
+    },
+    "st-m-eth": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,408.73"
+      }
+    },
+    "st-m-fg": {
+      "type": "Stat",
+      "props": {
+        "label": "F&G",
+        "value": "6",
+        "delta": "Extreme Fear",
+        "trend": "down"
+      }
+    },
+    "st-m-breadth": {
+      "type": "Stat",
+      "props": {
+        "label": "广度",
+        "value": "5/20"
+      }
+    },
+    "st-m-dex": {
+      "type": "Stat",
+      "props": {
+        "label": "DEX 量",
+        "value": "$15.56B"
+      }
+    },
+    "st-fed": {
+      "type": "Stat",
+      "props": {
+        "label": "Polymarket · Fed 12-09 加息 25bp",
+        "value": "96.5%",
+        "delta": "上轮 94.3%",
+        "trend": "up"
+      }
+    },
+    "st-btc40k": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC $40k by 12-31 YES",
+        "value": "59.5%",
+        "delta": "上轮 $50k 63.3%，整档下移",
+        "trend": "down"
+      }
+    },
+    "t-macro": {
+      "type": "Text",
+      "props": {
+        "text": "Macro: BTC $44,864 / ETH $1,408.73 · F&G 6（Extreme Fear）· 广度 5/20 · DEX 量 $15.56B。Polymarket：Fed 12-09 加息 25bp 96.5%（上轮 94.3%）· BTC $40k by 12-31 YES 59.5%（上轮 $50k 63.3%，整档下移）",
+        "variant": "body"
+      }
+    },
+    "a-macro": {
+      "type": "Alert",
+      "props": {
+        "title": "websearch 第三轮 fail",
+        "message": "两日 −22.5% 无法归因，形态是连环强平而非宏观脉冲（稳定币未缩、F&G 到地板）。sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none",
+        "type": "warning"
+      }
+    },
+    "s9": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hdr-deus": {
+      "type": "Heading",
+      "props": {
+        "text": "DEUS（策略本位）",
+        "level": "h2"
+      }
+    },
+    "g-deus": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "st-deus",
+        "st-deus-atl",
+        "st-deus-dist",
+        "st-deus-vol",
+        "st-deus-1h"
+      ]
+    },
+    "st-deus": {
+      "type": "Stat",
+      "props": {
+        "label": "DEUS",
+        "value": "$0.008062",
+        "delta": "−17.83% / 7d −27.00%",
+        "trend": "down"
+      }
+    },
+    "st-deus-atl": {
+      "type": "Stat",
+      "props": {
+        "label": "ATL",
+        "value": "$0.007656",
+        "delta": "12-04T23:10Z 再创，距 ATL 仅 +5.31%",
+        "trend": "down"
+      }
+    },
+    "st-deus-dist": {
+      "type": "Stat",
+      "props": {
+        "label": "距 $0.012 恐慌位",
+        "value": "−32.8%",
+        "delta": "第十二轮在该位下方",
+        "trend": "down"
+      }
+    },
+    "st-deus-vol": {
+      "type": "Stat",
+      "props": {
+        "label": "24h 量",
+        "value": "$33.3k",
+        "delta": "腰斩",
+        "trend": "down"
+      }
+    },
+    "st-deus-1h": {
+      "type": "Stat",
+      "props": {
+        "label": "1h 最大波动",
+        "value": "−5.68%",
+        "delta": "距二级 unstake 20% 门槛差 14.3pp ⇒ 未触发",
+        "trend": "neutral"
+      }
+    },
+    "t-deus": {
+      "type": "Text",
+      "props": {
+        "text": "距 $0.041 回本线 −80.3%（需翻 5 倍）。xDEUS 冷却未触发，动作：无。但量枯竭是真问题：正从「价格低」变成「卖不掉」--薄量下即便暴涨也难一次出货，二级 20% 门槛比价格位更重要。",
+        "variant": "body"
+      }
+    },
+    "a-deus": {
+      "type": "Alert",
+      "props": {
+        "title": "xDEUS 冷却未触发",
+        "message": "1h 最大波动 −5.68%，距二级 unstake 20% 门槛差 14.3pp ⇒ 未触发。动作：无。但量枯竭是真问题：正从「价格低」变成「卖不掉」--薄量下即便暴涨也难一次出货，二级 20% 门槛比价格位更重要。",
+        "type": "info"
+      }
+    }
+  }
+}

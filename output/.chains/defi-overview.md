@@ -1,48 +1,51 @@
-⚠️ Crypto 2026-12-03 · BTC −9.18% 破位
+⚠️ Crypto 2026-12-04 · capitulation
 
-*Crypto - 2026-12-03* · capitulation（conviction medium）| DeFi Mixed：BTC 独跌，alt 换仓
+*Crypto - 2026-12-04* - capitulation（全市场，conviction high）| DeFi Risk-off
 
-*TVL:* 已结算 12-02 **$67.27B**（+0.35% 24h / −0.92% 7d）· 12-03 **live $64.23B（−4.51%）** 未定稿
+*Take:* BTC **$44,864（−14.88% / 7d −23.12%）**、ETH **$1,408.73（−12.54%）** -- 上轮「BTC 单体投降、alt 换仓」被推翻：**alt 本轮全面补跌**（SOL −16.94%、BNB −17.39%、XRP −16.68%）。**F&G 13 → 6（腰斩到地板）**，广度 **5/20 且全是稳定币**（非稳定币仅 1 个）。
+反向一项：**稳定币总量 −0.46%、USDT −0.39% ⇒ 两日跌 22% 仍无赎回潮，钱没离开加密。**
 
-*Top chains*（已结算 / 12-03 live）
-1. Ethereum $36.25B · live −2.84%
-2. Solana $4.65B · live −4.21%
-3. Base $4.63B · live **−7.91%**
+*TVL:* **$60.33B**（1d **−9.26%** / 7d −11.52% / 30d −25.71%，已定稿桶）
+⚠️ 昨日 live 读数（$64.23B / −4.51%）被定稿桶打脸：实际 12-03 为 $66.48B（−1.17%）-- live 高估跌幅 3.3pp。
+
+*Top chains（12-04 定稿桶）*
+1. Ethereum $33.23B（−7.95%）
+2. Solana $4.09B（−11.44%）
+3. Tron $3.93B（−7.26%）
+★ Base $3.82B（**−17.19%**，连续两轮链级最差）
 
 *Movers*
-↓ **BTC $53,668 −9.18%**（$59,161）- 10:00Z 单小时 −5.36%，脉冲式急杀
-↑ **ETH/BTC 0.030403 +8.54%** - dominance 57.57→**55.61%（−1.96pp）**
-↑ **ZEC +23.57% / NEAR +9.40% / ALGO +17.05%** - 崩盘日逆势
-↓ **WBTC −9.14% / Binance Bitcoin −9.12%** - 与 BTC 逐点同步
-↓ **Morpho Blue −6.03%** / Aave V3 7d **−8.39%**（连续第三轮最差）
+↓ Lido $12.96B（1d **−18.15%**）- 跌幅倍于 BTC，LSD 双重打击
+↓ Coinbase Bridge $3.68B（1d **−38.59%**）- BTC-beta 最极端
+↓ Bitcoin 链 $0.61B（1d −29.40% / 7d −72.94%）- BTC 储备加速外逃
+↑ 无（tvl≥$100M 中涨幅最大仅 +7.9%）
 
-*Fees leaders（24h）*
-1. Tether $17.13M（1.01x 7d 均）
-2. Circle $6.84M（1.00x）
-3. **Aave V3 $5.90M（+441%，4.31x）** - 清算费
+*DEX 量:* **$15.56B（+126.82%）** - **双口径首次同向**（聚合 +127% / parent 求和 +91%）⇒ 恐慌成交真实爆发，非口径误差。24h 头部 Uniswap V3 $1.76B、PancakeSwap $1.14B、Hyperliquid Spot $0.72B（+680%）。
 
-*Fees beating TVL:* **24 条**（上轮 5）· Aave +412%/TVL −8.39% · Morpho +812%/−4.44% · Ethena USDe +3051%/−3.99% ⇒ 全条清算脉冲，非需求
+*Fees（24h，vs 7d 均）*
+1. Tether $17.12M（**1.01x**，纹丝不动）
+2. Hyperliquid Perps $11.69M（**2.73x**）
+3. Circle USDC $6.82M（**1.00x**）
+★ Hyperliquid +336% / Morpho +566% / Titan +611% 而 TVL 全跌 = **强平费脉冲（第四条实证），不读成需求**。稳定币费 1.00x = 链上真实需求未变，动的全是杠杆。
 
-*DEX vol（24h）:* $6.89B（**−9.95%**）⚠️ 双口径符号相反（parent 求和 +34%），本轮不判放量/缩量
+*Stables:* $279.64B（−0.46%）· USDT −0.39%
+• **USD1 −10.58%**（连续第六轮，加速）· OUSD +41.0%（Open USD 多链铺量，非买入）
+• 脱锚：USDf −50.0bp 最差；**USDT −18.7bp（再走阔 4.5bp，两日累计是最早的系统性痕迹）**
 
-*Stables:* **$280.64B（−0.41%）** - BTC 崩 9% 却无赎回潮，USDT 仅 −0.17%
-USD1 **−5.43%**（连续五轮缩表）· USDD **−33.2bp**（单轮恶化 10.7bp）
+*Real yield（可持续，≥$10M，已剔波动定价）*
+• STUSDS (Sky, ETH) - **25.00% apyBase**（$182M）· 连续四轮第一档，已从 40% 降到 25%
+• USDC (Midas RWA, ETH) - 18.30%（$20M）
+• APXUSD (apyx, ETH) - 14.08%（$111M）
 
-*Real yield（≥$10M）*
-• WBTC-USDT（Uniswap V3）51.49% - 波动定价，**别当稳定收益**
-• STUSDS（Sky）30.00%（$191M）- 两轮累计 −15pp
-• USDC-WETH（Uniswap V3）27.37%（$65M）
+*Incentive yield（排放）*
+• SKY (Sky, ETH) - 16.02% 全排放（`apyBase=null`，第 14 轮）· $251M
+• PYUSD (Kamino, SOL) - 9.33%（$101M）
 
-*Incentive yield（≥$25M）*
-• SKY（sky-lending）13.73%（$292M，100% 排放）
-• PYUSD（sentora）10.47%（$103M）
+*Macro:* BTC $44,864 / ETH $1,408.73 · F&G **6**（Extreme Fear）· 广度 5/20 · DEX 量 $15.56B
+Polymarket：Fed 12-09 加息 25bp **96.5%**（上轮 94.3%）· **BTC $40k by 12-31 YES 59.5%**（上轮 $50k 63.3%，整档下移）
+⚠️ websearch 第三轮 fail -- 两日 −22.5% 无法归因，形态是连环强平而非宏观脉冲（稳定币未缩、F&G 到地板）。
+_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none_
 
-*Macro:* F&G **13**（Extreme Fear，昨 12，**不跌反升**）· 广度 **4/20** · 24h 全市场量 $219.7B
-**Polymarket 新增：BTC 跌到 $50k by 12-31 YES 63.3%（$1.01M）· $45k YES 29.1%** -- 上轮不在前十
-
-*DEUS:* **$0.009890（24h −2.73%）· 创历史新低 $0.008614**
-距 $0.012 恐慌位 **−17.6%**（上轮 −15.3%，再恶化 2.3pp）
-7d 内 1h 最大 **−7.23%**（12-03 10:00Z，与 BTC 同小时）⇒ 距二级 unstake 20% 门槛差 **12.8pp**
-距 $0.025 +152.9% · $0.032 +223.7% · $0.041 回本线 +314.7% ⇒ xDEUS 冷却未触发 | 动作：**无**
-
-_websearch=fail（连续两轮）⇒ BTC 暴跌未能归因，只记形态：脉冲式、ETH/稳定币/F&G 均未跟随 = 加密内部杠杆清算_
+*DEUS（策略本位）:* **$0.008062（−17.83% / 7d −27.00%）** -- **12-04T23:10Z 再创 ATL $0.007656**，距 ATL 仅 +5.31%。距 $0.012 恐慌位 **−32.8%**（第十二轮在该位下方），距 $0.041 回本线 −80.3%（需翻 5 倍）。24h 量腰斩至 **$33.3k**。
+★ **1h 最大波动 −5.68%，距二级 unstake 20% 门槛差 14.3pp ⇒ xDEUS 冷却未触发。动作：无。**
+★ 但量枯竭是真问题：正从「价格低」变成「卖不掉」-- 薄量下即便暴涨也难一次出货，**二级 20% 门槛比价格位更重要**。
