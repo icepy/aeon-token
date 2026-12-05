@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-04T00:04:50Z",
-  "quality_score": 4,
-  "assessment": "Delivers the skill's core job: 3 newly-listed protocols with names, chains, TVL, category, and listedAt, backed by concrete cross-checks (chain-count deltas, window balancing, CF double-fetch consistency); heavier on structural/meta analysis than the 'names + floor fields only' scope, but substantive and internally verifiable.",
+  "last_analyzed": "2026-12-05T00:10:28Z",
+  "quality_score": 3,
+  "assessment": "Delivered the core discovery job—3 whitelisted-chain newcomers (Regents Autolaunch, Fill, Perma) with names and floor fields (chain, TVL, category, listedAt)—but heavily over-scoped into prohibited judgment/methodology and cross-round self-reported stats (etag diffs, window balancing, 14.8x ratios) that cannot be verified from the output, so it cannot rise to 4-5.",
   "flags": [],
   "avg_score": 3.83,
   "history": [
-    {
-      "date": "2026-11-04",
-      "score": 3,
-      "ts": "2026-11-04T00:04:21Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-05",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-04",
       "score": 4,
       "ts": "2026-12-04T00:04:50Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 3,
+      "ts": "2026-12-05T00:10:28Z",
       "harness": "claude"
     }
   ]

@@ -1,9 +1,9 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9170 · parent=0 · category=0 · 链白名单=0 · 拉取失败=0
-全量 9173 · 新增 id 3（可报 3 / 过滤标记 0）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9173 · parent=3 · category=1 · 链白名单=2 · 拉取失败=0
+全量 9182 · 新增 id 9（可报 3 / 过滤标记 6）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1916 · Base=942 · Solana=482 · Arbitrum=1059 · Ink=34 · Binance=1168 · BSC=0 · Optimism=396 · OP Mainnet=0 · Hyperliquid L1=221 · Robinhood Chain=340
+链命中: Ethereum=1916 · Base=944 · Solana=482 · Arbitrum=1059 · Ink=34 · Binance=1168 · BSC=0 · Optimism=396 · OP Mainnet=0 · Hyperliquid L1=224 · Robinhood Chain=341
 单侧读数: 加密侧 3 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-  Backyard Finance · Solana · tvl=1663004.8296489692 · Onchain Capital Allocator · 1796254950
-  Lotus · Ethereum · tvl=11.219401499023302 · Lending · 1796317058
-  Lengo · Robinhood Chain · tvl=7.307667265362713 · Lending · 1796314417
+  Regents Autolaunch · Base/Robinhood Chain · tvl=22722.523746550054 · Launchpad · 1796361759
+  Fill · Solana · tvl=6642.576678126066 · Launchpad · 1796324819
+  Perma · Hyperliquid L1 · tvl=125.10230750259028 · Options · 1796361557

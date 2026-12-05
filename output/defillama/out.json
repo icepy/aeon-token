@@ -1,48 +1,49 @@
 [
  {
-  "id": "9569",
-  "name": "Backyard Finance",
-  "slug": "backyard-finance",
+  "id": "9579",
+  "name": "Regents Autolaunch",
+  "slug": "regents-autolaunch",
+  "chains": [
+   "Base",
+   "Robinhood Chain"
+  ],
+  "tvl": 22722.523746550054,
+  "category": "Launchpad",
+  "listedAt": 1796361759,
+  "url": "",
+  "description": "Non-custodial onchain stock offerings, Base <-> Robinhood tokenized equity trading & spreads, weekly Base Cove",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9572",
+  "name": "Fill",
+  "slug": "fill",
   "chains": [
    "Solana"
   ],
-  "tvl": 1663004.8296489692,
-  "category": "Onchain Capital Allocator",
-  "listedAt": 1796254950,
+  "tvl": 6642.576678126066,
+  "category": "Launchpad",
+  "listedAt": 1796324819,
   "url": "",
-  "description": "Backyard Finance lets yield providers and risk curators launch vaults on Solana, and users merge them into the",
+  "description": "Fill is a Solana attention marketplace for creator ad placements and a launchpad that seeds Meteora DLMM pools",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9571",
-  "name": "Lotus",
-  "slug": "lotus",
+  "id": "9577",
+  "name": "Perma",
+  "slug": "perma",
   "chains": [
-   "Ethereum"
+   "Hyperliquid L1"
   ],
-  "tvl": 11.219401499023302,
-  "category": "Lending",
-  "listedAt": 1796317058,
+  "tvl": 125.10230750259028,
+  "category": "Options",
+  "listedAt": 1796361557,
   "url": "",
-  "description": "Lotus is a lending protocol that prices risk on a curve. Every level of risk has its own rate, all within one ",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- },
- {
-  "id": "9570",
-  "name": "Lengo",
-  "slug": "lengo",
-  "chains": [
-   "Robinhood Chain"
-  ],
-  "tvl": 7.307667265362713,
-  "category": "Lending",
-  "listedAt": 1796314417,
-  "url": "",
-  "description": "Lengo is a cross-chain lending protocol with isolated markets on Robinhood Chain. Users borrow USDG against cr",
+  "description": "BTC leverage on HyperEVM with no liquidation price. Trade 10x to 100x; the most you can lose is your stake. Po",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
