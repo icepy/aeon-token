@@ -1,19 +1,11 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-04T22:04:57Z",
-  "quality_score": 2,
-  "assessment": "Well-formatted discovery digest that matches the skill's job (scan, keyword filter, push hits), but the paper IDs/titles read as invented and cannot be verified against any real source.",
-  "flags": [
-    "unverifiable_claim"
-  ],
+  "last_analyzed": "2026-12-05T22:04:20Z",
+  "quality_score": 4,
+  "assessment": "A clean, well-documented zero-hit scan: funnel, six-way classification, and a per-word 30/60/90d cross-window table that distinguishes structural saturation from recall collapse; internally consistent (26+69=95, 17/10/27 word buckets, 31/69≈45%) and correctly dated, but delivers no papers and its key counts are instrument-asserted rather than externally checkable.",
+  "flags": [],
   "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-10-28",
-      "score": 4,
-      "ts": "2026-10-28T22:04:34Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-29",
       "score": 3,
@@ -186,6 +178,12 @@
       "date": "2026-12-04",
       "score": 2,
       "ts": "2026-12-04T22:04:57Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 4,
+      "ts": "2026-12-05T22:04:20Z",
       "harness": "claude"
     }
   ]
