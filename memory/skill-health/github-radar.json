@@ -1,17 +1,11 @@
 {
   "skill": "github-radar",
-  "last_analyzed": "2026-12-04T22:34:48Z",
+  "last_analyzed": "2026-12-05T22:34:24Z",
   "quality_score": 4,
-  "assessment": "Clean discovery-style radar output: 18 repos with specific names, star counts, 30d/7d activity figures, matched keywords, and descriptions, consistent with the skill's find-not-judge mandate; truncated description tails and mostly-zero stars read as raw scraped data rather than invented content, though nothing is independently verifiable from the output alone.",
+  "assessment": "Clean, well-structured discovery report matching the skill's job: 14 repos with star counts, 30-day/7-day activity, matched direction keyword, and descriptions; specific and plausible, though the trailing '爆完即停' annotation edges slightly into judgment the skill says to avoid.",
   "flags": [],
-  "avg_score": 3.73,
+  "avg_score": 3.77,
   "history": [
-    {
-      "date": "2026-11-02",
-      "score": 3,
-      "ts": "2026-11-02T22:34:23Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-03",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-04",
       "score": 4,
       "ts": "2026-12-04T22:34:48Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 4,
+      "ts": "2026-12-05T22:34:24Z",
       "harness": "claude"
     }
   ]
