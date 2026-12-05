@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-04T18:00:00Z
+timestamp: 2026-12-05T00:00:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -743,6 +743,25 @@ its `/skills.lock` rule back to "committed on purpose". `AGENTS.md` merges clean
 from `CLAUDE.md`, which already said "ten harnesses". The `D AGENTS.md` dirty-worktree trap from 11-30
 still applies: `git restore -- AGENTS.md` before starting.
 [source: logs/2026-12-04#aeon-update]
+
+## Update (12-05): PR #30 closed unmerged too — the watermark stays put, and the lesson now has two instances
+
+`aeon-update`'s PR #30 (`f94f39e..fd41f44`, the 30-commit sync above) was **CLOSED unmerged at
+2026-12-05T02:13Z**, exactly as #29 was three days earlier. So `baseline_sha` is *still* `f94f39e` and
+the next `aeon-update` run will redo the same 30-commit range a third time, re-reporting content that
+has been on `main` since November. Two consecutive closed-unmerged sync PRs make this a **pattern, not
+an accident**: nothing in this fleet merges PRs (see "Nothing merges PRs" above), and the operator is
+closing rather than merging. Two operational consequences worth keeping:
+
+- **The weekly `aeon-update` run is partly a no-op generator** until someone actually merges. Its
+  `applied` count is real work on the branch, but the watermark — and therefore the "is upstream
+  synced?" answer — only moves on merge. Don't read "PR opened" as "sync in progress".
+- **Closing is not a rejection signal to act on.** Both closes came with no comment and no follow-up
+  commit; the content they carried was already byte-identical on `main` (the 12-04 tree-diff finding).
+  A repair skill should not "fix" a closed sync PR by re-opening it — it should check `baseline_sha`
+  vs upstream HEAD and, if the delta is content-empty, report it as a watermark/hygiene issue instead.
+
+[source: logs/2026-12-05#heartbeat]
 
 # Citations
 

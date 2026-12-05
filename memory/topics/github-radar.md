@@ -3,10 +3,26 @@ title: github-radar — 实现缺陷与判据
 description: github-radar 四十三轮跑出的实现缺陷、过滤规则陷阱、以及「活跃度」判据（30d vs 7d、**窗口是流量旋钮不是信噪比旋钮（第 43 轮 4.0× 原始只换来 43.8% vs 30.6% 的转化率）**、**`jepa` 已泛化为「自监督预测表征」通用词，无载体约束 → 3/7 外漂到生命科学**、**连续 N 轮零产出须逐词查 raw：raw>0 且全已见 = 饱和不是死**、30d==7d 即当周新建、全量核验、star 排序偏差、窄窗误读、MAXPAGE 撞顶、seen 基线有效性、probe token 泛化、**长期「报告级可有全落单一侧」—— 第 42 轮加密侧连续第三轮零产出**、**幸存涨而报告级持平 = 长尾扩张不转化（第 42 轮 +10 vs 0）**、**carrier 误杀率十轮同向（35–48% vs 88–100%）但仅在长窗可读（7d 恒 100%），且 `carrier` 是「词-仓对」计数不是唯一仓数 —— 同一仓可一处被丢一处放行**、**报告级新高可能只是分母膨胀（第 36 轮）也可能不是（第 37 轮 raw +0.9% 而转化率回升）⇒ 单轮不可外推**、**宽词守门、窄词出货：`world action model` 报告级/raw 4.9% vs `world model` 0.41% = 12 倍**、**加密侧在写代码这级比写论文衰减更快（成熟度阶梯倒挂）**、**窗口会改变报告级分布而不只是流量**、**「jepa+world model 双通道退化」判据第 32 轮被否（单轮回摆）→ 占比类判据须两条件同时成立**、**报告级可全落单一侧**、**入口词会换代须看「谁在贡献报告级」**、**静态站逃逸：SITE_SUFFIX 只覆盖后缀，不覆盖「名字本身是 website」**、**`30天=`≡`7天=` 是样本属性不是窗口定律（第 26 轮打破）**)
 tags: [github-radar, discovery, methodology, lessons]
 resource: https://github.com/search?q=%22world+action+model%22&type=repositories
-timestamp: 2026-12-03T18:20:00Z
+timestamp: 2026-12-04T22:35:00Z
 ---
 
 # github-radar — 实现缺陷与判据
+
+## 第四十五轮（2026-12-04 22:35Z，默认 30 天窗）—— 2310/45/18；加密侧连续第六轮无真代码仓
+
+`gh-v3` · 窗口 **30 天**（cron 不注入 `var`）· 18 词 · 二分至一页（单窗 11 / 需拆窗 7 / 二分 5 次 / 搜索 51）。漏斗：原始 **2310** → 幸存 **45** → 报告级 **18**（转化率 0.78%）。核验 **45/45 = 100%**。丢弃 `seen=1076` / `excl=162` / `archived=2` / `short_desc=396` / `carrier=474` / `neg=68` / `pages=84` / `pages_root=3` / `scaffold=0` / `farm=0` / `fail=0`。
+
+- **★ 判据级 ①：加密侧连续第 6 轮无真代码仓信号。** 报告级 18 条里 AI/机器人 **17**、加密侧仅 1（`niinnin55/blockchain-infra-field-guide`，★0、**无 `language` 字段 = 文档仓**）。加密 6 词里 4 个停饱和（`restaking` / `mev` / `proof of useful work` / `embodied data`），另两条新增（`data availability`、`intent-based`）也**没长成代码仓**。**判据：成熟度阶梯在「写代码」这级的加密侧持续为空 —— 不是没流量，是流量全是文档/清单/主页。**
+- **判据级 ②：★ 仍无判别力，连续多轮同构。** 报告级 ★≥2 仅 **5/18**（DAVE ★2、dreamer4-pusht ★2、illimit3 ★4、David ★1、Alpenj ★1），**★0 达 13/18**，与第 44 轮（12 条里 8 条 ★0）同构。**star 不该进排序或采样（第 29 轮起的结论继续成立）。**
+- **判据级 ③：carrier 误杀未扩大。** 丢弃里仓名自带词表词 187（owner 去重 178、本轮核 147）→ 近 7 天存活 **77/147 = 52%**；幸存者对照 **42/43 = 98%** ⇒ 差 46pp，现行判据仍在正常放行。
+- **四分类（分开）：** 查询失败 **0** · 真零 **1**（`robotics data engine` total=0；单窗为零不删，须等跨 7/30/60 都 0 才谈删词）· 饱和 **4**（embodied data 12/3 · proof of useful work 9/8 · restaking 5/5 · maximal extractable value 1/1 —— 全被 `seen` 吸收，**别删**）· 有新增 **13**。
+- **逐词（raw/新/已见）：** world model=797/6/190 · jepa=392/4/161 · teleoperation=220/6/165 · robot manipulation=174/7/128 · sim-to-real=139/5/106 · vision language action=119/3/91 · sim2real=118/3/67 · egocentric=100/7/74 · data availability=76/1/4 · world action model=69/3/53 · intent-based=57/1/4 · robot dataset=15/1/10。
+- **唯一双窗满格：** `termvato/DAVE` 30d=≥100 且 7d=≥100（per_page 上限，标 ≥100）；其余 7d 落在 5–23。
+- **异常：** 30 天零提交 1（`Zij1n/nero-vr-teleop`，star 在骗人）· 爆完即停 1（`CSCG-FIT/nanoAstra`，30d 有量 7d 归零）· 无 language 5 · 空仓 409 1（`leiyj23/RHO`）。
+- **后缀：** 新后缀 `-web/_web` 命中 3（`AndyZH090/RoboTutor-Web` · `Anda-he/PIVOT-Web` · `theSleepyPig/Sight-RLT-web`），按规则无条件丢，留观察是否过杀真代码仓。
+- **probe 跳过**（戳 3 天 < 7 天），`clusters.json` 为上次结果、未重写，不计入本轮。
+
+[source: logs/2026-12-04#github-radar（第 45 轮）]
 
 ## 第四十三轮（2026-12-02 22:xxZ，默认 30 天窗）—— 2272/64/28；扩窗 4× 只买到长尾，`jepa` 术语外漂
 
