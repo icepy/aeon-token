@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-04T10:01:30Z",
+  "last_analyzed": "2026-12-05T10:01:33Z",
   "quality_score": 4,
-  "assessment": "Clean no-op dedupe run: 3 sections checked against stored sha256s, all previously pushed, result UNCHANGED with notify correctly skipped; verifiable hashes and fetch metadata provided, nothing invented.",
+  "assessment": "Clean, verifiable dedup run: http=200, 19189 bytes, 3 sections all matching recorded sha256 hashes, result UNCHANGED with notification correctly skipped — a legitimate no-op fully evidenced, plus a useful note on the missing staleness-warning feature.",
   "flags": [],
   "avg_score": 3.43,
   "history": [
-    {
-      "date": "2026-11-05",
-      "score": 4,
-      "ts": "2026-11-05T10:01:39Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-06",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-04",
       "score": 4,
       "ts": "2026-12-04T10:01:30Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 4,
+      "ts": "2026-12-05T10:01:33Z",
       "harness": "claude"
     }
   ]
