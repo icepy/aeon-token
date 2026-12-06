@@ -1,0 +1,319 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "github-radar",
+        "description": "窗口 30 天 · 报告级 9 · 近 7 天活跃 9"
+      },
+      "children": [
+        "stats-stack",
+        "sep1",
+        "list-stack"
+      ]
+    },
+    "stats-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat-total",
+        "stat-active",
+        "stat-window"
+      ]
+    },
+    "stat-total": {
+      "type": "Stat",
+      "props": {
+        "label": "报告级",
+        "value": "9"
+      }
+    },
+    "stat-active": {
+      "type": "Stat",
+      "props": {
+        "label": "近 7 天活跃",
+        "value": "9",
+        "trend": "up"
+      }
+    },
+    "stat-window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "list-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9"
+      ]
+    },
+    "r1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r1-link",
+        "r1-desc"
+      ]
+    },
+    "r1-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "totalkinematics/glove1",
+        "href": "https://github.com/totalkinematics/glove1",
+        "source": "GitHub",
+        "score": "★0 · 30天=49 · 7天=43 · 词 teleoperation"
+      }
+    },
+    "r1-desc": {
+      "type": "Text",
+      "props": {
+        "text": "glove1: wearable teleoperation hand for hand1 (Total Kinematics)",
+        "variant": "caption"
+      }
+    },
+    "r2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r2-link",
+        "r2-desc"
+      ]
+    },
+    "r2-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "harshitgavita-07/lerobot-v3-bridge",
+        "href": "https://github.com/harshitgavita-07/lerobot-v3-bridge",
+        "source": "GitHub",
+        "score": "★0 · 30天=23 · 7天=23 · 词 robot dataset"
+      }
+    },
+    "r2-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Convert LeRobot v2.0/v2.1 robot datasets to the v3.0 format. Standalone: no lerobot/torch install. I",
+        "variant": "caption"
+      }
+    },
+    "r3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r3-link",
+        "r3-desc"
+      ]
+    },
+    "r3-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "peter941221/VLA-Lens",
+        "href": "https://github.com/peter941221/VLA-Lens",
+        "source": "GitHub",
+        "score": "★0 · 30天=17 · 7天=17 · 词 vision language action"
+      }
+    },
+    "r3-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Browser-based workbench for inspecting vision-language-action policies in robot simulation.",
+        "variant": "caption"
+      }
+    },
+    "r4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r4-link",
+        "r4-desc"
+      ]
+    },
+    "r4-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "rkparikh77/mini-autopilot",
+        "href": "https://github.com/rkparikh77/mini-autopilot",
+        "source": "GitHub",
+        "score": "★1 · 30天=9 · 7天=9 · 词 world model"
+      }
+    },
+    "r4-desc": {
+      "type": "Text",
+      "props": {
+        "text": "End-to-end autonomous driving from a single dashcam: multi-hypothesis trajectory planner (0.84 steer",
+        "variant": "caption"
+      }
+    },
+    "r5": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r5-link",
+        "r5-desc"
+      ]
+    },
+    "r5-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "wolfsenberg/Servoctl",
+        "href": "https://github.com/wolfsenberg/Servoctl",
+        "source": "GitHub",
+        "score": "★0 · 30天=8 · 7天=8 · 词 teleoperation"
+      }
+    },
+    "r5-desc": {
+      "type": "Text",
+      "props": {
+        "text": "A lightweight, Rust-based controller for Feetech STS robotic arms, featuring servo calibration, tele",
+        "variant": "caption"
+      }
+    },
+    "r6": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r6-link",
+        "r6-desc"
+      ]
+    },
+    "r6-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "rajukumar-501/sim2real-safe-manipulation",
+        "href": "https://github.com/rajukumar-501/sim2real-safe-manipulation",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7 · 词 sim2real"
+      }
+    },
+    "r6-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Sim-to-real toolkit for a 7-DOF arm in MuJoCo: FK/IK from scratch, kinematic calibration (−93% error",
+        "variant": "caption"
+      }
+    },
+    "r7": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r7-link",
+        "r7-desc"
+      ]
+    },
+    "r7-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Yuvivi/TS_JEPA",
+        "href": "https://github.com/Yuvivi/TS_JEPA",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7 · 词 jepa"
+      }
+    },
+    "r7-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Financial time-series forecasting with TS-JEPA, market data, and news sentiment.",
+        "variant": "caption"
+      }
+    },
+    "r8": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r8-link",
+        "r8-desc"
+      ]
+    },
+    "r8-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "edwardwwwy/jepa-action-order",
+        "href": "https://github.com/edwardwwwy/jepa-action-order",
+        "source": "GitHub",
+        "score": "★0 · 30天=7 · 7天=7 · 词 jepa"
+      }
+    },
+    "r8-desc": {
+      "type": "Text",
+      "props": {
+        "text": "What do JEPA world models learn to represent? Theory and reproducible experiments on physical suffic",
+        "variant": "caption"
+      }
+    },
+    "r9": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r9-link",
+        "r9-desc"
+      ]
+    },
+    "r9-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EthanRajah/jepa-world-model-from-scratch",
+        "href": "https://github.com/EthanRajah/jepa-world-model-from-scratch",
+        "source": "GitHub",
+        "score": "★0 · 30天=6 · 7天=6 · 词 world model"
+      }
+    },
+    "r9-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Build an action-conditioned Joint Embedding Predictive Architecture (JEPA) world model in pure PyTor",
+        "variant": "caption"
+      }
+    }
+  }
+}

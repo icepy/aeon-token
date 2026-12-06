@@ -1,16 +1,11 @@
-**github-radar** · 窗口 30 天 · 报告级 14 · 近 7 天活跃 13
+**github-radar** · 窗口 30 天 · 报告级 9 · 近 7 天活跃 9
 
-- [namknnguyen/platos-key-robotics](https://github.com/namknnguyen/platos-key-robotics) ★1 · 30天=91 · 7天=91 · 词 `world model` · Plato's Key for robotics: reusable cross-embodiment world-model keys (Alloy x OpenAI Physical AI Hac
-- [OmniboticsLTD/omnibotics](https://github.com/OmniboticsLTD/omnibotics) ★0 · 30天=24 · 7天=24 · 词 `teleoperation` · Omnibotics: real-robot teleoperation across 16 configurations, 1,119,781 episodes and 15,563 hours, 
-- [HX-Lin/iroha-desk](https://github.com/HX-Lin/iroha-desk) ★1 · 30天=22 · 7天=22 · 词 `jepa` · Local Linux Wayland 3D VRM desktop companion (Godot 4 + LFM3 + CPU Piper/Whisper + Graceful Motion-J
-- [anshuman008/stake-harvest](https://github.com/anshuman008/stake-harvest) ★0 · 30天=23 · 7天=21 · 词 `restaking` · Find and restake SOL sitting idle in native Solana stake accounts (Jito MEV lands there undelegated)
-- [OUSIF-ose/ousif-adapter-robot](https://github.com/OUSIF-ose/ousif-adapter-robot) ★0 · 30天=16 · 7天=16 · 词 `teleoperation` · [OUSIF] AgiBot D1 Ultra and Lingxi X2 simulation adapters, teleoperation, remote guide and choreogra
-- [OUSIF-ose/ousif-console](https://github.com/OUSIF-ose/ousif-console) ★0 · 30天=15 · 7天=15 · 词 `teleoperation` · [OUSIF] React console for simulated interconnection, teleoperation, remote guide and multi-robot cho
-- [hmabcd/so101-peg-in-hole-sim2real](https://github.com/hmabcd/so101-peg-in-hole-sim2real) ★0 · 30天=12 · 7天=12 · 词 `sim2real` · SO-101 peg-in-hole sim2real: printed rig, load-cell base, MuJoCo feasibility (ME5418 follow-up)
-- [DU525/PRAV](https://github.com/DU525/PRAV) ★0 · 30天=11 · 7天=11 · 词 `world model` · Physical Response and Action Value: Decision-centric world models, physical counterfactuals, and emb
-- [SujinJi/omx-ornament-imitation](https://github.com/SujinJi/omx-ornament-imitation) ★0 · 30天=8 · 7天=8 · 词 `teleoperation` · OMX leader-follower teleoperation and ACT imitation learning (ornament hanging)
-- [jrcity/AGRO-ROBOTIC-ARM-6-DOF-ROS-2](https://github.com/jrcity/AGRO-ROBOTIC-ARM-6-DOF-ROS-2) ★0 · 30天=7 · 7天=7 · 词 `teleoperation` · Low-cost 6-DOF (5 arm joints + 1 gripper, 6 hobby servos) robotic arm prototype for selective ripe t
-- [MingchaoQi/Robo3D-VLM](https://github.com/MingchaoQi/Robo3D-VLM) ★0 · 30天=5 · 7天=5 · 词 `robot manipulation` · Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation
-- [zbrteamo/unitree-xr-teleop-dataset-auditor](https://github.com/zbrteamo/unitree-xr-teleop-dataset-auditor) ★0 · 30天=5 · 7天=5 · 词 `teleoperation` · Read-only offline unitree_lerobot, xr_teleoperate & HDF5/LeRobot teleoperation dataset preflight aud
-- [Unjuno/H-JEPA-IR](https://github.com/Unjuno/H-JEPA-IR) ★0 · 30天=5 · 7天=5 · 词 `jepa` · Hierarchical JEPA with layer-wise information reinjection: preserving information excluded during ab
-- [Mrvikas06/Praxis-Physical-AI-Platform](https://github.com/Mrvikas06/Praxis-Physical-AI-Platform) ★0 · 30天=20 · 7天=0 [爆完即停] · 词 `robot manipulation` · Praxis is an embodied intelligence research and production system for dexterous robotic manipulation
+- [totalkinematics/glove1](https://github.com/totalkinematics/glove1) ★0 · 30天=49 · 7天=43 · 词 `teleoperation` · glove1: wearable teleoperation hand for hand1 (Total Kinematics)
+- [harshitgavita-07/lerobot-v3-bridge](https://github.com/harshitgavita-07/lerobot-v3-bridge) ★0 · 30天=23 · 7天=23 · 词 `robot dataset` · Convert LeRobot v2.0/v2.1 robot datasets to the v3.0 format. Standalone: no lerobot/torch install. I
+- [peter941221/VLA-Lens](https://github.com/peter941221/VLA-Lens) ★0 · 30天=17 · 7天=17 · 词 `vision language action` · Browser-based workbench for inspecting vision-language-action policies in robot simulation.
+- [rkparikh77/mini-autopilot](https://github.com/rkparikh77/mini-autopilot) ★1 · 30天=9 · 7天=9 · 词 `world model` · End-to-end autonomous driving from a single dashcam: multi-hypothesis trajectory planner (0.84 steer
+- [wolfsenberg/Servoctl](https://github.com/wolfsenberg/Servoctl) ★0 · 30天=8 · 7天=8 · 词 `teleoperation` · A lightweight, Rust-based controller for Feetech STS robotic arms, featuring servo calibration, tele
+- [rajukumar-501/sim2real-safe-manipulation](https://github.com/rajukumar-501/sim2real-safe-manipulation) ★0 · 30天=7 · 7天=7 · 词 `sim2real` · Sim-to-real toolkit for a 7-DOF arm in MuJoCo: FK/IK from scratch, kinematic calibration (−93% error
+- [Yuvivi/TS_JEPA](https://github.com/Yuvivi/TS_JEPA) ★0 · 30天=7 · 7天=7 · 词 `jepa` · Financial time-series forecasting with TS-JEPA, market data, and news sentiment.
+- [edwardwwwy/jepa-action-order](https://github.com/edwardwwwy/jepa-action-order) ★0 · 30天=7 · 7天=7 · 词 `jepa` · What do JEPA world models learn to represent? Theory and reproducible experiments on physical suffic
+- [EthanRajah/jepa-world-model-from-scratch](https://github.com/EthanRajah/jepa-world-model-from-scratch) ★0 · 30天=6 · 7天=6 · 词 `world model` · Build an action-conditioned Joint Embedding Predictive Architecture (JEPA) world model in pure PyTor

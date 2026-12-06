@@ -989,3 +989,14 @@
 - [zbrteamo/unitree-xr-teleop-dataset-auditor](https://github.com/zbrteamo/unitree-xr-teleop-dataset-auditor) ★0 · 30天=5 · 7天=5 · `teleoperation` · Read-only offline unitree_lerobot, xr_teleoperate & HDF5/LeRobot teleoperation dataset preflight aud
 - [Unjuno/H-JEPA-IR](https://github.com/Unjuno/H-JEPA-IR) ★0 · 30天=5 · 7天=5 · `jepa` · Hierarchical JEPA with layer-wise information reinjection: preserving information excluded during ab
 - [Mrvikas06/Praxis-Physical-AI-Platform](https://github.com/Mrvikas06/Praxis-Physical-AI-Platform) ★0 · 30天=20 · 7天=0 [爆完即停] · `robot manipulation` · Praxis is an embodied intelligence research and production system for dexterous robotic manipulation
+
+## 2026-12-06 · github-radar（报告级 9）
+- [totalkinematics/glove1](https://github.com/totalkinematics/glove1) ★0 · 30天=49 · 7天=43 · `teleoperation` · glove1: wearable teleoperation hand for hand1 (Total Kinematics)
+- [harshitgavita-07/lerobot-v3-bridge](https://github.com/harshitgavita-07/lerobot-v3-bridge) ★0 · 30天=23 · 7天=23 · `robot dataset` · Convert LeRobot v2.0/v2.1 robot datasets to the v3.0 format. Standalone: no lerobot/torch install. I
+- [peter941221/VLA-Lens](https://github.com/peter941221/VLA-Lens) ★0 · 30天=17 · 7天=17 · `vision language action` · Browser-based workbench for inspecting vision-language-action policies in robot simulation.
+- [rkparikh77/mini-autopilot](https://github.com/rkparikh77/mini-autopilot) ★1 · 30天=9 · 7天=9 · `world model` · End-to-end autonomous driving from a single dashcam: multi-hypothesis trajectory planner (0.84 steer
+- [wolfsenberg/Servoctl](https://github.com/wolfsenberg/Servoctl) ★0 · 30天=8 · 7天=8 · `teleoperation` · A lightweight, Rust-based controller for Feetech STS robotic arms, featuring servo calibration, tele
+- [rajukumar-501/sim2real-safe-manipulation](https://github.com/rajukumar-501/sim2real-safe-manipulation) ★0 · 30天=7 · 7天=7 · `sim2real` · Sim-to-real toolkit for a 7-DOF arm in MuJoCo: FK/IK from scratch, kinematic calibration (−93% error
+- [Yuvivi/TS_JEPA](https://github.com/Yuvivi/TS_JEPA) ★0 · 30天=7 · 7天=7 · `jepa` · Financial time-series forecasting with TS-JEPA, market data, and news sentiment.
+- [edwardwwwy/jepa-action-order](https://github.com/edwardwwwy/jepa-action-order) ★0 · 30天=7 · 7天=7 · `jepa` · What do JEPA world models learn to represent? Theory and reproducible experiments on physical suffic
+- [EthanRajah/jepa-world-model-from-scratch](https://github.com/EthanRajah/jepa-world-model-from-scratch) ★0 · 30天=6 · 7天=6 · `world model` · Build an action-conditioned Joint Embedding Predictive Architecture (JEPA) world model in pure PyTor
