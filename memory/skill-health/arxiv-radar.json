@@ -1,17 +1,11 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-05T22:04:20Z",
+  "last_analyzed": "2026-12-06T22:04:35Z",
   "quality_score": 4,
-  "assessment": "A clean, well-documented zero-hit scan: funnel, six-way classification, and a per-word 30/60/90d cross-window table that distinguishes structural saturation from recall collapse; internally consistent (26+69=95, 17/10/27 word buckets, 31/69≈45%) and correctly dated, but delivers no papers and its key counts are instrument-asserted rather than externally checkable.",
+  "assessment": "Clean no-op scan with credible diagnostics: 91 raw, 0 survivors all within seen pool, internally consistent funnel and cross-window analysis that distinguishes structural zero from recall failure, plus actionable follow-ups; no papers to push, but the discovery job is legitimately completed and reported without invented specifics.",
   "flags": [],
-  "avg_score": 3.4,
+  "avg_score": 3.43,
   "history": [
-    {
-      "date": "2026-10-29",
-      "score": 3,
-      "ts": "2026-10-29T22:04:33Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-30",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-05",
       "score": 4,
       "ts": "2026-12-05T22:04:20Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-06",
+      "score": 4,
+      "ts": "2026-12-06T22:04:35Z",
       "harness": "claude"
     }
   ]
