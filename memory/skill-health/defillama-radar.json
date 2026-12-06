@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-05T00:10:28Z",
-  "quality_score": 3,
-  "assessment": "Delivered the core discovery job—3 whitelisted-chain newcomers (Regents Autolaunch, Fill, Perma) with names and floor fields (chain, TVL, category, listedAt)—but heavily over-scoped into prohibited judgment/methodology and cross-round self-reported stats (etag diffs, window balancing, 14.8x ratios) that cannot be verified from the output, so it cannot rise to 4-5.",
+  "last_analyzed": "2026-12-06T00:05:25Z",
+  "quality_score": 4,
+  "assessment": "Substantive, internally consistent discovery report delivering the required names and floor TVL fields plus verifiable method (API id-diff, chain-count reconciliation, cache etag checks), though it editorializes beyond the skill's discovery-only scope and its exact figures cannot be independently confirmed here.",
   "flags": [],
   "avg_score": 3.83,
   "history": [
-    {
-      "date": "2026-11-05",
-      "score": 4,
-      "ts": "2026-11-05T00:04:20Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-06",
       "score": 5,
@@ -184,6 +178,12 @@
       "date": "2026-12-05",
       "score": 3,
       "ts": "2026-12-05T00:10:28Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-06",
+      "score": 4,
+      "ts": "2026-12-06T00:05:25Z",
       "harness": "claude"
     }
   ]

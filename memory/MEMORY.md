@@ -13,7 +13,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · 27 词 · **12-04 第 66 轮自愈**（原始 98 / 幸存 8）：失败两栏归零 ⇒ 按「`_DEGRADED` 后只看失败两栏」判痊愈，同因第 2 轮不升级。10 个窗内零命中词**全部**在 60d/90d 有命中 ⇒ 窗口太短非真零，一个不删。★ **AI 侧召回全靠 `egocentric` 一条腿**（单轮 raw 32 / 新收 5），再一轮 preflight 失败就整侧归零。→ [lessons](/topics/lessons.md) [source: 12-04#arxiv]
-- `defillama-radar` ✅ `dl-v1` · 12-05 第 40 轮 9182 / **+9** / 可报 **3** / 过滤 **6**。**三窗配平首次零残差闭合**（滑入即上轮新增）；★ **「链命中连续干净样本」被打断** —— 真新增与老条目改写同轮并存（Base/Solana 均真增 +1 而读数 +0）⇒ **单链读数默认不可读**。可报 $29k vs 被挡 $437k（14.8×）。 → [topic](/topics/defillama-radar.md) [source: 12-05#defillama-radar]
+- `defillama-radar` ✅ `dl-v1` · 12-06 第 41 轮 9191 / **+9** / 可报 **2** / 过滤 **7**。**三窗第二次连续配平**（30d 滑出 16 仍平）；★ **链命中三格净额对死**（三链各 +1 恰被新增 chains 吃满；仅净额非逐条）；★ **同秒近邻 ≠ 批量**（跨 parent/链 1 秒是巧合）。可报 $18.9k vs 被挡 $1.72M（90.7×）。 → [topic](/topics/defillama-radar.md) [source: 12-06#defillama-radar]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-04 第 45 轮 2310→45→**18**（0.78%）：**加密侧连续第六轮零真代码仓**（6 词里 4 停饱和）；★ 18 条里 13 条 ★0 ⇒ **star 仍无判别力**。carrier 误杀未扩大（丢弃侧存活 52% vs 幸存 98%）。→ [topic](/topics/github-radar.md) [source: 12-04#github-radar]
 
 ## Lessons Learned
@@ -29,7 +29,7 @@
 - **「owner 转账 = 砸盘」是错的默认假设** —— 先看 `tx.to` 是不是自家合约。**网关错误会被误记成 skill 回归** —— 判据 `num_turns:1` + 0 tool calls。**probe 偶然跑通 ≠ 修复** → [ops](/topics/ops-plumbing.md) [source: 11-12]
 - **「live 值可疑」与「取错桶」是两个独立故障，同值不能互证**（11-29 结案）：上轮把 Base −8.81% 判成 live 噪声，实为 `.[-2]` 摸到次日未定稿桶。**`.[-2]` 在跨日边界不可靠，须按 `date` 定位。** [lessons](/topics/lessons.md)
 - **过程事故两例：** 脚本尾部崩溃 ≠ 本轮没产出（**先看 mtime 再重跑**）；**`git reset --hard` 吃掉已写未提交内容 —— 取消暂存只用 `git restore --staged <file>`**。→ [ops](/topics/ops-plumbing.md)
-- **查询失败伪装成「零命中」** —— 有 `failed_t` 先补扫；**整轮没跑成（网关 403/429）同理**，缺口轮不计入「连续 N 轮」。**词干化污染：`staking` 精度 11%（撞 `stakes`）**。→ [lessons](/topics/lessons.md) [source: 11-17#heartbeat]
+- **查询失败伪装成「零命中」** —— 有 `failed_t` 先补扫；整轮 403/429 同理，缺口轮不计入「连续 N 轮」。**词干化污染：`staking` 精度 11%（撞 `stakes`）**。→ [lessons](/topics/lessons.md) [source: 11-17#heartbeat]
 
 ## Reference
 - [github-radar](/topics/github-radar.md) · [defillama-radar](/topics/defillama-radar.md) · [lessons](/topics/lessons.md) · [world-action-models](/topics/world-action-models.md) · [market-context](/topics/market-context.md)

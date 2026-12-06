@@ -1,49 +1,32 @@
 [
  {
-  "id": "9579",
-  "name": "Regents Autolaunch",
-  "slug": "regents-autolaunch",
-  "chains": [
-   "Base",
-   "Robinhood Chain"
-  ],
-  "tvl": 22722.523746550054,
-  "category": "Launchpad",
-  "listedAt": 1796361759,
-  "url": "",
-  "description": "Non-custodial onchain stock offerings, Base <-> Robinhood tokenized equity trading & spreads, weekly Base Cove",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- },
- {
-  "id": "9572",
-  "name": "Fill",
-  "slug": "fill",
+  "id": "9586",
+  "name": "Lean AMM",
+  "slug": "lean-amm",
   "chains": [
    "Solana"
   ],
-  "tvl": 6642.576678126066,
-  "category": "Launchpad",
-  "listedAt": 1796324819,
+  "tvl": 15603.023593937227,
+  "category": "Dexs",
+  "listedAt": 1796494887,
   "url": "",
-  "description": "Fill is a Solana attention marketplace for creator ad placements and a launchpad that seeds Meteora DLMM pools",
+  "description": "A constant-product AMM on Solana written in Lean 4, with kernel-checked proofs of its arithmetic, a verified b",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9577",
-  "name": "Perma",
-  "slug": "perma",
+  "id": "9585",
+  "name": "Opportunity",
+  "slug": "opportunity",
   "chains": [
-   "Hyperliquid L1"
+   "Arbitrum"
   ],
-  "tvl": 125.10230750259028,
-  "category": "Options",
-  "listedAt": 1796361557,
+  "tvl": 3341.613757432282,
+  "category": "Yield",
+  "listedAt": 1796486249,
   "url": "",
-  "description": "BTC leverage on HyperEVM with no liquidation price. Trade 10x to 100x; the most you can lose is your stake. Po",
+  "description": "Opportunity offers a USDG yield vault on Arbitrum. Deposits route through a Morpho Vault V2 fee wrapper to Ste",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
