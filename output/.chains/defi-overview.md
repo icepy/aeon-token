@@ -1,45 +1,44 @@
-⚠️ Crypto 2026-12-05 · capitulation fading
+ℹ️ Crypto 2026-12-06
 
-**Crypto - 2026-12-05** - capitulation fading（conviction high）| DeFi **Risk-off**：量能退潮、价格续跌
+*Crypto - 2026-12-06* - 首根反抽（conviction medium）| DeFi Mixed: TVL 与 DEX 量同升、稳定币微缩
 
-**BTC $42,572（−5.11% / 7d −27.49%）** 距 $40,000 仅 2.6%，24h 低点 $41,034。ETH $1,315.93（−7.06%），**本轮换 ETH 领跌**（ETH/BTC −1.56%，上轮 +3.28%）。
+*TVL:* $58.77B (+1.85% 24h, −12.50% 7d)
 
-**TVL:** $56.43B（1d **−11.59%** / 7d −16.89%）
+*Top chains (12-06 桶)*
+1. Ethereum - $32.18B (+1.71%)
+2. Solana - $4.17B (+5.33%)
+3. Tron - $3.74B (−1.11%)
 
-**Top chains**
-1. Ethereum $30.71B（−12.23%）
-2. Solana $4.00B（−10.50%）
-3. Tron $3.63B（−10.20%）
-4. Base $3.59B（−15.33%，连续第三轮链级最惨）
+*Movers*
+↑ Solana 链 +5.33% ($3.96B → $4.17B) - 反抽日公链最强，追平 BTC 涨幅
+↓ Ink −6.19% ($0.60B → $0.56B) - 反抽日独跌，无明确催化
+↑ Sky Lending +14.17% ($3.35B → $3.82B) - USDS 同源扩张，双载体同向
+↓ Binance CEX −12.36% ($92.9B → $81.5B) - 反抽日交易所独跌，疑提币外流
 
-**Movers（无 up 幸存：tvl≥$100M 最强者仅 +4.9%）**
-↓ Coinbase Bridge −42.61%（$2.96B，连续两轮崩，7d 近腰斩）
-↓ SSV Network −14.71%（$6.84B）· Bitfinex −13.48%（$8.97B）
+*Fees leaders (24h)*
+1. Tether - $17.05M (−0.29% vs 7d 均, 1.00x 第八轮不变)
+2. Hyperliquid Perps - $6.94M (−23.36%, 1.19x)
+3. Circle USDC - $6.81M (+0.07%, 1.00x)
 
-**Fees 24h**
-1. **Aave V3 $30.92M（+426% / 7d均 7.85x）** - 借贷清算接力永续强平
-2. Tether $17.10M（1.00x，第七轮不动）
-3. Titan Builder $14.38M（+181% / 6.77x）
-· Hyperliquid Perps $9.05M（−22.6%，上轮 +336% 脉冲结束）
+*Fees beating TVL (7d)*
+• Aave V3 - fees +285% / TVL −18.33% - 但已从 7.85x 塌到 0.59x，脉冲结束
+• Lido - fees +42% / TVL −13.44% - 反弹中 LSD 用量回升
 
-**DEX vol 24h $14.50B（−6.96%）** - 聚合与逐条求和双口径同向**向下** ⇒ 上轮 +127% 的恐慌成交只持续一天，已退潮。头部仍 Uniswap V3 $4.66B（+65%）/ V4 $2.43B（+47%），份额向 ETH 主网集中。
+*DEX vol (24h):* $14.97B (+3.21%)  top: Uniswap V3 $1.01B(−58.94%), PancakeSwap V3 $0.95B(−8.24%), Uniswap V4 $0.69B(−61.20%)
 
-**Stables $279.61B（1d −0.24%）** - **USDC 转正 +0.40%**、PYUSD +1.12%，三日暴跌钱没走。缩的全是合成/特朗普系：USD1 −6.43%（第七轮）、USDf −16.07%（price 0.9957 折价最深）、USDD −5.62%。
+*Stables:* $279.31B (−0.16%)  - USDC +0.39% / USDT −0.35%；USDS +3.53%、USDf −12.66%
 
-**Real yield（可持续，过滤后）**
-• STUSDS（Sky）19.04% apyBase（$142M，m30 28.0）
-• USDC（Midas RWA）18.30%（$19.7M）
-• APXUSD（Apyx）14.09%（$104M）
+*Real yield (sustainable, ≥$10M, filtered)*
+• SUSDU (unitas, BSC) - 21.96% apyBase ($20.4M)
+• USDC (midas-rwa, ETH) - 18.30% apyBase ($19.7M)
+• STUSDS (Sky, ETH) - 18.17% apyBase ($141.7M, m30 28.35)
 
-**Incentive yield（排放/积分）**
-• SKY（Sky）10.51%，100% 靠排放（$382M）← 与 real 榜首同源，第 15 轮
-• GTUSDGP（Morpho）10.54%（$52M）· GPYUSDSE 9.00%（$89M）
+*Incentive yield (points / emissions, ≥$25M)*
+• SKY (sky-lending) - 10.33% 全排放 ($388.9M, 第 16 轮 100% 靠奖励)
+• GPYUSDSE (morpho) - 9.00% ($88.3M)
 
-**Macro:** F&G **9**（Extreme Fear，昨 6，**首次回升**）· 广度 4/20（非稳定币 3/15）· 24h 成交 $198.75B
-**Polymarket：** BTC 跌破 $40k by 12-31 **YES 73.4%**（上轮 59.5%，+13.9pp）、$35k 40.5%；但 **$30k 反而 22.1%→21.4%** ⇒ 市场定价「一次性到位 $40k」而非螺旋下坠。Fed 12-09 加息 25bp **96.7%**，四轮锁定。
+*Macro:* BTC $45,774 (+6.69%) / ETH $1,425.56 (+7.96%) · F&G 8 (Extreme Fear，昨 9) · 广度 17/20 24h 但 7d 仅 2/20 · FOMC 加息 96.85%（五轮锁定）· BTC 破 $40k 概率 73.4%→52.2%
 
-**DEUS（顺带）** $0.00805（24h −0.29% / 7d −23.75%），**ATL 三度刷新 $0.0074990（12-05T13:10Z）**，距 $0.012 恐慌位 −32.9%、距 $0.041 回本线 −80.4%。24h 量再缩至 **$29.6k**。无触发，xDEUS 冷却未启动。**动作：无--但量比价更成问题。**
+_DEUS $0.00859543 (+7.99% 24h)，量 $13.9k 再腰斩 ⇒ 报价上移非买盘；距 $0.012 −39.6%、$0.041 −377%，二级 20% 门槛未触发。动作：无。_
 
-_sources: llama=ok cg=ok fng=ok poly=ok **websearch=fail（第四轮）** | var: none_
-
-**★ 本轮唯一要记住的：上轮记的 TVL 12-04 桶 $60.33B 被上游改写为 $63.83B（+5.81%），当日真实跌幅是 −3.99% 不是 −9.26%。「连续两轮同值 ≠ 定稿」-- 判据已改。**
+_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none_

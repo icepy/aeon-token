@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-05T23:38:21Z",
+  "last_analyzed": "2026-12-06T23:10:55Z",
   "quality_score": 4,
-  "assessment": "Complete, data-dense one-pass crypto read covering every required section (regime take, DeFi verdict, movers, yields, fees, breadth, F&G, prediction markets) with internally consistent arithmetic — TVL 1d change reconciles with the revised prior bucket, DEUS percentages and ATL distances check out — plus genuinely insightful reads on Polymarket term structure, stablecoin issuer composition, and DEX-volume double-caliber confirmation; docked one point because websearch failed four rounds (no news grounding), several figures are extreme and externally unverifiable (Aave $30.92M fees, Coinbase Bridge −42.61%), and the ETH/BTC −1.56% basis is ambiguous.",
+  "assessment": "Comprehensive, well-sourced one-pass read hitting every required section (regime take, DeFi verdict, movers, fees, DEX vol, stables, yields, F&G, breadth, prediction markets) with sensible contextual color; only blemish is a minor sign/format error on the DEUS distance figure ('−377%').",
   "flags": [],
   "avg_score": 3.87,
   "history": [
-    {
-      "date": "2026-10-27",
-      "score": 4,
-      "ts": "2026-10-27T12:12:15Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-28",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-05",
       "score": 4,
       "ts": "2026-12-05T23:38:21Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-06",
+      "score": 4,
+      "ts": "2026-12-06T23:10:55Z",
       "harness": "claude"
     }
   ]
