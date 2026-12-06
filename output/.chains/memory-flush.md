@@ -1,37 +1,25 @@
-flush 完成。以下是本轮实际内容。
+Consolidation complete. Final state: MEMORY.md at 8,152 bytes / 40 lines / no over-long line, watermark stamped to 2026-12-06.
 
-## memory-flush · 2026-12-05
+## memory-flush 报告
 
-**扫描窗口**：`2026-12-04 → 2026-12-05`（watermark 由 `memory-flush-state.json` 给出；无 >14 天缺口、未 clamp）。日志轮转在步骤 0 完成：10 月整月归档到 `memory/logs/archive/2026-10.md`（内容保留，`git rm` 原日文件 11 个），剩余 35 个日文件。
+**扫描窗口** 2026-12-05 → 2026-12-06（watermark 12-05，读 2 个日文件；无 >14 天缺口、未 clamp；轮转归档 0 个月）
 
-**MEMORY.md 体量**：7,986 → **8,165 字节 / 40 行 / 无超长行**，线内（预算 8,192）。编辑峰值 8,480（超 288），按步骤 3e 把第 8 行（388→299 字符）、第 16 行（333→290）压回，未用归档节腾位。
+**提升为长期记忆的事实**
 
-### promote / merge（六个事实）
+| 主题 | 12-05/06 新事实 | 去向 |
+|---|---|---|
+| DEUS 仓位 | ATL 三度刷新 $0.007499（12-05T13:10Z）；距 $0.012 −32.9%、距 $0.041 −80.4% ⇒ 无动作；量再缩至 $29.6k；**DEUS −0.29% vs BTC −5.11%，相对强度罕见转正** | MEMORY 第 6 行 |
+| 市场相位 | **capitulation → fading**：BTC $42,572、TVL $56.43B（−11.59%）、广度 4/20、F&G 6→9、DEX 量 +127%→−7% | 第 8 行 |
+| 结算判据修正 | **TVL 12-04 桶被上游改写 $60.33B→$63.83B（真跌 −3.99% 非 −9.26%），「两轮同值=定稿」被推翻** | 第 25 行（结算纪律） |
+| token-pick | BTC 距 $62.5k −31.9%、非稳定币广度 3/15 ⇒ 仍空仓 | 第 10 行 |
+| aeon-update | PR #29/#30 双双 CLOSED 未 merge ⇒ 水位仍 `f94f39e`，下轮重跑同区间 | 第 7 行 |
+| 三探针 | arxiv 第 67 轮 95→0（饱和非塌陷，`egocentric` 单腿 45%）；defillama 第 41 轮 9191/+9（可报 $18.9k vs 被挡 $1.72M = 90.7×）；github 第 46 轮 14 条（加密侧七轮零真仓、`-web` 后缀待判） | 第 15/16/17 行 |
+| narrative-brief | 12-04/05/06 **三轮 sha 逐字相同** ⇒ 就地合并，未新开行 | 第 11 行 |
 
-1. **仓位读数（第 6 行）** — DEUS **$0.00806**（24h −17.83% / 7d −27.00%），**再创 ATL $0.007656**（12-04T23:10Z，运行前 20 分钟刷新），距 $0.012 恐慌位 **−32.8%**（第十二轮）、距 $0.041 回本线 **−80.3%**。24h 量 **$33.3k**（上轮 $67.3k，腰斩）⇒ 判断从「价格低」转为「卖不掉」，薄量下 20% 波动门槛比价格位更关键。**无动作，xDEUS 冷却未启动。**
-2. **行情（第 8 行）** — 12-04 = **全市场投降**，12-03 的「BTC 单体去杠杆、alt 换仓」**被证伪**：BTC $44,864（−14.88% / 7d −23.12%）、ETH −12.54%、SOL −16.94%、F&G 13→**6**、12-04 桶 TVL $60.33B（−9.26%）已定稿。**DEX 量双口径首次同向（+127% / +91%）⇒ 解除「符号相反不判量」的保留。**
-3. **上游基线（第 7 行，事实更正）** — `gh pr list --state all` 证实 **PR #30 已于 12-05T02:13Z CLOSED 未 merge**，上轮记的「open」已过期。与 #29 连续两次关而不合 ⇒ 基线仍是 `f94f39e`，下轮 `aeon-update` 还得重跑同一 30 段。判据从「事故」升为「模式」。
-4. **defillama 第 40 轮（第 16 行）** — 9182 / +9 / 可报 3 / 过滤 6；**三窗配平首次零残差闭合**；**「链命中连续干净样本」被打断**（Base、Solana 真增 +1 而读数 +0）⇒ 单链读数默认不可读；被挡侧 $437k = 可报侧 14.8 倍。
-5. **arxiv 第 66 轮（第 15 行）** — `_DEGRADED` 次日自愈（失败两栏归零）；**AI 侧召回塌到 `egocentric` 一条腿**（raw 32 / 新收 5），单腿依赖是结构性脆弱。
-6. **github-radar 第 45 轮（第 17 行）** — 2310/45/18；**加密侧连续第六轮无真代码仓**（唯一加密条无 `language` = 文档仓）；★0 占 13/18。
+**剪枝** `gh pr list --state open --search "improve:"` = 0 条，无 Open Improvement PRs 段可留；无 Next Priorities / Skills Built 段需归档。7 行就地改写、新增行 0、超长行 5→0。
 
-**merge（未新增行）**：narrative-brief 12-04、12-05 连续两轮 `UNCHANGED`（sha 逐字相同），只在第 11 行尾补一句并换 tag。
+**文件变更** `memory/MEMORY.md`（改写 7 行、压字节）、`memory/logs/2026-12-06.md`（追加 `### memory-flush`）、`memory/memory-flush-state.json`（watermark → 2026-12-06）。
 
-### topic 与索引
+**后续** 未处理项延续：`defillama-radar` `scan.py:301` 四态缺陷、`github-radar` `-web` 后缀规则下轮判定、health issue 线程未闭环、worktree 有 `D AGENTS.md` 与三个未跟踪脚本。
 
-- `topics/defillama-radar.md`、`topics/github-radar.md`（新增「第四十五轮」整节 + timestamp bump）、`topics/lessons.md`（+3 条：双口径同向只解「量可信」不解方向；live 高估跌幅第二实证；arxiv 单腿依赖；第 66 轮节）、`topics/ops-plumbing.md`（新增「Update (12-05)」节：两条 consecutive closed-unmerged 说明本 fleet 无人 merge，repair 不该重开 PR）。
-- `topics/index.md` 三行就地追加，未新建 topic 文件。
-
-### 剪枝
-
-`gh pr list --state open` = **0 条** ⇒ 无 Open Improvement PRs 段、无停滞项，不入 P1。`pending_conflicts` 6 条全为 operator-owned，不入 MEMORY。无 Next Priorities / Skills Built 段需归档。
-
-heartbeat 12-05 无新信号（P0 全绿、`defi-overview` 曾瞬断已自愈）⇒ 未推送。
-
-## Summary
-
-- 执行 `memory-flush`，窗口 `12-04 → 12-05`；步骤 0 自动归档 10 月日志到 `memory/logs/archive/`。
-- 修改：`memory/MEMORY.md`（6 处就地上游/仓位/行情/三条探针 + 1 处 merge）、`memory/topics/{defillama-radar,github-radar,lessons,ops-plumbing}.md`、`memory/topics/index.md`、`memory/logs/2026-12-05.md`（追加 `### memory-flush`）。
-- 终态 **8,165 字节 / 40 行 / 无超长行 / within budget**；`memory_prep.py stamp` 已跑，`*Last consolidated: 2026-12-05*` 与 state 文件同步。
-- 未推送通知（无信号，符合「正常别吵」）。
-- 遗留待办：`defillama-radar` `scan.py:301` 四态缺陷与 id 归一化未实施；`arxiv-radar`「评测/度量」格连第十轮欠；`github-radar` `dropped.json` 缺 `term` 字段；工作区仍有未跟踪的 `notify` / `notify-jsonrender` / `secretcurl` 与 `D AGENTS.md`。
+*未发 notify —— 无触发阈值成立的信号，按「正常别吵」静默。*
