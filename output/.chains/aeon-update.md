@@ -1,20 +1,22 @@
-ℹ️ aeon-update: 30 commits → PR #30
+ℹ️ aeon-update · 38 commits → PR #32
 
-**aeon-update - 2026-12-04**
+## aeon-update · 2026-12-07
 
-同步 30 个上游 commit → [PR #30](https://github.com/icepy/aeon-token/pull/30)
+**已同步 38 个上游 commit → PR #32**
 
-上游 `aeonfun/aeon` 领先 **30** 个 commit（`f94f39e..fd41f44`，11-24 → 12-03）。6 个文件 CLEAN-MERGE，**0 个冲突需人工**。
+上游 `aeonfun/aeon` 区间 `f94f39e..5ff405b`（11-24 → 12-06）。6 个文件自动三方合并、0 冲突，基线推进到 `5ff405b`。
 
-**这轮的实质是"上移水位线"，不是搬内容：** 上游改动 239 个路径，本仓已有 **231 个与上游 HEAD 逐字节相同**--6 个 merge 文件在盘上零改动，PR 里只有 state 文件（4 增 33 删）和基线 `f94f39e → fd41f44`。
+值得注意：这 38 个 commit 的实质内容本地树里早就有了（逐个比对 blob sha 与上游 HEAD 全等），本轮真正变动的只有水位文件。所以这是个**补水位**的 PR，不是内容同步。
 
-原因：上一轮 PR #29 在 **12-02 07:23 被关闭、未 merge**，基线没动，所以这 30 段要重走一遍。
+- **新增第十个 harness：`droid`（Factory Droid CLI，`FACTORY_API_KEY`）**
+- **`skill-scan` 连补 7 处**：凭证上传 / env 倾倒 / `/dev/tcp`、base64 管道执行、nc·socat·解释器反弹 shell、持久化后门（authorized_keys、cron、shell rc、systemd），并加 SARIF + Security-tab advisory 工作流
+- **`validate-pack` 新增「代码超出声明能力」告警**
+- 本地定制全部保留：`messages.yml` 的 `BASE_RPC_URL`/`RH_RPC_URL` 与 1200s 超时、`.gitignore` 的 dry-run 快照条目
 
-**值得看的三类内容**（都已在 main 上）：
-- **第十个 harness `droid`**（Factory Droid CLI）--`run-harness` + 两个 workflow 注入 `FACTORY_API_KEY`
-- **OpenRouter 归因**：请求带 `x-session-id: aeon:<skill>:<run id>`
-- **`skill-scan` 三项新高危模式**：凭证文件上传 / `set|export -p` 外传 / `/dev/tcp` 裸 socket
+**待人工**：`aeon.yml`（上游把 harness 注释补到 ten，纯注释）与 `catalog/skills.json`（本地陈旧，按设计不复制，需要时跑 `bin/generate-skills-json`）。
 
-**需要你动手的：** `aeon.yml` 上游只改了注释（加 `droid`、"All ten run through"），想一致就手合，无功能影响。`docs/examples/README.md`、`docs/skill-packs.md` 两条老冲突仍未解--反复出现的话加进 state 文件的 `keep_local` 就永久消掉。
+`pending_conflicts` 6 → 2：`docs/examples/README.md`、`docs/skill-packs.md` 仍属本地定制，建议加进 `keep_local` 免得每轮重现。
 
-🔗 https://github.com/icepy/aeon-token/pull/30
+PR: https://github.com/icepy/aeon-token/pull/32
+
+🔗 https://github.com/icepy/aeon-token/pull/32

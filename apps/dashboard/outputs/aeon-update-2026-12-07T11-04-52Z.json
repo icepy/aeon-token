@@ -1,0 +1,218 @@
+{
+  "root": "root",
+  "state": {},
+  "elements": {
+    "root": {
+      "type": "Card",
+      "props": {
+        "title": "aeon-update",
+        "description": "2026-12-07 · 38 commits → PR #32"
+      },
+      "children": [
+        "subtitle",
+        "lead",
+        "stats",
+        "sep1",
+        "sync-head",
+        "sync-body",
+        "sep2",
+        "changes-head",
+        "changes-list",
+        "sep3",
+        "manual-head",
+        "manual-body",
+        "sep4",
+        "conflict-head",
+        "conflict-body",
+        "sep5",
+        "pr-link"
+      ]
+    },
+    "subtitle": {
+      "type": "Heading",
+      "props": {
+        "text": "aeon-update · 2026-12-07",
+        "level": "h3"
+      }
+    },
+    "lead": {
+      "type": "Text",
+      "props": {
+        "text": "38 commits → PR #32",
+        "variant": "lead"
+      }
+    },
+    "stats": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat-commits",
+        "stat-conflicts"
+      ]
+    },
+    "stat-commits": {
+      "type": "Stat",
+      "props": {
+        "label": "已同步上游 commit",
+        "value": "38"
+      }
+    },
+    "stat-conflicts": {
+      "type": "Stat",
+      "props": {
+        "label": "pending_conflicts",
+        "value": "2",
+        "delta": "-4（6 → 2）",
+        "trend": "down"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sync-head": {
+      "type": "Heading",
+      "props": {
+        "text": "同步摘要",
+        "level": "h3"
+      }
+    },
+    "sync-body": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "sync-p1",
+        "sync-p2"
+      ]
+    },
+    "sync-p1": {
+      "type": "Text",
+      "props": {
+        "text": "上游 aeonfun/aeon 区间 f94f39e..5ff405b（11-24 → 12-06）。6 个文件自动三方合并、0 冲突，基线推进到 5ff405b。",
+        "variant": "body"
+      }
+    },
+    "sync-p2": {
+      "type": "Text",
+      "props": {
+        "text": "值得注意：这 38 个 commit 的实质内容本地树里早就有了（逐个比对 blob sha 与上游 HEAD 全等），本轮真正变动的只有水位文件。所以这是个补水位的 PR，不是内容同步。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "changes-head": {
+      "type": "Heading",
+      "props": {
+        "text": "变更要点",
+        "level": "h3"
+      }
+    },
+    "changes-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch4"
+      ]
+    },
+    "ch1": {
+      "type": "Text",
+      "props": {
+        "text": "新增第十个 harness：droid（Factory Droid CLI，FACTORY_API_KEY）",
+        "variant": "body"
+      }
+    },
+    "ch2": {
+      "type": "Text",
+      "props": {
+        "text": "skill-scan 连补 7 处：凭证上传 / env 倾倒 / /dev/tcp、base64 管道执行、nc·socat·解释器反弹 shell、持久化后门（authorized_keys、cron、shell rc、systemd），并加 SARIF + Security-tab advisory 工作流",
+        "variant": "body"
+      }
+    },
+    "ch3": {
+      "type": "Text",
+      "props": {
+        "text": "validate-pack 新增「代码超出声明能力」告警",
+        "variant": "body"
+      }
+    },
+    "ch4": {
+      "type": "Text",
+      "props": {
+        "text": "本地定制全部保留：messages.yml 的 BASE_RPC_URL/RH_RPC_URL 与 1200s 超时、.gitignore 的 dry-run 快照条目",
+        "variant": "body"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "manual-head": {
+      "type": "Heading",
+      "props": {
+        "text": "待人工",
+        "level": "h3"
+      }
+    },
+    "manual-body": {
+      "type": "Text",
+      "props": {
+        "text": "aeon.yml（上游把 harness 注释补到 ten，纯注释）与 catalog/skills.json（本地陈旧，按设计不复制，需要时跑 bin/generate-skills-json）。",
+        "variant": "body"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "conflict-head": {
+      "type": "Heading",
+      "props": {
+        "text": "冲突水位",
+        "level": "h3"
+      }
+    },
+    "conflict-body": {
+      "type": "Text",
+      "props": {
+        "text": "pending_conflicts 6 → 2：docs/examples/README.md、docs/skill-packs.md 仍属本地定制，建议加进 keep_local 免得每轮重现。",
+        "variant": "body"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "pr-link": {
+      "type": "Link",
+      "props": {
+        "label": "PR #32 · icepy/aeon-token",
+        "href": "https://github.com/icepy/aeon-token/pull/32"
+      }
+    }
+  }
+}
