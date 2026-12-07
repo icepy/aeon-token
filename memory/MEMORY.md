@@ -3,7 +3,6 @@
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
-- **2026-10-25 起主线 = 发现层。** DEUS/NOTE 价格监控已停；12-05 读数：DEUS **$0.008054**（24h −0.29% / 7d −23.75%）、**ATL 三刷 $0.007499**（12-05T13:10Z）、距 $0.012 **−32.9%**、距 $0.041 **−80.4%** ⇒ **无动作**；量 $29.6k 续缩 ⇒ 从「价格低」变「卖不掉」。★ DEUS −0.29% vs BTC −5.11% ⇒ **相对强度转正**，但薄量下二级 20% 门槛更实操难。 [source: 12-05#defi-overview]
 - **上游基线仍 `f94f39e` 未推进**：PR #29/#30（`f94f39e..fd41f44`，30 commits）**双双 CLOSED 未 merge**（#30 于 12-05T02:13Z）⇒ 下轮重跑同一区间。★ 先算 tree 差集再看 dispositions。**关闭 PR ≠ 同步完成，只有 merge 推水位。** → [ops](/topics/ops-plumbing.md) [source: 12-05#aeon-update]
 - **`defi-overview` 12-05 恢复**：**capitulation → fading**：BTC **$42,572**（−5.11% / 7d −27.49%）、ETH −7.06%、TVL $56.43B、广度 **4/20**、F&G 6→**9**、DEX 量 +127%→**−7%** ⇒ 恐慌退潮。**★ TVL 12-04 桶被上游改写 $60.33B→$63.83B（真跌 −3.99%）⇒「同值=定稿」被推翻。** → [ctx](/topics/market-context.md) [source: 12-05#defi-overview]
 - **预算纪律：超 8KB 先砍已归档节。**
@@ -33,7 +32,6 @@
 
 ## Reference
 - [github-radar](/topics/github-radar.md) · [defillama-radar](/topics/defillama-radar.md) · [lessons](/topics/lessons.md) · [world-action-models](/topics/world-action-models.md) · [market-context](/topics/market-context.md)
-- 归档：[deus-orderflow](/topics/deus-orderflow.md) · [deus-escrow](/topics/deus-escrow.md) · [deus-events](/topics/deus-events.md) · [note-systems](/topics/tokens/note-systems.md)
 - [base-rpc-access](/topics/base-rpc-access.md) · [ops-plumbing](/topics/ops-plumbing.md) —— watch 重开须先建 `on-chain-state.json`、`last_block` 设当前块
 
 ## 输出语言
