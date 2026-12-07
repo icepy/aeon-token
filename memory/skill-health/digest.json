@@ -1,0 +1,16 @@
+{
+  "skill": "digest",
+  "last_analyzed": "2026-12-07T08:35:04Z",
+  "quality_score": 4,
+  "assessment": "Substantive, well-structured digest with TL;DR, sourced links per item, consistent figures (BTC price/outflow math checks out), and genuine 'why it matters' synthesis rather than boilerplate; claims are not independently verifiable but read as plausible RSS/web-sourced reporting.",
+  "flags": [],
+  "avg_score": 4,
+  "history": [
+    {
+      "date": "2026-12-07",
+      "score": 4,
+      "ts": "2026-12-07T08:35:04Z",
+      "harness": "claude"
+    }
+  ]
+}
