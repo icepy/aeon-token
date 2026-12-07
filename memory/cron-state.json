@@ -146,5 +146,9 @@
     "last_quality_score": 4,
     "last_dispatch": "2026-12-07T00:00:48Z",
     "last_error": null
+  },
+  "digest": {
+    "last_dispatch": "2026-12-07T08:30:43Z",
+    "last_status": "dispatched"
   }
 }
