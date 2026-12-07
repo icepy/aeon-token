@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "id": "2612.06368",
+  "term": "zero-knowledge",
+  "terms": [
+   "zero-knowledge"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Succinct Post-Quantum Zero-Knowledge Proofs of Floating-Point Language-Model Inference",
+  "published": "2026-12-02",
+  "link": "https://arxiv.org/abs/2612.06368",
+  "carrier": "proof"
+ },
+ {
+  "id": "2612.07696",
+  "term": "ti:\"consensus\" AND cat:cs.DC",
+  "terms": [
+   "ti:\"consensus\" AND cat:cs.DC"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Short Signature-Free Transactions in Byzantine Consensus",
+  "published": "2026-12-04",
+  "link": "https://arxiv.org/abs/2612.07696",
+  "carrier": "protocol"
+ },
+ {
+  "id": "2612.07365",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO",
+   "ti:\"hand-object\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "MT-HOI",
+  "title": "MT-HOI: An Egocentric Motion-Tactile Benchmark for Hand-Object Interaction",
+  "published": "2026-12-04",
+  "link": "https://arxiv.org/abs/2612.07365",
+  "carrier": "manipulation"
+ },
+ {
+  "id": "2612.07222",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "STIER",
+  "title": "STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning",
+  "published": "2026-12-04",
+  "link": "https://arxiv.org/abs/2612.07222",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.07087",
+  "term": "ti:\"latent dynamics\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"latent dynamics\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning",
+  "published": "2026-12-04",
+  "link": "https://arxiv.org/abs/2612.07087",
+  "carrier": "model"
+ }
+]
