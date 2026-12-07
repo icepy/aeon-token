@@ -1,35 +1,29 @@
-ℹ️ RSS Digest 2026-12-07
+ℹ️ RSS Digest · 2026-12-07
 
-*RSS Digest - 2026-12-07*
+*rss · 2026-12-07*
 
-_TL;DR: 以太坊基金会判定 BN254 曲线不安全，Tornado Cash 类隐私协议出现真实提款潮；同日 Binance 因量子担忧搬走近 24.9 万枚 BTC。_
+_TL;DR: 量子恐慌的余波还在定价，但今天真正的新增信号在供给端--一家英国上市财库公司卖币还贷，同时英欧监管给出 2028 年代币化时间表。_
 
-1. *以太坊基金会：BN254「应视为不安全」，Tornado Cash 用户被要求提款*
-   Justin Drake 与 Antonio Sanso 12-06 发文认定 BN254（alt_bn128）对经典攻击者亦不安全，点名 Tornado Cash、RAILGUN、Privacy Pools：伪造一枚 SNARK 即可提走未存入的资金。Tornado 公告后净流出 $25.3M，RAILGUN 流出 $1.7M。EF 明确 ETH L1 与普通钱包不受影响。
-   Why it matters: 隐私/证明类协议须换曲线，短期是迁移成本与 TVL 流失，不是 ETH 本体风险。
-   https://decrypt.co/384656/tornado-cash-users-told-to-calmly-withdraw-as-ethereum-foundation-flags-bn254-flaw
+1. *英国上市财库公司 Smarter Web 卖 805 枚 BTC 全额还清 Coinbase 授信*
+   公告售出 805 BTC，均价每枚 £34,184（约 $44,400），合计 £27,518,485.42，用于清偿 Coinbase 授信；偿还后公司称不再有抵押债务，余持 2,100 枚 BTC、现金储备逾 £8M。
+   Why it matters: 加密财库的去杠杆从「追加保证金」走到「主动卖币还贷」，Metaplanet、Trump Media 同类 Coinbase 授信结构仍在承压，供给压力由交易所库存转向公司负债端。
+   https://www.techflowpost.com/newsletter/148668/smarter-web-sells-805-btc-repay-coinbase-facility
 
-2. *Binance 三小时内搬走 248,600 BTC（约 $117 亿）至新钱包*
-   12-06 14:19-17:30 UTC 分五笔转出 232,000 BTC，冷钱包清至约 0.04 BTC，落入六个未动用的新地址。官方称「预防性」换钥匙，承诺至少 $1000 万投入后量子迁移。River 前一日亦单笔转了 32,231 BTC。
-   Why it matters: 币在钱包间未动、不是砸盘，但这是交易所首次做资产负债表级的量子风险反应，PoR 将延后更新。
-   https://www.coindesk.com/markets/2026/12/07/binance-moves-248-600-bitcoin-worth-usd11-billion-to-new-wallets-after-ai-warnings
+2. *英国 FCA 与央行发布批发市场代币化路线图，永久监管制度定在 2028 年中*
+   两机构共列 18 项举措，覆盖代币化资产的发行、交易、托管与结算；代币化证券的永久监管制度 2028 年中生效，同年央行拟以 Synchronisation Service 打通代币化交易与央行货币。
+   Why it matters: 代币化证券第一次拿到带日期的永久监管框架，2028 年中成为机构产品排期的硬节点，而非试点。
+   https://www.techflowpost.com/newsletter/148667/uk-fca-bank-of-england-wholesale-tokenization-roadmap-2028-permanent-regulation
 
-3. *NSA 拟限制 AI 密码学研究，Google / OpenAI / Anthropic 已暂停*
-   Reuters 引两名消息人士：拟要求从业人员持政府安全许可、限制模型识别密码缺陷的能力、重大突破公开前须经 NSA 审阅。Google 研究 11 月已停，Anthropic 自 10 月搁置。
-   Why it matters: 漏洞发现被行政拖慢，而「无法垄断数学」意味着海外实验室补位--防御方窗口反而收窄。
-   https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823
+3. *XRP Ledger 在不重启网络的前提下实测抗量子签名*
+   验证者在实验网上完成签名算法替换、支付全程未中断；官方称仍在评估，尚未升级主网。
+   Why it matters: 这是「运行中热换签名算法」的首个公链实测，量子迁移从论文推进到工程路径，其他链的升级方案可直接对照。
+   https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network
 
-4. *Hyperliquid 宣布后量子签名升级，技术提案定 Q1 2027*
-   现有 secp256k1 ECDSA 将换成量子抗性方案，对齐 Ethereum/EVM 采纳的标准，路径为提案→测试网→主网。Polygon 已把原生 PQ 验签推到 devnet，BNB Chain 的 BEP-713 给出 4-8 周测试网目标。
-   Why it matters: 公链开始按迁移路径排期，2027 年成为默认时间锚。
-   https://cointelegraph.com/news/hyperliquid-post-quantum-technical-proposal-q1-2027
-
-5. *现货比特币 ETF 单周净流出 $18 亿，历史第二大*
-   IBIT 单周流出 $15.4 亿创自身纪录，周四单日 $7.156 亿为 2026-05 以来最大；仅 2025-02 末周的 $26 亿更大。以太坊 ETF 单周流出 $3.646 亿，连续第 10 周净流出。
-   Why it matters: 抛压来自现货持有人认亏离场而非杠杆清算，修复更慢。
-   https://www.theblock.co/news/markets/2026-12-07-spot-bitcoin-etfs-second-largest-weekly-outflow-450864
+4. *英国第三大银行 Lloyds 加入 FCA 加密资产登记册*
+   英国第三大银行于 12 月 4 日进入 FCA crypto asset register。
+   Why it matters: 合规入金通道从 fintech 扩到 high-street bank，英国零售端的加密敞口登记开始有了大行样本。
+   https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register
 
 *Also worth a glance:*
-· Lloyds（英国第三大行）12-04 进入 FCA 加密注册名录，瞄准代币化基金，框架 2027-10 生效 · https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register
-· XRP Ledger 在 AlphaNet 用 UOV 签名完成不重启的验证者密钥轮换 · https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network
-· BTC 自 $40,844 反弹至 $47,500，7d −23%，2022-06 三箭以来最陡周跌幅 · https://www.coindesk.com/markets/2026/12/07/bitcoin-jumps-2-after-steepest-weekly-slide-since-three-arrows-collapse
+- Tether 超额储备降至约 $26 亿（BigTime 据 BDO 鉴证的压力测试，第三方研究非官方口径）· 数字未经独立复核，仅登记待验
+- NSA 拟限制 AI 密码学研究、Google 已加入暂停（Reuters）--今晨已报的量子线索之政策升级，非新叙事

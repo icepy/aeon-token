@@ -1,0 +1,192 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "RSS Digest · 2026-12-07",
+        "description": "rss · 2026-12-07"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "tldr",
+        "sep_tldr",
+        "i1_link",
+        "i1_body",
+        "i1_why",
+        "sep1",
+        "i2_link",
+        "i2_body",
+        "i2_why",
+        "sep2",
+        "i3_link",
+        "i3_body",
+        "i3_why",
+        "sep3",
+        "i4_link",
+        "i4_body",
+        "i4_why",
+        "sep4",
+        "also_heading",
+        "also1",
+        "also2"
+      ]
+    },
+    "tldr": {
+      "type": "Text",
+      "props": {
+        "text": "TL;DR: 量子恐慌的余波还在定价，但今天真正的新增信号在供给端--一家英国上市财库公司卖币还贷，同时英欧监管给出 2028 年代币化时间表。",
+        "variant": "lead"
+      }
+    },
+    "sep_tldr": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "i1_link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "英国上市财库公司 Smarter Web 卖 805 枚 BTC 全额还清 Coinbase 授信",
+        "href": "https://www.techflowpost.com/newsletter/148668/smarter-web-sells-805-btc-repay-coinbase-facility",
+        "source": "techflowpost"
+      }
+    },
+    "i1_body": {
+      "type": "Text",
+      "props": {
+        "text": "公告售出 805 BTC，均价每枚 £34,184（约 $44,400），合计 £27,518,485.42，用于清偿 Coinbase 授信；偿还后公司称不再有抵押债务，余持 2,100 枚 BTC、现金储备逾 £8M。",
+        "variant": "body"
+      }
+    },
+    "i1_why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 加密财库的去杠杆从「追加保证金」走到「主动卖币还贷」，Metaplanet、Trump Media 同类 Coinbase 授信结构仍在承压，供给压力由交易所库存转向公司负债端。",
+        "variant": "muted"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "i2_link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "英国 FCA 与央行发布批发市场代币化路线图，永久监管制度定在 2028 年中",
+        "href": "https://www.techflowpost.com/newsletter/148667/uk-fca-bank-of-england-wholesale-tokenization-roadmap-2028-permanent-regulation",
+        "source": "techflowpost"
+      }
+    },
+    "i2_body": {
+      "type": "Text",
+      "props": {
+        "text": "两机构共列 18 项举措，覆盖代币化资产的发行、交易、托管与结算；代币化证券的永久监管制度 2028 年中生效，同年央行拟以 Synchronisation Service 打通代币化交易与央行货币。",
+        "variant": "body"
+      }
+    },
+    "i2_why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 代币化证券第一次拿到带日期的永久监管框架，2028 年中成为机构产品排期的硬节点，而非试点。",
+        "variant": "muted"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "i3_link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "XRP Ledger 在不重启网络的前提下实测抗量子签名",
+        "href": "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network",
+        "source": "coindesk"
+      }
+    },
+    "i3_body": {
+      "type": "Text",
+      "props": {
+        "text": "验证者在实验网上完成签名算法替换、支付全程未中断；官方称仍在评估，尚未升级主网。",
+        "variant": "body"
+      }
+    },
+    "i3_why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 这是「运行中热换签名算法」的首个公链实测，量子迁移从论文推进到工程路径，其他链的升级方案可直接对照。",
+        "variant": "muted"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "i4_link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "英国第三大银行 Lloyds 加入 FCA 加密资产登记册",
+        "href": "https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register",
+        "source": "coindesk"
+      }
+    },
+    "i4_body": {
+      "type": "Text",
+      "props": {
+        "text": "英国第三大银行于 12 月 4 日进入 FCA crypto asset register。",
+        "variant": "body"
+      }
+    },
+    "i4_why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 合规入金通道从 fintech 扩到 high-street bank，英国零售端的加密敞口登记开始有了大行样本。",
+        "variant": "muted"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "also_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Also worth a glance:",
+        "level": "h3"
+      }
+    },
+    "also1": {
+      "type": "Text",
+      "props": {
+        "text": "• Tether 超额储备降至约 $26 亿（BigTime 据 BDO 鉴证的压力测试，第三方研究非官方口径）· 数字未经独立复核，仅登记待验",
+        "variant": "body"
+      }
+    },
+    "also2": {
+      "type": "Text",
+      "props": {
+        "text": "• NSA 拟限制 AI 密码学研究、Google 已加入暂停（Reuters）--今晨已报的量子线索之政策升级，非新叙事",
+        "variant": "body"
+      }
+    }
+  }
+}
