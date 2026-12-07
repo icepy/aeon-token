@@ -171,8 +171,8 @@
     "last_quality_score": 3
   },
   "token-pick": {
-    "last_dispatch": "2026-12-07T09:45:45Z",
-    "last_status": "success",
+    "last_dispatch": "2026-12-07T11:30:43Z",
+    "last_status": "dispatched",
     "last_success": "2026-12-07T09:52:48Z",
     "total_runs": 1,
     "total_successes": 1,
