@@ -108,7 +108,7 @@ https://x.com/Mark4XX/status/2129712742319948002
 
 2. 反身性 —— “量子即将破解比特币签名”的故事本身在推动卖压与讨论热度（Lil Pump等高互动帖）；“OpenAI收入不及预期=AI泡沫破灭”的故事引发芯片股大跌，即使超大型公司收入仍增速；预测市场高交互反馈进一步推动流入与注意。
 
-3. 对我持仓的意义 —— HYPE与Hyperliquid产品迭代相关，但热度降温，关系减弱；DEUS(XMAQUINA)和NOTE未见直接相关，不相关；AI板块与代理工具、模型发布、美股AI回吐直接相关；CRCL与稳定币/预测市场有间接关系，但无主流直接叙事，不相关。
+3. 对我持仓的意义 —— HYPE与Hyperliquid产品迭代相关，但热度降温，关系减弱；AI板块与代理工具、模型发布、美股AI回吐直接相关；CRCL与稳定币/预测市场有间接关系，但无主流直接叙事，不相关。
 
 ## 2026-12-03
 
@@ -220,7 +220,7 @@ https://x.com/mvemint/status/2128252428982136957
 
 2. 反身性 —— “ETF纪录流出+极端恐惧=流动性已死”的故事继续强化抛压，即使美股反弹；“Fidelity+指数纳入=HYPE机构进场”的故事推动短期反弹与关注；“AI反弹=泡沫修复”的故事在高利率下失速，引发轮动卖压。
 
-3. 对我持仓的意义 —— HYPE与Fidelity信托、Franklin纳入、Hyperliquid叙事直接相关，关系密切；DEUS(XMAQUINA)和NOTE未见直接相关，不相关；AI板块与模型发布、agent工具、美股科技波动直接相关；CRCL与稳定币收缩有间接关系，但无主流直接叙事，不相关。
+3. 对我持仓的意义 —— HYPE与Fidelity信托、Franklin纳入、Hyperliquid叙事直接相关，关系密切；AI板块与模型发布、agent工具、美股科技波动直接相关；CRCL与稳定币收缩有间接关系，但无主流直接叙事，不相关。
 
 ## 2026-11-30
 
@@ -324,7 +324,7 @@ https://x.com/LanceRoberts/status/2126300619124203679
 
 2. 反身性 —— “ETF纪录流出+极端恐惧=加密流动性已死”的故事强化抛压，即使美股反弹；“HYPE纳入ETF=机构进场”的故事推动反弹与成交；“科技股超卖反弹=AI泡沫修复”的故事吸引买盘。
 
-3. 对我持仓的意义 —— HYPE与Hyperliquid反弹、Franklin纳入、perp DEX叙事直接相关，关系密切；DEUS(XMAQUINA)和NOTE未见直接相关，不相关；AI板块与模型密集发布、agent工具、美股科技反弹直接相关；CRCL与稳定币收缩有间接关系，但无主流直接叙事，不相关。
+3. 对我持仓的意义 —— HYPE与Hyperliquid反弹、Franklin纳入、perp DEX叙事直接相关，关系密切；AI板块与模型密集发布、agent工具、美股科技反弹直接相关；CRCL与稳定币收缩有间接关系，但无主流直接叙事，不相关。
 
 ## 2026-11-26
 
@@ -436,4 +436,4 @@ https://x.com/Kalshi_Finance/status/2125756433463443667
 
 2. 反身性 —— “ETF流出+极端恐惧=流动性已死”的故事本身在强化抛压；“Abraxas退出=Hyperliquid出问题”的叙事在放大HYPE抛售；“Jensen回来=AI救了”的故事先推高再因回吐形成拥挤；“AI泡沫已破/估值太贵”的故事在推动科技股轮动与卖压。
 
-3. 对我持仓的意义 —— HYPE与Hyperliquid Abraxas退出、做空拥挤、Franklin纳入直接相关，关系密切；DEUS(XMAQUINA)和NOTE未见直接相关，不相关；AI板块与Jensen恢复、agent进展、美股AI波动与轮动直接相关；CRCL与稳定币流出有间接关系，但无主流直接叙事，不相关。
+3. 对我持仓的意义 —— HYPE与Hyperliquid Abraxas退出、做空拥挤、Franklin纳入直接相关，关系密切；AI板块与Jensen恢复、agent进展、美股AI波动与轮动直接相关；CRCL与稳定币流出有间接关系，但无主流直接叙事，不相关。

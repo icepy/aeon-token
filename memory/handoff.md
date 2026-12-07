@@ -7,7 +7,7 @@
 `github.com/icepy/aeon-token` —— aeon 的公开 fork，当**客观数据传感器**用。
 只出数据，不做判断；深度分析在 Venice 手做。输出语言：简体中文。
 
-**2026-10-25 起主线 = 发现层**。DEUS / NOTE 的价格监控与链上 watch 已全部停用并清理，
+**2026-10-25 起主线 = 发现层**。价位监控与链上 watch 已全部停用并清理，
 **别再往主线上搬**。
 
 ## 当前状态（2026-10-26）
@@ -69,7 +69,7 @@ narratives 是加工层（叙事标签、带判断）。而且 AI 线是 论文�
 
 ## 文件地图
 
-- `STRATEGY.md` —— 北极星与阈值
+- `STRATEGY.md` —— 北极星、优先级、硬约束
 - `memory/MEMORY.md` —— 一行教训索引（8KB 预算）
 - `memory/decisions.md` —— 决策日志（防回滚，给 agent 读）
 - `memory/fork-maintenance.md` —— 加 skill 的流程、触发链、PR 规则、踩坑史
