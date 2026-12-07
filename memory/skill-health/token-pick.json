@@ -1,0 +1,18 @@
+{
+  "skill": "token-pick",
+  "last_analyzed": "2026-12-07T09:52:38Z",
+  "quality_score": 1,
+  "assessment": "Output is only a one-line prompt asking for a ticker; no token recommendation, no prediction market pick, no scoring or quantification — the skill's actual job was not performed.",
+  "flags": [
+    "empty_output"
+  ],
+  "avg_score": 1,
+  "history": [
+    {
+      "date": "2026-12-07",
+      "score": 1,
+      "ts": "2026-12-07T09:52:38Z",
+      "harness": "claude"
+    }
+  ]
+}
