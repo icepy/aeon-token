@@ -1,0 +1,16 @@
+{
+  "skill": "investigation-report",
+  "last_analyzed": "2026-12-07T09:42:28Z",
+  "quality_score": 3,
+  "assessment": "Contract-compliant REPORT_NO_TARGET no-op: confirmed empty subject via three checkpoints, declined to invent a token or make onchain calls, and documented correct usage — correct behavior, but no substantive investigation content since no target existed.",
+  "flags": [],
+  "avg_score": 3,
+  "history": [
+    {
+      "date": "2026-12-07",
+      "score": 3,
+      "ts": "2026-12-07T09:42:28Z",
+      "harness": "claude"
+    }
+  ]
+}
