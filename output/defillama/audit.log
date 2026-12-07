@@ -1,8 +1,7 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9182 · parent=4 · category=2 · 链白名单=1 · 拉取失败=0
-全量 9191 · 新增 id 9（可报 2 / 过滤标记 7）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9191 · parent=2 · category=0 · 链白名单=3 · 拉取失败=0
+全量 9196 · 新增 id 5（可报 0 / 过滤标记 5）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1917 · Base=944 · Solana=483 · Arbitrum=1060 · Ink=34 · Binance=1168 · BSC=0 · Optimism=396 · OP Mainnet=0 · Hyperliquid L1=224 · Robinhood Chain=341
-单侧读数: 加密侧 2 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-  Lean AMM · Solana · tvl=15603.023593937227 · Dexs · 1796494887
-  Opportunity · Arbitrum · tvl=3341.613757432282 · Yield · 1796486249
+链命中: Ethereum=1917 · Base=944 · Solana=483 · Arbitrum=1060 · Ink=34 · Binance=1168 · BSC=0 · Optimism=396 · OP Mainnet=0 · Hyperliquid L1=224 · Robinhood Chain=342
+单侧读数: 加密侧 0 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
+ℹ️ 本轮可报 0 = 结构性（无新增 / 全部被过滤 / 已通知过），不是故障。
