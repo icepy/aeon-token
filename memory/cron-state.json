@@ -173,15 +173,15 @@
   },
   "token-pick": {
     "last_dispatch": "2026-12-07T12:30:44Z",
-    "last_status": "dispatched",
+    "last_status": "failed",
     "last_success": "2026-12-07T09:52:48Z",
-    "total_runs": 3,
+    "total_runs": 4,
     "total_successes": 1,
-    "total_failures": 2,
-    "consecutive_failures": 2,
-    "success_rate": 0.33,
+    "total_failures": 3,
+    "consecutive_failures": 3,
+    "success_rate": 0.25,
     "last_error": "hivemindos: Failed to authenticate. API Error: 403 All target providers failed.",
     "last_quality_score": 1,
-    "last_failed": "2026-12-07T12:03:57Z"
+    "last_failed": "2026-12-07T12:31:17Z"
   }
 }
