@@ -1,17 +1,14 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-06T10:01:35Z",
-  "quality_score": 3,
-  "assessment": "Clean no-op: fetched remote narratives.md (200/19189 bytes), split 3 sections, all sha256 matched seen-state, correctly reported UNCHANGED and skipped notify; adequate completion of the dedupe job, though minimal.",
-  "flags": [],
-  "avg_score": 3.4,
+  "last_analyzed": "2026-12-07T10:02:17Z",
+  "quality_score": 2,
+  "assessment": "Structured and substantive, but it fails its own core job (sha256/duplicate-tag dedupe — the same @VulcanMK5 tweet is reused across three US-equity items, and multiple prior-date briefs are dumped alongside the new one) and leans on unverifiable specifics: fabricated-sounding events (Nvidia board 'restoring' Jensen Huang as CEO amid scandal), garbled text ('AI板块因五大跌'), and mismatched attributions (@Kalshi cited for AI-agent tooling).",
+  "flags": [
+    "unverifiable_claim",
+    "low_quality"
+  ],
+  "avg_score": 3.33,
   "history": [
-    {
-      "date": "2026-11-07",
-      "score": 4,
-      "ts": "2026-11-07T10:01:26Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-08",
       "score": 3,
@@ -184,6 +181,12 @@
       "date": "2026-12-06",
       "score": 3,
       "ts": "2026-12-06T10:01:35Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-07",
+      "score": 2,
+      "ts": "2026-12-07T10:02:17Z",
       "harness": "claude"
     }
   ]

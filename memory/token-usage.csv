@@ -451,3 +451,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-07,digest,claude-opus-5-5,42912,34334,1495552,0
 2026-12-07,investigation-report,claude-opus-5-5,52392,7929,832768,0
 2026-12-07,token-pick,claude-opus-5-5,71417,93614,2776832,0
+2026-12-07,narrative-brief,claude-opus-5-5,21417,7168,296832,0

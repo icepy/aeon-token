@@ -71,6 +71,26 @@
       "sha256": "aa48fe4dedcdba309ec81022528ade236fb478faeb985d703ff0c405ec5f2715",
       "date": "03/12/2026",
       "notified_at": "2026-12-03T10:01:36Z"
+    },
+    {
+      "sha256": "32128573865d10d1aed5f582177c0d8bda4431f0d8526cce70710b2b950c4ba1",
+      "date": "07/12/2026",
+      "notified_at": "2026-12-07T10:01:33Z"
+    },
+    {
+      "sha256": "db205bd3f98e4ae6788fe87bc14073adf6b0a9791b1e9c80ef631ce20c744c16",
+      "date": "03/12/2026",
+      "notified_at": "2026-12-07T10:01:33Z"
+    },
+    {
+      "sha256": "11f5a27d226c37dfb552d90fadff5ce7951fd223a7d75b716bb57811e20c9943",
+      "date": "30/11/2026",
+      "notified_at": "2026-12-07T10:01:33Z"
+    },
+    {
+      "sha256": "29fe62a715e73d7e5d2a3252ab15d185695523ec88d48d0642eb70f11c041166",
+      "date": "26/11/2026",
+      "notified_at": "2026-12-07T10:01:33Z"
     }
   ]
 }
