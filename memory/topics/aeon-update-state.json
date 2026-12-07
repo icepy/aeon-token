@@ -1,38 +1,9 @@
 {
-  "baseline_sha": "f94f39e80a790e0f8b379434862d64b79e55f9ff",
+  "baseline_sha": "5ff405baf6edc461f0e808719e46e24b2e6308d1",
   "upstream": "aeonfun/aeon",
-  "last_run": "2026-11-23",
-  "last_pr": "https://github.com/icepy/aeon-token/pull/28",
+  "last_run": "2026-12-07",
+  "last_pr": "https://github.com/icepy/aeon-token/pull/32",
   "pending_conflicts": [
-    {
-      "path": ".gitignore",
-      "reason": "operator-customized",
-      "upstream_commits": [
-        "d68e87e",
-        "2eaaf1b"
-      ]
-    },
-    {
-      "path": ".github/README.md",
-      "reason": "operator-customized",
-      "upstream_commits": [
-        "9e6c758"
-      ]
-    },
-    {
-      "path": "docs/aeon-setup.md",
-      "reason": "operator-customized",
-      "upstream_commits": [
-        "9e6c758"
-      ]
-    },
-    {
-      "path": "docs/assets/hero-animated.svg",
-      "reason": "operator-customized",
-      "upstream_commits": [
-        "9e6c758"
-      ]
-    },
     {
       "path": "docs/examples/README.md",
       "reason": "operator-customized",
@@ -51,7 +22,7 @@
   "applied": {
     "added": 0,
     "updated": 0,
-    "merged": 3,
+    "merged": 6,
     "deleted": 0
   }
 }
