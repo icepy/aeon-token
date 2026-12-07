@@ -3,27 +3,23 @@
 feeds:
   # --- 行业媒体(英文) ---
   - name: CoinDesk
-    url: https://www.coindesk.com/arc/outboundfeeds/rss/
+    url: "https://www.coindesk.com/arc/outboundfeeds/rss/"
   - name: The Block
-    url: https://www.theblock.co/rss.xml
+    url: "https://www.theblock.co/rss.xml"
   - name: Cointelegraph
-    url: https://cointelegraph.com/rss
+    url: "https://cointelegraph.com/rss"
   - name: Decrypt
-    url: https://decrypt.co/feed
-  - name: Blockworks
-    url: https://blockworks.co/feed
+    url: "https://decrypt.co/feed"
   # --- 事故 / 深度 ---
-  - name: Rekt
-    url: https://rekt.news/rss/
   - name: Vitalik
-    url: https://vitalik.eth.limo/feed.xml
+    url: "https://vitalik.eth.limo/feed.xml"
   - name: a16z crypto
-    url: https://a16zcrypto.com/feed/
+    url: "https://a16zcrypto.com/feed/"
   # --- 监管 ---
   - name: SEC Press
-    url: https://www.sec.gov/news/pressreleases.rss
+    url: "https://www.sec.gov/news/pressreleases.rss"
   # --- 中文 ---
   - name: 深潮 TechFlow
-    url: https://www.techflowpost.com/rss
+    url: "https://www.techflowpost.com/rss/v2/feed.xml?lang=zh-CN&type=all&topic=all&tag=精选"
   - name: 方程式新闻
-    url: "https://api.eqn.news/public/rss"
+    url: "https://api.eqn.news/public/rss?ch=major"
