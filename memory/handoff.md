@@ -7,8 +7,8 @@
 `github.com/icepy/aeon-token` —— aeon 的公开 fork，当**客观数据传感器**用。
 只出数据，不做判断；深度分析在 Venice 手做。输出语言：简体中文。
 
-**2026-10-25 起主线 = 发现层**。DEUS / NOTE 的价格监控已停，
-仓位细节归档在 `memory/MEMORY.md` 的「归档：DEUS / NOTE」节 —— **别再往主线上搬**。
+**2026-10-25 起主线 = 发现层**。DEUS / NOTE 的价格监控与链上 watch 已全部停用并清理，
+**别再往主线上搬**。
 
 ## 当前状态（2026-10-26）
 
@@ -24,7 +24,7 @@
 它带打分和操作建议，是四个源里唯一有判断的，比对时别拿它的结论当输入。
 
 **已停（2026-10-25）：** `price-alert` · `token-movers` · `onchain-monitor` · `unlock-monitor`。
-**仍在跑：** `defi-overview` · `heartbeat` · `memory-flush` · `aeon-update`（周一）· `register-skill`
+**仍在跑：** `defi-overview` · `heartbeat` · `memory-flush` · `aeon-update`（周一）
 
 **已排未启：** `narrative-convergence` —— 第四个 skill 写之前先读本页待办 5。
 
@@ -70,7 +70,7 @@ narratives 是加工层（叙事标签、带判断）。而且 AI 线是 论文�
 ## 文件地图
 
 - `STRATEGY.md` —— 北极星与阈值
-- `memory/MEMORY.md` —— 一行教训索引（8KB 预算）· 含 DEUS/NOTE 归档节
+- `memory/MEMORY.md` —— 一行教训索引（8KB 预算）
 - `memory/decisions.md` —— 决策日志（防回滚，给 agent 读）
 - `memory/fork-maintenance.md` —— 加 skill 的流程、触发链、PR 规则、踩坑史
 - `memory/topics/` —— 各主题细节
