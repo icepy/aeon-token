@@ -1,8 +1,8 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-07T08:35:04Z",
+  "last_analyzed": "2026-12-07T09:30:06Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured digest with TL;DR, sourced links per item, consistent figures (BTC price/outflow math checks out), and genuine 'why it matters' synthesis rather than boilerplate; claims are not independently verifiable but read as plausible RSS/web-sourced reporting.",
+  "assessment": "Well-structured RSS digest with a clear TL;DR, dated items, sourced links, and genuine 'why it matters' analysis tying supply-side deleveraging and tokenization timelines together; one figure is explicitly self-flagged as unverified, though headline specifics (Smarter Web sale amounts, FCA 2028 dates, Lloyds register entry) rest on single-source claims that can't be cross-checked from the output alone.",
   "flags": [],
   "avg_score": 4,
   "history": [
@@ -10,6 +10,12 @@
       "date": "2026-12-07",
       "score": 4,
       "ts": "2026-12-07T08:35:04Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-07",
+      "score": 4,
+      "ts": "2026-12-07T09:30:06Z",
       "harness": "claude"
     }
   ]
