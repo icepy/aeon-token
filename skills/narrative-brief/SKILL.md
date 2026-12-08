@@ -23,7 +23,7 @@ metadata:
 
 **同一个 skill 不能写两条 `schedule`。** 调度器按名去重、后写覆盖前写，写两条只剩后一条，且不报错。以后真要一天两次，第二个点得走 `chains` 单步链。
 
-选每天而不是每周：UNCHANGED 轮几乎零成本（一次 curl、一次哈希，不发通知、不写 seen、只落一行日志），而每周排班会在跨周末留出 3 天以上空档 —— 对一份 3 天窗口的 brief 太钝。
+选每天而不是每周：Grok 每周写一次，本 skill 每天探一次，写入当天就能推出去。UNCHANGED 轮几乎零成本（一次 curl、一次哈希，不发通知、不写 seen、只落一行日志）。改成每周排班会让写入和推送之间最多多出 6 天空档，且撞上 Grok 当轮失败就是整周静默。
 
 **不改 `narratives.md`。** 那个文件归 Grok。覆盖写还是改成 append，都不在这里动。
 
@@ -39,6 +39,7 @@ metadata:
 - **`标签：` 是全角冒号，承重。** Grok 若改成半角 `标签:`，`ITEM_RE` 不匹配 → 去重与重编号**静默失效**（条目不报错、直接透传）。
 - **已推过按节 sha256 记**，在 `memory/narrative-brief-seen.json`。近 3 天日志里 `推送: yes` 的 sha 也算推过。`dry-run` 不算。
 - **跨轮次按条目「标签」去重，14 天 TTL。** Grok 会回头重写旧日期节，只靠 sha 会把整节当新内容重推。标签命中即丢弃该条目，整节条目全被丢就不发。`--bootstrap-labels` 只把当前文件的标签记为已见，不推送。
+- **标签 TTL 14 天是硬边界。** 超过 14 天的标签会被 `load_labels` 丢弃；Grok 停摆超过两周后恢复时，仍在窗口内的旧内容会整份重推一次。这是取舍，不是故障。
 - **改 `split_briefs` / `canonical` 的规范化方式会让所有 sha 位移。** 改完必须把新 sha 补进 `memory/narrative-brief-seen.json`（`date` 照抄、`notified_at` 填改的时间），否则下一轮会把已推过的整份重推一遍。先 `--file memory/topics/narratives.md` 跑一遍确认 `新: 0` 再提交。
 - **文件里按日期切开。** 只推没见过的那几节。Grok 改成 append 之后，旧节不会再推一次。
 - **日期节超过 4：只在 stdout 打一行，不落日志，也不删。** 删最旧一节是 Grok 的事。
@@ -109,7 +110,7 @@ python3 skills/narrative-brief/check.py --commit-sent
 | stdout | 含义 | notify |
 |---|---|---|
 | `结果: NEW` | 有没推过的节 | 已发 |
-| `结果: UNCHANGED` | 哈希都见过 | 不发 |
+| `结果: UNCHANGED` | 哈希都见过，或标签全在 TTL 内 | 不发 |
 | `结果: EMPTY` | 没有正文 | 不发 |
 | `结果: DRY` | dry-run | 不发 |
 | `结果: FETCH_FAIL` | 远程和本地都没有 | 不发 |

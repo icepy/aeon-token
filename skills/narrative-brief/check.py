@@ -8,6 +8,7 @@
     python3 skills/narrative-brief/check.py dry-run
     python3 skills/narrative-brief/check.py --commit-sent
     python3 skills/narrative-brief/check.py --self-test
+    python3 skills/narrative-brief/check.py --file memory/topics/narratives.md --bootstrap-labels
 
 var token（空格分隔）:
     dry-run   不发 notify、不写 seen、不覆盖 report.md（正文改写 report.dry.md）
@@ -430,11 +431,13 @@ def commit_sent(root, log_to):
 def prepare(text, known_labels=None):
     known = known_labels or {}
     prepared = []
+    total_hits = 0
     for brief in split_briefs(text):
         body, dropped = dedupe_body(brief["body"])
         known_hits = 0
         if known:
             body, known_hits = drop_known_labels(body, known)
+            total_hits += known_hits
             if not any(ITEM_RE.match(ln.strip()) for ln in body.split("\n")):
                 continue
         if not body.strip():
@@ -455,7 +458,7 @@ def prepare(text, known_labels=None):
             "labels": labels,
             "sha256": sha,
         })
-    return prepared
+    return prepared, total_hits
 
 
 def run(argv):
@@ -521,7 +524,7 @@ def run(argv):
 
     known_labels = load_labels(seen_path)
     had_items = any(ITEM_RE.match(ln.strip()) for ln in text.split("\n"))
-    prepared = prepare(text, known_labels)
+    prepared, total_hits = prepare(text, known_labels)
     if opt["bootstrap_labels"]:
         stamp = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
         for item in prepared:
@@ -546,7 +549,7 @@ def run(argv):
     print("节: %d" % len(prepared))
     print("新: %d" % len(fresh))
     print("已推过: %d" % len(skipped))
-    print("跨轮次去重: %d" % sum(i["known_hits"] for i in prepared))
+    print("跨轮次去重: %d" % total_hits)
     for item in skipped:
         print("已推过: %s sha256: %s" % (item["date"] or "未标日期", item["sha256"]))
 
@@ -562,7 +565,7 @@ def run(argv):
                 "来源: %s" % SOURCE,
                 "原文: %s" % BLOB,
                 "读取: %s" % fetch_note,
-                "跨轮次去重: 整份",
+                "跨轮次去重: %d" % total_hits,
                 "推送: no",
                 "时间: %s" % sh_label(now_utc()),
             ])
@@ -728,9 +731,9 @@ def self_test():
 
     real = os.path.join(repo_of(__file__), LOCAL_REL)
     if os.path.isfile(real):
-        prepared = prepare(read_text(real))
+        prepared, _hits = prepare(read_text(real))
         check("real file parses", len(prepared) >= 1, str(len(prepared)))
-        again = prepare((prepared[0]["date"] or "undated") + "\n" + prepared[0]["body"] + "\n") if prepared else []
+        again, _hits2 = prepare((prepared[0]["date"] or "undated") + "\n" + prepared[0]["body"] + "\n") if prepared else ([], 0)
         # re-parse from original is enough: second dedupe drops 0
         if prepared:
             _body, d2 = dedupe_body(prepared[0]["body"])
