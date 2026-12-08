@@ -46,6 +46,7 @@ ITEM_RE = re.compile(r"^(\d+)\.\s*标签：(.*)$")
 SECTION_RE = re.compile(r"^【[^】]+】$")
 SHA_RE = re.compile(r"\bsha256[:=]\s*([0-9a-f]{64})\b", re.I)
 SH = timezone(timedelta(hours=8))
+LABEL_TTL_DAYS = 14
 
 
 def now_utc():
@@ -187,6 +188,69 @@ def load_seen(path):
     return out
 
 
+def load_labels(path):
+    if not os.path.isfile(path):
+        return {}
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    raw = doc.get("labels") if isinstance(doc, dict) else None
+    if not isinstance(raw, dict):
+        return {}
+    cutoff = now_utc() - timedelta(days=LABEL_TTL_DAYS)
+    out = {}
+    for label, meta in raw.items():
+        if not isinstance(meta, dict):
+            continue
+        try:
+            dt = datetime.strptime(meta.get("notified_at") or "",
+                                   "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            continue
+        if dt >= cutoff:
+            out[label] = meta
+    return out
+
+
+def drop_known_labels(body, known):
+    """跨轮次去重：标签已在 known 里的条目整块删掉，其余重新编号。"""
+    lines = body.split("\n")
+    out = []
+    dropped = 0
+    n = 0
+    i = 0
+    while i < len(lines):
+        stripped = lines[i].strip()
+        if SECTION_RE.fullmatch(stripped):
+            n = 0
+            out.append(lines[i])
+            i += 1
+            continue
+        m = ITEM_RE.match(stripped)
+        if not m:
+            out.append(lines[i])
+            i += 1
+            continue
+        j = i + 1
+        while j < len(lines):
+            s = lines[j].strip()
+            if ITEM_RE.match(s) or SECTION_RE.fullmatch(s):
+                break
+            j += 1
+        label = norm_label(m.group(2))
+        if label and label in known:
+            dropped += 1
+            i = j
+            continue
+        n += 1
+        out.append("%d. 标签：%s" % (n, m.group(2).strip()))
+        out.extend(lines[i + 1:j])
+        i = j
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(out).strip())
+    return text, dropped
+
+
 def shas_from_logs(root, days=3):
     """只认『推送: yes』那一节里的 sha。dry-run / 未推过的不算。"""
     found = set()
@@ -271,6 +335,7 @@ def parse_args(argv):
         "dry": False,
         "commit_sent": False,
         "self_test": False,
+        "bootstrap_labels": False,
         "root": None,
         "file": None,
         "ignored": [],
@@ -284,6 +349,8 @@ def parse_args(argv):
             opt["commit_sent"] = True
         elif a == "--self-test":
             opt["self_test"] = True
+        elif a == "--bootstrap-labels":
+            opt["bootstrap_labels"] = True
         elif a == "--root" and i + 1 < len(argv):
             i += 1
             opt["root"] = argv[i]
@@ -304,12 +371,11 @@ def log_path(root):
     return os.path.join(root, "memory", "logs", now_utc().strftime("%Y-%m-%d") + ".md")
 
 
-def save_seen(path, rows):
-    dump_json(path, {
-        "source": SOURCE,
-        "file": BLOB,
-        "seen": rows[-40:],
-    })
+def save_seen(path, rows, labels=None):
+    doc = {"source": SOURCE, "file": BLOB, "seen": rows[-40:]}
+    if labels is not None:
+        doc["labels"] = labels
+    dump_json(path, doc)
 
 
 def commit_sent(root, log_to):
@@ -330,6 +396,7 @@ def commit_sent(root, log_to):
     seen = load_seen(seen_path)
     have = {r["sha256"] for r in seen}
     added = []
+    new_labels = {}
     stamp = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
     for row in rows:
         sha = row.get("sha256") if isinstance(row, dict) else None
@@ -338,8 +405,13 @@ def commit_sent(root, log_to):
         seen.append({"sha256": sha, "date": row.get("date") or "", "notified_at": stamp})
         have.add(sha)
         added.append(sha)
+        for lb in (row.get("labels") or []):
+            new_labels.setdefault(lb, {"date": row.get("date") or "",
+                                       "notified_at": stamp})
     if added:
-        save_seen(seen_path, seen)
+        labels = load_labels(seen_path)
+        labels.update(new_labels)
+        save_seen(seen_path, seen, labels)
     os.remove(pending)
     if log_to:
         append_log(log_to, [
@@ -355,17 +427,32 @@ def commit_sent(root, log_to):
     return 0
 
 
-def prepare(text):
+def prepare(text, known_labels=None):
+    known = known_labels or {}
     prepared = []
     for brief in split_briefs(text):
         body, dropped = dedupe_body(brief["body"])
+        known_hits = 0
+        if known:
+            body, known_hits = drop_known_labels(body, known)
+            if not any(ITEM_RE.match(ln.strip()) for ln in body.split("\n")):
+                continue
         if not body.strip():
             continue
         _blob, sha = canonical(brief["date"], body)
+        labels = []
+        for ln in body.split("\n"):
+            m = ITEM_RE.match(ln.strip())
+            if m:
+                lb = norm_label(m.group(2))
+                if lb and lb not in labels:
+                    labels.append(lb)
         prepared.append({
             "date": brief["date"],
             "body": body,
             "dropped": dropped,
+            "known_hits": known_hits,
+            "labels": labels,
             "sha256": sha,
         })
     return prepared
@@ -432,7 +519,18 @@ def run(argv):
     if opt["ignored"]:
         print("忽略: %s" % " ".join(opt["ignored"]))
 
-    prepared = prepare(text)
+    known_labels = load_labels(seen_path)
+    had_items = any(ITEM_RE.match(ln.strip()) for ln in text.split("\n"))
+    prepared = prepare(text, known_labels)
+    if opt["bootstrap_labels"]:
+        stamp = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
+        for item in prepared:
+            for lb in item["labels"]:
+                known_labels.setdefault(lb, {"date": item["date"] or "",
+                                             "notified_at": stamp})
+        save_seen(seen_path, load_seen(seen_path), known_labels)
+        print("bootstrap: %d 个标签记为已见" % len(known_labels))
+        return 0
     seen_rows = load_seen(seen_path)
     seen_shas = {r["sha256"] for r in seen_rows} | shas_from_logs(root)
     fresh = []
@@ -448,6 +546,7 @@ def run(argv):
     print("节: %d" % len(prepared))
     print("新: %d" % len(fresh))
     print("已推过: %d" % len(skipped))
+    print("跨轮次去重: %d" % sum(i["known_hits"] for i in prepared))
     for item in skipped:
         print("已推过: %s sha256: %s" % (item["date"] or "未标日期", item["sha256"]))
 
@@ -455,6 +554,19 @@ def run(argv):
         print("日期节 %d > 4：Grok 没删最旧的一节。本 skill 不改 narratives.md。" % len(prepared))
 
     if not prepared:
+        if had_items:
+            print("结果: UNCHANGED")
+            print("notify: 跳过（标签全见过）")
+            append_log(log_to, [
+                "结果: UNCHANGED",
+                "来源: %s" % SOURCE,
+                "原文: %s" % BLOB,
+                "读取: %s" % fetch_note,
+                "跨轮次去重: 整份",
+                "推送: no",
+                "时间: %s" % sh_label(now_utc()),
+            ])
+            return 0
         print("结果: EMPTY")
         print("notify: 跳过（空）")
         append_log(log_to, [
@@ -512,7 +624,7 @@ def run(argv):
         print("notify: 跳过（dry-run）")
         return 0
 
-    dump_json(pending_path, {"briefs": [{"sha256": i["sha256"], "date": i["date"] or ""} for i in fresh]})
+    dump_json(pending_path, {"briefs": [{"sha256": i["sha256"], "date": i["date"] or "", "labels": i["labels"]} for i in fresh]})
     if not os.path.isfile(notify_bin):
         rows.append("推送: no")
         rows.append("原因: notify 不在")
@@ -538,7 +650,12 @@ def run(argv):
         "date": i["date"] or "",
         "notified_at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"),
     } for i in fresh)
-    save_seen(seen_path, seen_rows)
+    stamp = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
+    for item in fresh:
+        for lb in item["labels"]:
+            known_labels.setdefault(lb, {"date": item["date"] or "",
+                                         "notified_at": stamp})
+    save_seen(seen_path, seen_rows, known_labels)
     try:
         os.remove(pending_path)
     except OSError:
@@ -680,6 +797,21 @@ def self_test():
     run(["--root", root, "--file", both])
     sent = read_text(os.path.join(root, REPORT_REL))
     check("only unseen date is sent", "只此一条新的" in sent and "甲叙事" not in sent, sent[:400])
+
+    src3 = os.path.join(root, "in3.md")
+    with open(src3, "w", encoding="utf-8") as f:
+        f.write("30/10/2026\n\n【加密线】\n\n1. 标签：另一条\n账号：@z\n")
+    open(note_log, "w").close()
+    run(["--root", root, "--file", src3])
+    check("same label new date not re-sent", read_text(note_log).strip() == "")
+    check("same label logs UNCHANGED",
+          "结果: UNCHANGED" in read_text(log_path(root)).split("### narrative-brief")[-1])
+
+    src4 = os.path.join(root, "in4.md")
+    with open(src4, "w", encoding="utf-8") as f:
+        f.write("02/11/2026\n\n【加密线】\n\n1. 标签：全新叙事\n账号：@q\n")
+    run(["--root", root, "--file", src4])
+    check("new label is sent", "全新叙事" in read_text(os.path.join(root, REPORT_REL)))
 
     if fails:
         print("SELF_TEST_FAIL %d" % len(fails))

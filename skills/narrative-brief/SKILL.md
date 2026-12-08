@@ -1,6 +1,6 @@
 ---
 name: narrative-brief
-description: 检查 Grok 自动化 crypto-narrative-brief-3day 写入的 narratives.md，有新内容才推送，推送前按每节 sha256 和重复标签去重。
+description: 检查 Grok 自动化 crypto-narrative-brief-7day 写入的 narratives.md，有新内容才推送，推送前按每节 sha256 和重复标签去重。
 metadata:
   title: Narrative Brief
   category: crypto
@@ -15,11 +15,11 @@ metadata:
 
 > **${var}** — 可选。`dry-run` 不发 notify、不写 seen、不覆盖 `report.md`。**原样传给脚本，不要自己解析。**
 
-转发层。判断在 Grok 自动化 `crypto-narrative-brief-3day` 里已经做完，写进 `memory/topics/narratives.md`。本 skill 只回答一件事：这份正文是不是新的，是就原样推过来。
+转发层。判断在 Grok 自动化 `crypto-narrative-brief-7day` 里已经做完，写进 `memory/topics/narratives.md`。本 skill 只回答一件事：这份正文是不是新的，是就原样推过来。
 
 **已启用，每天一次。** `aeon.yml` 里 `enabled: true, schedule: "0 10 * * *"`（UTC）= 北京时间 18:00。**不写 `var`**（走 metadata 的空串）。
 
-**为什么是 18:00。** 正文由 Grok 自动化 `crypto-narrative-brief-3day` 写，写入时刻不受本仓控制。2026-10-29 实测：本 skill 在 23:46Z（07:46 北京）跑时文件还是旧节，Grok 在 00:50Z（08:50 北京）才写入 —— 跑在写之前，那一天静默丢掉。放到 18:00，当天写入早已落盘，且留出整天余量，不必卡着 Grok 的时刻猜。代价是简报晚上才到，早上 9 点看的是前一天那份。
+**为什么是 18:00。** 正文由 Grok 自动化 `crypto-narrative-brief-7day` 写，写入时刻不受本仓控制。2026-10-29 实测：本 skill 在 23:46Z（07:46 北京）跑时文件还是旧节，Grok 在 00:50Z（08:50 北京）才写入 —— 跑在写之前，那一天静默丢掉。放到 18:00，当天写入早已落盘，且留出整天余量，不必卡着 Grok 的时刻猜。代价是简报晚上才到，早上 9 点看的是前一天那份。
 
 **同一个 skill 不能写两条 `schedule`。** 调度器按名去重、后写覆盖前写，写两条只剩后一条，且不报错。以后真要一天两次，第二个点得走 `chains` 单步链。
 
@@ -37,7 +37,8 @@ metadata:
 - **同一【】节里重复的「标签」只留先出现的一条。** 另一【】节里的同名标签留下。`变化` / `反身性` / `对我持仓的意义` 不是标签，不许删。
 - **同一日期节内，去掉编号后正文完全相同的条目只留一条**（跨【】节也算）；**不同日期节之间不并**。
 - **`标签：` 是全角冒号，承重。** Grok 若改成半角 `标签:`，`ITEM_RE` 不匹配 → 去重与重编号**静默失效**（条目不报错、直接透传）。
-- **已推过按每节的 sha256 记**，在 `memory/narrative-brief-seen.json`。近 3 天日志里 `推送: yes` 的 sha 也算推过。`dry-run` 不算。
+- **已推过按节 sha256 记**，在 `memory/narrative-brief-seen.json`。近 3 天日志里 `推送: yes` 的 sha 也算推过。`dry-run` 不算。
+- **跨轮次按条目「标签」去重，14 天 TTL。** Grok 会回头重写旧日期节，只靠 sha 会把整节当新内容重推。标签命中即丢弃该条目，整节条目全被丢就不发。`--bootstrap-labels` 只把当前文件的标签记为已见，不推送。
 - **改 `split_briefs` / `canonical` 的规范化方式会让所有 sha 位移。** 改完必须把新 sha 补进 `memory/narrative-brief-seen.json`（`date` 照抄、`notified_at` 填改的时间），否则下一轮会把已推过的整份重推一遍。先 `--file memory/topics/narratives.md` 跑一遍确认 `新: 0` 再提交。
 - **文件里按日期切开。** 只推没见过的那几节。Grok 改成 append 之后，旧节不会再推一次。
 - **日期节超过 4：只在 stdout 打一行，不落日志，也不删。** 删最旧一节是 Grok 的事。
@@ -113,5 +114,7 @@ python3 skills/narrative-brief/check.py --commit-sent
 | `结果: DRY` | dry-run | 不发 |
 | `结果: FETCH_FAIL` | 远程和本地都没有 | 不发 |
 | `commit-sent: N` | 补记 pending 入库（日志写 `结果: COMMIT_SENT`） | 不重发 |
+
+跨轮次标签去重生效时，日志里 `跨轮次去重: N` 会大于 0，这是正常的，不是故障。
 
 **未实现（已定，别去找）**：stdout 应有一行「距上次推送: N 天」，超过 5 天打 ⚠️。`seen` 里已经存着 `notified_at`，但 `check.py` 目前只写不读。补上之前，Grok 静默停摆会和「今天没新内容」长得一模一样。
