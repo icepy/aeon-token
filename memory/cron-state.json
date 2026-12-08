@@ -38,8 +38,8 @@
     "last_error": "hivemindos: Failed to authenticate. API Error: 403 All target providers failed."
   },
   "memory-flush": {
-    "last_dispatch": "2026-12-07T18:00:45Z",
-    "last_status": "success",
+    "last_dispatch": "2026-12-08T18:00:45Z",
+    "last_status": "dispatched",
     "last_success": "2026-12-07T18:04:35Z",
     "total_runs": 53,
     "total_successes": 49,
