@@ -1,17 +1,11 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-06T22:04:35Z",
+  "last_analyzed": "2026-12-08T22:07:29Z",
   "quality_score": 4,
-  "assessment": "Clean no-op scan with credible diagnostics: 91 raw, 0 survivors all within seen pool, internally consistent funnel and cross-window analysis that distinguishes structural zero from recall failure, plus actionable follow-ups; no papers to push, but the discovery job is legitimately completed and reported without invented specifics.",
+  "assessment": "Clean, well-structured discovery output that fulfills the skill's narrow job: a filtered scan (103→7) of recent arXiv preprints organized into mechanism clusters, each hit with title, translation, arXiv ID/URL, and match tags. Substantive and directly actionable for triage, though per-paper submission dates and a brief note on which mechanism words triggered each hit would strengthen verifiability.",
   "flags": [],
-  "avg_score": 3.43,
+  "avg_score": 3.47,
   "history": [
-    {
-      "date": "2026-10-30",
-      "score": 3,
-      "ts": "2026-10-30T22:06:08Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-31",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-06",
       "score": 4,
       "ts": "2026-12-06T22:04:35Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-08",
+      "score": 4,
+      "ts": "2026-12-08T22:07:29Z",
       "harness": "claude"
     }
   ]
