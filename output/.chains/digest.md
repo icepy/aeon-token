@@ -1,29 +1,27 @@
-ℹ️ RSS Digest · 2026-12-07
+ℹ️ RSS Digest 2026-12-08
 
-*rss · 2026-12-07*
+*RSS Digest - 2026-12-08*
 
-_TL;DR: 量子恐慌的余波还在定价，但今天真正的新增信号在供给端--一家英国上市财库公司卖币还贷，同时英欧监管给出 2028 年代币化时间表。_
+_TL;DR: 抗量子从表态进到写代码--9 家机构出钱出人,开发者给出具体输出类型方案,1 月底交 BIP 草案。_
 
-1. *英国上市财库公司 Smarter Web 卖 805 枚 BTC 全额还清 Coinbase 授信*
-   公告售出 805 BTC，均价每枚 £34,184（约 $44,400），合计 £27,518,485.42，用于清偿 Coinbase 授信；偿还后公司称不再有抵押债务，余持 2,100 枚 BTC、现金储备逾 £8M。
-   Why it matters: 加密财库的去杠杆从「追加保证金」走到「主动卖币还贷」，Metaplanet、Trump Media 同类 Coinbase 授信结构仍在承压，供给压力由交易所库存转向公司负债端。
-   https://www.techflowpost.com/newsletter/148668/smarter-web-sells-805-btc-repay-coinbase-facility
+1. *比特币抗量子升级进入设计阶段:SHRINCS 双叶结构,P-521 作选项*
+   Pieter Wuille 在 Delving Bitcoin 提出新输出类型方案:ECC 叶与 PQC 叶分开,PQC 叶可选纯 SHRINCS 签名或 SHRINCS+ECC 组合签名,ECC 被攻破时可禁用该叶;Michael Ford 等人另提以 SHRINCS 为基、带 P-521 选项的设计,并计划写 BIP 草案与代码。九名开发者 12-03 联合声明将后量子列为首要任务,承诺 1 月底前出草案(签名方案、Script 集成、至少一种新输出类型)。
+   Why it matters: 论文→代码通道首次落到具体字段;1 月底 BIP 草案是目前唯一的硬节点。
+   https://www.techflowpost.com/newsletter/148766/pieter-wuille-proposes-bitcoin-quantum-resistant-script-leaf-type
 
-2. *英国 FCA 与央行发布批发市场代币化路线图，永久监管制度定在 2028 年中*
-   两机构共列 18 项举措，覆盖代币化资产的发行、交易、托管与结算；代币化证券的永久监管制度 2028 年中生效，同年央行拟以 Synchronisation Service 打通代币化交易与央行货币。
-   Why it matters: 代币化证券第一次拿到带日期的永久监管框架，2028 年中成为机构产品排期的硬节点，而非试点。
-   https://www.techflowpost.com/newsletter/148667/uk-fca-bank-of-england-wholesale-tokenization-roadmap-2028-permanent-regulation
+2. *九家机构成立 Bitcoin Security Consortium,出钱出人但不背书具体提案*
+   Anchorage、ARK、BlackRock、Block、Blockstream、Coinbase、Fidelity Digital Assets、Galaxy、Strategy 联署:X 上发表声明称将出资、审查并测试开发者提案,提前准备自家系统与供应商兼容;措辞明确"只支持达成共识的改动",Saylor 亦称不背书任何特定分叉或冻结方案。Coinbase 另向 Localhost Research 捐 100 万美元。
+   Why it matters: 资金与工程到位,但激活仍卡在共识--机构买不到速度,只能买准备度。
+   https://decrypt.co/384739/blackrock-coinbase-galaxy-bitcoin-quantum-defense-plan
 
-3. *XRP Ledger 在不重启网络的前提下实测抗量子签名*
-   验证者在实验网上完成签名算法替换、支付全程未中断；官方称仍在评估，尚未升级主网。
-   Why it matters: 这是「运行中热换签名算法」的首个公链实测，量子迁移从论文推进到工程路径，其他链的升级方案可直接对照。
-   https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network
+3. *ICE 12-21 起接受 USDC 作加密期货抵押,按 2% 折扣计值*
+   NYSE 母公司 ICE 旗下 ICE Futures US 于 12-06 向 CFTC 提交自证修订,修改保证金规则允许会员接受 Circle 的 USDC,首期限定"数字资产期货",经 ICE Clear US 清算。USDC 按 2% 折扣计值(100 美元只算 98),须由受监管托管方隔离持有,并在 2027-01-18 GENIUS Act 生效后合规。
+   Why it matters: 隔夜乃至周末可近实时追保,稳定币第一次进入主流清算所的抵押品序列。
+   https://cointelegraph.com/news/nyse-parent-ice-usdc-as-collateral-crypto-futures
 
-4. *英国第三大银行 Lloyds 加入 FCA 加密资产登记册*
-   英国第三大银行于 12 月 4 日进入 FCA crypto asset register。
-   Why it matters: 合规入金通道从 fintech 扩到 high-street bank，英国零售端的加密敞口登记开始有了大行样本。
-   https://www.coindesk.com/business/2026/12/07/u-k-highstreet-lender-lloyds-bank-joins-the-fca-s-crypto-asset-register
+4. *Ionic Digital 卖出 2,991 枚 BTC,扣费净得 1.75 亿美元,均价 58,446 美元*
+   纳斯达克上市矿企披露自三季度末累计卖出 2,991 BTC,净得 1.75 亿美元,资金用于现有场址的数据中心开发,预计 2027 年逐步加速;截至 12-07 持有约 5.61 亿美元现金、现金等价物及短期投资。
+   Why it matters: 成交均价 58,446 高于现价约 23%--卖压在更高价位完成,不是现价恐慌盘。
+   https://www.techflowpost.com/newsletter/148773/ionic-digital-sells-2991-bitcoin-for-175m
 
-*Also worth a glance:*
-- Tether 超额储备降至约 $26 亿（BigTime 据 BDO 鉴证的压力测试，第三方研究非官方口径）· 数字未经独立复核，仅登记待验
-- NSA 拟限制 AI 密码学研究、Google 已加入暂停（Reuters）--今晨已报的量子线索之政策升级，非新叙事
+*Also worth a glance:* Espresso 称抗量子支付成本降至约 1 美元(4 月估 75-200 美元,不需软分叉) · CoinShares 实物 ETP 钱包转出 15,552 BTC(约 7.375 亿美元) · 美参院 51-43 确认 SEC/CFTC 四名委员,两党各一,CFTC 结束独任

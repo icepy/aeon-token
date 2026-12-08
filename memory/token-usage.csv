@@ -456,3 +456,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-07,memory-flush,claude-opus-5-5,60021,33700,3337472,0
 2026-12-07,arxiv-radar,claude-opus-5-5,86166,9797,734976,0
 2026-12-08,defillama-radar,claude-opus-5-5,76534,49485,2910592,0
+2026-12-08,digest,claude-opus-5-5,149228,41670,2288256,0
