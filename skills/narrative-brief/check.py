@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""narrative-brief — 读 Grok `crypto-narrative-brief-3day` 写入的 narratives.md。
+"""narrative-brief — 读 Grok `crypto-narrative-brief-7day` 写入的 narratives.md。
 
 有新内容才推。空文件、只有日期、整份哈希已经推过，都不发。
 
@@ -31,7 +31,7 @@ import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
 
-SOURCE = "crypto-narrative-brief-3day"
+SOURCE = "crypto-narrative-brief-7day"
 BLOB = "https://github.com/icepy/aeon-token/blob/main/memory/topics/narratives.md"
 RAW = "https://raw.githubusercontent.com/icepy/aeon-token/main/memory/topics/narratives.md"
 LOCAL_REL = "memory/topics/narratives.md"
@@ -255,7 +255,7 @@ def render(items):
     for b in items:
         head = [
             "**叙事简报** · %s" % (b["date"] or "未标日期"),
-            "来源：Grok 自动化 `crypto-narrative-brief-3day`",
+            "来源：Grok 自动化 `crypto-narrative-brief-7day`",
             "原文：%s" % BLOB,
         ]
         if b["dropped"]:
@@ -639,7 +639,7 @@ def self_test():
     check("first run marks seen", len(seen) == 1, str(seen))
     check("first run notified", os.path.isfile(note_log) and "report.md" in read_text(note_log))
     report = read_text(os.path.join(root, REPORT_REL))
-    check("report names source", "crypto-narrative-brief-3day" in report and BLOB in report, report[:200])
+    check("report names source", "crypto-narrative-brief-7day" in report and BLOB in report, report[:200])
     check("report dropped a dup", "去掉 1 条" in report, report[:300])
     log1 = read_text(log_path(root))
     check("log pushed yes", "推送: yes" in log1 and "### narrative-brief" in log1, log1)
