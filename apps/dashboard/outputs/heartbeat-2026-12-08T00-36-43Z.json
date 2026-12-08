@@ -1,0 +1,284 @@
+{
+  "root": "heartbeat-card",
+  "state": {},
+  "elements": {
+    "heartbeat-card": {
+      "type": "Card",
+      "props": {
+        "title": "心跳：2 个已启用技能失败",
+        "description": "Heartbeat 技能巡检结果"
+      },
+      "children": [
+        "alert-top",
+        "heading-fail-state",
+        "failures",
+        "sep-1",
+        "heading-ok",
+        "normal",
+        "sep-2",
+        "status-row"
+      ]
+    },
+    "alert-top": {
+      "type": "Alert",
+      "props": {
+        "title": "⚠️ 心跳",
+        "message": "2 个已启用技能失败",
+        "type": "error"
+      }
+    },
+    "heading-fail-state": {
+      "type": "Heading",
+      "props": {
+        "text": "🔴 心跳：两个已启用技能处于失败态",
+        "level": "h2"
+      }
+    },
+    "failures": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "defi-head",
+        "defi-meta",
+        "defi-stats",
+        "defi-err",
+        "defi-note1",
+        "defi-note2",
+        "sep-inner",
+        "token-head",
+        "token-meta",
+        "token-stats",
+        "token-err",
+        "token-note1"
+      ]
+    },
+    "defi-head": {
+      "type": "Heading",
+      "props": {
+        "text": "defi-overview · 失败",
+        "level": "h3"
+      }
+    },
+    "defi-meta": {
+      "type": "Text",
+      "props": {
+        "text": "12-07 23:52 UTC 失败（cf=2，成功率 51%）",
+        "variant": "caption"
+      }
+    },
+    "defi-stats": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "defi-cf",
+        "defi-rate"
+      ]
+    },
+    "defi-cf": {
+      "type": "Stat",
+      "props": {
+        "label": "cf",
+        "value": "2",
+        "trend": "neutral"
+      }
+    },
+    "defi-rate": {
+      "type": "Stat",
+      "props": {
+        "label": "成功率",
+        "value": "51%",
+        "trend": "down"
+      }
+    },
+    "defi-err": {
+      "type": "Text",
+      "props": {
+        "text": "错误签名：Claude's response exceeded the 128000 output token maximum",
+        "variant": "body"
+      }
+    },
+    "defi-note1": {
+      "type": "Text",
+      "props": {
+        "text": "与 11 月那轮 7 连败同一族：单轮输出撞上限，非网关拒绝",
+        "variant": "muted"
+      }
+    },
+    "defi-note2": {
+      "type": "Text",
+      "props": {
+        "text": "12-06 23:11 曾成功 ⇒ 未恢复，last_failed > last_success",
+        "variant": "muted"
+      }
+    },
+    "sep-inner": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "token-head": {
+      "type": "Heading",
+      "props": {
+        "text": "token-pick · 失败",
+        "level": "h3"
+      }
+    },
+    "token-meta": {
+      "type": "Text",
+      "props": {
+        "text": "12-07 12:31 UTC 失败（cf=3，成功率 25%，4 跑 1 成）",
+        "variant": "caption"
+      }
+    },
+    "token-stats": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "token-cf",
+        "token-rate",
+        "token-runs"
+      ]
+    },
+    "token-cf": {
+      "type": "Stat",
+      "props": {
+        "label": "cf",
+        "value": "3",
+        "trend": "down"
+      }
+    },
+    "token-rate": {
+      "type": "Stat",
+      "props": {
+        "label": "成功率",
+        "value": "25%",
+        "trend": "down"
+      }
+    },
+    "token-runs": {
+      "type": "Stat",
+      "props": {
+        "label": "跑动",
+        "value": "4 跑 1 成",
+        "trend": "down"
+      }
+    },
+    "token-err": {
+      "type": "Text",
+      "props": {
+        "text": "错误签名：hivemindos: 403 All target providers failed",
+        "variant": "body"
+      }
+    },
+    "token-note1": {
+      "type": "Text",
+      "props": {
+        "text": "12-07 的 3 次失败（11:31 / 12:03 / 12:31Z）已由 memory-flush 记入日志；本轮新信号是 cf 已到 3 的降级阈值且无恢复",
+        "variant": "muted"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-ok": {
+      "type": "Heading",
+      "props": {
+        "text": "🟢 其余正常",
+        "level": "h2"
+      }
+    },
+    "normal": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "ok-defillama",
+        "ok-digest",
+        "ok-others",
+        "ok-none"
+      ]
+    },
+    "ok-defillama": {
+      "type": "Text",
+      "props": {
+        "text": "defillama-radar 12-08 00:06 第 43 轮成功（100%）",
+        "variant": "body"
+      }
+    },
+    "ok-digest": {
+      "type": "Text",
+      "props": {
+        "text": "digest 12-08 00:21 成功（50%，6 跑 3 成，未到 chronic 线）",
+        "variant": "body"
+      }
+    },
+    "ok-others": {
+      "type": "Text",
+      "props": {
+        "text": "arxiv-radar 12-07 22:05 · memory-flush 12-07 18:04 · aeon-update 12-07 11:05 · narrative-brief 12-07 10:03",
+        "variant": "body"
+      }
+    },
+    "ok-none": {
+      "type": "Text",
+      "props": {
+        "text": "无 stuck、无 open PR；picks-tracker 12-07 09:37 启用、周日槽位，首跑 12-13 属预期",
+        "variant": "muted"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "status-row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "status-text",
+        "status-badge",
+        "status-file"
+      ]
+    },
+    "status-text": {
+      "type": "Text",
+      "props": {
+        "text": "状态页：",
+        "variant": "body"
+      }
+    },
+    "status-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "🔴 DEGRADED",
+        "variant": "destructive"
+      }
+    },
+    "status-file": {
+      "type": "Text",
+      "props": {
+        "text": "docs/status.md 已重写",
+        "variant": "muted"
+      }
+    }
+  }
+}
