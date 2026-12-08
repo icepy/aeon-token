@@ -12,7 +12,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **12-06 第 68 轮** 91→0：**满饱和 + 短窗稳态第三轮**（`seen` 吃尽 30d 窗，非召回塌陷）；**`egocentric` 单腿依赖第三轮** raw 31/AI 67 = **46.3%**；10 零命中词 9 个跨窗有命中不删，唯 `light client` 0/0/0 进换写法。★ `proof-of-useful-work` 约 12-09 滑出窗，滑出 ≠ 降温。 → [lessons](/topics/lessons.md) [source: 12-06#arxiv-radar]
-- `defillama-radar` ✅ 12-07 第 42 轮 9196 / **+5** / 可报 **0** / 过滤 5。**三窗配平三连闭合** ★ 链命中 11 格全 +0 = 新增无一挂白名单链，自洽非反证；★ `9591`–`9594` 同秒跨 3 主体 ⇒ **同秒 ≠ 批量**；★ 体量 $405 近零 ⇒「可报 ≠ 体量」**不适用**；`tvl=null` +9 ≠ 空链 +4，脱钩重扩 +5。 → [topic](/topics/defillama-radar.md) [source: 12-07#defillama-radar]
+- `defillama-radar` ✅ 12-08 第 43 轮 9196 / **+0** / 新增 1 / 可报 **0** / 过滤 1。**三窗配平四连闭合**（90d 滑出 11 仍配平）★ 唯一新增 `9595 ATOMA Perps` 三重帽（parent+Interface+空链），审计 `category=0` 是桶序假 0 ★ **链命中无新增仍 +6**（Eth+2/Base+3/HL+1）= 老条目补 chains，「非新增数函数」第二种正面形态 ★ `9517` 下架 ⇒ `only_seen` 首次 4 条、id 缺口 3→4 **同形** ★ `cb/` 目录是 10-28 残档，跨轮只能比 seen。 → [topic](/topics/defillama-radar.md) [source: 12-08#defillama-radar]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-06 第 47 轮 2314→31→**9**（1.34%）：**加密侧连续第八轮零真代码仓**；★ 9/9 ★0 或 ★1 ⇒ **star 无判别力**；★ `jepa` 3 新仓同题材横向铺开 ⇒ 名字簇待 probe；★ `-web` 后缀 4 全丢待判收窄。carrier 未扩大（55% vs 97%）。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned
