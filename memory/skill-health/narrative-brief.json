@@ -1,20 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-07T10:02:17Z",
-  "quality_score": 2,
-  "assessment": "Structured and substantive, but it fails its own core job (sha256/duplicate-tag dedupe — the same @VulcanMK5 tweet is reused across three US-equity items, and multiple prior-date briefs are dumped alongside the new one) and leans on unverifiable specifics: fabricated-sounding events (Nvidia board 'restoring' Jensen Huang as CEO amid scandal), garbled text ('AI板块因五大跌'), and mismatched attributions (@Kalshi cited for AI-agent tooling).",
-  "flags": [
-    "unverifiable_claim",
-    "low_quality"
-  ],
+  "last_analyzed": "2026-12-08T10:02:05Z",
+  "quality_score": 3,
+  "assessment": "Legitimate completed no-op: it ran the checker, reported http=200/25256 bytes, 47 cross-round dedupe hits, UNCHANGED, and correctly skipped notify; verifiable against the quoted stdout. Minor overreach: the prose says four date sections while stdout shows 节: 0, and it retells a prior round's 'quantum threat to BTC signatures / Kalshi @lilpump' push that isn't evidenced in this run's output.",
+  "flags": [],
   "avg_score": 3.33,
   "history": [
-    {
-      "date": "2026-11-08",
-      "score": 3,
-      "ts": "2026-11-08T10:01:31Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-09",
       "score": 2,
@@ -187,6 +178,12 @@
       "date": "2026-12-07",
       "score": 2,
       "ts": "2026-12-07T10:02:17Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-08",
+      "score": 3,
+      "ts": "2026-12-08T10:02:05Z",
       "harness": "claude"
     }
   ]
