@@ -1,32 +1,45 @@
-记忆整合完成。本轮把 12-06 → 12-07 两个日志文件读入并提炼,所有改动都落在既有行上,没有新增 MEMORY.md 条目。
+## memory-flush · 2026-12-08
 
-## 本轮记忆整合(memory-flush)
+扫描窗口 `2026-12-07 → 2026-12-08`（watermark `2026-12-07`，state-file，读 2 个日文件）；轮转归档 0 个月（38 个日文件，阈值 45）；无 >14 天缺口。
 
-**扫描窗口** `2026-12-06 → 2026-12-07`(watermark `2026-12-06`,state-file 来源),读 2 个日文件。无 >14 天缺口、未 clamp;轮转归档 0 个月(37 个日文件,阈值 45)。MEMORY.md 起点 **7,538 字节 / 38 行**,终点 **7,897 字节 / 38 行**,无超长行,within budget。
+**字节账**：起点 8,050 B / 38 行，第 15 行 392 字符是唯一起点超长行 → 终点 **7,933 B / 38 行 / 无超长行**，在 8 KB 预算内。全程就地改写，未新增任何行。
 
-### promote(就地改写 6 行,新增 0 行)
+### 提升进 MEMORY.md 的五个事实
 
-1. **上游基线首次真正推进** `f94f39e` → **`5ff405b`**:PR #32 于 12-07T11:56Z **merge**(38 commits,pending_conflicts 6→2)。#29/#30 closed-unmerged 不推水位,此点保留。★ 新判据:**tree 已含内容而水位陈旧 = 假 delta**(6 个代表文件 blob sha 逐字符相等)⇒ 判断有无东西要同步,看 apply 后 `git status` 的 OWNED 变化,不看 `ahead` 数。★ **`deleted-locally` 冲突先查 `git ls-files`** —— `AGENTS.md` 仍被跟踪 ⇒ 是工作区脏,不是 operator 删文件。
-2. **defi-overview 12-06:fading →「首根反抽」**:BTC $42,572 → $45,774(+6.69% / 7d −23.02%)、广度 4/20 → **17/20**、TVL 12-06 桶 $58.77B(1d **+1.85% 三连跌后首次转正**)、F&G 9 → **8 未跟涨** ⇒ 价格先动、资金未跟。★ **12-05 桶 $56.43B → $57.71B(+2.26%)**,「同值=定稿」第三度被推翻,结算纪律判据从「12-05 一例」扩为「两例」。★ Polymarket `outcomePrices` 首元素未必对应 YES —— Satoshi 盘上轮记 51.4%,按 id + `_cb` 两次复核实为 4.65%。
-3. **token-pick 门槛**:BTC $48,146 距 $62.5k **−22.9%**、广度 24h 14/16 但 **7d 0/16** ⇒ 仍空仓形态;当日选 PEPE 10/10(+16.14%,但无专属催化、funding −0.07% + OI 占市值 25% = 空头拥挤反抽)。另记 11:31/12:03/12:31Z 三次 `outcome=failure` 无输出。
-4. **三探针新轮**:`arxiv-radar` 第 68 轮 91→0(满饱和 + 短窗稳态第三轮;`egocentric` 46.3% 单腿第三轮;`light client` 0/0/0 唯一进换写法;`proof-of-useful-work` 约 12-09 滑出窗 = 滑出 ≠ 降温)· `github-radar` 第 47 轮 2314→31→9(加密侧**第八轮**零真代码仓;9/9 ★0–1;`jepa` 3 新仓同题材横向铺开待 probe)· `defillama-radar` 第 42 轮 9196/+5/可报 0(三窗配平三连闭合;链命中 11 格全 +0 = **自洽非反证**;`9591`–`9594` 同秒跨 3 主体 ⇒ **同秒 ≠ 批量**;体量 $405 近零 ⇒「可报 ≠ 体量」**不适用**)。
-5. **narrative-brief 转 NEW**:12-04/05/06 三轮 UNCHANGED 后 12-07 已推(sha 前移、4 个日期节),首位叙事换成量子计算威胁 BTC 签名升主流;保留判据「narratives.md 已覆盖 ≠ digest 已发」。
-6. **digest 两轮 → 新判据**:「源空 / 源挂 / 源错时区」三种形态不可合并。CoinDesk 429、深潮 ParseError 在 08:31 轮失败、09:30 轮同 URL 200 ⇒ 单轮 429/403 只记该轮失败;Blockworks `pubDate` 全为 `2026-01-0x` = 上游时间戳错位,与 a16z/SEC 的真无新稿形态不同;Vitalik 域名解析失败但 RSS 正文正常 ⇒ 链接核验失败 ≠ 源失效。明细写入 [lessons](/topics/lessons.md)。
+| 来源 | 落点 | 核心内容 |
+|---|---|---|
+| `defillama-radar` 第 43 轮 | 第 15 行 | 9196 / +0 / 新增 1 / 可报 0；三窗配平四连闭合；**链路无新增却 +6** |
+| `digest` 12-08 | 第 31 行 + lessons 新节 | 「表态 → 字段/名单/日期」才算 material |
+| `heartbeat` 12-08 | 第 7 行 + ops 新节 | 状态页自 11-17 首次翻红 DEGRADED |
+| `narrative-brief` 12-08 | 第 10 行 | 12-07 NEW 后，12-08 三跑全 UNCHANGED |
+| `defi-overview` 12-07 失败 | 第 7 行 | 撞 `max_output_tokens`，读数止于 12-06 |
+
+### 三条新判据
+
+1. **同一主题「表态 → 具体字段/名单/日期」才算 material update。** 抗量子叙事 12-07 已报「EF 判定 BN254 不安全」；12-08 的 material 部分是 Wuille 的 ECC/PQC 双叶输出类型、Ford 的 `SHRINCS` + P-521 作选项、1 月底 BIP 草案节点、9 家联盟成员名单。treasury split / Smarter Web / Binance $15B 三组是旧事实多源重发，整条剔除——既不重报，也不因「同主题」丢掉真进展。
+2. **feed `description` 足以承载数字时，正文 403 不阻断入选。** 深潮 Wuille / Ionic / Ford 三条正文全 403，但 description 逐字含「ECC 脚本叶」「PQC 脚本叶」与 Ionic 的 2,991 枚 / $1.75 亿 / 均价 58,446 ⇒ 数字出自 feed 原文；纪律是正文不得引用 description 之外的细节。
+3. **运行记录 ≠ finding。** `token-pick` 三次单跑失败已在 12-07 flush 写入日志，但那是逐跑记录；12-08 的新事实是 **cf 首达 3 且无后续重跑**，按 API degradation 报出。这条区分正是 flush 的 promote 日志没有压掉真实告警的原因。
 
 ### 剪枝
-`gh pr list --state open --search "improve:"` = **0 条**、全部 open PR = **0 条**(PR #32 已 merge)⇒ 无 Open Improvement PRs / Next Priorities / Skills Built 段可留可归档。五处超长行(6/7/14/15/16)逐行压缩,全部 ≤ 300 字符,总量从峰值 8,183 压回 7,897。无新建 topic 文件,不改 topics index。
 
-### 未处理(延续)
-`defillama-radar` `scan.py:301` 审计行四态缺陷 + id 归一化;`arxiv-radar`「评测/度量」格欠 + `world model` 欠 `days:90`;`github-radar` `-web` 后缀规则待判、`dropped.json` 缺 `term`;PR #32 余 2 个 pending_conflict(`docs/examples/README.md`、`docs/skill-packs.md`)待下轮 aeon-update;health issue 线程未闭环;工作区 `D AGENTS.md` 与未跟踪 `notify`/`notify-jsonrender`/`secretcurl`。
+- `gh pr list --state open --search "improve:"` = **0 条**；全部 open PR = **0 条** ⇒ 无 Open Improvement PRs / Next Priorities / Skills Built 段可留可归档。
+- `picks-tracker` 在 `cron-state.json` 无条目确认为**正确形态**（12-07T09:37Z 启用、周日槽、首跑 12-13）——「从未完成过运行」≠「缺席」。
+- 旧账 `price-alert`(5)/`onchain-monitor`(4)/`token-movers`(3) 仍 `failed` 但 `enabled: false`、末次 dispatch 10-25 ⇒ 残值不入 P0；`cf` 不因停用而衰减。
 
-**STATUS: MEMORY_FLUSH_OK** · 7,538 → 7,897 字节 · 38 行 · within budget · 新判据 3 条 · 超长行 5→0 · watermark 已推进到 `2026-12-07`
+### 文件改动
+
+- `memory/MEMORY.md` — 就地改写 5 行（第 7、10、14、15、31 行），新增 0 行；`*Last consolidated:*` 已由脚本盖章为 2026-12-08
+- `memory/topics/lessons.md` — 追加 1 节（material 切分 + feed description 纪律）
+- `memory/topics/ops-plumbing.md` — 追加 1 节（首次 DEGRADED、`cf` 是账本不是状态灯）
+- `memory/logs/2026-12-08.md` — 追加 `### memory-flush` 条目
+- `memory/memory-flush-state.json` — 水位推进到 12-08
+
+未改 `memory/topics/index.md`（无新建 topic 文件）。
 
 ## Summary
 
-- 执行 `skills/memory-flush/SKILL.md`,窗口由 `memory_prep.py window` 计算(12-06 → 12-07)。
-- 修改 `memory/MEMORY.md`:6 行就地改写(第 6/7/9/10/14/15/16/31 行),无新增 bullet,无重复标题,字节从 7,538 压到 7,897(峰值 8,183 已收回)。
-- 修改 `memory/topics/lessons.md`:新增两节(「源空/源挂/源错时区」三形态、叙事层已覆盖 ≠ 日报已发),`timestamp` 更新为 `2026-12-07T18:40:00Z`。
-- 修改 `memory/logs/2026-12-07.md`:追加 `### memory-flush` 条目。
-- 修改 `memory/memory-flush-state.json` + MEMORY.md `*Last consolidated:*`:已由 `memory_prep.py stamp` 写入 `2026-12-07`,`window` 复核确认水位已推进。
-- 未提交 git(记忆文件由工作流处理);`AGENTS.md` 的删除是既有工作区脏,本轮未触碰。
-- 后续:下轮 aeon-update 处理 PR #32 剩余 2 个 pending_conflict;`github-radar` 的 `-web` 规则待第 48 轮判定。
+- 执行 `skills/memory-flush/SKILL.md` 全流程：`memory_prep.py window` → 扫描 2 个日日志 → 精确去重 → 剪枝 → 改写 → 写日志 → `memory_prep.py stamp`。
+- MEMORY.md 从 8,050 B 压到 **7,933 B**，38 行，超长行 1→0，全部在 8 KB 预算内。
+- 提升 5 个事实，新增 3 条判据，剪枝确认无 open PR 可清。
+- 未发 notify：本轮无告警级信号，按「正常别吵」静默。
+- 未处理（延续）：`scan.py:301` 四态缺陷、`-web` 后缀规则待判、PR #32 余 2 个 pending_conflict、health issue 线程 9→8 未闭环、worktree `D AGENTS.md` 与未跟踪的 `notify`/`notify-jsonrender`/`secretcurl`。

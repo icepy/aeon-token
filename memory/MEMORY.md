@@ -1,18 +1,18 @@
 # Long-term Memory
-*Last consolidated: 2026-12-07*
+*Last consolidated: 2026-12-08*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **上游基线 12-07 推进到 `5ff405b`**（PR #32 merge 11:56Z，38 commits，conflicts 6→2）；#29/#30 closed-unmerged 不推水位。★ **tree 已含内容而水位陈旧 = 假 delta**（blob sha 全等）⇒ 看 apply 后 `git status` 有无 OWNED 变化。**`deleted-locally` 先查 `git ls-files`。** → [ops](/topics/ops-plumbing.md) [source: 12-07#aeon-update]
-- **`defi-overview` 12-06：fading →「首根反抽」**：BTC **$45,774**（+6.69% / 7d −23.02%）、广度 **17/20**、TVL 桶 $58.77B（1d **+1.85% 转正**）、F&G 9→**8 未跟涨** ⇒ **价格先动、资金未跟**。★ 12-05 桶又上修到 **$57.71B** ⇒「定稿」第三度偏早。★ Polymarket `outcomePrices` 首元素未必是 YES。 → [ctx](/topics/market-context.md) [source: 12-07#defi-overview]
+- **`defi-overview` 12-06**：BTC **$45,774**（+6.69% / 7d −23.02%）、广度 **17/20**、TVL 桶 $58.77B（1d **+1.85% 转正**）、F&G 9→**8** ⇒ **价先动、钱未跟**。★ `outcomePrices` 首元素未必 YES。★ **12-07T23:52Z 撞 `max_output_tokens` 失败（cf 2）⇒ 读数止于此，market-context 冻结。** → [ctx](/topics/market-context.md) [source: 12-08#heartbeat]
 - **预算纪律：超 8KB 先砍已归档节。**
 - **token-pick 门槛**：BTC **$48,146** 距 $62.5k 差 **−22.9%**、广度 24h 14/16 但 **7d 0/16**（12-07）⇒ **仍空仓形态**；12-07 选 PEPE 10/10（+16.14%，但无专属催化、funding −0.07% + OI 占市值 25% = 空头拥挤反抽）。**须见 BTC 止跌、广度回到非稳定币多数、ETH/BTC 企稳。** [source: logs/2026-12-07#token-pick]
-- **`narrative-brief` 12-07 NEW 已推**（此前 12-04/05/06 三轮 UNCHANGED）：加密线首位=量子计算威胁 BTC 签名升主流（Kalshi/@lilpump），预测市场热度第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径须分开。→ [narratives](/topics/narratives.md) [source: 12-07#narrative-brief]
+- **`narrative-brief`**：12-07 转 NEW 已推（此前 12-04/05/06 三轮 UNCHANGED）；**12-08 三跑全 UNCHANGED** ⇒ sha 未动。加密线首位=量子计算威胁 BTC 签名升主流，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md) [source: 12-08#narrative-brief]
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **12-06 第 68 轮** 91→0：**满饱和 + 短窗稳态第三轮**（`seen` 吃尽 30d 窗，非召回塌陷）；**`egocentric` 单腿依赖第三轮** raw 31/AI 67 = **46.3%**；10 零命中词 9 个跨窗有命中不删，唯 `light client` 0/0/0 进换写法。★ `proof-of-useful-work` 约 12-09 滑出窗，滑出 ≠ 降温。 → [lessons](/topics/lessons.md) [source: 12-06#arxiv-radar]
-- `defillama-radar` ✅ 12-08 第 43 轮 9196 / **+0** / 新增 1 / 可报 **0** / 过滤 1。**三窗配平四连闭合**（90d 滑出 11 仍配平）★ 唯一新增 `9595 ATOMA Perps` 三重帽（parent+Interface+空链），审计 `category=0` 是桶序假 0 ★ **链命中无新增仍 +6**（Eth+2/Base+3/HL+1）= 老条目补 chains，「非新增数函数」第二种正面形态 ★ `9517` 下架 ⇒ `only_seen` 首次 4 条、id 缺口 3→4 **同形** ★ `cb/` 目录是 10-28 残档，跨轮只能比 seen。 → [topic](/topics/defillama-radar.md) [source: 12-08#defillama-radar]
+- `arxiv-radar` ✅ 07:30 · **12-07 第 69 轮** 96→**5 破零**：饱和 17→13 = 12-02～04 新稿入窗，**零→五非升温**；`egocentric` 单腿第四轮 raw 33/AI 70=**47.1%**；新词 `latent dynamics` 首开火 1 条；`light client` 0/0/0 连二轮待换写法。★ `proof-of-useful-work` 约 12-09 滑出 ≠ 降温。→ [lessons](/topics/lessons.md) [source: 12-07#arxiv-radar]
+- `defillama-radar` ✅ 12-08 第 43 轮 9196 / **+0** / 新增 1 / 可报 **0**。**三窗配平四连闭合**。★ `9595 ATOMA Perps` 三重帽。★ **链命中无新增仍 +6**=老条目补 chains，「链命中≠新增数」第二正面形态。★ `9517` 下架 ⇒ `only_seen` 首见 4 条 = id 缺口同形。★ `cb/` 是 10-28 残档，跨轮只比 seen。→ [topic](/topics/defillama-radar.md) [source: 12-08#defillama-radar]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-06 第 47 轮 2314→31→**9**（1.34%）：**加密侧连续第八轮零真代码仓**；★ 9/9 ★0 或 ★1 ⇒ **star 无判别力**；★ `jepa` 3 新仓同题材横向铺开 ⇒ 名字簇待 probe；★ `-web` 后缀 4 全丢待判收窄。carrier 未扩大（55% vs 97%）。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned
@@ -28,7 +28,7 @@
 - **「owner 转账 = 砸盘」是错的默认假设** —— 先看 `tx.to` 是不是自家合约。**网关错误会被误记成 skill 回归** —— 判据 `num_turns:1` + 0 tool calls。**probe 偶然跑通 ≠ 修复** → [ops](/topics/ops-plumbing.md) [source: 11-12]
 - **「live 值可疑」与「取错桶」是两个独立故障，同值不能互证**（11-29 结案）：上轮把 Base −8.81% 判成 live 噪声，实为 `.[-2]` 摸到次日未定稿桶。**`.[-2]` 在跨日边界不可靠，须按 `date` 定位。** [lessons](/topics/lessons.md)
 - **过程事故两例：** 脚本尾部崩溃 ≠ 本轮没产出（**先看 mtime 再重跑**）；**`git reset --hard` 吃掉已写未提交内容 —— 取消暂存只用 `git restore --staged <file>`**。→ [ops](/topics/ops-plumbing.md)
-- **查询失败伪装成「零命中」** —— 有 `failed_t` 先补扫；整轮 403/429 同理，缺口轮不计入「连续 N 轮」。**源「空」也分三种：真无新稿 / feed 时间戳错位(Blockworks 2026-01) / 反爬 429–403（下一轮可 200 ⇒ 只记该轮失败，不写「源不稳定」）。** **词干化污染：`staking` 精度 11%（撞 `stakes`）**。→ [lessons](/topics/lessons.md) [source: 12-07#digest]
+- **查询失败伪装成「零命中」** —— 有 `failed_t` 先补扫；整轮 403/429 同理，缺口轮不计入「连续 N 轮」。**源「空」分三种：真无新稿 / feed 时间戳错位(Blockworks 2026-01) / 反爬 429–403（下轮可 200 ⇒ 只记该轮）**。**词干化污染：`staking` 精度 11%**。★ **同主题「表态→具体字段/名单/日期」才算 material**；feed `description` 有数字时正文 403 不阻断。→ [lessons](/topics/lessons.md) [source: 12-08#digest]
 
 ## Reference
 - [github-radar](/topics/github-radar.md) · [defillama-radar](/topics/defillama-radar.md) · [lessons](/topics/lessons.md) · [world-action-models](/topics/world-action-models.md) · [market-context](/topics/market-context.md)

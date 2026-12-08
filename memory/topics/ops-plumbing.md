@@ -763,6 +763,17 @@ closing rather than merging. Two operational consequences worth keeping:
 
 [source: logs/2026-12-05#heartbeat]
 
+## Update (12-08): status page flipped to 🔴 DEGRADED — two independent red items, and `cf` is a ledger not a status light
+
+First red page since 11-17. Two separate P0s, deliberately kept apart:
+
+- **`defi-overview` 12-07T23:52Z failed, cf 2, 51%** — signature `response exceeded the 128000 output token maximum`, same family as 11-18 (`num_turns` high + output hitting the cap). **This is not a gateway 403**: the 403 discriminator is still `num_turns:1` + 0 tool calls (+ `duration_api_ms:0`). With 2 consecutive failures on a once-daily 23:00Z slot, the next validation point is 12-08T23:00Z — there is no 30-min retry to self-heal from, and at `cf=2` the breaker has not yet shut anything off.
+- **`token-pick` cf reached 3 (25%, 1 of 4)** — signature `403 All target providers failed`. The three runs at 12-07T11:31/12:03/12:31Z were already written into the 12-07 log as *run records* by the flush; the red page reports the **new** fact (cf crossed the degradation threshold with no subsequent rerun), not a re-report of the individual failures. **Run record ≠ finding** — that distinction is what keeps the flush's promote log from suppressing a real alert.
+- **`picks-tracker` has no `cron-state.json` row at all** and that is correct: enabled 12-07T09:37Z, Sunday `0 9 * * 0` slot, first run 12-13 — **warming up, not missing**. Bootstrap discriminator: "never completed a run" ≠ "absent from the ledger".
+- Old debt unchanged: `price-alert`(5)/`onchain-monitor`(4)/`token-movers`(3) still `failed` but `enabled: false`, last dispatch 10-25 ⇒ residual ledger entries, excluded from P0 and from the status colour. **`cf` does not decay when a skill is disabled** — the counter is an account book, not a status light.
+
+[source: logs/2026-12-08#heartbeat]
+
 # Citations
 
 - `gh run list` showing `scheduler: cron` with `event: schedule`, `success`, 2026-10-21T10:09:10Z.
