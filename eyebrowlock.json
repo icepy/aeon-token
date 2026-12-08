@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T05:29:06.650941314Z",
+  "generatedAt": "2026-12-08T05:36:03.852579723Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -1060,11 +1060,11 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "1914109315b2e1da13bd899d8700d214ba44f9be64daaf12398e95c7591fb2f4"
+          "hash": "d02fa1812f2528f7e424eaa731fe19c8de01ee32d8fd076a20d669d918e3e1f4"
         },
         {
           "path": "check.py",
-          "hash": "3a713d71715949845cddb184956afda26d921a30d447e38d30e4289559bc0cf9"
+          "hash": "c6f00fc2c6368f92b687760ca58f39335a2ce6f212631b3c83f8a26ccbd5b145"
         }
       ],
       "findings": [
@@ -1073,7 +1073,7 @@
           "severity": "medium",
           "owasp": "ASK-03",
           "file": "check.py",
-          "line": 29,
+          "line": 30,
           "snippet": "import subprocess",
           "explanation": "uses a process-execution primitive"
         },
@@ -1082,7 +1082,7 @@
           "severity": "medium",
           "owasp": "ASK-03",
           "file": "check.py",
-          "line": 286,
+          "line": 287,
           "snippet": "proc = subprocess.run(",
           "explanation": "uses a process-execution primitive"
         },
@@ -1091,12 +1091,12 @@
           "severity": "medium",
           "owasp": "ASK-03",
           "file": "check.py",
-          "line": 637,
+          "line": 640,
           "snippet": "proc = subprocess.run([notify_bin, \"-f\", target], capture_output=True, text=True)",
           "explanation": "uses a process-execution primitive"
         }
       ],
-      "contentHash": "sha256-e2d5f2e285176ceebddcd6662114f4ac858e16242728be5e3fac5e8796a953c0",
+      "contentHash": "sha256-c3b946f0f095375a19f25bdb26e413dcffb6341a70889ae9287c49808bb24377",
       "discoveredFrom": "skills/narrative-brief/SKILL.md"
     },
     {
