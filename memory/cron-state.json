@@ -173,15 +173,15 @@
   },
   "token-pick": {
     "last_dispatch": "2026-12-08T11:30:48Z",
-    "last_status": "dispatched",
+    "last_status": "failed",
     "last_success": "2026-12-07T09:52:48Z",
-    "total_runs": 4,
+    "total_runs": 5,
     "total_successes": 1,
-    "total_failures": 3,
-    "consecutive_failures": 3,
-    "success_rate": 0.25,
-    "last_error": "hivemindos: Failed to authenticate. API Error: 403 All target providers failed.",
+    "total_failures": 4,
+    "consecutive_failures": 4,
+    "success_rate": 0.2,
+    "last_error": "hivemindos: API Error: Claude's response exceeded the 128000 output token maximum. To configure this behavior, set the CLAUDE_CODE_MAX_OUTPUT_TOKENS env",
     "last_quality_score": 1,
-    "last_failed": "2026-12-07T12:31:17Z"
+    "last_failed": "2026-12-08T11:49:34Z"
   }
 }
