@@ -1,10 +1,12 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-08T00:21:39Z",
-  "quality_score": 4,
-  "assessment": "Well-structured Chinese-language digest with TL;DR, four sourced items each carrying a 'Why it matters' line and links, plus a short supplementary section; specifics are attributed to named sources and correspond to the run date, though the underlying figures cannot be independently verified from the output alone.",
-  "flags": [],
-  "avg_score": 4,
+  "last_analyzed": "2026-12-09T00:21:03Z",
+  "quality_score": 2,
+  "assessment": "Well-structured digest with sourced items and 'why it matters' notes, but item 5 references a nonexistent Claude family ('Mythos 5.2') and the extras pack highly specific unverifiable stats, signaling invented specifics that undermine trust.",
+  "flags": [
+    "unverifiable_claim"
+  ],
+  "avg_score": 3.5,
   "history": [
     {
       "date": "2026-12-07",
@@ -22,6 +24,12 @@
       "date": "2026-12-08",
       "score": 4,
       "ts": "2026-12-08T00:21:39Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-09",
+      "score": 2,
+      "ts": "2026-12-09T00:21:03Z",
       "harness": "claude"
     }
   ]

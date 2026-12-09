@@ -1,27 +1,32 @@
-ℹ️ RSS Digest 2026-12-08
+ℹ️ RSS Digest - 2026-12-09
 
-*RSS Digest - 2026-12-08*
+*rss - 2026-12-09*
 
-_TL;DR: 抗量子从表态进到写代码--9 家机构出钱出人,开发者给出具体输出类型方案,1 月底交 BIP 草案。_
+_TL;DR: 监管定稿（401(k) 规则 + SEC 券商框架）与财库抛售（GameStop 清仓）同日落地，合规口子打开、确定性抛压同时出现。_
 
-1. *比特币抗量子升级进入设计阶段:SHRINCS 双叶结构,P-521 作选项*
-   Pieter Wuille 在 Delving Bitcoin 提出新输出类型方案:ECC 叶与 PQC 叶分开,PQC 叶可选纯 SHRINCS 签名或 SHRINCS+ECC 组合签名,ECC 被攻破时可禁用该叶;Michael Ford 等人另提以 SHRINCS 为基、带 P-521 选项的设计,并计划写 BIP 草案与代码。九名开发者 12-03 联合声明将后量子列为首要任务,承诺 1 月底前出草案(签名方案、Script 集成、至少一种新输出类型)。
-   Why it matters: 论文→代码通道首次落到具体字段;1 月底 BIP 草案是目前唯一的硬节点。
-   https://www.techflowpost.com/newsletter/148766/pieter-wuille-proposes-bitcoin-quantum-resistant-script-leaf-type
+1. *美国劳工部 401(k) 加密投资最终规则出台*
+   劳工部定稿，明确退休计划受托人如何评估加密等另类资产，为纳入加密/私募股权提供保护，但不强制雇主提供。
+   为什么重要：401(k) 资产规模以万亿计，规则给了受托人一条合规路径，是潜在的机构增量入口。
+   https://cointelegraph.com/news/us-labor-department-finalizes-rule-crypto-401ks
 
-2. *九家机构成立 Bitcoin Security Consortium,出钱出人但不背书具体提案*
-   Anchorage、ARK、BlackRock、Block、Blockstream、Coinbase、Fidelity Digital Assets、Galaxy、Strategy 联署:X 上发表声明称将出资、审查并测试开发者提案,提前准备自家系统与供应商兼容;措辞明确"只支持达成共识的改动",Saylor 亦称不背书任何特定分叉或冻结方案。Coinbase 另向 Localhost Research 捐 100 万美元。
-   Why it matters: 资金与工程到位,但激活仍卡在共识--机构买不到速度,只能买准备度。
-   https://decrypt.co/384739/blackrock-coinbase-galaxy-bitcoin-quantum-defense-plan
+2. *SEC 提出券商加密/代币化证券财务责任框架*
+   提案把券商财务责任规则延伸到加密，测试口径为加密商品 20% 减值、支付稳定币 2%；同时对 Reg Crypto 安全港已收到约 250 封意见函。
+   为什么重要：20% 与 2% 的 haircut 差 10 倍，直接决定券商做市与托管业务的经济性。
+   https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities
 
-3. *ICE 12-21 起接受 USDC 作加密期货抵押,按 2% 折扣计值*
-   NYSE 母公司 ICE 旗下 ICE Futures US 于 12-06 向 CFTC 提交自证修订,修改保证金规则允许会员接受 Circle 的 USDC,首期限定"数字资产期货",经 ICE Clear US 清算。USDC 按 2% 折扣计值(100 美元只算 98),须由受监管托管方隔离持有,并在 2027-01-18 GENIUS Act 生效后合规。
-   Why it matters: 隔夜乃至周末可近实时追保,稳定币第一次进入主流清算所的抵押品序列。
-   https://cointelegraph.com/news/nyse-parent-ice-usdc-as-collateral-crypto-futures
+3. *GameStop 清空全部比特币持仓*
+   Q3 卖出约 3,858 枚 BTC 得 3.287 亿美元，另交付约 863.6 枚结算备兑看涨期权，期末持仓归零；卖出价较买入成本低近 20%。
+   为什么重要：又一家上市公司财库转为纯现金，抛压来源从「锁仓」变「卖单」。
+   https://cointelegraph.com/news/gamestop-empties-bitcoin-holdings-less-than-18-months-after-first-buy
 
-4. *Ionic Digital 卖出 2,991 枚 BTC,扣费净得 1.75 亿美元,均价 58,446 美元*
-   纳斯达克上市矿企披露自三季度末累计卖出 2,991 BTC,净得 1.75 亿美元,资金用于现有场址的数据中心开发,预计 2027 年逐步加速;截至 12-07 持有约 5.61 亿美元现金、现金等价物及短期投资。
-   Why it matters: 成交均价 58,446 高于现价约 23%--卖压在更高价位完成,不是现价恐慌盘。
-   https://www.techflowpost.com/newsletter/148773/ionic-digital-sells-2991-bitcoin-for-175m
+4. *Tether 拟战略投资 Ethena，可收购至多 3% 代币供应*
+   Tether 将投资 Ethena，一年内有权收购最多 3% 供应；XAU₮ 成为 USDe 黄金基差交易的独家抵押品；Ethena 计划 2027 初推出 USDT 借贷业务。
+   为什么重要：USDT 最大发行方直接入股竞对生态里的 DeFi 协议，稳定币收益战升级。
+   https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin
 
-*Also worth a glance:* Espresso 称抗量子支付成本降至约 1 美元(4 月估 75-200 美元,不需软分叉) · CoinShares 实物 ETP 钱包转出 15,552 BTC(约 7.375 亿美元) · 美参院 51-43 确认 SEC/CFTC 四名委员,两党各一,CFTC 结束独任
+5. *Anthropic 禁止用 Claude 破解加密；NYT 称其与 OpenAI 发现椭圆曲线弱点*
+   Anthropic 禁止所有用户用 Claude 开发破解密码的新方法（Opus 5.5 / Fable 5.2 / Mythos 5.2 生效）；NYT 报道两家发现 ECC 弱点，严重度未定，但可能无需量子计算机即可利用。
+   为什么重要：威胁向量由「量子」转向「AI」，且是本窗口新增--与 12-07/08 报的量子签名升级是两条独立的线。
+   https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report
+
+*Also worth a glance:* Zcash 持有者近全票通过后量子升级 · Fidelity 吸金 $340M 带动 BTC ETF 净流入 $214M · Glassnode：暴跌后期货 OI 反升 9.2%（历史六次 4 天中位数 −16.3%，杠杆未清洗）· Immunefi：11 月确认 37 个严重漏洞，去年同期 6 个

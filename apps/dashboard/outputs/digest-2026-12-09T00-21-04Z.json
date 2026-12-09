@@ -1,0 +1,275 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "RSS Digest - 2026-12-09",
+        "description": "rss - 2026-12-09"
+      },
+      "children": [
+        "tldr",
+        "sep1",
+        "item1-heading",
+        "item1-desc",
+        "item1-why",
+        "item1-link",
+        "sep2",
+        "item2-heading",
+        "item2-desc",
+        "item2-why",
+        "item2-link",
+        "sep3",
+        "item3-heading",
+        "item3-desc",
+        "item3-why",
+        "item3-link",
+        "sep4",
+        "item4-heading",
+        "item4-desc",
+        "item4-why",
+        "item4-link",
+        "sep5",
+        "item5-heading",
+        "item5-desc",
+        "item5-why",
+        "item5-link",
+        "sep6",
+        "also-heading",
+        "also-stack"
+      ]
+    },
+    "tldr": {
+      "type": "Text",
+      "props": {
+        "text": "TL;DR: 监管定稿（401(k) 规则 + SEC 券商框架）与财库抛售（GameStop 清仓）同日落地，合规口子打开、确定性抛压同时出现。",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item1-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "1. 美国劳工部 401(k) 加密投资最终规则出台",
+        "level": "h3"
+      }
+    },
+    "item1-desc": {
+      "type": "Text",
+      "props": {
+        "text": "劳工部定稿，明确退休计划受托人如何评估加密等另类资产，为纳入加密/私募股权提供保护，但不强制雇主提供。",
+        "variant": "body"
+      }
+    },
+    "item1-why": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：401(k) 资产规模以万亿计，规则给了受托人一条合规路径，是潜在的机构增量入口。",
+        "variant": "muted"
+      }
+    },
+    "item1-link": {
+      "type": "Link",
+      "props": {
+        "label": "cointelegraph.com - US Labor Department finalizes rule on crypto 401(k)s",
+        "href": "https://cointelegraph.com/news/us-labor-department-finalizes-rule-crypto-401ks"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item2-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "2. SEC 提出券商加密/代币化证券财务责任框架",
+        "level": "h3"
+      }
+    },
+    "item2-desc": {
+      "type": "Text",
+      "props": {
+        "text": "提案把券商财务责任规则延伸到加密，测试口径为加密商品 20% 减值、支付稳定币 2%；同时对 Reg Crypto 安全港已收到约 250 封意见函。",
+        "variant": "body"
+      }
+    },
+    "item2-why": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：20% 与 2% 的 haircut 差 10 倍，直接决定券商做市与托管业务的经济性。",
+        "variant": "muted"
+      }
+    },
+    "item2-link": {
+      "type": "Link",
+      "props": {
+        "label": "cointelegraph.com - SEC proposes new rules for broker-dealers on crypto, tokenized securities",
+        "href": "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item3-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "3. GameStop 清空全部比特币持仓",
+        "level": "h3"
+      }
+    },
+    "item3-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Q3 卖出约 3,858 枚 BTC 得 3.287 亿美元，另交付约 863.6 枚结算备兑看涨期权，期末持仓归零；卖出价较买入成本低近 20%。",
+        "variant": "body"
+      }
+    },
+    "item3-why": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：又一家上市公司财库转为纯现金，抛压来源从「锁仓」变「卖单」。",
+        "variant": "muted"
+      }
+    },
+    "item3-link": {
+      "type": "Link",
+      "props": {
+        "label": "cointelegraph.com - GameStop empties Bitcoin holdings less than 18 months after first buy",
+        "href": "https://cointelegraph.com/news/gamestop-empties-bitcoin-holdings-less-than-18-months-after-first-buy"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item4-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "4. Tether 拟战略投资 Ethena，可收购至多 3% 代币供应",
+        "level": "h3"
+      }
+    },
+    "item4-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Tether 将投资 Ethena，一年内有权收购最多 3% 供应；XAU₮ 成为 USDe 黄金基差交易的独家抵押品；Ethena 计划 2027 初推出 USDT 借贷业务。",
+        "variant": "body"
+      }
+    },
+    "item4-why": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：USDT 最大发行方直接入股竞对生态里的 DeFi 协议，稳定币收益战升级。",
+        "variant": "muted"
+      }
+    },
+    "item4-link": {
+      "type": "Link",
+      "props": {
+        "label": "cointelegraph.com - Tether to invest in Ethena Labs, widen DeFi stablecoin push",
+        "href": "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item5-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "5. Anthropic 禁止用 Claude 破解加密；NYT 称其与 OpenAI 发现椭圆曲线弱点",
+        "level": "h3"
+      }
+    },
+    "item5-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Anthropic 禁止所有用户用 Claude 开发破解密码的新方法（Opus 5.5 / Fable 5.2 / Mythos 5.2 生效）；NYT 报道两家发现 ECC 弱点，严重度未定，但可能无需量子计算机即可利用。",
+        "variant": "body"
+      }
+    },
+    "item5-why": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：威胁向量由「量子」转向「AI」，且是本窗口新增--与 12-07/08 报的量子签名升级是两条独立的线。",
+        "variant": "muted"
+      }
+    },
+    "item5-link": {
+      "type": "Link",
+      "props": {
+        "label": "decrypt.co - Anthropic, OpenAI found flaw in weaker version of elliptic curve cryptography: report",
+        "href": "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report"
+      }
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "also-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Also worth a glance",
+        "level": "h4"
+      }
+    },
+    "also-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "also-1",
+        "also-2",
+        "also-3",
+        "also-4"
+      ]
+    },
+    "also-1": {
+      "type": "Text",
+      "props": {
+        "text": "Zcash 持有者近全票通过后量子升级",
+        "variant": "body"
+      }
+    },
+    "also-2": {
+      "type": "Text",
+      "props": {
+        "text": "Fidelity 吸金 $340M 带动 BTC ETF 净流入 $214M",
+        "variant": "body"
+      }
+    },
+    "also-3": {
+      "type": "Text",
+      "props": {
+        "text": "Glassnode：暴跌后期货 OI 反升 9.2%（历史六次 4 天中位数 −16.3%，杠杆未清洗）",
+        "variant": "body"
+      }
+    },
+    "also-4": {
+      "type": "Text",
+      "props": {
+        "text": "Immunefi：11 月确认 37 个严重漏洞，去年同期 6 个",
+        "variant": "body"
+      }
+    }
+  }
+}
