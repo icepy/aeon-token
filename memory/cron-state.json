@@ -149,15 +149,15 @@
   },
   "digest": {
     "last_dispatch": "2026-12-09T12:15:46Z",
-    "last_status": "dispatched",
-    "last_success": "2026-12-09T00:21:16Z",
-    "total_runs": 10,
-    "total_successes": 4,
+    "last_status": "success",
+    "last_success": "2026-12-09T12:22:20Z",
+    "total_runs": 11,
+    "total_successes": 5,
     "total_failures": 6,
     "consecutive_failures": 0,
-    "success_rate": 0.4,
+    "success_rate": 0.45,
     "last_error": null,
-    "last_quality_score": 2,
+    "last_quality_score": 4,
     "last_failed": "2026-12-08T13:32:28Z"
   },
   "investigation-report": {
