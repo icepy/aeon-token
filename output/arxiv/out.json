@@ -1,96 +1,28 @@
 [
  {
-  "id": "2612.11503",
-  "term": "verifiable inference",
-  "terms": [
-   "verifiable inference",
-   "zero-knowledge"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "End-to-End Hardware Acceleration of GKR-Based Zero-Knowledge Proofs for Verifiable Inference",
-  "published": "2026-12-07",
-  "link": "https://arxiv.org/abs/2612.11503",
-  "carrier": "protocol"
- },
- {
-  "id": "2611.33413",
-  "term": "ti:\"staking\" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)",
-  "terms": [
-   "ti:\"staking\" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "How Many Keys Must a Quantum Computer Break to Take Over a Blockchain? A Quantum Nakamoto Coefficient for Fifteen Proof-of-Stake Networks",
-  "published": "2026-11-24",
-  "link": "https://arxiv.org/abs/2611.33413",
-  "carrier": "blockchain"
- },
- {
-  "id": "2612.08489",
-  "term": "robot data",
-  "terms": [
-   "robot data"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "Curating Synthetic Robot Data via Replay Consistency in Learned Dynamics",
-  "published": "2026-12-05",
-  "link": "https://arxiv.org/abs/2612.08489",
-  "carrier": "robot"
- },
- {
-  "id": "2612.09718",
-  "term": "ti:\"human data\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"human data\" AND cat:cs.RO",
-   "ti:\"egocentric\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "DexWAM",
-  "title": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data",
-  "published": "2026-12-06",
-  "link": "https://arxiv.org/abs/2612.09718",
-  "carrier": "robot"
- },
- {
-  "id": "2612.10702",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO",
-   "ti:\"human demonstration\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "EMBODY",
-  "title": "EMBODY: From Egocentric Human Demonstrations to Whole-Body Humanoid Loco-Manipulation",
-  "published": "2026-12-07",
-  "link": "https://arxiv.org/abs/2612.10702",
-  "carrier": "robot"
- },
- {
-  "id": "2612.09895",
+  "id": "2612.13357",
   "term": "ti:\"egocentric\" AND cat:cs.RO",
   "terms": [
    "ti:\"egocentric\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "Ego2Multi",
-  "title": "Ego2Multi: Zero-Shot Transfer from Human Egocentric Demonstrations to Multi-View Robot Manipulation",
-  "published": "2026-12-06",
-  "link": "https://arxiv.org/abs/2612.09895",
+  "name": "Scale2Act",
+  "title": "Scale2Act: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience",
+  "published": "2026-12-08",
+  "link": "https://arxiv.org/abs/2612.13357",
   "carrier": "robot"
  },
  {
-  "id": "2612.08637",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "id": "2612.12760",
+  "term": "ti:\"hand-object\" AND cat:cs.RO",
   "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
+   "ti:\"hand-object\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "TeamEgoWAM",
-  "title": "TeamEgoWAM: A Joint World-Action Model for Egocentric Teams",
-  "published": "2026-12-05",
-  "link": "https://arxiv.org/abs/2612.08637",
-  "carrier": "dataset"
+  "name": "ViTacDex",
+  "title": "ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation",
+  "published": "2026-12-08",
+  "link": "https://arxiv.org/abs/2612.12760",
+  "carrier": "robot"
  }
 ]
