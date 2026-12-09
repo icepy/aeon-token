@@ -7,9 +7,9 @@ tags:
   - defi
   - market-context
 resource: https://defillama.com
-timestamp: 2026-12-06T23:10:00Z
+timestamp: 2026-12-09T00:00:00Z
 ---
-# Market Context (as of 2026-12-06)
+# Market Context (snapshot as of 2026-12-06; 侧写更新至 2026-12-09)
 
 > **Take:** **首根反抽 —— 无量阴跌三日后，价格先于资金掉头。** BTC **$42,572 → $45,774（+6.69% 24h / −23.02% 7d）**，ETH **$1,315.93 → $1,425.56（+7.96% / −13.17%）**，**广度 4/20 → 17/20（非稳定币 13/15，仅 FIGR_HELOC/ZEC/DAI 未绿）**。**关键反转：TVL 12-06 桶 $58.77B（1d +1.85%），三连跌后首次转正。** Conviction: **medium** —— 同向三项：BTC +6.69%、广度 17/20、TVL 1d +1.85%。**反向两项：F&G 9 → 8（仍在 Extreme Fear、未跟涨），7d 广度仍仅 2/20 —— 这是一日反抽，不是趋势修复。**
 
@@ -124,6 +124,17 @@ USDT $171.82B（1d **−0.35%** / 7d −0.97%，price 0.9991）· USDC $68.78B�
 | — | — | — | No picks recorded yet |
 
 ---
+## 12-09 增量（侧写，`defi-overview` 仍冻结）
+
+**本节不是一次完整 refresh。** `defi-overview` 12-07T23:52Z 与 12-08T23:08Z 连续两槽撞 `max_output_tokens`（cf 4，未自愈；签名已横跨三技能），**上面的 Signal Snapshot / TVL / 稳定币 / fees / Yields 仍全部停在 12-06 桶，不可当 12-09 读数引用。** 以下数字来自 `token-pick` 12-09 轮的 CoinGecko 直读，只有价格与广度，无 TVL／资金流。
+
+- **BTC $48,583**（+1.48% 24h / **−18.56% 7d**）· **ETH** −1.14% 24h / **−13.17% 7d** —— **BTC 24h 转正而 ETH 转负，ETH/BTC 继续走弱**，与 12-06「反抽不是 alt 轮动」同向。
+- **广度全面偏空：非稳定币 Top100 24h 仅 24/81 为正、7d 仅 17/81 为正，中位 7d −11.81%。** 对照 12-06 的 17/20（样本 20）—— **样本口径不同，两者不可直接相减**；但形态一致：24h 有修复、7d 仍是多数负。
+- **BTC 距 $62.5k 门槛仍差 −22.3%** ⇒ token-pick 门槛判定维持**空仓形态**。
+- **衍生品**：ENA OI $350M、perp/spot 量比 **10.9×**（事件驱动杠杆，非全市场读数）。
+
+[source: logs/2026-12-09#token-pick]
+
 *Sources - btc/eth: CoinGecko · defi: DeFiLlama · sentiment: alternative.me · markets: Polymarket*
 *Source status: coingecko=ok defillama=ok fng=ok polymarket=ok websearch=fail*
 

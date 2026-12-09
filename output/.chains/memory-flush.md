@@ -1,45 +1,37 @@
-## memory-flush · 2026-12-08
+Flush complete. Post-run report:
 
-扫描窗口 `2026-12-07 → 2026-12-08`（watermark `2026-12-07`，state-file，读 2 个日文件）；轮转归档 0 个月（38 个日文件，阈值 45）；无 >14 天缺口。
+## memory-flush · 2026-12-09
 
-**字节账**：起点 8,050 B / 38 行，第 15 行 392 字符是唯一起点超长行 → 终点 **7,933 B / 38 行 / 无超长行**，在 8 KB 预算内。全程就地改写，未新增任何行。
+**扫描窗口** `2026-12-08 → 2026-12-09`（watermark 由 state-file 提供，读 2 个日文件）。无 >14 天缺口、未 clamp；日志轮转归档 0 个月（39 个日文件，阈值 45）。起点 7,959 字节，**终点 8,087 字节 / 38 行 / 无超长行 / within budget**。
 
-### 提升进 MEMORY.md 的五个事实
+### 提升入长期记忆的五个事实
 
-| 来源 | 落点 | 核心内容 |
+| 事实 | 落点 | 核心读数 |
 |---|---|---|
-| `defillama-radar` 第 43 轮 | 第 15 行 | 9196 / +0 / 新增 1 / 可报 0；三窗配平四连闭合；**链路无新增却 +6** |
-| `digest` 12-08 | 第 31 行 + lessons 新节 | 「表态 → 字段/名单/日期」才算 material |
-| `heartbeat` 12-08 | 第 7 行 + ops 新节 | 状态页自 11-17 首次翻红 DEGRADED |
-| `narrative-brief` 12-08 | 第 10 行 | 12-07 NEW 后，12-08 三跑全 UNCHANGED |
-| `defi-overview` 12-07 失败 | 第 7 行 | 撞 `max_output_tokens`，读数止于 12-06 |
+| 状态页连续第二日 🔴 DEGRADED | MEMORY 第 7 行 + ops-plumbing 新节 | `128000 output token` **已横跨三技能**；`digest` chronic 两道闸同时成立（`total_runs=10` / 0.40） |
+| token-pick 12-09 | MEMORY 第 9 行 + market-context 侧写节 | **ENA 8/10**，专属催化 Tether 拟投 Ethena；但广度 17/81、BTC −22.3% 距门槛 ⇒ **仍空仓** |
+| arxiv-radar 第 70 轮 | MEMORY 第 14 行 | 103→7；`egocentric` 第五轮加码 57%；`light client` 0/0/0 三连 |
+| defillama-radar 第 44 轮 | MEMORY 第 15 行（压缩） | `9517` 回流 ⇒ **id 缺口会反向减**；`Base` 两轮 +3 |
+| narrative-brief | MEMORY 第 10 行 | 12-09 一跑 UNCHANGED，归一为「12-08 三跑 + 12-09 一跑」 |
 
-### 三条新判据
+### 新增两条判据（lessons.md）
 
-1. **同一主题「表态 → 具体字段/名单/日期」才算 material update。** 抗量子叙事 12-07 已报「EF 判定 BN254 不安全」；12-08 的 material 部分是 Wuille 的 ECC/PQC 双叶输出类型、Ford 的 `SHRINCS` + P-521 作选项、1 月底 BIP 草案节点、9 家联盟成员名单。treasury split / Smarter Web / Binance $15B 三组是旧事实多源重发，整条剔除——既不重报，也不因「同主题」丢掉真进展。
-2. **feed `description` 足以承载数字时，正文 403 不阻断入选。** 深潮 Wuille / Ionic / Ford 三条正文全 403，但 description 逐字含「ECC 脚本叶」「PQC 脚本叶」与 Ionic 的 2,991 枚 / $1.75 亿 / 均价 58,446 ⇒ 数字出自 feed 原文；纪律是正文不得引用 description 之外的细节。
-3. **运行记录 ≠ finding。** `token-pick` 三次单跑失败已在 12-07 flush 写入日志，但那是逐跑记录；12-08 的新事实是 **cf 首达 3 且无后续重跑**，按 API degradation 报出。这条区分正是 flush 的 promote 日志没有压掉真实告警的原因。
+1. **单篇标题/摘要与正文自相矛盾时，采正文的分项数字** —— The Block `452566` 的 Quick Take 写 outflow、正文拆分全是流入、标题又是第三种口径 ⇒ 编辑层让位数据层。
+2. **「代码侧先于代币侧」首个可追样本** —— XRP Ledger `fixLendingProtocolV1_2`：次序的领先量应是**协议参数跨过治理门槛**（验证者支持率、amendment 生效），不是开发活跃度。
 
-### 剪枝
+### 剪枝与纪律
 
-- `gh pr list --state open --search "improve:"` = **0 条**；全部 open PR = **0 条** ⇒ 无 Open Improvement PRs / Next Priorities / Skills Built 段可留可归档。
-- `picks-tracker` 在 `cron-state.json` 无条目确认为**正确形态**（12-07T09:37Z 启用、周日槽、首跑 12-13）——「从未完成过运行」≠「缺席」。
-- 旧账 `price-alert`(5)/`onchain-monitor`(4)/`token-movers`(3) 仍 `failed` 但 `enabled: false`、末次 dispatch 10-25 ⇒ 残值不入 P0；`cf` 不因停用而衰减。
+- `gh pr list` 两类查询均 **0 条** ⇒ 无 Open Improvement PRs / Next Priorities 段可留。
+- 改写把 MEMORY 一度推到 8,590 字节，逐行压缩第 7/9/14/15 行回预算内，**只删修饰、未改任何读数**。
+- 日志里已存在的「`./notify` 发出即不可撤回」与 defillama 第 44 轮内容确认在库，**未重复写入**。
+- 未新建 topic 文件 ⇒ 索引未动。
 
-### 文件改动
+### 遗留（需下一轮或人工）
 
-- `memory/MEMORY.md` — 就地改写 5 行（第 7、10、14、15、31 行），新增 0 行；`*Last consolidated:*` 已由脚本盖章为 2026-12-08
-- `memory/topics/lessons.md` — 追加 1 节（material 切分 + feed description 纪律）
-- `memory/topics/ops-plumbing.md` — 追加 1 节（首次 DEGRADED、`cf` 是账本不是状态灯）
-- `memory/logs/2026-12-08.md` — 追加 `### memory-flush` 条目
-- `memory/memory-flush-state.json` — 水位推进到 12-08
+`defi-overview` 撞顶未修 —— 它是三技能共性，不是单技能逻辑，恢复前 `market-context` 只能侧写（已在文件抬头标注）。`token-pick` 的 WebSearch 连续两轮全挂、DexScreener `q=trending` 仍返垃圾币。
 
-未改 `memory/topics/index.md`（无新建 topic 文件）。
+### 修改的文件
 
-## Summary
+`memory/MEMORY.md` · `memory/logs/2026-12-09.md` · `memory/memory-flush-state.json`（已 stamp 到 `2026-12-09`）· `memory/topics/lessons.md` · `memory/topics/ops-plumbing.md` · `memory/topics/market-context.md`
 
-- 执行 `skills/memory-flush/SKILL.md` 全流程：`memory_prep.py window` → 扫描 2 个日日志 → 精确去重 → 剪枝 → 改写 → 写日志 → `memory_prep.py stamp`。
-- MEMORY.md 从 8,050 B 压到 **7,933 B**，38 行，超长行 1→0，全部在 8 KB 预算内。
-- 提升 5 个事实，新增 3 条判据，剪枝确认无 open PR 可清。
-- 未发 notify：本轮无告警级信号，按「正常别吵」静默。
-- 未处理（延续）：`scan.py:301` 四态缺陷、`-web` 后缀规则待判、PR #32 余 2 个 pending_conflict、health issue 线程 9→8 未闭环、worktree `D AGENTS.md` 与未跟踪的 `notify`/`notify-jsonrender`/`secretcurl`。
+状态：**MEMORY_FLUSH_OK**，watermark 已推进。

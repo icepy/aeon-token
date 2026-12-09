@@ -774,6 +774,19 @@ First red page since 11-17. Two separate P0s, deliberately kept apart:
 
 [source: logs/2026-12-08#heartbeat]
 
+## Update (12-09): the 128k cap is cross-skill, `digest` crossed chronic, and a repeat slot answers "did it self-heal"
+
+Second consecutive red page (`STATUS_PAGE=DEGRADED`). Three facts, each with its own discriminator:
+
+- **`128000 output token` is now a cross-skill signature, not one skill's bug.** `defi-overview` / `token-pick` / `heartbeat` all carried the same `last_error` in the same sweep. The tell that this is *new* rather than a continuation: `token-pick`'s previous failure was `403 All target providers failed` — a different signature — so the cap replaced it rather than persisting. The 403 discriminator (`num_turns:1` + 0 tool calls + `duration_api_ms:0`) still does **not** apply here; high `num_turns` + output hitting the ceiling is the 11-18 family.
+- **A second run at the same slot is the only real answer to "will it self-heal".** 12-08's page said the next validation point was 12-08T23:00Z. 12-09 answers it: `defi-overview` failed again at 12-08T23:08Z, cf 2→4, `last_success` still 12-06T23:11Z. Two consecutive failures on a **once-daily** slot mean **no 30-min retry exists to heal it** — the `cf≥3` breaker note from 11-11 is about the retry being switched off, but here the retry never existed. Once-daily skills and 30-min-retry skills fail in structurally different ways; don't apply the retry reasoning to a daily cron.
+- **`digest` crossed chronic by *two* gates at once, and that matters.** 12-08 recorded 3/6 = 50% but explicitly noted `total_runs < 5` so chronic did not apply. 12-09 reads `total_runs=10`, `success_rate=0.40` — the threshold and the ratio now hold together. The latest run (12-09T00:21Z) *succeeded*, so the shape is **long-run low success rate, not a currently suspended skill**: chronic, not stuck. Reporting it as stuck would be wrong.
+- **`picks-tracker` still has no `cron-state.json` row and still should not be flagged.** Sunday `0 9 * * 0`, enabled 12-07T09:37Z, first run 12-13. Same warming-up bootstrap rule; `tx-explain` is `workflow_dispatch`-only and therefore never "missing".
+- **`cf` does not decay and does not gate the page colour for disabled skills.** `price-alert`(5) / `onchain-monitor`(4) / `token-movers`(3) remain failed with `enabled: false` and last dispatch 10-25 — residual ledger entries, excluded from P0.
+- **Dedup discipline that kept the page honest:** the `defi-overview` / `token-pick` failures were already reported on 12-08, so within 48h they do not re-enter notify. Only the two genuinely new facts (digest chronic; the cap spanning three skills) plus the one new criterion (`last_success` > 2× the daily interval) went out.
+
+[source: logs/2026-12-09#heartbeat]
+
 # Citations
 
 - `gh run list` showing `scheduler: cron` with `event: schedule`, `success`, 2026-10-21T10:09:10Z.
