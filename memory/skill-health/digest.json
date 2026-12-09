@@ -1,12 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-09T00:21:03Z",
-  "quality_score": 2,
-  "assessment": "Well-structured digest with sourced items and 'why it matters' notes, but item 5 references a nonexistent Claude family ('Mythos 5.2') and the extras pack highly specific unverifiable stats, signaling invented specifics that undermine trust.",
-  "flags": [
-    "unverifiable_claim"
-  ],
-  "avg_score": 3.5,
+  "last_analyzed": "2026-12-09T12:21:56Z",
+  "quality_score": 4,
+  "assessment": "Substantive, well-structured 5-item digest with internally consistent figures (e.g., $418.13M + $213.88M = $632.01M; 6,260 BTC at ~$47.6k matches the cited BTC price), real-format source URLs, and genuinely sharp 'why it matters' analysis (synthetic vs issuer-native tokenization, fee/price divergence as a liquidation-pulse signal); loses the top mark only because the specific figures and two URL formats cannot be independently verified from here.",
+  "flags": [],
+  "avg_score": 3.6,
   "history": [
     {
       "date": "2026-12-07",
@@ -30,6 +28,12 @@
       "date": "2026-12-09",
       "score": 2,
       "ts": "2026-12-09T00:21:03Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-09",
+      "score": 4,
+      "ts": "2026-12-09T12:21:56Z",
       "harness": "claude"
     }
   ]

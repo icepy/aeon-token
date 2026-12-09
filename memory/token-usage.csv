@@ -466,3 +466,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-09,heartbeat,claude-opus-5-5,65740,64784,1627776,0
 2026-12-09,narrative-brief,claude-opus-5-5,8589,1824,156672,0
 2026-12-09,token-pick,claude-opus-5-5,110573,73168,2641536,0
+2026-12-09,digest,claude-opus-5-5,241451,37212,2753920,0

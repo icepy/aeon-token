@@ -1,32 +1,32 @@
 ℹ️ RSS Digest - 2026-12-09
 
-*rss - 2026-12-09*
+*RSS Digest - 2026-12-09*
 
-_TL;DR: 监管定稿（401(k) 规则 + SEC 券商框架）与财库抛售（GameStop 清仓）同日落地，合规口子打开、确定性抛压同时出现。_
+_TL;DR: 六周 ETF 失血后资金侧首次转正（两日 +$632M），同一天传统金融把「真股权」搬上链、做市商在折价整合 -- 资金、结构、流动性供给三条线同日移动。_
 
-1. *美国劳工部 401(k) 加密投资最终规则出台*
-   劳工部定稿，明确退休计划受托人如何评估加密等另类资产，为纳入加密/私募股权提供保护，但不强制雇主提供。
-   为什么重要：401(k) 资产规模以万亿计，规则给了受托人一条合规路径，是潜在的机构增量入口。
-   https://cointelegraph.com/news/us-labor-department-finalizes-rule-crypto-401ks
+1. *比特币 ETF 两日净流入 $632M，终结六周 $78 亿净流出*
+   周二净流入 $418.13M，为 10 月 21 日以来最大单日，叠加周一 $213.88M 合计 $632.01M。FBTC 两日吸 $298.19M（6,260 枚 BTC）、IBIT 单日 $135.86M。自 2024 年 1 月上市累计净流入重回 $500 亿上方。BTC 现约 $48,300，较周末 $41,300 低点回升约 18%。
+   Why it matters: 六周失血的方向首次反转，但反转发生在崩盘后的反弹周，且 $418M 仅为 11 月单月 $62 亿流出的一小部分 -- 要等周三 Fed 加息落地后流入能否延续，才是资金侧确认。
+   https://cointelegraph.com/markets/bitcoin-etfs-632-million-inflow-six-week-selling
 
-2. *SEC 提出券商加密/代币化证券财务责任框架*
-   提案把券商财务责任规则延伸到加密，测试口径为加密商品 20% 减值、支付稳定币 2%；同时对 Reg Crypto 安全港已收到约 250 封意见函。
-   为什么重要：20% 与 2% 的 haircut 差 10 倍，直接决定券商做市与托管业务的经济性。
-   https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities
+2. *Broadridge 把自家股票上链，称是首家代币化自身股份的标普 500 公司*
+   员工试点将现有 BR 持股转为代币，对应注册股，保留完整投票权与分红，由自家过户代理维护名册，后续向全体股东开放。同步为 NYSE 计划中的代币化股票平台做投票与过户代理，并与 DTCC 商定 2027 年接入投票。11 月其链上回购网络日均名义额 $3,970 亿。
+   Why it matters: 现有约 $50 亿代币化股票多为第三方「合成盘」-- 只跟价、不给权利。发行人自营代币化把真实股权带进链上，是分水岭；一旦 S&P 500 公司成批跟进，券商的托管与清算业务被重新定价。
+   https://www.theblock.co/news/business/2026-12-09-broadridge-tokenizes-its-own-shares-claiming-sp-500-first-452597
 
-3. *GameStop 清空全部比特币持仓*
-   Q3 卖出约 3,858 枚 BTC 得 3.287 亿美元，另交付约 863.6 枚结算备兑看涨期权，期末持仓归零；卖出价较买入成本低近 20%。
-   为什么重要：又一家上市公司财库转为纯现金，抛压来源从「锁仓」变「卖单」。
-   https://cointelegraph.com/news/gamestop-empties-bitcoin-holdings-less-than-18-months-after-first-buy
+3. *Hyperliquid 周手续费破纪录 $39M，HYPE 同期反跌 9.7%*
+   截至周日一周费用 $39M，较 2025 年 10 月前高 $32.5M 高约 20%；名义成交 $1,073 亿创纪录；周收入 $32.8M、环比 +84%。HYPE 报 $60.38，7 日 −9.7%，较 9 月 23 日 $97 高点低约 38%。
+   Why it matters: 收入创新高而代币下跌 = 市场在给「这波费用来自崩盘周清算量」打折。量价背离本身是判据：若下周费用回落到 $30M 以下，说明这是脉冲而非结构升级。
+   https://cointelegraph.com/news/hyperliquid-fees-record-hype-price-decline
 
-4. *Tether 拟战略投资 Ethena，可收购至多 3% 代币供应*
-   Tether 将投资 Ethena，一年内有权收购最多 3% 供应；XAU₮ 成为 USDe 黄金基差交易的独家抵押品；Ethena 计划 2027 初推出 USDT 借贷业务。
-   为什么重要：USDT 最大发行方直接入股竞对生态里的 DeFi 协议，稳定币收益战升级。
-   https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin
+4. *XRP Ledger 借贷上线前拦下重复计息漏洞，启动被推迟*
+   逾期后补缴的借款人可能对同一批逾期日被重复计收罚息，单笔还款还能把「问题贷款」的标记洗掉。修正 PR 已并入 3.5 系列分支，但需 amendment `fixLendingProtocolV1_2` 获得 >80% 可信验证者连续两周支持；Ripple 等验证者上周已撤回支持，原定 12-09 上线金库、12-11 上线借贷的倒计时停摆。
+   Why it matters: 典型的「代码侧先于代币侧」次序样本 -- 功能在主网上线前被自家数学复核挡住，时间表至少推迟两周，且需重新凑够验证者门槛。
+   https://www.coindesk.com/tech/2026/12/09/xrp-ledger-catches-a-flaw-that-could-have-charged-borrowers-twice-before-lending-launch
 
-5. *Anthropic 禁止用 Claude 破解加密；NYT 称其与 OpenAI 发现椭圆曲线弱点*
-   Anthropic 禁止所有用户用 Claude 开发破解密码的新方法（Opus 5.5 / Fable 5.2 / Mythos 5.2 生效）；NYT 报道两家发现 ECC 弱点，严重度未定，但可能无需量子计算机即可利用。
-   为什么重要：威胁向量由「量子」转向「AI」，且是本窗口新增--与 12-07/08 报的量子签名升级是两条独立的线。
-   https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report
+5. *做市商 Amber Group 寻求出售，报价远低于 2021 年 $10 亿估值*
+   出售文件把公司包装为「收购亚太头部数字资产平台」，列约 $10 亿财富管理资产、逾 130 个活跃做市委托、迪拜/新加坡/香港三地牌照。两位知情者称出价「远低于」上轮融资。此前香港做市商 Auros 已在清盘。
+   Why it matters: 10 月 10 日清算级联后做市商开始折价整合，流动性供给侧的收缩会先于价格体现在价差与深度上。
+   https://www.coindesk.com/markets/2026/12/09/crypto-trading-firm-amber-group-looking-for-a-buyer-at-well-below-previous-valuation
 
-*Also worth a glance:* Zcash 持有者近全票通过后量子升级 · Fidelity 吸金 $340M 带动 BTC ETF 净流入 $214M · Glassnode：暴跌后期货 OI 反升 9.2%（历史六次 4 天中位数 −16.3%，杠杆未清洗）· Immunefi：11 月确认 37 个严重漏洞，去年同期 6 个
+*Also worth a glance:* Glassnode CVDD 近四年首现，2010 年来第四次，前三次（2015/2018/2022）均接近周期低点 · Zcash 抗量子签名 Bonsai 测试网上线，1.63M ZEC（约 9% 供应）投票 99.95% 支持，主网日期未定 · 2009 年矿工转出 19,300 BTC，无一笔进交易所
