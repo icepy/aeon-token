@@ -1,0 +1,717 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Crypto - 2026-12-09 · squeeze",
+        "description": "squeeze（conviction medium）| DeFi Mixed：TVL 与稳定币进钱、DEX 量单日塌陷"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "topBadges",
+        "takeHeading",
+        "takeText",
+        "sep1",
+        "convictionText",
+        "evidenceText",
+        "sep2",
+        "tvlHeading",
+        "tvlStat",
+        "tvlDetail",
+        "sep3",
+        "chainsHeading",
+        "chainsTable",
+        "sep4",
+        "moversHeading",
+        "moversStack",
+        "sep5",
+        "protocolsHeading",
+        "protocolsStack",
+        "sep6",
+        "feesHeading",
+        "feesTable",
+        "sep7",
+        "feesBeatingHeading",
+        "feesBeatingStack",
+        "priceAlert",
+        "sep8",
+        "dexHeading",
+        "dexStat",
+        "dexDetail",
+        "sep9",
+        "stablesHeading",
+        "stablesStat",
+        "stablesDetail",
+        "sep10",
+        "realYieldHeading",
+        "realYieldStack",
+        "incentiveHeading",
+        "incentiveStack",
+        "yieldAlert",
+        "sep11",
+        "macroHeading",
+        "macroGrid",
+        "macroText",
+        "fngStat",
+        "hotmarketText",
+        "hotmarketProgress",
+        "sep12",
+        "websearchAlert",
+        "sourcesText"
+      ]
+    },
+    "topBadges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badgeSqueeze",
+        "badgeConviction",
+        "badgeMixed"
+      ]
+    },
+    "badgeSqueeze": {
+      "type": "Badge",
+      "props": {
+        "text": "squeeze",
+        "variant": "default"
+      }
+    },
+    "badgeConviction": {
+      "type": "Badge",
+      "props": {
+        "text": "conviction medium",
+        "variant": "secondary"
+      }
+    },
+    "badgeMixed": {
+      "type": "Badge",
+      "props": {
+        "text": "DeFi Mixed",
+        "variant": "outline"
+      }
+    },
+    "takeHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Take",
+        "level": "h2"
+      }
+    },
+    "takeText": {
+      "type": "Text",
+      "props": {
+        "text": "squeeze - 价格第三日逼空，情绪反而更恐慌。BTC $50,366（+5.98% 24h / −14.77% 7d），广度 18/20 绿，而 F&G 8 → 5 创本轮新低。",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "convictionText": {
+      "type": "Text",
+      "props": {
+        "text": "Conviction: medium - 同向：BTC +5.98%、广度 18/20、TVL 1d +2.22%。反向：DEX 量 −25.45%、7d 广度仅 4/20。",
+        "variant": "body"
+      }
+    },
+    "evidenceText": {
+      "type": "Text",
+      "props": {
+        "text": "Evidence: 三日自 $42.5k 累涨逾 20% 而情绪下探至 5 -- 轧空签名，不是趋势修复。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "tvlHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "TVL",
+        "level": "h3"
+      }
+    },
+    "tvlStat": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL",
+        "value": "$60.15B",
+        "delta": "+2.22% 24h",
+        "trend": "up"
+      }
+    },
+    "tvlDetail": {
+      "type": "Text",
+      "props": {
+        "text": "+2.22% 24h, −10.68% 7d, −23.39% 30d -- 首破 $60B，但只回补 12-04 崩盘的一半",
+        "variant": "muted"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "chainsHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Top chains",
+        "level": "h3"
+      }
+    },
+    "chainsTable": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "Chain",
+          "TVL",
+          "Change"
+        ],
+        "rows": [
+          [
+            "1",
+            "Ethereum",
+            "$32.76B",
+            "+1.51%"
+          ],
+          [
+            "2",
+            "Solana",
+            "$4.33B",
+            "+5.43%"
+          ],
+          [
+            "3",
+            "Tron",
+            "$3.84B",
+            "+1.63%"
+          ],
+          [
+            "4",
+            "Base",
+            "$3.82B",
+            "+3.91%"
+          ],
+          [
+            "-",
+            "BSC",
+            "$3.67B",
+            "+1.01%"
+          ]
+        ]
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "moversHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Movers",
+        "level": "h3"
+      }
+    },
+    "moversStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "moverInk",
+        "moverBitcoin",
+        "moverPolygon"
+      ]
+    },
+    "moverInk": {
+      "type": "Text",
+      "props": {
+        "text": "↑ Ink +12.38% ($0.53B → $0.59B) - 本轮链级最大涨幅，唯一 7d 双位数正增长",
+        "variant": "body"
+      }
+    },
+    "moverBitcoin": {
+      "type": "Text",
+      "props": {
+        "text": "↑ Bitcoin 链 +5.22% ($0.59B → $0.62B) - 7d 仍 −56.23%，历史低位反弹",
+        "variant": "body"
+      }
+    },
+    "moverPolygon": {
+      "type": "Text",
+      "props": {
+        "text": "↓ Polygon −1.84% ($0.62B → $0.61B) - no obvious catalyst（全场仅 3 条链收跌）",
+        "variant": "body"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "protocolsHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Protocols",
+        "level": "h3"
+      }
+    },
+    "protocolsStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "protoForward",
+        "protoRaydium",
+        "protoUniswapV2",
+        "protoCircle"
+      ]
+    },
+    "protoForward": {
+      "type": "Text",
+      "props": {
+        "text": "↑ Forward Industries SOL +101.36% ($0.12B) - 小体量 LSD 单日翻倍",
+        "variant": "body"
+      }
+    },
+    "protoRaydium": {
+      "type": "Text",
+      "props": {
+        "text": "↑ Raydium AMM +15.71% ($0.78B) - Solana DEX 独强，与聚合量反向",
+        "variant": "body"
+      }
+    },
+    "protoUniswapV2": {
+      "type": "Text",
+      "props": {
+        "text": "↓ Uniswap V2 −23.71% ($0.43B) - ETH 系 DEX 同步塌陷",
+        "variant": "body"
+      }
+    },
+    "protoCircle": {
+      "type": "Text",
+      "props": {
+        "text": "↓ Circle Bitcoin −31.54% ($0.11B) - Bridge 缩量",
+        "variant": "body"
+      }
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "feesHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees leaders (24h)",
+        "level": "h3"
+      }
+    },
+    "feesTable": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "Protocol",
+          "Fees",
+          "Change / Note"
+        ],
+        "rows": [
+          [
+            "1",
+            "Tether",
+            "$16.80M",
+            "+0.64%，0.99x 7d 均值"
+          ],
+          [
+            "2",
+            "Circle USDC",
+            "$6.85M",
+            "+1.48%，1.01x"
+          ],
+          [
+            "3",
+            "Hyperliquid Perps",
+            "$2.78M",
+            "−37.99%，0.48x - 纪录周后急速回落"
+          ]
+        ]
+      }
+    },
+    "sep7": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "feesBeatingHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees beating TVL（口径：真 7d-over-7d）",
+        "level": "h3"
+      }
+    },
+    "feesBeatingStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "feesAave",
+        "feesMorpho",
+        "feesUniV3"
+      ]
+    },
+    "feesAave": {
+      "type": "Text",
+      "props": {
+        "text": "• Aave V3 - fees +536% / TVL −12.15% ($12.85B) · 算术效应，非当期需求",
+        "variant": "body"
+      }
+    },
+    "feesMorpho": {
+      "type": "Text",
+      "props": {
+        "text": "• Morpho Blue - fees +469% / TVL −11.72% ($8.41B) · 同上",
+        "variant": "body"
+      }
+    },
+    "feesUniV3": {
+      "type": "Text",
+      "props": {
+        "text": "• Uniswap V3 - fees +158% / TVL −10.5% ($1.11B)",
+        "variant": "body"
+      }
+    },
+    "priceAlert": {
+      "type": "Alert",
+      "props": {
+        "title": "★ 价格涨 6.7% 而 fees 总量 $56.12M（−8.43%）",
+        "message": "Tether/Circle 两家躺平在 1.0x -- 反弹没有产生任何真实经济活动的增量。",
+        "type": "warning"
+      }
+    },
+    "sep8": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "dexHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "DEX vol (24h)",
+        "level": "h3"
+      }
+    },
+    "dexStat": {
+      "type": "Stat",
+      "props": {
+        "label": "DEX vol 24h",
+        "value": "$6.38B",
+        "delta": "−25.45%",
+        "trend": "down"
+      }
+    },
+    "dexDetail": {
+      "type": "Text",
+      "props": {
+        "text": "Uniswap V4 $864M (−32.23%)、Aero Slipstream $701M (−10.68%)、Uniswap V3 $446M (−52.59%)，仅 Raydium $184M (+5.38%) 逆势",
+        "variant": "muted"
+      }
+    },
+    "sep9": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stablesHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Stables",
+        "level": "h3"
+      }
+    },
+    "stablesStat": {
+      "type": "Stat",
+      "props": {
+        "label": "Stablecoin Market Cap",
+        "value": "$282.42B",
+        "delta": "+0.64% 1d / +0.18% 7d",
+        "trend": "up"
+      }
+    },
+    "stablesDetail": {
+      "type": "Text",
+      "props": {
+        "text": "7d 由负转正，「缩表」叙事八轮后正式证伪。内部迁移仍在：PYUSD +5.72%、RLUSD +4.47% vs USDS −3.95%、USD1 −12.93%（第九轮）、USDf −16.01%。USDT 折价收敛至 −3.3bp（四轮完成），系统性压力基本消退。",
+        "variant": "body"
+      }
+    },
+    "sep10": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "realYieldHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Real yield（≥$10M，过滤 outlier + apyMean30d 门槛）",
+        "level": "h3"
+      }
+    },
+    "realYieldStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "ryUSDC",
+        "rySUSDU",
+        "rySUSDX",
+        "ryNote"
+      ]
+    },
+    "ryUSDC": {
+      "type": "Text",
+      "props": {
+        "text": "• USDC (midas-rwa, ETH) - 26.10% apyBase ($20.0M, m30 25.78 - m30 与即时最接近，最可信)",
+        "variant": "body"
+      }
+    },
+    "rySUSDU": {
+      "type": "Text",
+      "props": {
+        "text": "• SUSDU (unitas, BSC) - 17.15% apyBase ($21.4M, m30 11.95)",
+        "variant": "body"
+      }
+    },
+    "rySUSDX": {
+      "type": "Text",
+      "props": {
+        "text": "• SUSDX (axis, ETH) - 14.67% apyBase ($35.8M)",
+        "variant": "body"
+      }
+    },
+    "ryNote": {
+      "type": "Text",
+      "props": {
+        "text": "（USDC-WETH/uniswap-v3 37.15% 已从 108.96% 回落，m30 70.73 远高于即时 ⇒ 无常损失定价，不计入）",
+        "variant": "muted"
+      }
+    },
+    "incentiveHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Incentive yield（≥$25M）",
+        "level": "h3"
+      }
+    },
+    "incentiveStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "iySKY",
+        "iyGTUSDGP",
+        "iyPYUSD"
+      ]
+    },
+    "iySKY": {
+      "type": "Text",
+      "props": {
+        "text": "• SKY (sky-lending, ETH) - 10.44% apy，100% 靠排放，apyBase 为空（第 17 轮）($385M)",
+        "variant": "body"
+      }
+    },
+    "iyGTUSDGP": {
+      "type": "Text",
+      "props": {
+        "text": "• GTUSDGP (morpho, Arbitrum) - 7.65% apy ($50.6M)",
+        "variant": "body"
+      }
+    },
+    "iyPYUSD": {
+      "type": "Text",
+      "props": {
+        "text": "• PYUSD (kamino, Solana) - 7.57% apy ($99.0M)",
+        "variant": "body"
+      }
+    },
+    "yieldAlert": {
+      "type": "Alert",
+      "props": {
+        "title": "★★ 第七轮警示",
+        "message": "STUSDS 13.75%（real 榜）与 SKY 10.44%（incentive 榜）同属 Sky 生态、双重衰减 -- 当稳定收益读会高估一倍。",
+        "type": "warning"
+      }
+    },
+    "sep11": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "macroHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Macro",
+        "level": "h3"
+      }
+    },
+    "macroGrid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "sm"
+      },
+      "children": [
+        "macBTC",
+        "macETH",
+        "macSOL",
+        "macETHBTC",
+        "macBTCDom",
+        "macTotMcap"
+      ]
+    },
+    "macBTC": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$50,366",
+        "delta": "+5.98%",
+        "trend": "up"
+      }
+    },
+    "macETH": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,510",
+        "delta": "+5.33%",
+        "trend": "up"
+      }
+    },
+    "macSOL": {
+      "type": "Stat",
+      "props": {
+        "label": "SOL",
+        "value": "$62.24",
+        "delta": "+3.73%",
+        "trend": "up"
+      }
+    },
+    "macETHBTC": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH/BTC",
+        "value": "0.029982",
+        "delta": "−3.73%",
+        "trend": "down"
+      }
+    },
+    "macBTCDom": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC dominance",
+        "value": "55.31%",
+        "delta": "+1.76pp",
+        "trend": "up"
+      }
+    },
+    "macTotMcap": {
+      "type": "Stat",
+      "props": {
+        "label": "总市值",
+        "value": "$1.829T"
+      }
+    },
+    "macroText": {
+      "type": "Text",
+      "props": {
+        "text": "7d 广度 4/20（USDT/USDC/USDe/XLM 全是稳定币+1）",
+        "variant": "muted"
+      }
+    },
+    "fngStat": {
+      "type": "Stat",
+      "props": {
+        "label": "Fear & Greed",
+        "value": "5",
+        "delta": "Extreme Fear",
+        "trend": "down"
+      }
+    },
+    "hotmarketText": {
+      "type": "Text",
+      "props": {
+        "text": "hot market: 「BTC 12-10 前 > $50,000」YES 56.0% -- 逼空后站 50k 仍被当抛硬币",
+        "variant": "body"
+      }
+    },
+    "hotmarketProgress": {
+      "type": "Progress",
+      "props": {
+        "value": 56,
+        "max": 100,
+        "label": "BTC 12-10 前 > $50,000 · YES 56.0%"
+      }
+    },
+    "sep12": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "websearchAlert": {
+      "type": "Alert",
+      "props": {
+        "title": "WebSearch 第六轮全挂",
+        "message": "`400 All target providers failed` ⇒ 宏观催化 `n/a`，不臆造。",
+        "type": "error"
+      }
+    },
+    "sourcesText": {
+      "type": "Text",
+      "props": {
+        "text": "sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none",
+        "variant": "caption"
+      }
+    }
+  }
+}
