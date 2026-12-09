@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-08T00:06:42Z",
+  "last_analyzed": "2026-12-09T00:04:20Z",
   "quality_score": 4,
-  "assessment": "Completed round 43 scan with a concrete result: 1 new protocol (9595 ATOMA Perps) discovered and correctly triple-filtered, 0 reportable, with internally consistent cross-window balancing and structural readings that are specific and traceable to a real run.",
+  "assessment": "Complete and internally consistent discovery run: 5 reportable protocols with name/chain/TVL/category, blocked entries with reasons, and verifiable diff counts (window reconciliation arithmetic checks out); minor over-delivery of judgment-level readings beyond the 'names + floor fields only' brief.",
   "flags": [],
   "avg_score": 3.8,
   "history": [
-    {
-      "date": "2026-11-08",
-      "score": 4,
-      "ts": "2026-11-08T00:04:34Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-09",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-08",
       "score": 4,
       "ts": "2026-12-08T00:06:42Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-09",
+      "score": 4,
+      "ts": "2026-12-09T00:04:20Z",
       "harness": "claude"
     }
   ]

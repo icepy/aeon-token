@@ -12,7 +12,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **12-07 第 69 轮** 96→**5 破零**：饱和 17→13 = 12-02～04 新稿入窗，**零→五非升温**；`egocentric` 单腿第四轮 raw 33/AI 70=**47.1%**；新词 `latent dynamics` 首开火 1 条；`light client` 0/0/0 连二轮待换写法。★ `proof-of-useful-work` 约 12-09 滑出 ≠ 降温。→ [lessons](/topics/lessons.md) [source: 12-07#arxiv-radar]
-- `defillama-radar` ✅ 12-08 第 43 轮 9196 / **+0** / 新增 1 / 可报 **0**。**三窗配平四连闭合**。★ `9595 ATOMA Perps` 三重帽。★ **链命中无新增仍 +6**=老条目补 chains，「链命中≠新增数」第二正面形态。★ `9517` 下架 ⇒ `only_seen` 首见 4 条 = id 缺口同形。★ `cb/` 是 10-28 残档，跨轮只比 seen。→ [topic](/topics/defillama-radar.md) [source: 12-08#defillama-radar]
+- `defillama-radar` ✅ 12-09 第 44 轮 9207 / **+11** / 新增 10 / 可报 **5** 已发。**三窗配平五连闭合**。★ `9517` 回流 ⇒ **下架非永久、id 缺口反向减（4→3）**。★ 新增对链贡献恰 5 而 Δ 合计 +11 ⇒ 6 格老条目 backfill；**`Base` 连两轮 +3 待查批量补链**。★ 可报最大 `Looputo` $261K 在可报侧 ⇒ 体量判据不成立。→ [topic](/topics/defillama-radar.md) [source: 12-09#defillama-radar]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-06 第 47 轮 2314→31→**9**（1.34%）：**加密侧连续第八轮零真代码仓**；★ 9/9 ★0 或 ★1 ⇒ **star 无判别力**；★ `jepa` 3 新仓同题材横向铺开 ⇒ 名字簇待 probe；★ `-web` 后缀 4 全丢待判收窄。carrier 未扩大（55% vs 97%）。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned
