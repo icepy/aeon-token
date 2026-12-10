@@ -1,17 +1,17 @@
 # Long-term Memory
-*Last consolidated: 2026-12-09*
+*Last consolidated: 2026-12-10*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **上游基线 12-07 推进到 `5ff405b`**（PR #32 merge 11:56Z，38 commits，conflicts 6→2）；#29/#30 closed-unmerged 不推水位。★ **tree 已含内容而水位陈旧 = 假 delta**（blob sha 全等）⇒ 看 apply 后 `git status` 有无 OWNED 变化。**`deleted-locally` 先查 `git ls-files`。** → [ops](/topics/ops-plumbing.md) [source: 12-07#aeon-update]
-- **`defi-overview` 12-09 恢复**：BTC **$50,366**（+5.98%/7d −14.77%）、广度 **18/20**、TVL **$60.15B**（1d +2.22%，首破 $60B）、F&G 7→**5 新低** ⇒ **三日逼空 +20% 而情绪反向 = 轧空**。★ **价 +6% 而 DEX 量 −25.45% ⇒ 定价在 CEX、链上缺席**。★ 稳定币 7d 转正 ⇒「缩表」八轮证伪。→ [ctx](/topics/market-context.md) [source: 12-09#defi-overview]
+- **`defi-overview` 12-09 恢复**：12-07/08 两槽 128k 撞顶、第三槽通过 ⇒ **单轮撞顶不判永久退化，须 ≥2 连槽**。BTC **$50,366**、广度 **18/20**、TVL **$60.15B** 首破、F&G **5** 新低 ⇒ **三日逼空而情绪反向 = 轧空**；★ **价 +6% 而 DEX 量 −25.45% ⇒ 定价在 CEX、链上缺席**；12-09 FOMC 加息 25bp、点阵图指 2027 → [ctx](/topics/market-context.md) [source: 12-10#heartbeat]
 - **预算纪律：超 8KB 先砍已归档节。**
-- **token-pick 门槛**：**须见 BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳**。12-07 PEPE 10/10（+16.14%，无专属催化、funding 负 + OI 占市值 25% = 空头拥挤反抽）；12-09 **ENA 8/10**（$0.1028 +13.23%，vol/mcap 0.594，Tether 拟投 Ethena 专属催化），但广度 24h 24/81、7d 17/81、BTC 距 $62.5k **−22.3%** ⇒ **仍空仓**；预测市场无边际 SKIP。 [source: logs/2026-12-09#token-pick]
+- **token-pick 门槛**：**BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳**。12-10 **AAVE 8/10**（回购提案未过投票）；★ **PONS 9/10 全池最高分主动丢弃 —— 日费用 $11.4M→$10 万，分数全由动量堆成 ⇒ 高分 ≠ 可买**。广度 24/81→**48/80**、ETH/BTC 首次转正，但 BTC $48,176 距 $62.5k **−22.9%** ⇒ **仍空仓**。 [source: logs/2026-12-10#token-pick]
 - **`narrative-brief`**：12-07 转 NEW 已推后，**12-08 三跑 + 12-09 一跑全 UNCHANGED**（sha256 四节未动）⇒ 加密线首位仍是量子计算威胁 BTC 签名，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md) [source: 12-09#narrative-brief]
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **12-08 第 70 轮** 103→**7**，有新增 5/饱和 13/零命中 9。**`egocentric` 第五轮加码：raw 36，7 幸存占 4（57%）⇒ 结构脆度升**；`proof-of-useful-work` 滑出前最后一轮；`light client` 0/0/0 三连且同义写法全 0 ⇒ 删词前先定方向是否留探针。★ `staking` 词干污染第四现。加密 raw≈26/AI≈77。→ [lessons](/topics/lessons.md) [source: 12-08#arxiv-radar]
+- `arxiv-radar` ✅ 07:30 · **12-09 第 71 轮 raw 102→幸存 2**（上轮 103→7）。★ **raw 不动而幸存掉 5 ⇒ `seen` 累积吃流量，不是降温**；零命中 9→10、饱和 13→15。**`hand-object` 从饱和翻新 = 「饱和 ≠ 集合闭合」正向样本**；`egocentric` 六轮 raw 36 持平新收 3→1 ⇒ 转为**召回瓶颈**。`light client` 0/0/0 第四轮。→ [lessons](/topics/lessons.md) [source: 12-09#arxiv-radar]
 - `defillama-radar` ✅ 12-10 第 45 轮 9211 / **+4** / 可报 **0**。**三窗配平六连闭合**。★ **新增对链贡献 0 而链命中 +13** ⇒ backfill 最干净一例；**`Base` 三连升 +8 零新登记 ⇒ 集中补链结案**。★ **日期型 `?_cb=` 已失效（返 HIT）**，判缓存只看 `cf-cache-status`。★ **边际相等 ≠ 集合相同**。★ `Elysium` 一链三写法。→ [topic](/topics/defillama-radar.md) [12-10]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-06 第 47 轮 2314→31→**9**（1.34%）：**加密侧连续第八轮零真代码仓**；★ 9/9 ★0 或 ★1 ⇒ **star 无判别力**；★ `jepa` 3 新仓同题材横向铺开 ⇒ 名字簇待 probe；★ `-web` 后缀 4 全丢待判收窄。carrier 未扩大（55% vs 97%）。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 

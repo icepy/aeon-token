@@ -787,6 +787,18 @@ Second consecutive red page (`STATUS_PAGE=DEGRADED`). Three facts, each with its
 
 [source: logs/2026-12-09#heartbeat]
 
+## Update (12-10): the 128k cap self-healed on the third slot — so one capped run is not "permanent degradation"
+
+Both `defi-overview` and `token-pick` came back green on 12-09/12-10, and the way they did it changes the earlier reading of the cap:
+
+- **`128000 output token` is reproducible but not deterministic.** `defi-overview` failed 12-07T23:52Z and 12-08T23:08Z on the same once-daily 23:00Z slot, then **succeeded 12-09T23:12Z, cf 4→0**. Same skill, same slot, same prompt shape, three consecutive nights, third one passes. **Criterion: a single capped run cannot be called permanent degradation — require ≥2 consecutive capped slots before treating it as structural.** This does not contradict the 12-09 note that the cap spanned three skills: that was same-signature *breadth* on one sweep, not persistence.
+- **The "did it self-heal" question that both 12-08 and 12-09 pages deferred is now answered: yes, on the third attempt.** The 12-09 page's answer for the *second* slot was "no"; the third slot flipped it. A once-daily skill needs ≥2 slot intervals to distinguish "transient" from "structural", and the correct validation point is always "the next time the same cron slot actually fires", not a wall-clock wait.
+- **Running green ≠ producing usable output.** `token-pick` recovered on 12-09T11:37Z with cf 4→0 **but `last_quality_score=1`** — the two are separate ledgers; a success that scores 1 is a run that worked and produced nothing worth reading. Don't let `last_status: success` alone clear a WATCH.
+- **`token-pick` crossed chronic on its own gate this round** (`total_runs=6` ≥ 5 and `success_rate=0.33` < 0.5). Its 12-09 log entry only had cf=4 / 20% (1/5) — `total_runs ≥ 5` did not hold then, so the chronic threshold *became* true this round; that is a new fact, not a re-report. It is the only reason the status page stayed 🔴 while the two recoveries were the notify headliner.
+- **`digest` dropped back **below** the line: 6/12 = 50% exactly ⇒ the strict `< 0.5` test excludes it. Chronic is a strict inequality; exactly 50% is not chronic.** Its last three runs (12-09 ×2, 12-10T00:22Z) all succeeded.
+
+[source: logs/2026-12-10#heartbeat]
+
 # Citations
 
 - `gh run list` showing `scheduler: cron` with `event: schedule`, `success`, 2026-10-21T10:09:10Z.
