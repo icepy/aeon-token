@@ -1,0 +1,231 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat · 12-10 00:31 UTC",
+        "description": "🟢 已恢复 · 状态页仍 🔴"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "ts",
+        "h1",
+        "badges",
+        "sep1",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "sep2",
+        "statsGrid",
+        "progressStack",
+        "sep3",
+        "statusAlert",
+        "link"
+      ]
+    },
+    "ts": {
+      "type": "Text",
+      "props": {
+        "text": "ℹ️ Heartbeat · 12-10 00:31 UTC",
+        "variant": "caption"
+      }
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "🟢 已恢复 · 状态页仍 🔴",
+        "level": "h3"
+      }
+    },
+    "badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge1",
+        "badge2",
+        "badge3"
+      ]
+    },
+    "badge1": {
+      "type": "Badge",
+      "props": {
+        "text": "defi-overview 已自愈",
+        "variant": "default"
+      }
+    },
+    "badge2": {
+      "type": "Badge",
+      "props": {
+        "text": "token-pick 慢性失败",
+        "variant": "destructive"
+      }
+    },
+    "badge3": {
+      "type": "Badge",
+      "props": {
+        "text": "STATUS_PAGE=DEGRADED",
+        "variant": "outline"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "b1": {
+      "type": "Text",
+      "props": {
+        "text": "defi-overview 自愈：12-09 23:12Z 成功，连败两槽的 128k 输出撞顶问题本轮未复现，consecutive_failures 4→0。12-08/12-09 两轮日志挂着的「下一槽验证是否自愈」有答案了。",
+        "variant": "body"
+      }
+    },
+    "b2": {
+      "type": "Text",
+      "props": {
+        "text": "token-pick 也跑通了：12-09 11:37Z 成功，cf 4→0，但退出码之外的质量分只有 1。",
+        "variant": "body"
+      }
+    },
+    "b3": {
+      "type": "Text",
+      "props": {
+        "text": "token-pick 仍属慢性失败：6 跑 2 成（33%），total_runs≥5 且成功率 <50%，按判据仍是状态页 🔴 的唯一来源。这是 12-09 已报项的延续，不重复推。",
+        "variant": "body"
+      }
+    },
+    "b4": {
+      "type": "Text",
+      "props": {
+        "text": "digest 6/12 = 50%，恰在线上不算慢性；12-09 两跑 + 12-10 00:22Z 均成功。",
+        "variant": "body"
+      }
+    },
+    "b5": {
+      "type": "Text",
+      "props": {
+        "text": "无 stuck、无 open PR、无 urgent issue；4 条 enabled: false 的 10-25 旧账（price-alert / onchain-monitor / token-movers）仍为残值。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "statsGrid": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat1",
+        "stat2",
+        "stat3",
+        "stat4"
+      ]
+    },
+    "stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "defi-overview consecutive_failures",
+        "value": "0",
+        "delta": "4→0",
+        "trend": "down"
+      }
+    },
+    "stat2": {
+      "type": "Stat",
+      "props": {
+        "label": "token-pick consecutive_failures",
+        "value": "0",
+        "delta": "4→0",
+        "trend": "down"
+      }
+    },
+    "stat3": {
+      "type": "Stat",
+      "props": {
+        "label": "token-pick 成功率",
+        "value": "33%",
+        "delta": "6 跑 2 成",
+        "trend": "down"
+      }
+    },
+    "stat4": {
+      "type": "Stat",
+      "props": {
+        "label": "digest 成功率",
+        "value": "50%",
+        "delta": "6/12",
+        "trend": "neutral"
+      }
+    },
+    "progressStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "prog1",
+        "prog2"
+      ]
+    },
+    "prog1": {
+      "type": "Progress",
+      "props": {
+        "value": 33,
+        "max": 100,
+        "label": "token-pick 成功率（6 跑 2 成，慢性失败）"
+      }
+    },
+    "prog2": {
+      "type": "Progress",
+      "props": {
+        "value": 50,
+        "max": 100,
+        "label": "digest 成功率（6/12，恰在线上不算慢性）"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "statusAlert": {
+      "type": "Alert",
+      "props": {
+        "title": "STATUS_PAGE=DEGRADED",
+        "message": "仅因 token-pick chronic",
+        "type": "warning"
+      }
+    },
+    "link": {
+      "type": "Link",
+      "props": {
+        "label": "🔗 https://github.com/icepy/aeon-token/blob/main/docs/status.md",
+        "href": "https://github.com/icepy/aeon-token/blob/main/docs/status.md"
+      }
+    }
+  }
+}
