@@ -1,11 +1,7 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9197 · parent=2 · category=1 · 链白名单=2 · 拉取失败=0
-全量 9207 · 新增 id 10（可报 5 / 过滤标记 5）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9207 · parent=0 · category=2 · 链白名单=2 · 拉取失败=0
+全量 9211 · 新增 id 4（可报 0 / 过滤标记 4）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1922 · Base=950 · Solana=488 · Arbitrum=1063 · Ink=34 · Binance=1170 · BSC=0 · Optimism=398 · OP Mainnet=0 · Hyperliquid L1=228 · Robinhood Chain=345
-单侧读数: 加密侧 5 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-  Looputo · Ethereum · tvl=261269.1110973587 · Leveraged Farming · 1796700464
-  Arrow Finance · Robinhood Chain · tvl=233241.5093652427 · CDP · 1796684138
-  Memetics Finance · Solana · tvl=16330.024334219257 · Dexs · 1796700185
-  Arizal Exchange · Arbitrum · tvl=903.9941341255952 · Prediction Market · 1796699711
-  Asentz · Base · tvl=35.99967047007541 · Liquidity Manager · 1796698742
+链命中: Ethereum=1922 · Base=952 · Solana=492 · Arbitrum=1064 · Ink=35 · Binance=1172 · BSC=0 · Optimism=399 · OP Mainnet=0 · Hyperliquid L1=228 · Robinhood Chain=347
+单侧读数: 加密侧 0 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
+ℹ️ 本轮可报 0 = 结构性（无新增 / 全部被过滤 / 已通知过），不是故障。

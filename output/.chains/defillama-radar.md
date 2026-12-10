@@ -1,58 +1,39 @@
-**defillama-radar** · 第 44 轮 · 可报 5 / 新增 10
+第 45 轮跑完：**可报 0，零通知**（结构性，非故障）。
 
-## 可报 5 条
+## 第 45 轮 · DefiLlama 供给侧
 
-**Looputo** · Ethereum · $261,270 · Leveraged Farming
-在 Aave V3 上自动跑 wstETH / weETH 杠杆 ETH 循环借贷，带清算保护、负 carry 保护与「Leverage Peg」维持杠杆率。`0x` 级信息未披露，`audits=2`，无 `gecko_id`。`listedAt` 12-08T03:27Z。
+**读数**：全量 **9211**（上轮 9207，**+4**）· 新增 id **4** · 可报 **0** / 过滤标记 4 · 重报 0 · `STATUS: DEFILLAMA_RADAR_OK`，无 degraded、无 ⚠️、非基线轮。`out.json` 写成 `[]`，`report.md` 未覆写。
 
-**Arrow Finance** · Robinhood Chain · $233,242 · CDP
-Robinhood Chain 上的超额抵押 CDP：存代币化股票、ETH、稳定币铸 aUSD，配 Stability Pool 与 Peg Stability Module。`gecko_id=arrow-2`（`$ARROW`）市值 $1.10M -- **本轮唯一有市值的新增**。`audits=0`。
+**被挡 4 条**（审计只记第一桶）：
 
-**Memetics Finance** · Solana · $16,330 · Dexs
-Raydium cp-swap 分叉的常积 AMM，任意交易对可开池，1% 换手费中 84% 归 LP。`audits=0`。
+| id | 名称 | 链 | 类目 | 挡在哪 |
+|---|---|---|---|---|
+| 9606 | `L2Pass` | 空 | Bridge Aggregator | 链白名单 |
+| 9607 | `decay` | `Elysium Kinetiq` | Derivatives | 非白名单链（TVL $759.93） |
+| 9608 | `Rambo` | 空 | Interface | category + 空链（双帽） |
+| 9609 | `Together.fun` | 空 | Interface | category + 空链（双帽） |
 
-**Arizal Exchange** · Arbitrum · $904 · Prediction Market
-BTC/ETH 价格目标的订单簿预测市场（Perpetual Hit / Hit / Above / Between），USDC 结算、无清算。`audits=0`。
+## 四条判据级发现
 
-**Asentz** · Base · $36 · Liquidity Manager
-Base 上的 USDC 金库，把存款投入 Aerodrome Slipstream 与 Uniswap V3 集中流动性头寸并自动再平衡。`audits=0`。
+**① 三窗配平第六次连续闭合，并修正了一处跨轮口径错误。** 7d `57−21+4=40` ✓ · 30d `237−13+4=228` ✓ · 90d `994−14+4=984` ✓，零残差。90d 滑出 14 条为 1/8/17/11/7/14 序列第二高位，仍逐格配平。★ 上轮日志记的 57/237/994 是**当轮 `now` 口径**，本轮配平必须拿它当 `prev`；我实际用 `base` 口径的 56/230/993 试过一次，得到 39/221/983 三格全错——两套口径跨轮混用不报错、只静默错格。
 
-合计可报 TVL **$511,782**。
+**② 新增对白名单链贡献恰 0，而链命中合计 +13。** 这是「链命中不是新增数函数」迄今最强一例：`Solana` +4、`Base`/`Binance`/`Robinhood Chain` 各 +2、`Arbitrum`/`Ink`/`Optimism` 各 +1，**全部来自老条目补 `chains`**。上轮还要拆 6 格才能定论，本轮无需拆分即定论。
 
-## 被挡 5 条（审计只记第一桶）
+**③ `Base` 集中补链结案 = backfill，不是批量新登记。** `Base` 12-07 +3 → 12-08 +3 → 12-09 +2，三连升共 +8，而**三轮内零 `Base` 新登记**。抽查 id≥9500 挂 Base 的 10 条分属 10 个不同 id，无同批段指纹。12-09 挂的账结清。
 
-| id | 名称 | 真实原因 |
-|---|---|---|
-| 9597 | Scallop scaSUI | `parent#scallop` + 链 `Sui` 不在白名单（双帽） |
-| 9600 | TEZEX | 链 `Tezos` 不在白名单（$8,918，本轮被挡最大） |
-| 9599 | Pangolin Aggregator | `parent#pangolin` + 空链（双帽） |
-| 9604 | Hypredict | `Interface` + 空链（双帽） |
-| 9605 | Deadstock | 空链（`Physical TCG`） |
+**④ 日期型 `?_cb=` 已失效——这条会影响所有同族 skill 的取数校验。** `?_cb=20261210a`/`b` 两取都返 **`cf-cache-status: HIT`**，和免参请求同一份缓存；改用**随机不可预测 token** 才 `MISS`。我把校验改成 HIT 与 MISS 两份 payload 直接对差：9211 个 id 两向差集全空、`chains`/`tvl`/`parentProtocol`/`listedAt` 逐条差异 **0 条** ⇒ 本轮 +4 不是缓存假差集。判据应改为**看响应头，不看参数长得像不像 buster**。
 
-新增 10 条里体量最大的是可报的 `Looputo`（$261K），**所以「可报集低估体量」本轮不成立** -- 这是 11-27 记的判据再确认：差额方向取决于最大新增落在哪一侧，不是固定偏差。
+## 两条新判据
 
-## 判据级读数
+- **边际相等 ≠ 集合相同**：`listedAt` 缺失 +0、空链 +0，但两者交集 979→**976（−3）** —— 有三条对称换出换入。「两个边际数没动」不能推出「交集没动」，与「id 集合相同 ≠ 字段值最新」同族。
+- **链名孪生第三形态：一链多写法。** `Elysium Kinetiq` / `Elysium Blockchain` / `Elys` 三个写法并存，`9607 decay` 挂第一种。`CHAIN_TWINS` 只兜得住「两写法」型，**一链三写法（含缩写变体）无法用常量对兜**。本轮按铁律不处理，仅记为加链时的判据。
 
-**① 三窗配平第五次连续逐格闭合**（`now−24h` 口径第七次验证）。上轮 base 12-07T00:02Z → 本轮 12-08T00:02Z：
+其余结构：空链 **1723（+0）** ⊂ `tvl=null` **2586（+1）**，第十八轮成立；未来 `listedAt` **0（连续十九轮）**；`max_id=9609`；payload 侧非数字 id 首次为 **0**（`<5471>` 只剩在 seen 侧）；同秒 ≥3 簇 33（+0）；链标签总数 527、单链条目 144 个。新增 4 条 `listedAt` 跨 **16.6h**（近期最宽，上轮 5.4h），最小间隔 523s，分属 4 个协议 ⇒ 无批量指纹。单侧读数：加密侧 **0** / AI 侧 0（源偏差，每轮必记）。
 
-| 窗口 | 上轮 | 滑出 | 滑入 | 预期 | 实测 |
-|---|---|---|---|---|---|
-| 7d | 60 | 7 | 3 | 56 | **56** ✓ |
-| 30d | 237 | 10 | 3 | 230 | **230** ✓ |
-| 90d | 997 | 7 | 3 | 993 | **993** ✓ |
+## Summary
 
-滑入 3 条逐条可对：`Arrow Finance`(12-07T22:55) · `Scallop scaSUI`(22:59) · `ATOMA Perps`(12-07T16:55，第 43 轮那条唯一新增，当时在 base 之后不进窗)。**90d 单窗滑出 7 条，落在 1/8/17/11/**7** 序列的并列最低位** -- 滑出量 1→17 已覆盖 17 倍区间，五轮逐格配平 ⇒「配平只取决于参考时刻对齐、与滑出量无关」第五次成立。
-
-**② `9517 Blast Fun` 回流了 -- 下架不是永久。** 第 43 轮它从 payload 消失（`only_seen` 首次 4 条），本轮**重新出现**，`listedAt` 仍是 `null`，`chains=[]`。`seen` 里它是 `first=2026-11-27` / `notified=filtered` ⇒ 走 `seen` 命中 + `notified != None` 分支，**静默跳过、不重报**，与 SKILL.md「下架再上架」设计一致。副作用：`≥9000` 缺口从 4 个回落到 **3 个**（`9135` / `9257` / `9391`）-- **「id 缺口」读数会反向增减，不能当单调累积量用。**
-
-**③ 链命中增量被拆干净了**：`Ethereum` 1919→**1922**(+3) · `Base` 947→**950**(+3) · `Hyperliquid L1` 225→**228**(+3) · `Robinhood Chain` 343→**345**(+2)。本轮新增对白名单链贡献 **5**（Ethereum / Robinhood / Solana / Arbitrum / Base 各 1），其余增量全部来自老条目补 `chains` -- `Hyperliquid L1` +3 而本轮零该链新增，是纯 backfill。
-
-**④ CF 三取逐条零差异**：常规请求即 `HIT`（`etag W/"6b188c77-95f7c0"`、`last-modified Tue, 08 Dec 2026 23:02:15 GMT`），`?_cb=` 两取均 `MISS`，**9207 个 id 两向差集全空、`chains`/`tvl`/`parentProtocol` 逐条差异 0 条** ⇒ 本轮「+10」不是缓存假差集。
-
-## 结构
-
-空链 **1723（+3）** · `tvl=null` **2585（+3）** · 空链 ⊂ `tvl=null` 第十七轮成立（1723 条空链中 `tvl` 非空 0 条）· `listedAt` 缺失 1679（+0，`9517` 回流但本就无值）· 空链∩缺失 979（+0）· 未来 `listedAt` **0（连续第十八轮）** · `max_id=9605` · 非数字 id 仍只有 `<5471>` · 同秒 ≥3 簇 33（+0，最大仍 22）· `only_seen=['4818','5496','<5471>']` · `only_raw=[]`。
-
-新增 10 条 `listedAt` 跨 **12-07T22:55Z → 12-08T04:17Z ≈ 5.4h**，最小间隔 130s（`Arizal`↔`Memetics`）-- **无同秒批量指纹**，10 条分属 10 个不同协议。
-
-单侧读数：加密侧 10 / AI 侧 0（源偏差，每轮必记）。
+- 执行 `python3 skills/defillama-radar/scan.py ""`，第 45 轮，`STATUS: DEFILLAMA_RADAR_OK`，可报 0 → 按铁律**不发通知、不重写 `report.md`**。
+- 脚本自写：`output/defillama/out.json`（`[]`）、`audit.log`、`memory/defillama-seen.json`（9214 条，+4 全部 `filtered`）。
+- 模型撰写：`memory/logs/2026-12-10.md`（新建）；`memory/topics/defillama-radar.md` 新增第 45 轮节；`memory/MEMORY.md` 第 15 行改写并压回预算（8071 B，无超 300 字符行，顺带把第 7 行 344 字符压到限内）。
+- 额外校验（为回答判据问题）：三窗配平逐格重算、CF `HIT`/`MISS` 双取 payload 对差、4 条新增逐条归因、链命中 11 格全量增量分解、链标签普查（527 种）。
+- 无需后续动作。**唯一建议关注项**：如果其他 skill 也靠 `?_cb=YYYYMMDDx` 骗过 CDN，那一套现在已静默失效——建议下次动到它们的取数逻辑时一并改成随机 token + 响应头判据。
