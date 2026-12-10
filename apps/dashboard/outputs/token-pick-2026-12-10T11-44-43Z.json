@@ -1,0 +1,41 @@
+{
+  "root": "token-pick-card",
+  "state": {},
+  "elements": {
+    "token-pick-card": {
+      "type": "Card",
+      "props": {
+        "title": "token-pick",
+        "description": "token-movers deep-dive"
+      },
+      "children": [
+        "token-pick-stack"
+      ]
+    },
+    "token-pick-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "deep-dive-badge",
+        "deep-dive-text"
+      ]
+    },
+    "deep-dive-badge": {
+      "type": "Badge",
+      "props": {
+        "text": "token-movers::deep-dive",
+        "variant": "secondary"
+      }
+    },
+    "deep-dive-text": {
+      "type": "Text",
+      "props": {
+        "text": "想要更深的单币报告？回一个 ticker 或合约地址。",
+        "variant": "body"
+      }
+    }
+  }
+}
