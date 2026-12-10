@@ -8,13 +8,14 @@ narratives http=200 bytes=25256 source=remote reason=ok
 notify: 跳过（标签全见过）
 ```
 
-**下一步** — 没有。不要改 `check.py`。
+本轮内容没有变化：远程 `narratives.md` 取回 200、25256 字节，四节正文的 sha256 都在 `memory/narrative-brief-seen.json` 里见过，跨轮次标签去重另外拦下 47 条，因此脚本没有推送，也没有写入 seen。日志条目已由脚本写入 `memory/logs/2026-12-10.md`。
 
-**你要处理的** — 这轮不用你处理。远程 `narratives.md` 拉到 25256 字节、`reason=ok`，47 个条目全部命中 14 天 TTL 内的已见标签（Grok 这轮没写进来新内容，或写的是已在窗口里的旧节），整份被跨轮次去重清空，因此不发通知。日志脚本已按 `结果: UNCHANGED` 写好 `### narrative-brief` 节，不重复追加。
+- **下一步** — 没有。不要改 `check.py`。
+- **你要处理的** — 这轮不用你处理。
 
 ## Summary
-- 读取 `skills/narrative-brief/SKILL.md` 与 `memory/MEMORY.md`，按其铁律只执行一次 `python3 skills/narrative-brief/check.py ""`，未做任何额外抓取、未改写正文、未自造 python 片段。
-- 结果：`UNCHANGED`（remote http=200 / 25256 bytes / 节 0 / 新 0 / 跨轮次去重 47）。
-- 未发送 notify，未写 `memory/narrative-brief-seen.json`，未覆盖 `output/narrative-brief/report.md`。
-- 文件创建/修改：无（日志节由脚本写入）。
-- 后续动作：无。若需要判断 Grok 是否静默停摆，注意 `check.py` 目前只写不读 `notified_at`，「距上次推送 N 天」这行尚未实现，Grok 停摆与「今日无新内容」在 stdout 上不可区分。
+
+- 执行 `skills/narrative-brief/check.py`（1 次工具调用，符合 skill 铁律），抓取 GitHub raw 上的 `memory/topics/narratives.md`，`http=200 source=remote reason=ok`，未触发本地 fallback。
+- 结果 `UNCHANGED`：0 个新日期节、0 节新推、跨轮次标签去重 47 条（TTL 14 天内），notify 按设计跳过 —— 安静即正常。
+- 未创建/修改任何文件；`output/narrative-brief/report.md` 与 `memory/narrative-brief-seen.json` 均未被写（无新内容）。日志 `### narrative-brief` 条目由脚本自身落盘。
+- 无需后续动作。记忆索引里 `narrative-brief` 连续 UNCHANGED 的记法已是最新（12-08、12-09、12-10 三轮同一哈希状态），本轮不重复记。
