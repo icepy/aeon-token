@@ -1,32 +1,27 @@
-ℹ️ RSS Digest - 2026-12-09
+ℹ️ RSS Digest 2026-12-10
 
-*RSS Digest - 2026-12-09*
+*RSS Digest - 2026-12-10*
 
-_TL;DR: 六周 ETF 失血后资金侧首次转正（两日 +$632M），同一天传统金融把「真股权」搬上链、做市商在折价整合 -- 资金、结构、流动性供给三条线同日移动。_
+_TL;DR: 美联储加息 25bp 至 4%-4.25% 并预告 2027 年再加两次，决议后一小时内 BTC 跌回 $49,840；同日抗量子动员从「联合表态」变成「带日期的工程计划」。_
 
-1. *比特币 ETF 两日净流入 $632M，终结六周 $78 亿净流出*
-   周二净流入 $418.13M，为 10 月 21 日以来最大单日，叠加周一 $213.88M 合计 $632.01M。FBTC 两日吸 $298.19M（6,260 枚 BTC）、IBIT 单日 $135.86M。自 2024 年 1 月上市累计净流入重回 $500 亿上方。BTC 现约 $48,300，较周末 $41,300 低点回升约 18%。
-   Why it matters: 六周失血的方向首次反转，但反转发生在崩盘后的反弹周，且 $418M 仅为 11 月单月 $62 亿流出的一小部分 -- 要等周三 Fed 加息落地后流入能否延续，才是资金侧确认。
-   https://cointelegraph.com/markets/bitcoin-etfs-632-million-inflow-six-week-selling
+1. *Fed 加息 25bp 至 4%-4.25%，点阵图指向 2027 年再加两次*
+   12-09 FOMC 一致投票加息 25bp，17/18 位委员预计 2027 年底利率更高，其中 8 位看 4.75%-5%。决议后一小时内 BTC 从 $50,569 跌至 $49,840，24h 仍 +4.7%，但周线 −16.3%、年内约 −43%。
+   Why it matters: 三日逼空建立在「降息将至」上，点阵图把这条路推到 2027，反弹的宏观支撑被抽走。
+   https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook
 
-2. *Broadridge 把自家股票上链，称是首家代币化自身股份的标普 500 公司*
-   员工试点将现有 BR 持股转为代币，对应注册股，保留完整投票权与分红，由自家过户代理维护名册，后续向全体股东开放。同步为 NYSE 计划中的代币化股票平台做投票与过户代理，并与 DTCC 商定 2027 年接入投票。11 月其链上回购网络日均名义额 $3,970 亿。
-   Why it matters: 现有约 $50 亿代币化股票多为第三方「合成盘」-- 只跟价、不给权利。发行人自营代币化把真实股权带进链上，是分水岭；一旦 S&P 500 公司成批跟进，券商的托管与清算业务被重新定价。
-   https://www.theblock.co/news/business/2026-12-09-broadridge-tokenizes-its-own-shares-claiming-sp-500-first-452597
+2. *Google Quantum AI 与 KTH：13-37 台量子机 21 秒还原 BTC 私钥*
+   arXiv 2612.13694 模拟组网量子机群：13 台（量子互联）或 37 台（常规网络）可在约 21 秒内完成私钥还原；对上约 10 分钟出块时间，赶在确认前完成的概率 61.4%→96.6%。单台预先就绪机器约 292 秒。论文是资源估算，无实验、无机型存在。
+   Why it matters: 这是这轮量子恐慌的算术底稿--把威胁量化为「多少台、多少秒」，也说明风险集中在转账瞬间公钥暴露的窗口，而非静态持仓。
+   https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds
 
-3. *Hyperliquid 周手续费破纪录 $39M，HYPE 同期反跌 9.7%*
-   截至周日一周费用 $39M，较 2025 年 10 月前高 $32.5M 高约 20%；名义成交 $1,073 亿创纪录；周收入 $32.8M、环比 +84%。HYPE 报 $60.38，7 日 −9.7%，较 9 月 23 日 $97 高点低约 38%。
-   Why it matters: 收入创新高而代币下跌 = 市场在给「这波费用来自崩盘周清算量」打折。量价背离本身是判据：若下周费用回落到 $30M 以下，说明这是脉冲而非结构升级。
-   https://cointelegraph.com/news/hyperliquid-fees-record-hype-price-decline
+3. *Solana 拉起 60 家机构的后量子工作组，2027-03-31 定为资产安全死线*
+   Solana 基金会 12-09 成立 Post-Quantum Working Group，成员含 Coinbase、Kraken、OKX、Circle、Tether、Paxos、Mastercard、Stripe、Ledger、Fireblocks、Chainlink。目标：2027-03-31 前主网资产后量子安全，2027 年底前完成共识层改造。IOSCO 提示其抗量子测试网吞吐曾下降约 90%。
+   Why it matters: 第一条把后量子写成双日期里程碑的公链；90% 吞吐折损说明代价是性能，不是免费升级。
+   https://decrypt.co/384921/solana-coinbase-mastercard-stripe-quantum-defense-squad
 
-4. *XRP Ledger 借贷上线前拦下重复计息漏洞，启动被推迟*
-   逾期后补缴的借款人可能对同一批逾期日被重复计收罚息，单笔还款还能把「问题贷款」的标记洗掉。修正 PR 已并入 3.5 系列分支，但需 amendment `fixLendingProtocolV1_2` 获得 >80% 可信验证者连续两周支持；Ripple 等验证者上周已撤回支持，原定 12-09 上线金库、12-11 上线借贷的倒计时停摆。
-   Why it matters: 典型的「代码侧先于代币侧」次序样本 -- 功能在主网上线前被自家数学复核挡住，时间表至少推迟两周，且需重新凑够验证者门槛。
-   https://www.coindesk.com/tech/2026/12/09/xrp-ledger-catches-a-flaw-that-could-have-charged-borrowers-twice-before-lending-launch
+4. *Binance 修复推送通知越权漏洞：无需账户可读他人持仓*
+   GCSA 披露 Binance 推送通知系统存在访问控制缺陷，未注册第三方可读取用户交易、持仓、充提通知；一次测试 200 秒内收到 63,485 条通知。12-08 报告，现已修复，Binance 称用户资金未受影响，修复前实际影响范围仍待确认。
+   Why it matters: 漏的是仓位与交易意图而非私钥--对跟单与抢跑者，这比余额更值钱。
+   https://www.techflowpost.com/newsletter/149110/binance-fixes-vulnerability-exposing-user-trading-and-position-info
 
-5. *做市商 Amber Group 寻求出售，报价远低于 2021 年 $10 亿估值*
-   出售文件把公司包装为「收购亚太头部数字资产平台」，列约 $10 亿财富管理资产、逾 130 个活跃做市委托、迪拜/新加坡/香港三地牌照。两位知情者称出价「远低于」上轮融资。此前香港做市商 Auros 已在清盘。
-   Why it matters: 10 月 10 日清算级联后做市商开始折价整合，流动性供给侧的收缩会先于价格体现在价差与深度上。
-   https://www.coindesk.com/markets/2026/12/09/crypto-trading-firm-amber-group-looking-for-a-buyer-at-well-below-previous-valuation
-
-*Also worth a glance:* Glassnode CVDD 近四年首现，2010 年来第四次，前三次（2015/2018/2022）均接近周期低点 · Zcash 抗量子签名 Bonsai 测试网上线，1.63M ZEC（约 9% 供应）投票 99.95% 支持，主网日期未定 · 2009 年矿工转出 19,300 BTC，无一笔进交易所
+*Also worth a glance:* Blockchain Association 联合信 83 家签署（Coinbase、Ripple、a16z、Galaxy、PayPal Digital），仅承诺发布路线图、无日期 · Starknet 开源后量子 L1 代码、计划 2027 年初上线 · BloFin：短期持有者 SOPR 12-04 降至 0.883（2021-06 以来最低），投降迹象但未确认见底 · Polymarket 10 亿美元融资停滞，Kalshi 11 月成交 $124.6B，近其六倍

@@ -1,0 +1,432 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "RSS Digest 2026-12-10"
+      },
+      "children": [
+        "tldr",
+        "sep1",
+        "items",
+        "sep2",
+        "alsoHeading",
+        "alsoList"
+      ]
+    },
+    "tldr": {
+      "type": "Text",
+      "props": {
+        "text": "TL;DR: 美联储加息 25bp 至 4%-4.25% 并预告 2027 年再加两次，决议后一小时内 BTC 跌回 $49,840；同日抗量子动员从「联合表态」变成「带日期的工程计划」。",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "items": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "item1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "h1",
+        "p1",
+        "stats1",
+        "why1",
+        "link1"
+      ]
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "1. Fed 加息 25bp 至 4%-4.25%，点阵图指向 2027 年再加两次",
+        "level": "h3"
+      }
+    },
+    "p1": {
+      "type": "Text",
+      "props": {
+        "text": "12-09 FOMC 一致投票加息 25bp，17/18 位委员预计 2027 年底利率更高，其中 8 位看 4.75%-5%。决议后一小时内 BTC 从 $50,569 跌至 $49,840，24h 仍 +4.7%，但周线 −16.3%、年内约 −43%。",
+        "variant": "body"
+      }
+    },
+    "stats1": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "sm"
+      },
+      "children": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ]
+    },
+    "s1a": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC（决议后1小时）",
+        "value": "$49,840",
+        "delta": "−1.4%",
+        "trend": "down"
+      }
+    },
+    "s1b": {
+      "type": "Stat",
+      "props": {
+        "label": "24h",
+        "value": "+4.7%",
+        "trend": "up"
+      }
+    },
+    "s1c": {
+      "type": "Stat",
+      "props": {
+        "label": "周线",
+        "value": "−16.3%",
+        "trend": "down"
+      }
+    },
+    "s1d": {
+      "type": "Stat",
+      "props": {
+        "label": "年内",
+        "value": "−43%",
+        "trend": "down"
+      }
+    },
+    "why1": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 三日逼空建立在「降息将至」上，点阵图把这条路推到 2027，反弹的宏观支撑被抽走。",
+        "variant": "muted"
+      }
+    },
+    "link1": {
+      "type": "Link",
+      "props": {
+        "label": "cointelegraph.com - Fed raises interest rates 25 basis points, crypto investors eye 2027 outlook",
+        "href": "https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook"
+      }
+    },
+    "item2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "h2",
+        "p2",
+        "stats2",
+        "why2",
+        "link2"
+      ]
+    },
+    "h2": {
+      "type": "Heading",
+      "props": {
+        "text": "2. Google Quantum AI 与 KTH：13-37 台量子机 21 秒还原 BTC 私钥",
+        "level": "h3"
+      }
+    },
+    "p2": {
+      "type": "Text",
+      "props": {
+        "text": "arXiv 2612.13694 模拟组网量子机群：13 台（量子互联）或 37 台（常规网络）可在约 21 秒内完成私钥还原；对上约 10 分钟出块时间，赶在确认前完成的概率 61.4%→96.6%。单台预先就绪机器约 292 秒。论文是资源估算，无实验、无机型存在。",
+        "variant": "body"
+      }
+    },
+    "stats2": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "sm"
+      },
+      "children": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d"
+      ]
+    },
+    "s2a": {
+      "type": "Stat",
+      "props": {
+        "label": "所需量子机（台）",
+        "value": "13 / 37"
+      }
+    },
+    "s2b": {
+      "type": "Stat",
+      "props": {
+        "label": "私钥还原时间",
+        "value": "~21 秒"
+      }
+    },
+    "s2c": {
+      "type": "Stat",
+      "props": {
+        "label": "赶在确认前完成概率",
+        "value": "61.4% → 96.6%"
+      }
+    },
+    "s2d": {
+      "type": "Stat",
+      "props": {
+        "label": "单台预置机",
+        "value": "~292 秒"
+      }
+    },
+    "why2": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 这是这轮量子恐慌的算术底稿--把威胁量化为「多少台、多少秒」，也说明风险集中在转账瞬间公钥暴露的窗口，而非静态持仓。",
+        "variant": "muted"
+      }
+    },
+    "link2": {
+      "type": "Link",
+      "props": {
+        "label": "decrypt.co - Google 13 quantum computers crack Bitcoin in 21 seconds",
+        "href": "https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds"
+      }
+    },
+    "item3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "h3",
+        "p3",
+        "badges3",
+        "stats3",
+        "why3",
+        "link3"
+      ]
+    },
+    "h3": {
+      "type": "Heading",
+      "props": {
+        "text": "3. Solana 拉起 60 家机构的后量子工作组，2027-03-31 定为资产安全死线",
+        "level": "h3"
+      }
+    },
+    "p3": {
+      "type": "Text",
+      "props": {
+        "text": "Solana 基金会 12-09 成立 Post-Quantum Working Group，成员含 Coinbase、Kraken、OKX、Circle、Tether、Paxos、Mastercard、Stripe、Ledger、Fireblocks、Chainlink。目标：2027-03-31 前主网资产后量子安全，2027 年底前完成共识层改造。IOSCO 提示其抗量子测试网吞吐曾下降约 90%。",
+        "variant": "body"
+      }
+    },
+    "badges3": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "b3a",
+        "b3b"
+      ]
+    },
+    "b3a": {
+      "type": "Badge",
+      "props": {
+        "text": "2027-03-31 主网资产后量子安全",
+        "variant": "destructive"
+      }
+    },
+    "b3b": {
+      "type": "Badge",
+      "props": {
+        "text": "2027 年底 共识层改造",
+        "variant": "secondary"
+      }
+    },
+    "stats3": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "sm"
+      },
+      "children": [
+        "s3a",
+        "s3b"
+      ]
+    },
+    "s3a": {
+      "type": "Stat",
+      "props": {
+        "label": "工作组成员机构数",
+        "value": "60"
+      }
+    },
+    "s3b": {
+      "type": "Stat",
+      "props": {
+        "label": "抗量子测试网吞吐降幅",
+        "value": "−90%",
+        "trend": "down"
+      }
+    },
+    "why3": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 第一条把后量子写成双日期里程碑的公链；90% 吞吐折损说明代价是性能，不是免费升级。",
+        "variant": "muted"
+      }
+    },
+    "link3": {
+      "type": "Link",
+      "props": {
+        "label": "decrypt.co - Solana, Coinbase, Mastercard, Stripe quantum defense squad",
+        "href": "https://decrypt.co/384921/solana-coinbase-mastercard-stripe-quantum-defense-squad"
+      }
+    },
+    "item4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "h4",
+        "p4",
+        "stats4",
+        "why4",
+        "link4"
+      ]
+    },
+    "h4": {
+      "type": "Heading",
+      "props": {
+        "text": "4. Binance 修复推送通知越权漏洞：无需账户可读他人持仓",
+        "level": "h3"
+      }
+    },
+    "p4": {
+      "type": "Text",
+      "props": {
+        "text": "GCSA 披露 Binance 推送通知系统存在访问控制缺陷，未注册第三方可读取用户交易、持仓、充提通知；一次测试 200 秒内收到 63,485 条通知。12-08 报告，现已修复，Binance 称用户资金未受影响，修复前实际影响范围仍待确认。",
+        "variant": "body"
+      }
+    },
+    "stats4": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "sm"
+      },
+      "children": [
+        "s4a",
+        "s4b"
+      ]
+    },
+    "s4a": {
+      "type": "Stat",
+      "props": {
+        "label": "测试中收到通知条数",
+        "value": "63,485"
+      }
+    },
+    "s4b": {
+      "type": "Stat",
+      "props": {
+        "label": "耗时",
+        "value": "200 秒"
+      }
+    },
+    "why4": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 漏的是仓位与交易意图而非私钥--对跟单与抢跑者，这比余额更值钱。",
+        "variant": "muted"
+      }
+    },
+    "link4": {
+      "type": "Link",
+      "props": {
+        "label": "techflowpost.com - Binance fixes vulnerability exposing user trading and position info",
+        "href": "https://www.techflowpost.com/newsletter/149110/binance-fixes-vulnerability-exposing-user-trading-and-position-info"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "alsoHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Also worth a glance",
+        "level": "h3"
+      }
+    },
+    "alsoList": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ]
+    },
+    "a1": {
+      "type": "Text",
+      "props": {
+        "text": "• Blockchain Association 联合信 83 家签署（Coinbase、Ripple、a16z、Galaxy、PayPal Digital），仅承诺发布路线图、无日期",
+        "variant": "body"
+      }
+    },
+    "a2": {
+      "type": "Text",
+      "props": {
+        "text": "• Starknet 开源后量子 L1 代码、计划 2027 年初上线",
+        "variant": "body"
+      }
+    },
+    "a3": {
+      "type": "Text",
+      "props": {
+        "text": "• BloFin：短期持有者 SOPR 12-04 降至 0.883（2021-06 以来最低），投降迹象但未确认见底",
+        "variant": "body"
+      }
+    },
+    "a4": {
+      "type": "Text",
+      "props": {
+        "text": "• Polymarket 10 亿美元融资停滞，Kalshi 11 月成交 $124.6B，近其六倍",
+        "variant": "body"
+      }
+    }
+  }
+}

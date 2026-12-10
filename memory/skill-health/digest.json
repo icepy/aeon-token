@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-09T12:21:56Z",
+  "last_analyzed": "2026-12-10T00:21:57Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured 5-item digest with internally consistent figures (e.g., $418.13M + $213.88M = $632.01M; 6,260 BTC at ~$47.6k matches the cited BTC price), real-format source URLs, and genuinely sharp 'why it matters' analysis (synthetic vs issuer-native tokenization, fee/price divergence as a liquidation-pulse signal); loses the top mark only because the specific figures and two URL formats cannot be independently verified from here.",
+  "assessment": "A well-structured crypto digest with a TL;DR, per-item 'why it matters' analysis, a secondary-glance section, and source links; claims are specific, internally consistent, and plausibly drawn from real feeds (FOMC date aligns, arXiv ID format valid, cautious hedging on unconfirmed items), so it merits a 4 even though the specifics can't be independently verified here.",
   "flags": [],
-  "avg_score": 3.6,
+  "avg_score": 3.67,
   "history": [
     {
       "date": "2026-12-07",
@@ -34,6 +34,12 @@
       "date": "2026-12-09",
       "score": 4,
       "ts": "2026-12-09T12:21:56Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-10",
+      "score": 4,
+      "ts": "2026-12-10T00:21:57Z",
       "harness": "claude"
     }
   ]
