@@ -1,0 +1,130 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar",
+        "description": "窗口 30 天 · 原始 104 · 幸存 4"
+      },
+      "children": [
+        "stats",
+        "sep1",
+        "h-verify",
+        "p1",
+        "sep2",
+        "h-world",
+        "p2",
+        "p3",
+        "sep3",
+        "h-dex",
+        "p4"
+      ]
+    },
+    "stats": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat-window",
+        "stat-raw",
+        "stat-survived"
+      ]
+    },
+    "stat-window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天"
+      }
+    },
+    "stat-raw": {
+      "type": "Stat",
+      "props": {
+        "label": "原始",
+        "value": "104"
+      }
+    },
+    "stat-survived": {
+      "type": "Stat",
+      "props": {
+        "label": "幸存",
+        "value": "4"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-verify": {
+      "type": "Heading",
+      "props": {
+        "text": "可验证计算",
+        "level": "h3"
+      }
+    },
+    "p1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "When Do Activation Lookups Accelerate Verifiable Inference?",
+        "href": "https://arxiv.org/abs/2612.15055",
+        "source": "arXiv 2612.15055"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-world": {
+      "type": "Heading",
+      "props": {
+        "text": "世界模型 / 具身数据",
+        "level": "h3"
+      }
+    },
+    "p2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data",
+        "href": "https://arxiv.org/abs/2612.15177",
+        "source": "arXiv 2612.15177 · Atom-0"
+      }
+    },
+    "p3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models",
+        "href": "https://arxiv.org/abs/2612.15069",
+        "source": "arXiv 2612.15069"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-dex": {
+      "type": "Heading",
+      "props": {
+        "text": "灵巧操作 / 遥操作",
+        "level": "h3"
+      }
+    },
+    "p4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions",
+        "href": "https://arxiv.org/abs/2612.14623",
+        "source": "arXiv 2612.14623 · DexCoRe"
+      }
+    }
+  }
+}

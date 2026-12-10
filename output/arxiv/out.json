@@ -1,28 +1,55 @@
 [
  {
-  "id": "2612.13357",
+  "id": "2612.15055",
+  "term": "verifiable inference",
+  "terms": [
+   "verifiable inference"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "When Do Activation Lookups Accelerate Verifiable Inference?",
+  "published": "2026-12-09",
+  "link": "https://arxiv.org/abs/2612.15055",
+  "carrier": "token"
+ },
+ {
+  "id": "2612.15177",
+  "term": "robot data",
+  "terms": [
+   "robot data",
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "Atom-0",
+  "title": "Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data",
+  "published": "2026-12-09",
+  "link": "https://arxiv.org/abs/2612.15177",
+  "carrier": "robotic"
+ },
+ {
+  "id": "2612.15069",
   "term": "ti:\"egocentric\" AND cat:cs.RO",
   "terms": [
    "ti:\"egocentric\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "Scale2Act",
-  "title": "Scale2Act: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience",
-  "published": "2026-12-08",
-  "link": "https://arxiv.org/abs/2612.13357",
+  "name": "",
+  "title": "Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models",
+  "published": "2026-12-09",
+  "link": "https://arxiv.org/abs/2612.15069",
   "carrier": "robot"
  },
  {
-  "id": "2612.12760",
+  "id": "2612.14623",
   "term": "ti:\"hand-object\" AND cat:cs.RO",
   "terms": [
    "ti:\"hand-object\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "ViTacDex",
-  "title": "ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation",
-  "published": "2026-12-08",
-  "link": "https://arxiv.org/abs/2612.12760",
+  "name": "DexCoRe",
+  "title": "DexCoRe: Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions",
+  "published": "2026-12-09",
+  "link": "https://arxiv.org/abs/2612.14623",
   "carrier": "robot"
  }
 ]

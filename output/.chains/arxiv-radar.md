@@ -1,6 +1,11 @@
-**arxiv-radar** · 窗口 30 天 · 原始 102 · 幸存 2
+**arxiv-radar** · 窗口 30 天 · 原始 104 · 幸存 4
 
-- `Scale2Act` - 用第一视角与机器人经验做高效具身预训练配方 · [具身数据/第一视角感知] · https://arxiv.org/abs/2612.13357
-- `ViTacDex` - 视触觉策略学习做灵巧手内物体重定向 · [灵巧操作] · https://arxiv.org/abs/2612.12760
+**可验证计算**
+- `2612.15055` When Do Activation Lookups Accelerate Verifiable Inference? · https://arxiv.org/abs/2612.15055
 
-两条均为 2026-12-08 收录（周二），窗口内最新日期距今 1 天，节律正常。
+**世界模型 / 具身数据**
+- `2612.15177` `Atom-0` - Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data · https://arxiv.org/abs/2612.15177
+- `2612.15069` Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models · https://arxiv.org/abs/2612.15069
+
+**灵巧操作 / 遥操作**
+- `2612.14623` `DexCoRe` - Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions · https://arxiv.org/abs/2612.14623
