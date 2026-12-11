@@ -1,0 +1,290 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "RSS Digest",
+        "description": "rss - 2026-12-11"
+      },
+      "children": [
+        "root-stack"
+      ]
+    },
+    "root-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h-title",
+        "badge-date",
+        "text-tldr",
+        "sep-1",
+        "item-1",
+        "sep-2",
+        "item-2",
+        "sep-3",
+        "item-3",
+        "sep-4",
+        "item-4",
+        "sep-5",
+        "h-also",
+        "stack-also"
+      ]
+    },
+    "h-title": {
+      "type": "Heading",
+      "props": {
+        "text": "RSS Digest",
+        "level": "h1"
+      },
+      "children": []
+    },
+    "badge-date": {
+      "type": "Badge",
+      "props": {
+        "text": "2026-12-11",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "text-tldr": {
+      "type": "Text",
+      "props": {
+        "text": "TL;DR: Ledger 从「据报」转为官方确认并给出 1,211 BTC 暴露量、Zcash 抗量子签名在测试网块 4,726,000 激活 -- 量子线首次落到「已上线机制 + 量化暴露」。",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "item-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "sl-1",
+        "txt-detail-1",
+        "txt-why-1"
+      ]
+    },
+    "sl-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Ledger 官方确认 Taproot 漏洞，Galaxy 估 1,211 BTC 暴露",
+        "href": "https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw",
+        "source": "decrypt.co"
+      },
+      "children": []
+    },
+    "txt-detail-1": {
+      "type": "Text",
+      "props": {
+        "text": "Ledger 承认旧版 Bitcoin 应用（低于 2.6.0）的 Taproot 签名可能被利用，11-12 的 2.6.0 已关闭该路径；Galaxy 估算约 52,000 个地址、1,211 BTC（占全网 0.006%）暴露，12-01 至 12-10 已有 22 个地址被清空。受影响的是「用旧固件发送过 bc1p 地址」的账户，助记词本身不受影响。",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "txt-why-1": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 从今晨 00:16Z 轮仍记的「官方未确认」升级为实名确认 + 暴露量，用户今天可执行 -- 升 2.6.0 后把整个账户转到新助记词或 bc1q，同一账户的下一个地址不够。",
+        "variant": "muted"
+      },
+      "children": []
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "item-2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "sl-2",
+        "txt-detail-2",
+        "txt-why-2"
+      ]
+    },
+    "sl-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Zcash 抗量子签名 NU8 在官方测试网激活",
+        "href": "https://www.coindesk.com/tech/2026/12/11/zcash-s-quantum-resistant-payment-upgrade-goes-live-on-official-testnet",
+        "source": "coindesk.com"
+      },
+      "children": []
+    },
+    "txt-detail-2": {
+      "type": "Text",
+      "props": {
+        "text": "NU8 升级 12-11T06:13Z 在测试网块 4,726,000 生效，首次用 Bonsai 哈希签名方案签透明地址支付；开发方称主网「下周」升级。透明地址在 12-10 快照持有约 1,206 万 ZEC（占可核对供应 70.6%），但迁移要用户自行转进新地址。",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "txt-why-2": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 较 12-09 记录的投票与设计，本轮是机制真上链；主网激活后交易所/托管是否支持 Bonsai 决定这 71% 能否受保护。",
+        "variant": "muted"
+      },
+      "children": []
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "item-3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "sl-3",
+        "txt-detail-3",
+        "txt-why-3"
+      ]
+    },
+    "sl-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "华盛顿州法官裁定 Coinbase 质押不属证券，3.5 年诉讼落幕",
+        "href": "https://www.theblock.co/news/business/2026-12-11-washington-coinbase-staking-case-454684",
+        "source": "theblock.co"
+      },
+      "children": []
+    },
+    "txt-detail-3": {
+      "type": "Text",
+      "props": {
+        "text": "行政法法官 Terry A. Schuh 12-10 批准 Coinbase 简易判决，撤销州 DFI 的 400 万美元罚款、停止令及调查费用；裁定援引 SEC 2025-05 与 2026-03 质押指引，要求州法与联邦协调，尚未最终生效（20 天内可申请复审）。",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "txt-why-3": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 继肯塔基、佛蒙特、南卡之后又撤一州，州级「质押=证券」路径被系统拆掉，为其他州放弃同类诉讼立先例。",
+        "variant": "muted"
+      },
+      "children": []
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "item-4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "sl-4",
+        "txt-detail-4",
+        "txt-why-4"
+      ]
+    },
+    "sl-4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "FDIC 通过 GENIUS Act 稳定币终规，2027-01-18 生效",
+        "href": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693",
+        "source": "theblock.co"
+      },
+      "children": []
+    },
+    "txt-detail-4": {
+      "type": "Text",
+      "props": {
+        "text": "要求 1:1 储备、单对手方敞口上限 40%、两个工作日赎回、最低 500 万美元资本，储备不计入存款保险 pass-through（视为发行人公司存款）；与 OCC 口径对齐，仅待美联储。",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "txt-why-4": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 联邦三大监管中两家已落地，稳定币发行方的合规成本与储备结构从此有确定日期。",
+        "variant": "muted"
+      },
+      "children": []
+    },
+    "sep-5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h-also": {
+      "type": "Heading",
+      "props": {
+        "text": "Also worth a glance",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "stack-also": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "txt-also-1",
+        "txt-also-2",
+        "txt-also-3"
+      ]
+    },
+    "txt-also-1": {
+      "type": "Text",
+      "props": {
+        "text": "以太坊质押退出队列超 150 万 ETH、等待逾 26 天、退出约为进入 3 倍（The Defiant 转述，正文 403，仅记 feed 数字）",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "txt-also-2": {
+      "type": "Text",
+      "props": {
+        "text": "Goldman 以 Form AW 撤回比特币收益 ETF，12-02 刚 22.5 亿美元收购 NEOS 改走自有期权线",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "txt-also-3": {
+      "type": "Text",
+      "props": {
+        "text": "三休眠以太坊地址 10 年后移 9 万枚 ETH（约 1.33 亿美元）",
+        "variant": "body"
+      },
+      "children": []
+    }
+  }
+}

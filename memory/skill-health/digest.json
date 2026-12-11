@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-11T00:20:28Z",
+  "last_analyzed": "2026-12-11T12:19:32Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured multi-source crypto digest with dated specifics, per-item analysis, source links, and cross-item insight; minor risk that some figures are unverifiable but framing is appropriately hedged.",
+  "assessment": "Substantive, well-structured RSS digest with four sourced stories plus a glance section; each item carries specific figures, source URLs, and an actionable 'why it matters' (e.g., upgrade to 2.6.0 then migrate the whole account), with transparent honesty about a 403 source. Not a 5 only because the highly specific figures are aggregation-level and unconfirmable here, not original analysis.",
   "flags": [],
-  "avg_score": 3.75,
+  "avg_score": 3.78,
   "history": [
     {
       "date": "2026-12-07",
@@ -52,6 +52,12 @@
       "date": "2026-12-11",
       "score": 4,
       "ts": "2026-12-11T00:20:28Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-11",
+      "score": 4,
+      "ts": "2026-12-11T12:19:32Z",
       "harness": "claude"
     }
   ]

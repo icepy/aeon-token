@@ -1,27 +1,27 @@
-ℹ️ RSS Digest 2026-12-11
+ℹ️ RSS Digest
 
 *rss - 2026-12-11*
 
-_TL;DR: 量子迁移从「表态」进入「排期」--Coinbase 定 1 月 19 日、Bybit 定 2027 Q3、以太坊砍非关键 EIP 换 PQAI 共识，同时 Ledger 旧固件 Taproot 漏洞据报已有真实盗币。_
+_TL;DR: Ledger 从「据报」转为官方确认并给出 1,211 BTC 暴露量、Zcash 抗量子签名在测试网块 4,726,000 激活 -- 量子线首次落到「已上线机制 + 量化暴露」。_
 
-1. *Ledger 旧固件 Taproot 漏洞据报已致真实盗币,官方未确认*
-   安全研究员 Robert Clarke(Satflow 联合创始人)称,低于 OS 2.6.0 的设备在特定条件下会暴露 Taproot(`bc1p`)地址私钥,受影响者「过去几天」地址被清空,同助记词其他地址未动。已上报 Ledger 安全团队,官方尚未公开确认。
-   Why it matters: 若属实,是「非量子」的即时盗币风险--持旧固件 + Taproot 的用户今天就可能中招;先升固件再把 Taproot 余额转到设备新生成的地址/新助记词。
-   https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw
+1. *Ledger 官方确认 Taproot 漏洞，Galaxy 估 1,211 BTC 暴露*
+   Ledger 承认旧版 Bitcoin 应用（低于 2.6.0）的 Taproot 签名可能被利用，11-12 的 2.6.0 已关闭该路径；Galaxy 估算约 52,000 个地址、1,211 BTC（占全网 0.006%）暴露，12-01 至 12-10 已有 22 个地址被清空。受影响的是「用旧固件发送过 bc1p 地址」的账户，助记词本身不受影响。
+   Why it matters: 从今晨 00:16Z 轮仍记的「官方未确认」升级为实名确认 + 暴露量，用户今天可执行 -- 升 2.6.0 后把整个账户转到新助记词或 bc1q，同一账户的下一个地址不够。
+   https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw
 
-2. *Coinbase 承诺 1 月 19 日前让全部托管比特币「抗量子」*
-   做法是把客户资金从公钥已暴露的钱包迁到一次性地址(公钥藏在哈希后直到花费),并对热钱包轮换密钥;12-04 已启动,12-14 覆盖 BCH/LTC/DOGE/DASH/ZEC,1 月 6 日扩至非质押 ETH 等,2 月 28 日覆盖 85% 资产。这是迁移缓解,不改比特币自身密码学。
-   Why it matters: 大交易所把「抗量子」变成带日期的运维动作,BTC 冷储的地址结构正在被动重排;用户无需操作,但链上会看到大额内部转账。
-   https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january
+2. *Zcash 抗量子签名 NU8 在官方测试网激活*
+   NU8 升级 12-11T06:13Z 在测试网块 4,726,000 生效，首次用 Bonsai 哈希签名方案签透明地址支付；开发方称主网「下周」升级。透明地址在 12-10 快照持有约 1,206 万 ZEC（占可核对供应 70.6%），但迁移要用户自行转进新地址。
+   Why it matters: 较 12-09 记录的投票与设计，本轮是机制真上链；主网激活后交易所/托管是否支持 Bonsai 决定这 71% 能否受保护。
+   https://www.coindesk.com/tech/2026/12/11/zcash-s-quantum-resistant-payment-upgrade-goes-live-on-official-testnet
 
-3. *以太坊为赶后量子共识,同意从 H* 分叉砍掉非关键 EIP*
-   Vitalik 称核心开发者已在 ACD 上同意移除 H* 中的非关键 EIP,为快速升级到 PQAI 抗量子共识铺路,并花大量时间讨论该升级首个重大规范提案。同期 Ethlabs 的 Julian Ma 目标:2027 年底前让用户经常用钱包用上抗量子账户。
-   Why it matters: 升级排序第一次让位给安全--被推迟的普通 EIP 因此顺延,以太坊路线图的可预测性下降;「2027 年底」是继 Solana 2027-03-31 后的第二个硬时间点。
-   https://www.theblock.co/news/ecosystems/2026-12-10-ethereum-shelves-non-critical-upgrades-race-quantum-safe-consensus-buterin-says-454252
+3. *华盛顿州法官裁定 Coinbase 质押不属证券，3.5 年诉讼落幕*
+   行政法法官 Terry A. Schuh 12-10 批准 Coinbase 简易判决，撤销州 DFI 的 400 万美元罚款、停止令及调查费用；裁定援引 SEC 2025-05 与 2026-03 质押指引，要求州法与联邦协调，尚未最终生效（20 天内可申请复审）。
+   Why it matters: 继肯塔基、佛蒙特、南卡之后又撤一州，州级「质押=证券」路径被系统拆掉，为其他州放弃同类诉讼立先例。
+   https://www.theblock.co/news/business/2026-12-11-washington-coinbase-staking-case-454684
 
-4. *Dolomite 的 USD1 池可提现流动性不足 1 美分,7,530 万美元存款被锁*
-   World Liberty 相关借款在 WLFI 11 月底暴跌后引发挤兑:其 USD1 欠款 11-29 峰值 3,120 万,已还约 88%,周四仍欠 377 万;但每次还款「几秒内」被贷方抽走,流动性未恢复。另一笔 AI Financial 的 2,560 万贷款抵押率 1.6x,低于 1.67x 门槛。Dolomite 称无坏账。
-   Why it matters: 是「治理币暴跌 → 借贷池挤兑」的活样本;OCC 将审查 USD1 11 月底短暂脱锚,关联方(World Liberty CTO 与 Dolomite 共同创始人)让风险更集中。
-   https://cointelegraph.com/news/dolomite-no-bad-debt-usd1-withdrawal-crunch
+4. *FDIC 通过 GENIUS Act 稳定币终规，2027-01-18 生效*
+   要求 1:1 储备、单对手方敞口上限 40%、两个工作日赎回、最低 500 万美元资本，储备不计入存款保险 pass-through（视为发行人公司存款）；与 OCC 口径对齐，仅待美联储。
+   Why it matters: 联邦三大监管中两家已落地，稳定币发行方的合规成本与储备结构从此有确定日期。
+   https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693
 
-*Also worth a glance:* Q4 比特币多头强平 99.7 亿美元,为 2020 年来第二高(仅次于 2025 Q4 的 126.6 亿) · 纳斯达克代币化股票场所 Latitude ATS 定 2027 Q2,BNY 与 Kraken 母公司 Payward 作初始结算对手,Canton 网络上完成 PoC · 美国 11 月 CPI 同比 3.7%、核心 2.9%,均符合预期,但核心仍远高于 2% 目标 · SEC 拟议修投资顾问记录规则,允许用区块链数据满足部分记录要求(新闻稿未点名区块链,条款待全文)
+*Also worth a glance:* 以太坊质押退出队列超 150 万 ETH、等待逾 26 天、退出约为进入 3 倍（The Defiant 转述，正文 403，仅记 feed 数字）· Goldman 以 Form AW 撤回比特币收益 ETF，12-02 刚 22.5 亿美元收购 NEOS 改走自有期权线 · 三休眠以太坊地址 10 年后移 9 万枚 ETH（约 1.33 亿美元）
