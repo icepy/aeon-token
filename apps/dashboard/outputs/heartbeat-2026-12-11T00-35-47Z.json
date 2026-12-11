@@ -1,0 +1,264 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "心跳 · 12-11 · 网关超时簇 + defillama 首败",
+        "description": "2026-12-11 00:31 UTC"
+      },
+      "children": [
+        "h2",
+        "lead",
+        "sep1",
+        "sec1h",
+        "sec1t",
+        "tbl",
+        "sec1note",
+        "sep2",
+        "sec2h",
+        "stack2",
+        "sep3",
+        "sec3h",
+        "stack3",
+        "sep4",
+        "sec4h",
+        "stack4",
+        "sep5",
+        "statusBadge",
+        "statusText"
+      ]
+    },
+    "h2": {
+      "type": "Heading",
+      "props": {
+        "text": "心跳 · 2026-12-11 00:31 UTC",
+        "level": "h2"
+      }
+    },
+    "lead": {
+      "type": "Text",
+      "props": {
+        "text": "结论：网关超时簇（新）+ defillama-radar 首次失败（新）。",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec1h": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 网关超时簇 -- 本轮唯一新信号",
+        "level": "h3"
+      }
+    },
+    "sec1t": {
+      "type": "Text",
+      "props": {
+        "text": "12-10 晚间到 12-11 凌晨约 3 小时内，4 个技能 / 5 次运行撞同一堵墙：",
+        "variant": "body"
+      }
+    },
+    "tbl": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "技能",
+          "槽位 (UTC)",
+          "结果"
+        ],
+        "rows": [
+          [
+            "arxiv-radar",
+            "12-10 22:00",
+            "❌ exit 124"
+          ],
+          [
+            "arxiv-radar",
+            "12-10 22:45",
+            "❌ exit 124"
+          ],
+          [
+            "defi-overview",
+            "12-10 23:00",
+            "❌ exit 124"
+          ],
+          [
+            "defi-overview",
+            "12-10 23:45",
+            "❌ 403 all providers failed"
+          ],
+          [
+            "defillama-radar",
+            "12-11 00:00",
+            "❌ exit 124"
+          ]
+        ]
+      }
+    },
+    "sec1note": {
+      "type": "Text",
+      "props": {
+        "text": "全部签名 = `harness run exceeded --timeout 1800s`，跑满 30 分钟被砍。4 技能同窗口同签名 ⇒ 判 provider 侧停顿，不是单 skill 回归（与 11-17 记的 HivemindOS 间歇失败同族）。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec2h": {
+      "type": "Heading",
+      "props": {
+        "text": "✅ 三已自愈，一未回写",
+        "level": "h3"
+      }
+    },
+    "stack2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "t2a",
+        "t2b"
+      ]
+    },
+    "t2a": {
+      "type": "Text",
+      "props": {
+        "text": "`arxiv-radar` 23:30 ✅、`defi-overview` 00:15 ✅、`digest` 00:20 ✅ -- 下一槽全部恢复。",
+        "variant": "body"
+      }
+    },
+    "t2b": {
+      "type": "Text",
+      "props": {
+        "text": "`defillama-radar` 45 跑 0 败的纪录断了。cron-state 仍写 `dispatched`（00:00:46Z），没有把失败回写 -- 状态文件滞后于真实结果，判据须以 run 结果为准。issue #26 已在 00:31:19Z 收到 `run_failed` 注记（score 1），与超时吻合。",
+        "variant": "body"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec3h": {
+      "type": "Heading",
+      "props": {
+        "text": "🔴 token-pick 仍赤（12-10 已报，不重复推）",
+        "level": "h3"
+      }
+    },
+    "stack3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "stat1",
+        "t3b"
+      ]
+    },
+    "stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "token-pick 成功率",
+        "value": "43%",
+        "delta": "7 跑 3 成（< 50%）",
+        "trend": "down"
+      }
+    },
+    "t3b": {
+      "type": "Text",
+      "props": {
+        "text": "7 跑 3 成 = 43% < 50% 且 total_runs ≥ 5，末轮 quality 1。状态页维持 🔴 的唯一持续性依据。",
+        "variant": "body"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec4h": {
+      "type": "Heading",
+      "props": {
+        "text": "P1 / P2 / P3",
+        "level": "h3"
+      }
+    },
+    "stack4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "t4a",
+        "t4b",
+        "t4c",
+        "t4d"
+      ]
+    },
+    "t4a": {
+      "type": "Text",
+      "props": {
+        "text": "PR 队列 0 条空。",
+        "variant": "body"
+      }
+    },
+    "t4b": {
+      "type": "Text",
+      "props": {
+        "text": "GitHub issue 8 条全为机器 health: 线程、无 label、无 urgent。",
+        "variant": "body"
+      }
+    },
+    "t4c": {
+      "type": "Text",
+      "props": {
+        "text": "MEMORY.md 无未勾 - [ ]。",
+        "variant": "body"
+      }
+    },
+    "t4d": {
+      "type": "Text",
+      "props": {
+        "text": "picks-tracker 周日首跑 12-13（warming up）；tx-explain / investigation-report 按需，均非缺失。",
+        "variant": "body"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "statusBadge": {
+      "type": "Badge",
+      "props": {
+        "text": "🔴 DEGRADED",
+        "variant": "destructive"
+      }
+    },
+    "statusText": {
+      "type": "Text",
+      "props": {
+        "text": "状态页：🔴 DEGRADED - 已重写 docs/status.md，Updated: 2026-12-11 00:31 UTC。",
+        "variant": "body"
+      }
+    }
+  }
+}
