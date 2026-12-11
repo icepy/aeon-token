@@ -3,8 +3,8 @@
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
-- **上游基线 12-07 推进到 `5ff405b`**（PR #32 merge 11:56Z，38 commits，conflicts 6→2）；#29/#30 closed-unmerged 不推水位。★ **tree 已含内容而水位陈旧 = 假 delta**（blob sha 全等）⇒ 看 apply 后 `git status` 有无 OWNED 变化。**`deleted-locally` 先查 `git ls-files`。** → [ops](/topics/ops-plumbing.md) [source: 12-07#aeon-update]
-- **`defi-overview` 12-11 两条自我修正**：① **12-09 桶下修 −2.33% ⇒「首破 $60B」里程碑被抹掉**（第四次同日桶改写 ⇒ 最新桶写的里程碑须标「待复核」）；② **F&G 在 Extreme Fear 饱和（涨跌同读 5）⇒ 不能用于转折确认**，推翻 12-09「F&G 新低 = 轧空」。★ **链级 TVL 1d 正 ≠ 流入**。→ [ctx](/topics/market-context.md) [source: logs/2026-12-11#defi-overview]
+- **上游基线 12-07 推进到 `5ff405b`**（PR #32）；#29/#30 closed-unmerged 不推水位。★ **tree 已含内容而水位陈旧 = 假 delta** ⇒ 看 apply 后 `git status` 有无 OWNED 变化。**`deleted-locally` 先查 `git ls-files`。** → [ops](/topics/ops-plumbing.md) [source: 12-07#aeon-update]
+- **`defi-overview` 12-11 四条判据**：① **12-10 桶上修 +2.03%（第五次改写，首次上修）⇒「桶只会变小」作废**；② **CG `/global` 的 `market_cap_change_percentage_24h_usd` 与自身总量互斥 ⇒ 弃用该字段，24h 自算**；③ **7d 窗口须 `.[-8]` 非 `.[-7]`**（后者是 6 日前，符号会反）；④ **广度回暖看涨幅分布不看绿盘计数**（10/20 但 8/10 <1.3% = 反抽）。★ **B3 与 B4 第二轮相反 ⇒ B3 应并入价格+广度**。→ [ctx](/topics/market-context.md) [source: logs/2026-12-11#defi-overview]
 - **预算纪律：超 8KB 先砍已归档节。**
 - **token-pick 门槛**：**BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳**。12-11 **GRASS 6/10 MEDIUM**，且**连续两日主动丢弃最高分**（12-10 PONS 9/10 日费用崩 99%；12-11 PROS 11/10 两小时 +55% + 低流通 13.6% + 费率 0.127%）⇒ ★ **高分须过基本面闸，形态症候 = 垂直拉升 + 低流通 + 高费率**。BTC $46,946（7d −7.12%）、广度 60/232 ⇒ **仍空仓**。 [source: logs/2026-12-11#token-pick]
 - **`narrative-brief`**：12-07 转 NEW 已推后，**12-08 三跑 + 12-09 一跑全 UNCHANGED**（sha256 四节未动）⇒ 加密线首位仍是量子计算威胁 BTC 签名，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md) [source: 12-09#narrative-brief]
