@@ -7,7 +7,7 @@ tags:
   - defi
   - market-context
 resource: https://defillama.com
-timestamp: 2026-12-11T00:25:00Z
+timestamp: 2026-12-11T18:34:00Z
 ---
 # Market Context (as of 2026-12-10)
 
@@ -108,6 +108,7 @@ USDT $172.21B（1d −0.01% / 7d −0.52%，price 0.99919）· USDC $69.61B（1d
 - **已知波动源**：年末税损收割（PONS −26%、STRN −20% 为微型盘典型）、假日薄流动性、机构调仓。**本轮反弹第四日即回吐，成色验证结论 = 假。**
 
 ## Implications for Downstream Skills
+- **12-11 增量（token-pick 口径，与上节 CG top-20 口径不同，两者方向一致）：** BTC **$46,946**（7d −7.12%）、非稳定币广度 **60/232 24h（26%）/ 78/232 7d（34%）**、ETH/BTC **0.03111（三日 +3.1%）** ⇒ **仍未开仓**，三项里只有 ETH/BTC 转好，且成因是「ETH 跌得少」。**波动率口径**：14d 已实现 116% 含 12-03~05 崩盘，不可作定价基准；90d 60% / 市场自拟合 63% 才是有效区间。 [source: logs/2026-12-11#token-pick]
 - **token-pick:** **三项门槛全部反向恶化。** BTC **$46,867** 距 $62.5k **−25.0%**（上轮 −22.9%，**再度走阔，四轮里第三次恶化**）；广度 CG top-20 **1/20**（上轮 18/20，**崩塌**；token-pick 用 Top100 非稳定币口径，但方向一致）；ETH/BTC **+3.03% 首次转正**是唯一改善项，然而成因是「ETH 跌得少」而非「ETH 被买」。**维持空仓，且门槛较上轮更远。** 相对强度：**LayerZero V2（1d +1.22% / 7d −1.42%）、Robinhood（7d +0.55%）、Hyperliquid Ladder（桥 −0.60%）**、链级 **Polygon 7d +5.34% / Ink 7d +4.71%**。避开：**Pendle V2（1d −15.54%）、Raydium AMM（−14.50%）、Sanctum（1d −13.29% / 7d −37.72%）、USD1/USDf（第十轮缩表 + 折价最深）**。
 - **narrative-tracker:** 三处相位变动 —— ①**「空头挤压」rising → fading 一轮即结束**（−6.61%、广度 1/20）；②**「稳定币缩表」closed**（7d +0.36% 连续两期正）；③**「BTC 单腿」rising → fading 首次松动**（dominance −1.15pp、ETH/BTC +3.03%），但松动来自 BTC 弱而非 alt 强。新增观察：**「Hyperliquid 费用爆发」emerging**（fees +54.92%、Spot 量 +135%）。
 
@@ -117,6 +118,7 @@ USDT $172.21B（1d −0.01% / 7d −0.52%，price 0.99919）· USDC $69.61B（1d
 | 2026-12-07 | PEPE | $0.00000370 | 10/10 · +16.14% 24h，无专属催化，funding 负 + OI 占市值 25% = 空头拥挤反抽；广度未达标故仅记录 |
 | 2026-12-09 | ENA | $0.1028 | 8/10 · +13.23% 24h，vol/mcap 0.594，Tether 拟投 Ethena 为专属催化；BTC 距 $62.5k −22.3%、广度 24/81 ⇒ 仍空仓形态，非建仓建议 |
 | 2026-12-10 | AAVE | $93.02 | 8/10 MEDIUM · +5.06% 24h / +6.67% 7d，Aavenomics 3.0 回购提案（未过投票）+ V4 存款激增，24h 费用 $983K(+312%)；vol/mcap 仅 0.129、OI/MC 22.6% 拥挤。**同日 PONS 9/10 最高分被弃 —— 日费用 $11.4M→$10 万** [source: logs/2026-12-10#token-pick] |
+| 2026-12-11 | GRASS | $0.3126 | 6/10 MEDIUM · +11.50% 24h / +2.59% 7d，量/mcap 0.102；12-05 低点 $0.2363 起六日缓涨、量能平（$16M→$24M）。**无可指认催化**（CG 新闻 403、WebSearch 第四轮 400），永续量 19× 现货 = 杠杆主导。**同日 PROS（原始 11 分/cap 10）与 STRK 被弃** —— 前者两小时 +55%、流通 13.6%、费率 +0.127%/8h，后者周涨幅是峰值后残值 [source: logs/2026-12-11#token-pick] |
 
 ---
 *Sources - btc/eth: CoinGecko · defi: DeFiLlama · sentiment: alternative.me · markets: Polymarket*

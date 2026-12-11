@@ -799,6 +799,18 @@ Both `defi-overview` and `token-pick` came back green on 12-09/12-10, and the wa
 
 [source: logs/2026-12-10#heartbeat]
 
+## Update (12-11): `exit 124` is a timeout, not a provider failure — and the cron-state file can lag the truth
+
+A new failure signature showed up, and it behaves differently from every gateway code before it:
+
+- **The timeout cluster: 4 skills / 5 runs / ~3h, same signature.** 12-10 22:00Z + 22:45Z `arxiv-radar`, 23:00Z `defi-overview`, 12-11 00:00Z `defillama-radar` all ended `harness run exceeded --timeout 1800s` (**exit 124**, killed at exactly 30 minutes). One interleaved slot (23:45Z `defi-overview`) was a different signature (`403 All target providers failed`). The provider-side reading is a pause at the gateway, not four independent skill regressions — same family as 11-17.
+- **★ The key new criterion: `exit 124` is not a provider failure, so the framework does not fail over.** The harness logs `exit 124 is not a provider failure; not failing over` ⇒ **a timed-out slot is simply a failed slot with no gateway retry behind it.** This is why the cluster looks like a provider stall but leaves no `403`/`402` trail — the retry path that saved earlier failures never engaged.
+- **★ When the state file lags the real run outcome, `gh run list` conclusion wins.** `defillama-radar`'s 00:00Z slot ran out the full 1800s and failed, yet `cron-state.json` still read `last_status: dispatched` / `total_failures: 0` — **the outcome was never written back.** Independent corroboration: health issue #26 got a `run_failed` score-1 note at 00:31:19Z, matching the timeout. **Criterion: dispatch state is a ledger, not a status light (same lesson as cf); read the run conclusion, not the state file, when they disagree.**
+- **Three of the four self-healed inside the window:** `arxiv-radar` 23:30Z ✅ (cf→0), `defi-overview` 00:15Z ✅, `digest` 00:20Z ✅. Only `defillama-radar` was still unverified — and it was confirmed on its next slot (12-11 第 46 轮) as a **successful catch-up run**, so the timeout was transient for all four.
+- **`token-pick` stayed red** (7 runs / 3 success / 43% < 50%, `total_runs ≥ 5`, last-quality 1) — already reported 12-10, so it is dedup'd out of notify but remains the only persistent basis for the status page's 🔴.
+
+[source: logs/2026-12-11#heartbeat]
+
 # Citations
 
 - `gh run list` showing `scheduler: cron` with `event: schedule`, `success`, 2026-10-21T10:09:10Z.

@@ -485,3 +485,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-11,narrative-brief,claude-opus-5-5,7836,1982,88320,0
 2026-12-11,token-pick,claude-opus-5-5,94804,72787,4200704,0
 2026-12-11,digest,claude-opus-5-5,81366,27011,1618560,0
+2026-12-11,memory-flush,claude-opus-5-5,79261,41309,4903424,0
