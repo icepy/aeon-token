@@ -1,0 +1,529 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "DeFi Overview - Crypto 12-10 · Risk-Off",
+        "description": "Crypto 12-10 · risk-off (conviction high) | DeFi Risk-off: 逼空退潮，广度崩塌"
+      },
+      "children": [
+        "alert",
+        "take",
+        "statsRow",
+        "sep1",
+        "tvlH",
+        "tvlT",
+        "topChainsT",
+        "sep2",
+        "moversH",
+        "moversT",
+        "sep3",
+        "feesH",
+        "feesT",
+        "feesBeatH",
+        "feesBeatT",
+        "sep4",
+        "dexH",
+        "dexT",
+        "sep5",
+        "stablesH",
+        "stablesT",
+        "sep6",
+        "realH",
+        "realT",
+        "realNote",
+        "sep7",
+        "incH",
+        "incT",
+        "sep8",
+        "macroH",
+        "macroT",
+        "macroStack",
+        "sep9",
+        "methAlert",
+        "srcT"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "⚠️ Crypto 12-10 · risk-off",
+        "message": "Crypto - 12-10 · risk-off（conviction high）",
+        "type": "warning"
+      }
+    },
+    "take": {
+      "type": "Text",
+      "props": {
+        "text": "Take: 三日逼空第四日全额回吐。BTC $50,366 → $46,867（−6.61% 24h / −12.58% 7d），广度 18/20 → 1/20（唯一绿盘 LEO +2.39%），F&G 仍 5。12-09 判「轧空非趋势修复」，今日一日还清，验证成立。",
+        "variant": "lead"
+      }
+    },
+    "statsRow": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "btcStat",
+        "ethStat",
+        "tvlStat",
+        "fngStat"
+      ]
+    },
+    "btcStat": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$46,867",
+        "delta": "−6.61% 24h / −12.58% 7d",
+        "trend": "down"
+      }
+    },
+    "ethStat": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,447.66",
+        "delta": "−3.87%",
+        "trend": "down"
+      }
+    },
+    "tvlStat": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL",
+        "value": "$59.07B",
+        "delta": "+0.54% 1d / −11.25% 7d",
+        "trend": "down"
+      }
+    },
+    "fngStat": {
+      "type": "Stat",
+      "props": {
+        "label": "Fear & Greed",
+        "value": "5",
+        "delta": "Extreme Fear · 两日钉死",
+        "trend": "down"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "tvlH": {
+      "type": "Heading",
+      "props": {
+        "text": "TVL",
+        "level": "h3"
+      }
+    },
+    "tvlT": {
+      "type": "Text",
+      "props": {
+        "text": "$59.07B（12-10 桶 +0.54% 1d / −11.25% 7d）★ 12-09 桶再下修 −2.33%（$60.15B→$58.75B），上轮「首破 $60B」里程碑被修订抹掉",
+        "variant": "body"
+      }
+    },
+    "topChainsT": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Top chains",
+          "TVL",
+          "1d",
+          "7d"
+        ],
+        "rows": [
+          [
+            "1. Ethereum",
+            "$32.28B",
+            "+0.65%",
+            "−10.59%"
+          ],
+          [
+            "2. Solana",
+            "$4.06B",
+            "−2.10%",
+            "−13.00%"
+          ],
+          [
+            "3. Base",
+            "$3.75B",
+            "+2.40%",
+            "−18.64%"
+          ]
+        ]
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "moversH": {
+      "type": "Heading",
+      "props": {
+        "text": "Movers",
+        "level": "h3"
+      }
+    },
+    "moversT": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Mover",
+          "Change",
+          "TVL",
+          "Note"
+        ],
+        "rows": [
+          [
+            "↓ Pendle V2",
+            "−15.54%",
+            "$0.59B",
+            "无量能支撑，DEX 量同日 +780% 是赎回流"
+          ],
+          [
+            "↓ Raydium AMM",
+            "−14.50%",
+            "$0.66B",
+            "Solana 链整体 −2.10% 下的最大单点"
+          ],
+          [
+            "↓ Sanctum LSTs",
+            "−13.29%",
+            "$0.77B / 7d −37.72%",
+            "连续两轮最差"
+          ],
+          [
+            "↑ Uniswap V2",
+            "+33.90%",
+            "$0.58B",
+            "单点异动，7d 仍 −9.97%"
+          ]
+        ]
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "feesH": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees leaders (24h)",
+        "level": "h3"
+      }
+    },
+    "feesT": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "Protocol",
+          "Fees (24h)",
+          "Multiple",
+          "Note"
+        ],
+        "rows": [
+          [
+            "1",
+            "Tether",
+            "$16.85M",
+            "0.99x",
+            "第十轮纹丝不动"
+          ],
+          [
+            "2",
+            "Circle USDC",
+            "$6.86M",
+            "1.01x",
+            "-"
+          ],
+          [
+            "3",
+            "Hyperliquid Perps",
+            "$4.31M",
+            "+54.92%",
+            "普跌日清算费激增"
+          ]
+        ]
+      }
+    },
+    "feesBeatH": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees beating TVL（19 条）",
+        "level": "h4"
+      }
+    },
+    "feesBeatT": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Protocol",
+          "Fees",
+          "TVL",
+          "Note"
+        ],
+        "rows": [
+          [
+            "Morpho Blue",
+            "+469%",
+            "−7.5%（$8.3B）",
+            "7d 均值被拉低的算术效应，非需求"
+          ],
+          [
+            "Aave V3",
+            "+393%",
+            "−11.9%（$12.6B）",
+            "7d 均值被拉低的算术效应，非需求"
+          ]
+        ]
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "dexH": {
+      "type": "Heading",
+      "props": {
+        "text": "DEX vol (24h)",
+        "level": "h3"
+      }
+    },
+    "dexT": {
+      "type": "Text",
+      "props": {
+        "text": "$7.08B（+15.81%）- 下跌放量。Uniswap V3 $714M（+26%）、Aero $736M、Pendle $394M（+780%）",
+        "variant": "body"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stablesH": {
+      "type": "Heading",
+      "props": {
+        "text": "Stables",
+        "level": "h3"
+      }
+    },
+    "stablesT": {
+      "type": "Text",
+      "props": {
+        "text": "$282.53B（+0.44% 1d / +0.36% 7d，连续两期正）。USDf 折价 −43.1bp 连续第四轮最差；USDT 折价 −8.1bp，四轮收窄后首次回头",
+        "variant": "body"
+      }
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "realH": {
+      "type": "Heading",
+      "props": {
+        "text": "Real yield（≥$10M，过滤后 293 池）",
+        "level": "h3"
+      }
+    },
+    "realT": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Pool",
+          "apyBase",
+          "TVL",
+          "m30"
+        ],
+        "rows": [
+          [
+            "USDC/midas-rwa",
+            "26.10%",
+            "$20M",
+            "26.43 - 最可信"
+          ],
+          [
+            "STUSDS/Sky",
+            "18.75%",
+            "$89M",
+            "29.06 - 从 13.75% 反弹"
+          ],
+          [
+            "SUSDU/unitas BSC",
+            "17.30%",
+            "$21.5M",
+            "12.13"
+          ]
+        ]
+      }
+    },
+    "realNote": {
+      "type": "Text",
+      "props": {
+        "text": "Uniswap 榜首 44.38%/43.18% 已剔除 -- m30 远高于即时，是无常损失定价",
+        "variant": "caption"
+      }
+    },
+    "sep7": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "incH": {
+      "type": "Heading",
+      "props": {
+        "text": "Incentive yield（≥$25M，43 池）",
+        "level": "h3"
+      }
+    },
+    "incT": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Pool",
+          "APY",
+          "TVL",
+          "Note"
+        ],
+        "rows": [
+          [
+            "USDG/kamino Solana",
+            "11.05%",
+            "$28M",
+            "base 8.63 + reward 2.42"
+          ],
+          [
+            "SKY/Sky",
+            "10.97%",
+            "$366M",
+            "apyBase=null，第 18 轮 100% 靠排放"
+          ],
+          [
+            "STEAKUSDG/morpho Robinhood",
+            "7.05%",
+            "$550M",
+            "链级最大单池"
+          ]
+        ]
+      }
+    },
+    "sep8": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "macroH": {
+      "type": "Heading",
+      "props": {
+        "text": "Macro",
+        "level": "h3"
+      }
+    },
+    "macroT": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Metric",
+          "Value"
+        ],
+        "rows": [
+          [
+            "BTC",
+            "$46,867（−6.61%）"
+          ],
+          [
+            "ETH",
+            "$1,447.66（−3.87%）"
+          ],
+          [
+            "F&G",
+            "5（Extreme Fear，两日钉死）"
+          ],
+          [
+            "广度",
+            "1/20"
+          ],
+          [
+            "Dominance",
+            "54.16%（−1.15pp）"
+          ],
+          [
+            "ETH/BTC",
+            "+3.03% 首次转正（因 ETH 跌得少）"
+          ],
+          [
+            "热度盘",
+            "BTC 12 月跌破 $45,000 YES 80.5%"
+          ]
+        ]
+      }
+    },
+    "macroStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "polyBadge",
+        "polyProgress"
+      ]
+    },
+    "polyBadge": {
+      "type": "Badge",
+      "props": {
+        "text": "Polymarket · BTC 12 月跌破 $45,000 = YES 80.5%",
+        "variant": "destructive"
+      }
+    },
+    "polyProgress": {
+      "type": "Progress",
+      "props": {
+        "value": 80.5,
+        "max": 100,
+        "label": "BTC 12 月跌破 $45,000 · YES"
+      }
+    },
+    "sep9": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "methAlert": {
+      "type": "Alert",
+      "props": {
+        "title": "★ 方法学两条",
+        "message": "① F&G 涨跌同值 5 ⇒ 已饱和，不能再当转折确认；② 链级 TVL 1d 9/13 为正而币价 −6.6% ⇒ TVL 桶滞后价格，只能看跨日趋势。",
+        "type": "info"
+      }
+    },
+    "srcT": {
+      "type": "Text",
+      "props": {
+        "text": "sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none",
+        "variant": "muted"
+      }
+    }
+  }
+}
