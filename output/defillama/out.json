@@ -1,1 +1,66 @@
-[]
+[
+ {
+  "id": "9614",
+  "name": "FOBO",
+  "slug": "fobo",
+  "chains": [
+   "Robinhood Chain"
+  ],
+  "tvl": 130849.51773634928,
+  "category": "Launchpad",
+  "listedAt": 1796867126,
+  "url": "",
+  "description": "Token launchpad on Robinhood Chain built on Uniswap v4 hooks. Every token launches into a pool with a floor: a",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9617",
+  "name": "Onrail",
+  "slug": "onrail",
+  "chains": [
+   "Base"
+  ],
+  "tvl": 3310.059298528503,
+  "category": "RWA",
+  "listedAt": 1796867497,
+  "url": "",
+  "description": "Onrail brings private credit onchain. Its vault on Base buys first-lien residential transition loans, each rec",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9616",
+  "name": "lockout",
+  "slug": "lockout",
+  "chains": [
+   "Robinhood Chain"
+  ],
+  "tvl": 451.5330100527487,
+  "category": "Trading App",
+  "listedAt": 1796867414,
+  "url": "",
+  "description": "Self-custodial accounts for trading tokenized equities through owner-set session limits on Robinhood Chain. Ow",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9612",
+  "name": "Harbies",
+  "slug": "harbies",
+  "chains": [
+   "Base"
+  ],
+  "tvl": 90.0300214708,
+  "category": "Gaming",
+  "listedAt": 1796866470,
+  "url": "",
+  "description": "An onchain game on Base. 91 Harbies on a hex grid build up stress; players release it for points or risk a mel",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ }
+]

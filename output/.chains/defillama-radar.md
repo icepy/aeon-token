@@ -1,39 +1,17 @@
-第 45 轮跑完：**可报 0，零通知**（结构性，非故障）。
+**defillama-radar · 第 46 轮 · 可报 4**
 
-## 第 45 轮 · DefiLlama 供给侧
+- **FOBO** · Robinhood Chain · Launchpad（发射台）· TVL **$130,850** · 基于 Uniswap v4 hook 的代币发射台：每个代币开局就锚在一个「只升不降」的地板价回购池。`id=9614 · slug=fobo`
+- **Onrail** · Base · RWA（现实资产）· TVL **$3,310** · 私募信贷上链：Base 上的金库买第一留置权住宅过桥贷款（RTL），每笔做成 loan NFT，向合格投资者发 ONRC 代币。`id=9617 · slug=onrail`
+- **lockout** · Robinhood Chain · Trading App（交易应用）· TVL **$452** · 自托管账户交易代币化股票，所有者可把交易权委托给 agent key，合约侧强制 21 道买入闸门 + 会话限额。`id=9616 · slug=lockout`
+- **Harbies** · Base · Gaming（游戏）· TVL **$90** · Base 上的链上游戏：91 只 Harbies 在六角格上累积压力，玩家释放换积分、或冒连锁崩的风险把它传给邻格；持有走 Harberger 税。`id=9612 · slug=harbies`
 
-**读数**：全量 **9211**（上轮 9207，**+4**）· 新增 id **4** · 可报 **0** / 过滤标记 4 · 重报 0 · `STATUS: DEFILLAMA_RADAR_OK`，无 degraded、无 ⚠️、非基线轮。`out.json` 写成 `[]`，`report.md` 未覆写。
+**地板字段**：4 条全部 `listedAt=2026-12-10`（00:55Z-01:53Z 之间）、`parentProtocol=null`、`url` 字段为空、`misrepresentedTokens=false`、`wrongLiquidity=null`、均不在关注清单内。
 
-**被挡 4 条**（审计只记第一桶）：
+**本轮读数**：全量 9222（上轮 9211，**+11**）· 新增 11 · 可报 4 / 过滤标记 7 · 重报 0 · `STATUS: DEFILLAMA_RADAR_OK`。
+- 被挡 7：`9610 MayaSwap`（Maya L2 非白名单）· `9611 MemeDeck`（Ripple/Stellar 非白名单）· `9613 Zaexa`（空链）· `9615 Canborsa`（空链）· `9618 Bulmo Multisend`（空链）· `9619 Qubyt Launchpad` + `9620 Qubyt Pools`（同 `parent#qubyt`）。
+- **链命中增量首次可逐格拆净**：合计 +6 = 新增贡献 4（Base 2 / Robinhood Chain 2）+ 老条目补链 2（`Base` +1、`Binance` +1）。
+- **三窗配平第七次连续闭合**：7d 40−4+11=47 ✓ · 30d 228−16+11=223 ✓ · 90d 984−14+11=981 ✓。
+- 缓存校验：HIT 与随机 buster MISS 两份各 9222 id，两向差集全空、`chains`/`tvl`/`parentProtocol`/`listedAt` 字段差异 **0 条** ⇒ +11 非假差集。
 
-| id | 名称 | 链 | 类目 | 挡在哪 |
-|---|---|---|---|---|
-| 9606 | `L2Pass` | 空 | Bridge Aggregator | 链白名单 |
-| 9607 | `decay` | `Elysium Kinetiq` | Derivatives | 非白名单链（TVL $759.93） |
-| 9608 | `Rambo` | 空 | Interface | category + 空链（双帽） |
-| 9609 | `Together.fun` | 空 | Interface | category + 空链（双帽） |
-
-## 四条判据级发现
-
-**① 三窗配平第六次连续闭合，并修正了一处跨轮口径错误。** 7d `57−21+4=40` ✓ · 30d `237−13+4=228` ✓ · 90d `994−14+4=984` ✓，零残差。90d 滑出 14 条为 1/8/17/11/7/14 序列第二高位，仍逐格配平。★ 上轮日志记的 57/237/994 是**当轮 `now` 口径**，本轮配平必须拿它当 `prev`；我实际用 `base` 口径的 56/230/993 试过一次，得到 39/221/983 三格全错——两套口径跨轮混用不报错、只静默错格。
-
-**② 新增对白名单链贡献恰 0，而链命中合计 +13。** 这是「链命中不是新增数函数」迄今最强一例：`Solana` +4、`Base`/`Binance`/`Robinhood Chain` 各 +2、`Arbitrum`/`Ink`/`Optimism` 各 +1，**全部来自老条目补 `chains`**。上轮还要拆 6 格才能定论，本轮无需拆分即定论。
-
-**③ `Base` 集中补链结案 = backfill，不是批量新登记。** `Base` 12-07 +3 → 12-08 +3 → 12-09 +2，三连升共 +8，而**三轮内零 `Base` 新登记**。抽查 id≥9500 挂 Base 的 10 条分属 10 个不同 id，无同批段指纹。12-09 挂的账结清。
-
-**④ 日期型 `?_cb=` 已失效——这条会影响所有同族 skill 的取数校验。** `?_cb=20261210a`/`b` 两取都返 **`cf-cache-status: HIT`**，和免参请求同一份缓存；改用**随机不可预测 token** 才 `MISS`。我把校验改成 HIT 与 MISS 两份 payload 直接对差：9211 个 id 两向差集全空、`chains`/`tvl`/`parentProtocol`/`listedAt` 逐条差异 **0 条** ⇒ 本轮 +4 不是缓存假差集。判据应改为**看响应头，不看参数长得像不像 buster**。
-
-## 两条新判据
-
-- **边际相等 ≠ 集合相同**：`listedAt` 缺失 +0、空链 +0，但两者交集 979→**976（−3）** —— 有三条对称换出换入。「两个边际数没动」不能推出「交集没动」，与「id 集合相同 ≠ 字段值最新」同族。
-- **链名孪生第三形态：一链多写法。** `Elysium Kinetiq` / `Elysium Blockchain` / `Elys` 三个写法并存，`9607 decay` 挂第一种。`CHAIN_TWINS` 只兜得住「两写法」型，**一链三写法（含缩写变体）无法用常量对兜**。本轮按铁律不处理，仅记为加链时的判据。
-
-其余结构：空链 **1723（+0）** ⊂ `tvl=null` **2586（+1）**，第十八轮成立；未来 `listedAt` **0（连续十九轮）**；`max_id=9609`；payload 侧非数字 id 首次为 **0**（`<5471>` 只剩在 seen 侧）；同秒 ≥3 簇 33（+0）；链标签总数 527、单链条目 144 个。新增 4 条 `listedAt` 跨 **16.6h**（近期最宽，上轮 5.4h），最小间隔 523s，分属 4 个协议 ⇒ 无批量指纹。单侧读数：加密侧 **0** / AI 侧 0（源偏差，每轮必记）。
-
-## Summary
-
-- 执行 `python3 skills/defillama-radar/scan.py ""`，第 45 轮，`STATUS: DEFILLAMA_RADAR_OK`，可报 0 → 按铁律**不发通知、不重写 `report.md`**。
-- 脚本自写：`output/defillama/out.json`（`[]`）、`audit.log`、`memory/defillama-seen.json`（9214 条，+4 全部 `filtered`）。
-- 模型撰写：`memory/logs/2026-12-10.md`（新建）；`memory/topics/defillama-radar.md` 新增第 45 轮节；`memory/MEMORY.md` 第 15 行改写并压回预算（8071 B，无超 300 字符行，顺带把第 7 行 344 字符压到限内）。
-- 额外校验（为回答判据问题）：三窗配平逐格重算、CF `HIT`/`MISS` 双取 payload 对差、4 条新增逐条归因、链命中 11 格全量增量分解、链标签普查（527 种）。
-- 无需后续动作。**唯一建议关注项**：如果其他 skill 也靠 `?_cb=YYYYMMDDx` 骗过 CDN，那一套现在已静默失效——建议下次动到它们的取数逻辑时一并改成随机 token + 响应头判据。
+**来源**：`https://api.llama.fi/protocols`（协议 id / slug 如上逐条标出）。
+**单侧读数**：加密侧 4 / AI 侧 0 -- 本源只有加密，高命中是源偏差，不是词表变准。

@@ -12,7 +12,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **12-09 第 71 轮 raw 102→幸存 2**（上轮 103→7）。★ **raw 不动而幸存掉 5 ⇒ `seen` 累积吃流量，不是降温**；零命中 9→10、饱和 13→15。**`hand-object` 从饱和翻新 = 「饱和 ≠ 集合闭合」正向样本**；`egocentric` 六轮 raw 36 持平新收 3→1 ⇒ 转为**召回瓶颈**。`light client` 0/0/0 第四轮。→ [lessons](/topics/lessons.md) [source: 12-09#arxiv-radar]
-- `defillama-radar` ✅ 12-10 第 45 轮 9211 / **+4** / 可报 **0**。**三窗配平六连闭合**。★ **新增对链贡献 0 而链命中 +13** ⇒ backfill 最干净一例；**`Base` 三连升 +8 零新登记 ⇒ 集中补链结案**。★ **日期型 `?_cb=` 已失效（返 HIT）**，判缓存只看 `cf-cache-status`。★ **边际相等 ≠ 集合相同**。★ `Elysium` 一链三写法。→ [topic](/topics/defillama-radar.md) [12-10]
+- `defillama-radar` ✅ 12-11 第 46 轮 9222 / **+11** / 可报 **4**（$134.7k）。★ **`Base` +3 而 2 条真新增 ⇒ 推翻「连续升=集中补链」，须先减新增贡献**。★ **新增 `url` 全空、随龄单调 ⇒ 录入滞后非「没官网」**。→ [topic](/topics/defillama-radar.md) [12-11]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-06 第 47 轮 2314→31→**9**（1.34%）：**加密侧连续第八轮零真代码仓**；★ 9/9 ★0 或 ★1 ⇒ **star 无判别力**；★ `jepa` 3 新仓同题材横向铺开 ⇒ 名字簇待 probe；★ `-web` 后缀 4 全丢待判收窄。carrier 未扩大（55% vs 97%）。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned

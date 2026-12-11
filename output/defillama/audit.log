@@ -1,7 +1,10 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9207 · parent=0 · category=2 · 链白名单=2 · 拉取失败=0
-全量 9211 · 新增 id 4（可报 0 / 过滤标记 4）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9211 · parent=2 · category=0 · 链白名单=5 · 拉取失败=0
+全量 9222 · 新增 id 11（可报 4 / 过滤标记 7）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1922 · Base=952 · Solana=492 · Arbitrum=1064 · Ink=35 · Binance=1172 · BSC=0 · Optimism=399 · OP Mainnet=0 · Hyperliquid L1=228 · Robinhood Chain=347
-单侧读数: 加密侧 0 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-ℹ️ 本轮可报 0 = 结构性（无新增 / 全部被过滤 / 已通知过），不是故障。
+链命中: Ethereum=1922 · Base=955 · Solana=492 · Arbitrum=1064 · Ink=35 · Binance=1173 · BSC=0 · Optimism=399 · OP Mainnet=0 · Hyperliquid L1=228 · Robinhood Chain=349
+单侧读数: 加密侧 4 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
+  FOBO · Robinhood Chain · tvl=130849.51773634928 · Launchpad · 1796867126
+  Onrail · Base · tvl=3310.059298528503 · RWA · 1796867497
+  lockout · Robinhood Chain · tvl=451.5330100527487 · Trading App · 1796867414
+  Harbies · Base · tvl=90.0300214708 · Gaming · 1796866470
