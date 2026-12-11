@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-10T10:01:40Z",
+  "last_analyzed": "2026-12-11T10:01:35Z",
   "quality_score": 4,
-  "assessment": "Correct and verifiable no-op run: remote fetch succeeded (http=200, 25256 bytes), all four section hashes already seen plus 47 cross-round tag dedups, so notify correctly skipped by design — a completed UNCHANGED task, clearly explained with paths and state, though inherently routine rather than insightful.",
+  "assessment": "Legitimate no-op run: fetched remote narratives.md (http=200, 25256 bytes, no fallback), found 0 new sections, 47 entries deduped across ticks, correctly skipped notification and left files untouched — matches the skill's check/dedupe job with concrete verifiable details.",
   "flags": [],
-  "avg_score": 3.37,
+  "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-11-11",
-      "score": 3,
-      "ts": "2026-11-11T10:01:23Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-12",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-10",
       "score": 4,
       "ts": "2026-12-10T10:01:40Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-11",
+      "score": 4,
+      "ts": "2026-12-11T10:01:35Z",
       "harness": "claude"
     }
   ]
