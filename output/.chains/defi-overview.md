@@ -1,47 +1,51 @@
-⚠️ Crypto 12-10 · risk-off
+ℹ️ Crypto 2026-12-11 · chop
 
-**Crypto - 12-10** · risk-off (conviction high) | DeFi Risk-off: 逼空退潮，广度崩塌
+*Crypto - 2026-12-11* - **chop**（conviction medium）| DeFi 三维度字面 Risk-off：TVL −2.52% / DEX 量 −12.93% / 稳定币 +0.20%
 
-**Take:** 三日逼空第四日全额回吐。BTC $50,366 → **$46,867（−6.61% 24h / −12.58% 7d）**，广度 **18/20 → 1/20**（唯一绿盘 LEO +2.39%），F&G 仍 5。**12-09 判「轧空非趋势修复」，今日一日还清，验证成立。**
+*Take*
+价格振幅收敛到 ±1%，广度 1/20→10/20 但 8/10 涨幅 <1.3%，F&G 第三日钉 5 ⇒ 跌不动也买不起的横向磨底。
+证据：DEX 24h 量 $6.18B（−12.93%），昨日 +15.81% 的抛售放量已退潮，买卖双枯。
 
-**TVL:** $59.07B（12-10 桶 +0.54% 1d / **−11.25% 7d**）★ 12-09 桶再下修 −2.33%（$60.15B→$58.75B），上轮「首破 $60B」里程碑被修订抹掉
+*TVL:* $58.74B（−2.52% 24h / −8.07% 7d）
+★ **12-10 桶被上修 +2.03%（$59.07B → $60.27B）-- 第五次桶事后改写，且是上修。上轮「1d +0.54%」结论作废。**
 
-**Top chains**
-1. Ethereum $32.28B（+0.65% 1d / −10.59% 7d）
-2. Solana $4.06B（−2.10% / −13.00%）
-3. Base $3.75B（+2.40% / **−18.64%**）
+*Top chains*
+1. Ethereum $31.91B（−3.17%）
+2. Solana $3.97B（−6.69%）
+3. Tron $3.85B（−0.09%）
+Base $3.83B（+0.14%，唯一持平）· **Ink $0.67B（+12.09%，本轮最强）** · Bitcoin 链 $0.55B（**−11.40%**）
 
-**Movers**
-↓ Pendle V2 −15.54%（$0.59B）- 无量能支撑，DEX 量同日 +780% 是赎回流
-↓ Raydium AMM −14.50%（$0.66B）- Solana 链整体 −2.10% 下的最大单点
-↓ Sanctum LSTs −13.29%（$0.77B / 7d −37.72%）- 连续两轮最差
-↑ Uniswap V2 +33.90%（$0.58B）- 单点异动，7d 仍 −9.97%
+*Movers*
+↑ Ink +12.09%（$0.60B → $0.67B）- 无明确催化，链级单点异动
+↓ Bitcoin 链 −11.40%（$0.62B → $0.55B）- 连续两日崩塌，无新增可观测数据
 
-**Fees leaders (24h)**
-1. Tether $16.85M（0.99x，第十轮纹丝不动）
-2. Circle USDC $6.86M（1.01x）
-3. **Hyperliquid Perps $4.31M（+54.92%）** - 普跌日清算费激增
+*Fees leaders（24h）*
+1. Tether $16.85M（1.00x vs 7d 均，第十一轮不动）
+2. Circle USDC $6.91M（1.01x）
+3. Hyperliquid Perps $3.06M（−29.10%，昨日 +54.9% 清算费脉冲已退潮）
 
-**Fees beating TVL（19 条）**
-• Morpho Blue fees +469% / TVL −7.5%（$8.3B）· Aave V3 +393% / −11.9%（$12.6B）- 仍是「7d 均值被拉低」的算术效应，非需求
+*Fees beating TVL（7d）*
+• Aave V3 +201.9% / TVL −7.69% - 算术效应（24h fees 仅 $0.86M）
+• Morpho Blue +106.2% / TVL −0.44% - 同上，非当期需求
 
-**DEX vol (24h):** $7.08B（**+15.81%**）- **下跌放量**。Uniswap V3 $714M（+26%）、Aero $736M、Pendle $394M（+780%）
+*DEX vol（24h）:* $6.18B（−12.93%） top: Uniswap V4 $977M（+15.2%）、Aero $718M（−0.7%）、Uniswap V3 $630M（+17.3%）
+★ 内部反向：Uniswap 双版本 +15~17% vs Orca −32%、Pancake −23% ⇒ 量跌集中在 Solana 侧
 
-**Stables:** $282.53B（+0.44% 1d / +0.36% 7d，连续两期正）。USDf 折价 −43.1bp 连续第四轮最差；**USDT 折价 −8.1bp，四轮收窄后首次回头**
+*Stables:* $282.07B（+0.20%） - USDGO +15.84%、USDS +7.69% 领涨 vs USD1 −9.07% 独跌；USDf 折价 −41.2bp 仍最深
 
-**Real yield（≥$10M，过滤后 293 池）**
-• USDC/midas-rwa 26.10% apyBase（$20M，m30 26.43 - 最可信）
-• STUSDS/Sky 18.75%（$89M，m30 29.06 - 从 13.75% 反弹）
-• SUSDU/unitas BSC 17.30%（$21.5M，m30 12.13）
-_Uniswap 榜首 44.38%/43.18% 已剔除 -- m30 远高于即时，是无常损失定价_
+*Real yield（≥$10M，m30 过滤）*
+• STUSDS（Sky, ETH）- 28.75% apyBase（$88M）
+• USDC（midas-rwa, ETH）- 26.10% apyBase（$20M）
+• SUSDU（unitas, BSC）- 18.42% apyBase（$29M）
+⚠ STUSDS 与 SKY 11.65% 同属 Sky 生态，表内真实利率仅其四成 -- 当稳定收益读会高估约 2.5 倍
 
-**Incentive yield（≥$25M，43 池）**
-• USDG/kamino Solana 11.05%（$28M，base 8.63 + reward 2.42）
-• SKY/Sky 10.97%（$366M，**apyBase=null，第 18 轮 100% 靠排放**）
-• STEAKUSDG/morpho Robinhood 7.05%（$550M，链级最大单池）
+*Incentive yield（≥$25M）*
+• USDG（kamino, SOL）- 12.77%（$28M，base 10.38 + reward 2.39）
+• SKY（sky-lending, ETH）- 11.65%（$345M，apyBase=null，100% 靠排放）
 
-**Macro:** BTC $46,867（−6.61%）/ ETH $1,447.66（−3.87%）· F&G **5（Extreme Fear，两日钉死）** · 广度 **1/20** · dominance 54.16%（−1.15pp）· ETH/BTC **+3.03% 首次转正**（因 ETH 跌得少）· 热盘：**BTC 12 月跌破 $45,000 YES 80.5%**
-
-★ **方法学两条：** ① F&G 涨跌同值 5 ⇒ 已饱和，不能再当转折确认；② 链级 TVL 1d 9/13 为正而币价 −6.6% ⇒ TVL 桶滞后价格，只能看跨日趋势。
+*Macro:* BTC $46,793（−0.34%）/ ETH $1,445.60（−0.05%）· dominance 54.11%（−0.05pp）· F&G 5（Extreme Fear）· 广度 10/20 · hot: "BTC 12 月跌破 $45,000" YES 79.0%
+Polymarket 全近端档小幅回落 1-7pp，$52.5k 触及档回落最多（46.5%→39.5%）-- 上沿预期被削。
 
 _sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none_
+_⚠ CG `/global` 的 24h 变化字段（−3.58%）与自身总量（$1.742T，+0.35%）矛盾，已弃用，24h 自算_
+_⚠ B3 三维度字面判 Risk-off，B4 全信号判 chop -- 见日志「规则冲突」条_

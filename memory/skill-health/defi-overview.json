@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-11T00:23:42Z",
-  "quality_score": 4,
-  "assessment": "Comprehensive one-pass crypto read hitting every required component (regime, DeFi verdict, movers, yields, fees, breadth, F&G, prediction markets, macro) with useful cross-round comparisons and two sharp methodology caveats; the extreme BTC ~$46.9K figure is internally coherent and plausibly API-sourced but externally unverified, keeping it just below 5.",
+  "last_analyzed": "2026-12-11T23:08:14Z",
+  "quality_score": 5,
+  "assessment": "Complete one-pass crypto read hitting every element of the skill's job—regime verdict with evidence, TVL/chains, movers, fees, DEX volume, stables, real/incentive yields, breadth, F&G, and prediction markets—backed by per-source status, self-flagged data conflicts (CG /global contradiction, B3/B4 rule conflict, bucket revisions invalidating prior conclusions), and genuine insight (stablecoin real-yield overstatement ~2.5x, DEX volume drop isolated to Solana); internally coherent and plausibly sourced.",
   "flags": [],
-  "avg_score": 3.9,
+  "avg_score": 3.93,
   "history": [
-    {
-      "date": "2026-10-29",
-      "score": 4,
-      "ts": "2026-10-29T23:17:30Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-30",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-11",
       "score": 4,
       "ts": "2026-12-11T00:23:42Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-11",
+      "score": 5,
+      "ts": "2026-12-11T23:08:14Z",
       "harness": "claude"
     }
   ]

@@ -487,3 +487,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-11,digest,claude-opus-5-5,81366,27011,1618560,0
 2026-12-11,memory-flush,claude-opus-5-5,79261,41309,4903424,0
 2026-12-11,arxiv-radar,claude-opus-5-5,39713,17772,1189632,0
+2026-12-11,defi-overview,claude-opus-5-5,99043,84901,7187328,0
