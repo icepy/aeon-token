@@ -1,12 +1,10 @@
 {
   "skill": "token-pick",
-  "last_analyzed": "2026-12-10T11:44:42Z",
+  "last_analyzed": "2026-12-11T11:42:11Z",
   "quality_score": 1,
-  "assessment": "Output is only a boilerplate call-to-action asking for a ticker; it delivers no token recommendation, no prediction market pick, no scoring or quantified analysis, and no skip-branch reasoning, so the skill's actual job was not performed.",
+  "assessment": "Output is a single teaser line asking for a ticker; it delivers no token recommendation, no prediction market pick, no scoring or quantified rationale, so the skill's core job is unfulfilled.",
   "flags": [
-    "empty_output",
-    "low_quality",
-    "generic_content"
+    "empty_output"
   ],
   "avg_score": 1,
   "history": [
@@ -26,6 +24,12 @@
       "date": "2026-12-10",
       "score": 1,
       "ts": "2026-12-10T11:44:42Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-11",
+      "score": 1,
+      "ts": "2026-12-11T11:42:11Z",
       "harness": "claude"
     }
   ]

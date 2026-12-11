@@ -1,0 +1,63 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Token Pick"
+      },
+      "children": [
+        "stack"
+      ]
+    },
+    "stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "badge",
+        "heading",
+        "text",
+        "separator",
+        "hint"
+      ]
+    },
+    "badge": {
+      "type": "Badge",
+      "props": {
+        "text": "token-movers::deep-dive",
+        "variant": "secondary"
+      }
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Token Pick",
+        "level": "h2"
+      }
+    },
+    "text": {
+      "type": "Text",
+      "props": {
+        "text": "想要更深的单币报告？回一个 ticker 或合约地址。",
+        "variant": "body"
+      }
+    },
+    "separator": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hint": {
+      "type": "Text",
+      "props": {
+        "text": "Reply with a ticker symbol or contract address to request a deeper single-coin report.",
+        "variant": "muted"
+      }
+    }
+  }
+}
