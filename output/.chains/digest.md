@@ -1,36 +1,27 @@
-ℹ️ RSS Digest 2026-12-10
+ℹ️ RSS Digest 2026-12-11
 
-*rss - 2026-12-10*
+*rss - 2026-12-11*
 
-_TL;DR: 香港把加密免税写进法条、欧盟定下数字欧元框架、法国拟对隐私币入刑 -- 一天之内三条司法辖区同时收紧或让利,而交易所开始把币搬进新格式地址。_
+_TL;DR: 量子迁移从「表态」进入「排期」--Coinbase 定 1 月 19 日、Bybit 定 2027 Q3、以太坊砍非关键 EIP 换 PQAI 共识，同时 Ledger 旧固件 Taproot 漏洞据报已有真实盗币。_
 
-1. *香港加密免税正式成法,可追溯至 2025/26 税年*
-   立法会 12-09 三读通过《2026 年税务(修订)条例草案》,把数字资产(含 HKD 计价稳定币)纳入私募基金、单一家族办公室投资工具的免税资产清单,附带权益(carried interest)同样适用,追溯至 2025 年 4 月 1 日起的课税年度。排除的是「赋予港币或合格投资以外标的权益」的代币。
-   Why it matters: 条文已定,机构可据此申报 2025/26 年度利得税;这是与新加坡争夺家办注册地的价格战,不再是政策预期。
-   https://cointelegraph.com/news/hong-kong-passes-crypto-tax-break-courting-funds-and-family-offices
+1. *Ledger 旧固件 Taproot 漏洞据报已致真实盗币,官方未确认*
+   安全研究员 Robert Clarke(Satflow 联合创始人)称,低于 OS 2.6.0 的设备在特定条件下会暴露 Taproot(`bc1p`)地址私钥,受影响者「过去几天」地址被清空,同助记词其他地址未动。已上报 Ledger 安全团队,官方尚未公开确认。
+   Why it matters: 若属实,是「非量子」的即时盗币风险--持旧固件 + Taproot 的用户今天就可能中招;先升固件再把 Taproot 余额转到设备新生成的地址/新助记词。
+   https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw
 
-2. *法国拟对隐私币与混币入刑:5 年监禁 + 37.5 万欧元罚金*
-   左翼 GDR 党团 Nicolas Sansu 于本周二在国民议会提交法案,25 人联署。拟新增刑法条款,处罚「使用带内置匿名功能的加密资产交易」;自托管钱包年内任一时刻超 5 万欧元须申报;加密换稳定币列为应税事件;拟建仿 FICOBA 的全国加密账户登记册。已交财政委员会,两院通过方能成法,无表决日期。
-   Why it matters: 一旦通过,法国持币者的自托管与 Monero/Zcash 使用直接面临刑责 -- 这是欧盟 2027 年 7 月起禁匿名币规则的国家级落地,比监管指引更硬。
-   https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers
+2. *Coinbase 承诺 1 月 19 日前让全部托管比特币「抗量子」*
+   做法是把客户资金从公钥已暴露的钱包迁到一次性地址(公钥藏在哈希后直到花费),并对热钱包轮换密钥;12-04 已启动,12-14 覆盖 BCH/LTC/DOGE/DASH/ZEC,1 月 6 日扩至非质押 ETH 等,2 月 28 日覆盖 85% 资产。这是迁移缓解,不改比特币自身密码学。
+   Why it matters: 大交易所把「抗量子」变成带日期的运维动作,BTC 冷储的地址结构正在被动重排;用户无需操作,但链上会看到大额内部转账。
+   https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january
 
-3. *OP Labs 裁员约一半,ZK 证明上线在即被叫停*
-   据被裁工程师 Paul Dowman 在 X 自述(12-09),OP Labs 本轮裁掉约半数员工,是 2026 年第二轮;安全研究员 Maurelian 亦同期离开。OP Labs 未公开确认规模。此前 12-07 因以太坊基金会 12-06 将 BN254 曲线判为「非量子攻击者亦可破」,Optimism 推迟了 ZK 证明上线 -- Dowman 的团队已部署 Sepolia,距激活只差两天。
-   Why it matters: 客户侧 Base 已于 2 月脱离 OP Stack,现在连密码学改造的人力也砍掉,Superchain 的「共享安全层」卖点在被两头削。
-   https://www.coindesk.com/business/2026/12/10/optimism-developer-op-labs-lays-off-roughly-half-its-workforce-engineer-says
+3. *以太坊为赶后量子共识,同意从 H* 分叉砍掉非关键 EIP*
+   Vitalik 称核心开发者已在 ACD 上同意移除 H* 中的非关键 EIP,为快速升级到 PQAI 抗量子共识铺路,并花大量时间讨论该升级首个重大规范提案。同期 Ethlabs 的 Julian Ma 目标:2027 年底前让用户经常用钱包用上抗量子账户。
+   Why it matters: 升级排序第一次让位给安全--被推迟的普通 EIP 因此顺延,以太坊路线图的可预测性下降;「2027 年底」是继 Solana 2027-03-31 后的第二个硬时间点。
+   https://www.theblock.co/news/ecosystems/2026-12-10-ethereum-shelves-non-critical-upgrades-race-quantum-safe-consensus-buterin-says-454252
 
-4. *欧盟就数字欧元达成协议,2027 年试点*
-   欧洲议会与理事会就数字欧元法律框架达成政治协议,含离线支付钱包与「不得拒收现金」条款;持有上限与支付处理费的计算机制亦已议定,正式立法批准仍在走流程。
-   Why it matters: 央行数字货币从提案进入可施工阶段,且明写离线能力 -- 这是对「稳定币已够用」论的正面回应(拉加德 12-09 称数字欧元「比稳定币好得多」)。
-   https://decrypt.co/384930/eu-strikes-deal-to-create-digital-euro-ban-no-cash-signs
+4. *Dolomite 的 USD1 池可提现流动性不足 1 美分,7,530 万美元存款被锁*
+   World Liberty 相关借款在 WLFI 11 月底暴跌后引发挤兑:其 USD1 欠款 11-29 峰值 3,120 万,已还约 88%,周四仍欠 377 万;但每次还款「几秒内」被贷方抽走,流动性未恢复。另一笔 AI Financial 的 2,560 万贷款抵押率 1.6x,低于 1.67x 门槛。Dolomite 称无坏账。
+   Why it matters: 是「治理币暴跌 → 借贷池挤兑」的活样本;OCC 将审查 USD1 11 月底短暂脱锚,关联方(World Liberty CTO 与 Dolomite 共同创始人)让风险更集中。
+   https://cointelegraph.com/news/dolomite-no-bad-debt-usd1-withdrawal-crunch
 
-5. *BTC 失守 48,000,逼近连续 10 周下跌的纪录*
-   12-10 亚洲时段 BTC 跌破 48,000,回吐周三盘中重上 50,000 的涨幅。Cointelegraph 指出若本周收于 46,400 下方,将创连续 10 周收跌的纪录;BTC 正回踩已实现价格($51,570)下方。
-   Why it matters: 上周低点 $40,782 与 12-09 高点 $51,100 之间已震荡 25%,连跌周数若成纪录,说明这是趋势而非轧空后的整理 -- 与 12-09 记的「三日逼空」作反向检验。
-   https://cointelegraph.com/news/bitcoin-loses-50k-all-hawkish-fed-meeting-stock-futures
-
-*Also worth a glance:*
-- 美国现货 BTC ETF 三日净流入约 8.03 亿美元(前两日 6.32 亿 12-09 已报,本轮增量来自第三个交易日)-- 资金在进、价格在退 [https://www.coindesk.com/business/2026/12/10/live-updates-bitcoin-slips-under-usd48-000-as-traders-brace-for-cpi-after-fed-hike]
-- Upbit 冷钱包同一区块内 15 笔转出约 8.6 万枚 BTC(约 42 亿美元),旧 P2PKH 地址转至 bc1q 新地址,余额仅剩约 939 枚,转账前有小额测试,疑为钱包格式迁移 [https://www.theblock.co/news/business/2026-12-10-upbit-moves-bitcoin-holdings-to-new-wallets-453197]
-- Lummis 提交法案,要求单资产加密 ETF 在量子硬分叉后持有分叉币 180 天;现制下 IBIT(约 80.1 万枚 BTC)可直接放弃 [https://www.theblock.co/news/regulation/2026-12-09-se-lummis-pushes-crypto-etf-protections-warnings-future-quantum-threats-453120]
-- Solana 称链上代币化 RWA 达 62 亿美元,为一年前 13.1 亿美元的 4.7 倍(源 RWA.xyz) · TON Core 两位核心开发者 Makosov、Emelyanenko 宣布结束在 TON 的工作 [https://www.techflowpost.com/newsletter/149243/ton-core-two-core-developers-end-ton-project-work]
+*Also worth a glance:* Q4 比特币多头强平 99.7 亿美元,为 2020 年来第二高(仅次于 2025 Q4 的 126.6 亿) · 纳斯达克代币化股票场所 Latitude ATS 定 2027 Q2,BNY 与 Kraken 母公司 Payward 作初始结算对手,Canton 网络上完成 PoC · 美国 11 月 CPI 同比 3.7%、核心 2.9%,均符合预期,但核心仍远高于 2% 目标 · SEC 拟议修投资顾问记录规则,允许用区块链数据满足部分记录要求(新闻稿未点名区块链,条款待全文)

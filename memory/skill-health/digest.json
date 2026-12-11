@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-10T12:24:30Z",
+  "last_analyzed": "2026-12-11T00:20:28Z",
   "quality_score": 4,
-  "assessment": "Well-structured, well-sourced RSS digest with a synthesizing TL;DR, five substantive items each with a 'Why it matters' analysis, plus extras, internally consistent dates/prices and plausible article URLs, though the future-dated specifics cannot be independently verified here.",
+  "assessment": "Substantive, well-structured multi-source crypto digest with dated specifics, per-item analysis, source links, and cross-item insight; minor risk that some figures are unverifiable but framing is appropriately hedged.",
   "flags": [],
-  "avg_score": 3.71,
+  "avg_score": 3.75,
   "history": [
     {
       "date": "2026-12-07",
@@ -46,6 +46,12 @@
       "date": "2026-12-10",
       "score": 4,
       "ts": "2026-12-10T12:24:30Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-11",
+      "score": 4,
+      "ts": "2026-12-11T00:20:28Z",
       "harness": "claude"
     }
   ]
