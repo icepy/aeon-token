@@ -1,26 +1,23 @@
-arxiv-radar vN · 窗口 30 天 · 词 27 · 原始 104 · 幸存 4 · var=''
-丢弃 seen(记忆)=99 · seen(本轮重复)=1 · EXCL=0 · carrier=0 · 查询失败=0
-窗口内最新收录日期: 2026-12-09（周三，距今 1 天）— 正常
-六分类（单位=词）: 未测到(试过失败)=0 · 未尝试(熔断跳过)=0 · 窗口内零命中=10 · 低频探针=0 · 全已见(饱和)=13 · 有新增=4
+arxiv-radar vN · 窗口 30 天 · 词 27 · 原始 104 · 幸存 2 · var=''
+丢弃 seen(记忆)=102 · seen(本轮重复)=0 · EXCL=0 · carrier=0 · 查询失败=0
+窗口内最新收录日期: 2026-12-10（周四，距今 1 天）— 正常
+六分类（单位=词）: 未测到(试过失败)=0 · 未尝试(熔断跳过)=0 · 窗口内零命中=9 · 低频探针=0 · 全已见(饱和)=16 · 有新增=2
 未配 carrier 表的词 15 个（走默认 crypto 表，仅登记不报错）: verifiable inference · verifiable computation · verifiable training · auditable training · proof of training · proof-of-useful-work · light client · zero-knowledge · consensus · data availability sampling · restaking · staking · RWA · latent dynamics · EIP-1559
    auditable training: win=0 60d=1 90d=3
    proof of training: win=0 60d=0 90d=1
    proof-of-useful-work: win=0 60d=2 90d=2
    cat:cs.CR AND ti:"MEV": win=0 60d=0 90d=3
    automated market maker: win=0 60d=1 90d=2
-   RWA: win=0 60d=0 90d=1
    embodied data: win=0 60d=0 90d=1
    robot manipulation data: win=0 60d=0 90d=2
    ti:"EIP-1559": win=0 60d=1 90d=2
    light client: win=0 60d=0 90d=0
-   └ 窗口太短（跨窗有命中）→ **非真零，别删** 9 个: auditable training · proof of training · proof-of-useful-work · cat:cs.CR AND ti:"MEV" · automated market maker · RWA · embodied data · robot manipulation data · ti:"EIP-1559"
+   └ 窗口太短（跨窗有命中）→ **非真零，别删** 8 个: auditable training · proof of training · proof-of-useful-work · cat:cs.CR AND ti:"MEV" · automated market maker · embodied data · robot manipulation data · ti:"EIP-1559"
    └ 跨窗皆 0 → **先换写法**（同义写法也 0 才判死词）1 个: light client
-全已见（饱和，**别删**）: verifiable computation(raw=2) · verifiable training(raw=1) · zero-knowledge(raw=11) · ti:"consensus" AND cat:cs.DC(raw=7) · data availability sampling(raw=1) · restaking(raw=1) · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)(raw=1) · embodied AI(raw=6) · ti:"data engine" AND cat:cs.RO(raw=3) · ti:"human data" AND cat:cs.RO(raw=3) · ti:"data generation" AND cat:cs.RO(raw=6) · ti:"human demonstration" AND cat:cs.RO(raw=6) · ti:"latent dynamics" AND cat:cs.RO(raw=2)
-   饱和词 raw 命中的最新发布日期: verifiable computation=11-29 · verifiable training=11-24 · zero-knowledge=12-07 · ti:"consensus" AND cat:cs.DC=12-04 · data availability sampling=11-29 · restaking=11-23 · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)=11-24 · embodied AI=11-27 · ti:"data engine" AND cat:cs.RO=12-02 · ti:"human data" AND cat:cs.RO=12-06 · ti:"data generation" AND cat:cs.RO=12-03 · ti:"human demonstration" AND cat:cs.RO=12-07 · ti:"latent dynamics" AND cat:cs.RO=12-04
+全已见（饱和，**别删**）: verifiable inference(raw=3) · verifiable computation(raw=2) · verifiable training(raw=1) · zero-knowledge(raw=11) · ti:"consensus" AND cat:cs.DC(raw=5) · data availability sampling(raw=1) · restaking(raw=1) · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)(raw=1) · robot data(raw=6) · embodied AI(raw=6) · ti:"data engine" AND cat:cs.RO(raw=3) · ti:"human data" AND cat:cs.RO(raw=3) · ti:"egocentric" AND cat:cs.RO(raw=36) · ti:"data generation" AND cat:cs.RO(raw=6) · ti:"hand-object" AND cat:cs.RO(raw=9) · ti:"latent dynamics" AND cat:cs.RO(raw=2)
+   饱和词 raw 命中的最新发布日期: verifiable inference=12-09 · verifiable computation=11-29 · verifiable training=11-24 · zero-knowledge=12-07 · ti:"consensus" AND cat:cs.DC=12-04 · data availability sampling=11-29 · restaking=11-23 · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)=11-24 · robot data=12-09 · embodied AI=11-27 · ti:"data engine" AND cat:cs.RO=12-02 · ti:"human data" AND cat:cs.RO=12-06 · ti:"egocentric" AND cat:cs.RO=12-09 · ti:"data generation" AND cat:cs.RO=12-03 · ti:"hand-object" AND cat:cs.RO=12-09 · ti:"latent dynamics" AND cat:cs.RO=12-04
    读法: 最新发布日期在近 30 天内 → 话题活着，是 seen 饱和（**别删**）；停在 60 天前 → 才考虑降温，且需再一轮确认
-词表原始/新收: ti:"egocentric" AND cat:cs.RO=36/1 · zero-knowledge=11/0 · ti:"hand-object" AND cat:cs.RO=9/1 · ti:"consensus" AND cat:cs.DC=7/0 · robot data=6/1 · embodied AI=6/0 · ti:"data generation" AND cat:cs.RO=6/0 · ti:"human demonstration" AND cat:cs.RO=6/0 · verifiable inference=3/1 · ti:"data engine" AND cat:cs.RO=3/0 · ti:"human data" AND cat:cs.RO=3/0 · verifiable computation=2/0 · ti:"latent dynamics" AND cat:cs.RO=2/0 · verifiable training=1/0 · data availability sampling=1/0 · restaking=1/0 · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)=1/0 · auditable training=0/0 · proof of training=0/0 · proof-of-useful-work=0/0 · light client=0/0 · cat:cs.CR AND ti:"MEV"=0/0 · automated market maker=0/0 · RWA=0/0 · embodied data=0/0 · robot manipulation data=0/0 · ti:"EIP-1559"=0/0
-  2026-12-09 [verifiable inference] When Do Activation Lookups Accelerate Verifiable Inference?
-  2026-12-09 [robot data+ti:"egocentric" AND cat:cs.RO] Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot D · 名字=Atom-0
-  2026-12-09 [ti:"egocentric" AND cat:cs.RO] Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models
-  2026-12-09 [ti:"hand-object" AND cat:cs.RO] DexCoRe: Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions · 名字=DexCoRe
-hits 流水: 追加 4 行（列序 日期/键/名字/窗口，窗口=30）
+词表原始/新收: ti:"egocentric" AND cat:cs.RO=36/0 · zero-knowledge=11/0 · ti:"hand-object" AND cat:cs.RO=9/0 · ti:"human demonstration" AND cat:cs.RO=7/1 · robot data=6/0 · embodied AI=6/0 · ti:"data generation" AND cat:cs.RO=6/0 · ti:"consensus" AND cat:cs.DC=5/0 · verifiable inference=3/0 · ti:"data engine" AND cat:cs.RO=3/0 · ti:"human data" AND cat:cs.RO=3/0 · verifiable computation=2/0 · ti:"latent dynamics" AND cat:cs.RO=2/0 · verifiable training=1/0 · data availability sampling=1/0 · restaking=1/0 · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)=1/0 · RWA=1/1 · auditable training=0/0 · proof of training=0/0 · proof-of-useful-work=0/0 · light client=0/0 · cat:cs.CR AND ti:"MEV"=0/0 · automated market maker=0/0 · embodied data=0/0 · robot manipulation data=0/0 · ti:"EIP-1559"=0/0
+  2026-12-10 [RWA] rwa-lens: Web Provenance and Reader Verification for Address Roles in Tokenized Real-Wor
+  2026-12-09 [ti:"human demonstration" AND cat:cs.RO] Human Demonstrations and RL Data Yield Different Chunking Effectiveness: Activity Sparsi
+hits 流水: 追加 2 行（列序 日期/键/名字/窗口，窗口=30）

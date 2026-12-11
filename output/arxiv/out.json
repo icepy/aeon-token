@@ -1,55 +1,28 @@
 [
  {
-  "id": "2612.15055",
-  "term": "verifiable inference",
+  "id": "2612.15955",
+  "term": "RWA",
   "terms": [
-   "verifiable inference"
+   "RWA"
   ],
   "window": 30,
   "name": "",
-  "title": "When Do Activation Lookups Accelerate Verifiable Inference?",
-  "published": "2026-12-09",
-  "link": "https://arxiv.org/abs/2612.15055",
+  "title": "rwa-lens: Web Provenance and Reader Verification for Address Roles in Tokenized Real-World Asset Analytics",
+  "published": "2026-12-10",
+  "link": "https://arxiv.org/abs/2612.15955",
   "carrier": "token"
  },
  {
-  "id": "2612.15177",
-  "term": "robot data",
+  "id": "2612.15903",
+  "term": "ti:\"human demonstration\" AND cat:cs.RO",
   "terms": [
-   "robot data",
-   "ti:\"egocentric\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "Atom-0",
-  "title": "Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data",
-  "published": "2026-12-09",
-  "link": "https://arxiv.org/abs/2612.15177",
-  "carrier": "robotic"
- },
- {
-  "id": "2612.15069",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
+   "ti:\"human demonstration\" AND cat:cs.RO"
   ],
   "window": 30,
   "name": "",
-  "title": "Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models",
+  "title": "Human Demonstrations and RL Data Yield Different Chunking Effectiveness: Activity Sparsity as a Key Indicato",
   "published": "2026-12-09",
-  "link": "https://arxiv.org/abs/2612.15069",
-  "carrier": "robot"
- },
- {
-  "id": "2612.14623",
-  "term": "ti:\"hand-object\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"hand-object\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "DexCoRe",
-  "title": "DexCoRe: Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions",
-  "published": "2026-12-09",
-  "link": "https://arxiv.org/abs/2612.14623",
-  "carrier": "robot"
+  "link": "https://arxiv.org/abs/2612.15903",
+  "carrier": "robotic"
  }
 ]

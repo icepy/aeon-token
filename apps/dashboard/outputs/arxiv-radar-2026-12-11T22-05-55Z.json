@@ -1,0 +1,159 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar",
+        "description": "窗口 30 天 · 原始 104 · 幸存 2"
+      },
+      "children": [
+        "stack_main"
+      ]
+    },
+    "stack_main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "grid_stats",
+        "sep_1",
+        "heading_rwa",
+        "story_rwa",
+        "stack_rwa_details",
+        "sep_2",
+        "heading_embodied",
+        "story_embodied",
+        "stack_emb_details"
+      ]
+    },
+    "grid_stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "sm"
+      },
+      "children": [
+        "stat_window",
+        "stat_raw",
+        "stat_survived"
+      ]
+    },
+    "stat_window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天"
+      }
+    },
+    "stat_raw": {
+      "type": "Stat",
+      "props": {
+        "label": "原始",
+        "value": "104"
+      }
+    },
+    "stat_survived": {
+      "type": "Stat",
+      "props": {
+        "label": "幸存",
+        "value": "2"
+      }
+    },
+    "sep_1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading_rwa": {
+      "type": "Heading",
+      "props": {
+        "text": "真实资产上链",
+        "level": "h3"
+      }
+    },
+    "story_rwa": {
+      "type": "StoryLink",
+      "props": {
+        "title": "rwa-lens - 给 RWA 计量补「网页证据链」：把每个发行方地址角色的官网/浏览器标签 + Internet Archive 快照按月存档，16 个代币的乘余额可复算",
+        "href": "https://arxiv.org/abs/2612.15955",
+        "source": "arXiv"
+      }
+    },
+    "stack_rwa_details": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "text_rwa_data",
+        "text_rwa_sensitivity"
+      ]
+    },
+    "text_rwa_data": {
+      "type": "Text",
+      "props": {
+        "text": "数据点：4 个发行方页面在 2024-02 至 2026-11 间共 97 个存档版本；Circle USYC teller 改过两次，Ondo 现行 OUSG 合约首次出现于 2025-06；43 个有成交的资产-月中只有 14 个能被存档佐证。",
+        "variant": "body"
+      }
+    },
+    "text_rwa_sensitivity": {
+      "type": "Text",
+      "props": {
+        "text": "敏感度：2026-08 去掉一个无来源记录的角色，某基金残差换手率从 43.9% → 89.7%（翻倍）。",
+        "variant": "body"
+      }
+    },
+    "sep_2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading_embodied": {
+      "type": "Heading",
+      "props": {
+        "text": "具身数据",
+        "level": "h3"
+      }
+    },
+    "story_embodied": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Human Demonstrations and RL Data Yield Different Chunking Effectiveness",
+        "href": "https://arxiv.org/abs/2612.15903",
+        "source": "Guo, Chen, Zhang · 2026-12-09（arXiv）"
+      }
+    },
+    "stack_emb_details": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "text_emb_summary",
+        "text_emb_metric"
+      ]
+    },
+    "text_emb_summary": {
+      "type": "Text",
+      "props": {
+        "text": "人类示教数据与 RL 生成数据的最优 action chunk 长度不同：人类数据在中等 chunk 最好，RL 数据随 chunk 增大退化（Diffusion Policy / ACT / 图像策略一致）。",
+        "variant": "body"
+      }
+    },
+    "text_emb_metric": {
+      "type": "Text",
+      "props": {
+        "text": "归因指标：activity sparsity（动作维度不活跃的比例）-- 人类数据稀疏度高、RL 数据低。",
+        "variant": "body"
+      }
+    }
+  }
+}
