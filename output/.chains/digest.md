@@ -1,27 +1,27 @@
-ℹ️ rss digest 2026-12-12
+ℹ️ RSS Digest 2026-12-12
 
 *rss - 2026-12-12*
 
-_TL;DR: 九连跌追平 2022 纪录，周日收盘定生死；供给侧同时看到两件事--Ledger 漏洞扩到七条链，算力价格跌穿上轮熊市底部。_
+_TL;DR: 量子叙事一日内三层落地--渣打拆出可迁 450 万与不可迁 200 万枚、TD Cowen 昨已把折价写进目标价、ECB 把"可换算法"定为数字欧元架构前提；同日 Solana 上 Hylo 被闪贷打掉近 68% 的 hyUSD 供应。_
 
-1. *Ledger 漏洞从 Bitcoin 扩到 7 个应用，根因是 SDK 随机数*
-   Ledger 确认同一缺陷影响 Kaspa、Qtum、Acre、Babylon Vault、Core、Hashi、Solar 七款应用：SDK 生成随机值的方式有偏，同一密钥签够多笔即可反推私钥。助记词不受影响；受过影响的用户更新后须换新账户。硬件侧已为 Stax/Flex/Nano Gen5/Nano X/Nano S Plus 发布 OS 更新。
-   Why it matters: 12-11 报的是"旧版 Bitcoin 应用"官方确认，本轮是扩围--修复面从一条链变成七条链
-   https://cointelegraph.com/news/ledger-finds-seven-apps-affected-private-key-vulnerability-bitcoin
+1. *Solana 借贷协议 Hylo 遭闪电贷攻击，hyUSD 供应一日蒸发近 68%*
+   攻击者利用 hyloSOL 实时汇率与每 epoch 定期更新的存储汇率之间的价差，用同一钱包的 11 笔闪电贷在约 12 秒内完成；Earn Pool 约 986.37 万枚 hyUSD 被销毁，06:29 触发紧急暂停，攻击者净获利约 519 万美元。
+   Why it matters: DefiLlama 独立读数同向--Hylo TVL 33.53M→25.26M（−24.7%）、hyUSD 流通 15.66M→5.03M（−67.9%）；"实时价 vs 快照价"这类陈旧汇率缺陷在 Solana 上再次复现。
+   https://www.techflowpost.com/newsletter/149485/hylo-attack-emergency-pause-9-86m-hyusd-burned
 
-2. *算力价格跌到 $21/PH/s/日，比 2022 熊市底部还低 63%*
-   Glassnode 记录的历史新低；2022 年底部是 $57/PH/s/日，而 BTC 现价已是那时的两倍多--差额来自区块奖励从 6.5 BTC 减到 3.125 BTC。CoinWarz 预计周六难度下调约 7.25%。
-   Why it matters: JPMorgan 估生产成本 $86,000、市价 $46,700，缺口正逼矿工卖储备或转 AI 机房
-   https://www.theblock.co/news/ecosystems/2026-12-11-bitcoin-miners-face-revenue-squeeze-hashprice-falls-63-below-2022-bear-market-lows-454729
+2. *渣打把量子风险拆成"能迁的 450 万枚"与"迁不动的 200 万枚"*
+   约 600 多万枚 BTC（约占已发行总量三分之一）公钥已在链上暴露；其中约 450 万枚由大型机构集中托管、相对容易协调迁移，剩余约 200 万枚在自托管地址、含中本聪约 110 万枚，迁移难度大。
+   Why it matters: 首个把"威胁"拆成可操作存量口径的机构测算--450 万 vs 200 万直接决定强制迁移争议里谁的币会被优先处理，比单纯威胁量化硬一档。
+   https://www.techflowpost.com/newsletter/149515/standard-charter-bitcoin-quantum-risk-2m-dormant-btc-migration-difficulty
 
-3. *Titus 用 CRA 联合决议试图整条废掉 CFTC 事件合约规则*
-   众议员 Dina Titus（内华达民主党）周五提出否决决议，要撤销 12-04 定稿、12-09 登记、2027-02-08 生效的整套事件合约框架。美国博彩协会背书，称 CFTC 侵蚀州与部落的博彩管辖权。
-   Why it matters: 规则 2 月 8 日照常生效，除非决议两院通过并获签署或凑够推翻否决的票
-   https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule
+3. *Robinhood 11 月事件合约 65 亿张（+117%），加密名义量同期 −48%*
+   11 月事件合约同比 +117%、环比 +10%；加密名义成交额降至 149 亿美元、同比 −48%、环比 −12%。Bernstein 预计 2028 年预测市场为其贡献 17 亿美元收入，据此上调三年收入预估 3%/4%/3%。
+   Why it matters: 同一份月报两条业务反向走--收入结构正从币圈 beta 切到事件盘，估值锚不再是 BTC 波动率。
+   https://cointelegraph.com/news/robinhood-event-contracts-rise-117-crypto-trading-halves
 
-4. *TD Cowen 把 2027 年底 BTC 目标从 $159,159 砍到 $104,038*
-   同时下调以太 2027 目标至 $2,579（原 $3,163），并下调五只加密资产储备公司股票目标价，理由直指上周量子抛售。上周 BTC 跌 22.6% 至约 $41,000，后反弹至约 $46,000。
-   Why it matters: 卖方把"量子折价"正式写进估值模型，这是第一条带具体数字的机构级定价下修
-   https://www.theblock.co/news/markets/2026-12-11-td-cowen-cuts-year-end-2027-bitcoin-forecast-to-104000-lowers-crypto-treasury-stock-targets-after-quantum-selloff-454733
+4. *ECB 把"可换算法"写成数字欧元的架构前提*
+   执委 Piero Cipollone 在米兰称要建"能频繁、轻易更换密码算法的架构"，理由是"AI 告诉我们，破解密码保护算法可能变成反复发生的事件"；数字欧元拟 2027 下半年起 12 个月试点，商家须在上线后 18 个月内支持线下支付。
+   Why it matters: 央行把 cryptoagility 定为默认设计而非补丁--"算法会过期"被写进货币基础设施的第一份官方口径。
+   https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says
 
-_Also worth a glance:_ 九周连跌追平 2022 纪录、九周抹去约 46%，周日收在 $46,492 下方即创 2010 年以来最长 · 持有不足 1 BTC 的实体近 14 日增持 1.74 万枚 BTC，速度为 FTX 低点以来最快（Glassnode） · Binance 冷钱包升级转出 18.59 万 BTC（约 87.2 亿美元） · BlackRock 连续 4 日流入 13.66 万枚 ETH（约 1.97 亿美元）
+*Also worth a glance:* Ledger 扩围后续--第三方 Unlost 称已把 31 个受影响地址资金转入其托管地址并发链上通知，持有人须邮箱核验领回（今晨已报扩围，此为新增动作） · MetaMask 2027-01-31 关停验证者与池化质押，Lido/Rocket Pool 不受影响 · Adam Back 主张 SHRINCS 之外引入 P-521，称有现成库与 SECG 认证
