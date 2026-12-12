@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-11T12:19:32Z",
+  "last_analyzed": "2026-12-12T01:05:36Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured RSS digest with four sourced stories plus a glance section; each item carries specific figures, source URLs, and an actionable 'why it matters' (e.g., upgrade to 2.6.0 then migrate the whole account), with transparent honesty about a 403 source. Not a 5 only because the highly specific figures are aggregation-level and unconfirmable here, not original analysis.",
+  "assessment": "Substantive multi-item digest with clear per-item rationale, specific sourced figures, and links; structure and specificity are consistent with real reporting and no internal contradictions, though individual figures cannot be independently verified from the output alone.",
   "flags": [],
-  "avg_score": 3.78,
+  "avg_score": 3.8,
   "history": [
     {
       "date": "2026-12-07",
@@ -58,6 +58,12 @@
       "date": "2026-12-11",
       "score": 4,
       "ts": "2026-12-11T12:19:32Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-12",
+      "score": 4,
+      "ts": "2026-12-12T01:05:36Z",
       "harness": "claude"
     }
   ]

@@ -1,27 +1,27 @@
-ℹ️ RSS Digest
+ℹ️ rss digest 2026-12-12
 
-*rss - 2026-12-11*
+*rss - 2026-12-12*
 
-_TL;DR: Ledger 从「据报」转为官方确认并给出 1,211 BTC 暴露量、Zcash 抗量子签名在测试网块 4,726,000 激活 -- 量子线首次落到「已上线机制 + 量化暴露」。_
+_TL;DR: 九连跌追平 2022 纪录，周日收盘定生死；供给侧同时看到两件事--Ledger 漏洞扩到七条链，算力价格跌穿上轮熊市底部。_
 
-1. *Ledger 官方确认 Taproot 漏洞，Galaxy 估 1,211 BTC 暴露*
-   Ledger 承认旧版 Bitcoin 应用（低于 2.6.0）的 Taproot 签名可能被利用，11-12 的 2.6.0 已关闭该路径；Galaxy 估算约 52,000 个地址、1,211 BTC（占全网 0.006%）暴露，12-01 至 12-10 已有 22 个地址被清空。受影响的是「用旧固件发送过 bc1p 地址」的账户，助记词本身不受影响。
-   Why it matters: 从今晨 00:16Z 轮仍记的「官方未确认」升级为实名确认 + 暴露量，用户今天可执行 -- 升 2.6.0 后把整个账户转到新助记词或 bc1q，同一账户的下一个地址不够。
-   https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw
+1. *Ledger 漏洞从 Bitcoin 扩到 7 个应用，根因是 SDK 随机数*
+   Ledger 确认同一缺陷影响 Kaspa、Qtum、Acre、Babylon Vault、Core、Hashi、Solar 七款应用：SDK 生成随机值的方式有偏，同一密钥签够多笔即可反推私钥。助记词不受影响；受过影响的用户更新后须换新账户。硬件侧已为 Stax/Flex/Nano Gen5/Nano X/Nano S Plus 发布 OS 更新。
+   Why it matters: 12-11 报的是"旧版 Bitcoin 应用"官方确认，本轮是扩围--修复面从一条链变成七条链
+   https://cointelegraph.com/news/ledger-finds-seven-apps-affected-private-key-vulnerability-bitcoin
 
-2. *Zcash 抗量子签名 NU8 在官方测试网激活*
-   NU8 升级 12-11T06:13Z 在测试网块 4,726,000 生效，首次用 Bonsai 哈希签名方案签透明地址支付；开发方称主网「下周」升级。透明地址在 12-10 快照持有约 1,206 万 ZEC（占可核对供应 70.6%），但迁移要用户自行转进新地址。
-   Why it matters: 较 12-09 记录的投票与设计，本轮是机制真上链；主网激活后交易所/托管是否支持 Bonsai 决定这 71% 能否受保护。
-   https://www.coindesk.com/tech/2026/12/11/zcash-s-quantum-resistant-payment-upgrade-goes-live-on-official-testnet
+2. *算力价格跌到 $21/PH/s/日，比 2022 熊市底部还低 63%*
+   Glassnode 记录的历史新低；2022 年底部是 $57/PH/s/日，而 BTC 现价已是那时的两倍多--差额来自区块奖励从 6.5 BTC 减到 3.125 BTC。CoinWarz 预计周六难度下调约 7.25%。
+   Why it matters: JPMorgan 估生产成本 $86,000、市价 $46,700，缺口正逼矿工卖储备或转 AI 机房
+   https://www.theblock.co/news/ecosystems/2026-12-11-bitcoin-miners-face-revenue-squeeze-hashprice-falls-63-below-2022-bear-market-lows-454729
 
-3. *华盛顿州法官裁定 Coinbase 质押不属证券，3.5 年诉讼落幕*
-   行政法法官 Terry A. Schuh 12-10 批准 Coinbase 简易判决，撤销州 DFI 的 400 万美元罚款、停止令及调查费用；裁定援引 SEC 2025-05 与 2026-03 质押指引，要求州法与联邦协调，尚未最终生效（20 天内可申请复审）。
-   Why it matters: 继肯塔基、佛蒙特、南卡之后又撤一州，州级「质押=证券」路径被系统拆掉，为其他州放弃同类诉讼立先例。
-   https://www.theblock.co/news/business/2026-12-11-washington-coinbase-staking-case-454684
+3. *Titus 用 CRA 联合决议试图整条废掉 CFTC 事件合约规则*
+   众议员 Dina Titus（内华达民主党）周五提出否决决议，要撤销 12-04 定稿、12-09 登记、2027-02-08 生效的整套事件合约框架。美国博彩协会背书，称 CFTC 侵蚀州与部落的博彩管辖权。
+   Why it matters: 规则 2 月 8 日照常生效，除非决议两院通过并获签署或凑够推翻否决的票
+   https://cointelegraph.com/news/us-lawmaker-seeks-overturn-cftcs-new-prediction-market-rule
 
-4. *FDIC 通过 GENIUS Act 稳定币终规，2027-01-18 生效*
-   要求 1:1 储备、单对手方敞口上限 40%、两个工作日赎回、最低 500 万美元资本，储备不计入存款保险 pass-through（视为发行人公司存款）；与 OCC 口径对齐，仅待美联储。
-   Why it matters: 联邦三大监管中两家已落地，稳定币发行方的合规成本与储备结构从此有确定日期。
-   https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693
+4. *TD Cowen 把 2027 年底 BTC 目标从 $159,159 砍到 $104,038*
+   同时下调以太 2027 目标至 $2,579（原 $3,163），并下调五只加密资产储备公司股票目标价，理由直指上周量子抛售。上周 BTC 跌 22.6% 至约 $41,000，后反弹至约 $46,000。
+   Why it matters: 卖方把"量子折价"正式写进估值模型，这是第一条带具体数字的机构级定价下修
+   https://www.theblock.co/news/markets/2026-12-11-td-cowen-cuts-year-end-2027-bitcoin-forecast-to-104000-lowers-crypto-treasury-stock-targets-after-quantum-selloff-454733
 
-*Also worth a glance:* 以太坊质押退出队列超 150 万 ETH、等待逾 26 天、退出约为进入 3 倍（The Defiant 转述，正文 403，仅记 feed 数字）· Goldman 以 Form AW 撤回比特币收益 ETF，12-02 刚 22.5 亿美元收购 NEOS 改走自有期权线 · 三休眠以太坊地址 10 年后移 9 万枚 ETH（约 1.33 亿美元）
+_Also worth a glance:_ 九周连跌追平 2022 纪录、九周抹去约 46%，周日收在 $46,492 下方即创 2010 年以来最长 · 持有不足 1 BTC 的实体近 14 日增持 1.74 万枚 BTC，速度为 FTX 低点以来最快（Glassnode） · Binance 冷钱包升级转出 18.59 万 BTC（约 87.2 亿美元） · BlackRock 连续 4 日流入 13.66 万枚 ETH（约 1.97 亿美元）
