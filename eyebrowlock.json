@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T05:36:03.852579723Z",
+  "generatedAt": "2026-12-12T11:30:55.452617443Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -2102,7 +2102,7 @@
         },
         {
           "path": "SKILL.md",
-          "hash": "f9977945576bb3451442422681ed13bbe63ba8c5df31b9e22155f357c8384198"
+          "hash": "8aa5eac57336b70a688ec727a4c14a6cc48d6caa88ca785f7052c23a55ff3b3e"
         },
         {
           "path": "fixtures/README.md",
@@ -2121,7 +2121,7 @@
           "hash": "2300653056e64107c579d22d52f2fcfb5ecbd7f5996b8fc636747d5e6e78ba41"
         }
       ],
-      "contentHash": "sha256-aa4121609e7e279ba9677b722bb7bab43e9dc02c229730ff9a7d0196774119af",
+      "contentHash": "sha256-0393e17a6173d41c732714a87732f8b2d6b9d4986fb1209c7c4a59fa49e77385",
       "discoveredFrom": "skills/sc-audit/SKILL.md"
     },
     {
