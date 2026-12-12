@@ -7,9 +7,9 @@ tags:
   - defi
   - market-context
 resource: https://defillama.com
-timestamp: 2026-12-11T23:40:00Z
+timestamp: 2026-12-12T18:50:00Z
 ---
-# Market Context (as of 2026-12-11)
+# Market Context (as of 2026-12-11 · token-pick 门槛 12-12 更新)
 
 > **Take:** chop — 崩盘后第六日进入「横向磨底」：BTC **$46,793（−0.34% 24h / −2.54% 7d）**，价格振幅收敛到 ±1%，但广度回暖到 **10/20**（昨 1/20），F&G 仍钉 **5（Extreme Fear）**。Conviction: **medium** —— 价格、F&G 一致无方向，广度与 TVL 则给出矛盾读数（广度 1/20→10/20 回暖，而 TVL 12-11 桶再度 −2.52% 至 $58.74B）。
 
@@ -105,7 +105,8 @@ USDT $172.14B（1d −0.04% / 7d −0.46%，price 0.99911）· USDC $69.46B（1d
 - **已知波动源**：年末税损收割（ZETA −14.6% 为最新一例）、假日薄流动性。
 
 ## Implications for Downstream Skills
-- **token-pick:** **门槛仍未齐。** BTC $46,793 距 $62.5k **−25.1%**（与上轮 −25.0% 持平，停止恶化但未改善）；广度 CG top-20 **10/20**（上轮 1/20，**大幅修复**，但 8/10 涨幅 <1.3% 属假回暖）；ETH/BTC **0.030894 持平**（上轮唯一改善项本轮停滞）。**三项里 1 持平 1 修复 1 仍远，维持空仓。** 相对强度：**LayerZero V2（1d +0.80% / 连六轮抗跌）、Morpho Blue（1d +0.84%）、Robinhood（1d −1.63% 但 7d 稳）、链级 Ink（1d +12.09% / 7d +13.13%）、Polygon（7d +4.59%）**。避开：**Bitcoin 链（1d −11.40% / 7d −24.53%）、Solana（1d −6.69%）、USD1/USDf（缩表 + 折价最深）**。
+- **token-pick（12-12 更新，快照主体仍是 12-11 桶）：** **门槛首次双项翻正。** BTC 7d **+7.58%**（自 −7.12% 转正）、广度 24h **125/239**（自 60/232）、广度 7d **155/239**（自 78/232）—— 自建门槛以来第一次广度真正回到非稳定币多数。唯一反向项 **ETH/BTC 0.030661（−1.44%）**。★ 领头羊是 LTC 这类高 beta 老币（2 倍 beta）⇒ **资金在轮动到高 beta，不是全面 risk-on**。判读：**信号成立，仍不是建仓建议。**
+  - 12-11 相对强度（保留）：LayerZero V2（1d +0.80%，连六轮抗跌）、Morpho Blue（+0.84%）、链级 Ink（+12.09% / 7d +13.13%）、Polygon（7d +4.59%）；避开 Bitcoin 链（1d −11.40% / 7d −24.53%）、Solana（1d −6.69%）、USD1/USDf（缩表 + 折价最深）。 [source: logs/2026-12-11#defi-overview]
 - **narrative-tracker:** 三处相位变动 —— ①**新增「磨底无量」emerging**（振幅 ±1% + 量 −12.93%）；②**「空头挤压」fading → closed**（五日无二次脉冲）；③**「BTC 单腿」fading 停滞**（dominance −0.05pp、ETH/BTC 持平，上轮松动未延续）。
 
 ## Token Picks Made
@@ -115,6 +116,7 @@ USDT $172.14B（1d −0.04% / 7d −0.46%，price 0.99911）· USDC $69.46B（1d
 | 2026-12-09 | ENA | $0.1028 | 8/10 · +13.23% 24h，vol/mcap 0.594，Tether 拟投 Ethena 为专属催化；BTC 距 $62.5k −22.3%、广度 24/81 ⇒ 仍空仓形态，非建仓建议 |
 | 2026-12-10 | AAVE | $93.02 | 8/10 MEDIUM · +5.06% 24h / +6.67% 7d，Aavenomics 3.0 回购提案（未过投票）+ V4 存款激增，24h 费用 $983K(+312%)；vol/mcap 仅 0.129、OI/MC 22.6% 拥挤。**同日 PONS 9/10 最高分被弃 —— 日费用 $11.4M→$10 万** [source: logs/2026-12-10#token-pick] |
 | 2026-12-11 | GRASS | $0.3126 | 6/10 MEDIUM · +11.50% 24h / +2.59% 7d，量/mcap 0.102；12-05 低点 $0.2363 起六日缓涨、量能平（$16M→$24M）。**无可指认催化**（CG 新闻 403、WebSearch 第四轮 400），永续量 19× 现货 = 杠杆主导。**同日 PROS（原始 11 分/cap 10）与 STRK 被弃** —— 前者两小时 +55%、流通 13.6%、费率 +0.127%/8h，后者周涨幅是峰值后残值 [source: logs/2026-12-11#token-pick] |
+| 2026-12-12 | LTC | $38.74 | **10/10 HIGH** · +5.36% 24h / +15.35% 7d，量/mcap 0.117，市值 $3.019B(#24)。**四周来首个过基本面闸的高分**：全流通 99.997%、OKX 费率 −0.0156%/8h（空头付多头）、OI 仅市值 0.56% —— PONS/PROS 三症候全反向。催化仅 Santiment 鲸鱼 +180，无项目级事件；30d 仍 −21.66% [source: logs/2026-12-12#token-pick] |
 
 ---
 *Sources - btc/eth: CoinGecko · defi: DeFiLlama · sentiment: alternative.me · markets: Polymarket*

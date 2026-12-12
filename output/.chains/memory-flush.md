@@ -1,36 +1,28 @@
-# memory-flush · 2026-12-11
+Memory flush complete.
 
-**扫描窗口 `2026-12-10 → 2026-12-11`**（watermark `2026-12-10`，state-file 口径，读 2 个日文件）。无 >14 天缺口、未 clamp；轮转归档 0 个月（41 个日文件，阈值 45）。起点 **7,950 字节 / 38 行**，终点 **8,077 字节 / 38 行 / 无超长行** —— within budget。
+## 本次 consolidate 的四个事实组
 
-## 本轮提升的关键事实
+**1. token-pick：LTC 10/10 首次过基本面闸（12-12）**
+四周来第一次高分不只是动量堆出来的。三条 PONS 症候逐条反向：台阶式推进（非两小时 +55%）、全流通 99.997%（非 13.6%）、负资金费率 −0.0156%/8h 且 OI 仅市值 0.56%（非 +0.127%、19× 现货）。新判据：三项同时成立，纯动量高分才进候选池。
 
-**1. 新的故障签名 `exit 124`（超时，不是网关拒绝）**
+**2. 门槛首次双项翻正，但结论只能是「信号成立」**
+BTC 7d 由 −7.12% 转 **+7.58%**、广度 24h 由 60/232 到 **125/239**；唯一反向项 ETH/BTC **−1.44%**。且领头的是 LTC 这类 2 倍 beta 老币 ⇒ 资金在轮动到高 beta，不是全面 risk-on。判据：多判据门槛必须逐项列正负，汇总分不做好坏裁定。
 
-4 个技能 / 5 次运行 / 约 3 小时同簇：12-10 22:00Z + 22:45Z `arxiv-radar`、23:00Z `defi-overview`、12-11 00:00Z `defillama-radar` 全部 `harness run exceeded --timeout 1800s`。两条新判据：
+**3. arxiv-radar 第 73 轮：`egocentric` 差集首次归零**
+raw 与上轮逐字相同（104），但新收 1→0 ⇒ 旧判读「召回瓶颈稳定」须改写：瓶颈不是难捞，而是**捞到的都已在 `seen` 里**。判话题死活只能靠 maxpub（12-09，仍活）。加密侧靠 `RWA` 单点（上次 2026-10-26），是偶发不是趋势。
 
-- **`exit 124` 不是 provider failure，框架不 failover**（harness 原文日志）⇒ 超时槽位直接判失败，没有网关回退兜底。这解释了为什么簇看起来像网关停摆，却不留 403/402 痕迹 —— 之前救回失败的重试路径根本没触发。
-- **状态文件滞后于真实结果时，以 `gh run list` 的 conclusion 为准。** `defillama-radar` 跑满 1800s 失败，而 `cron-state.json` 仍写 `dispatched` / `total_failures: 0`（outcome 未回写），issue #26 的 00:31:19Z `run_failed` 注记是独立佐证。四者中三个窗口内自愈，第四个在下一槽以补跑确认成功。
+**4. defi-overview B3/B4 规则冲突第二次复现**
+横盘日 B3（只含 TVL/量/稳定币）给字面 Risk-off，B4 全信号读 chop。缺主导维度（价格/广度）时普跌与横盘都会被误标。同节收拢 `.[-7]`→`.[-8]`（符号会反）与 CG `/global` 的 24h 字段与自身总量互斥（自算 +0.35% vs 字段 −3.58%）。
 
-**2. `defi-overview` 的两条自我修正（本轮最有价值）**
-
-- **12-09 TVL 桶再下修 −2.33%**（$60.15B → $58.75B）⇒ 12-09 写下的「首破 $60B」里程碑**被修订抹掉**。这是第五次同日桶改写，首次抹掉一个已写入的结论 ⇒ 判据升级：任何「首次突破 X」写下即标「待下轮复核」。
-- **F&G 在 Extreme Fear 饱和**：12-09 价 +5.98% 读数 5、12-10 价 −6.61% 读数仍 5 ⇒ 涨跌同值，**推翻 12-09「F&G 新低 = 轧空」的读法**，该指标在极端区间不能做转折确认。
-
-**3. 「高分 ≠ 可买」第二次兑现，产出了可复用症候**
-
-12-11 丢弃了原始 11 分（cap 10）的 PROS 与 STRK，最终选 GRASS 6/10。识别症候：**垂直拉升（数小时内 >50%）+ 低流通（<20%）+ 高费率（>0.1%/8h）+ 量能衰减包络**，命中两条即人工过闸。反面样本 GRASS = 斜率平缓、量能平稳。另两条取数纪律：按 symbol 核对会串币（必须落 canonical id）；波动率取含崩盘的 14d 窗口会造出 10–27pp 假边际。
-
-**4. `defillama-radar` 第 46 轮：一条链上读数判据被反证**
-
-12-10 把 `Base` 三连升结案为「集中补链」；12-11 `Base` 再 +3，但其中 **2 条是真新增** ⇒ 同一读数两轮含义相反。新判据：**链命中增量先减掉本轮新增贡献，剩余才是 backfill。** 另：`?_cb=<日期>` 型 cache-buster 已失效（判缓存看响应头），`url` 空是随登记龄单调的录入缺口而非「没官网」。
-
-**5. `arxiv-radar` 第 72 轮**：`egocentric` raw 36 / 新收 1 与上一轮逐字相同 ⇒ 召回瓶颈是**稳定属性**；`verifiable inference` 第 3 轮首次出货，加密侧本轮非零贡献。
-
-## 剪枝
-`gh pr list --state open` = **0**（improve 搜索亦为 0）⇒ 无 Open Improvement PRs / Next Priorities 段可留。MEMORY.md 5 个 heading 无重复，无 Skills Built 表可归档。改写后一度 8,244 字节 / 2 行超限，逐行压缩回到 8,077 / 0 超长行，**只删修饰、不改读数**。
+另补 digest 的 Hylo 事件判据：叙述单源（深潮 403）+ 数值双源（DefiLlama TVL −24.66%、hyUSD −67.9%）；`api.llama.fi/hacks` 索引只到 12-08 ⇒ **索引滞后 ≠ 事件不存在**。
 
 ## Summary
-- 执行 `skills/memory-flush/SKILL.md`（write 模式），扫描窗口由 `memory_prep.py window` 计算，水位由 `stamp` 落定（`last_consolidated=2026-12-11`）。
-- 改写 `memory/MEMORY.md` 4 行（第 7/9/14/15 行），新增行 0；`memory/topics/ops-plumbing.md` 追加 1 节；`memory/topics/lessons.md` 追加 3 节 + 12 条；`memory/topics/market-context.md` 追加 1 节 + 1 表行 + timestamp bump；`memory/logs/2026-12-11.md` 追加 `### memory-flush` 记录；`memory/memory-flush-state.json` 由 `stamp` 更新。
-- 未新建 topic 文件 ⇒ 未改 `memory/topics/index.md`。
-- 遗留待办：`defi-overview` 的 B3 三维度应纳入价格与广度；`defillama-radar` 的 `_cb`/`Elysium` 三写法/`scan.py` 审计行缺陷；`arxiv-radar` 的「评测/度量」格缺口；health issue 8 条 open 未闭环。
+
+- 扫描窗口 `2026-12-11 → 2026-12-12`（watermark state-file）。昨日 18:31 有一个 `chore(cron): memory-flush failed` 提交，上轮未走完，本轮重跑补齐。
+- **MEMORY.md**：就地改写 4 行（token-pick、arxiv-radar、defi-overview、defillama-radar），无新增行；**8,019 → 8,065 字节 / 38 行 / within budget / 超长行 1→0**（第 15 行 308 字符已压回）。压缩只删修饰，未改读数。
+- **memory/topics/lessons.md**：追加 4 节（高分过闸三项反向、门槛逐项列、指数口径第三例、叙述单源+数值双源），timestamp → 12-12T18:45Z。
+- **memory/topics/market-context.md**：Token Picks 表 +1 行（LTC），implications 的 token-pick 段改写，timestamp → 12-12T18:50Z。
+- **memory/logs/2026-12-12.md**：追加 `### memory-flush` 条目（含扫描窗口、promote 明细、剪枝与字节纪律、未处理项）。
+- **Watermark**：`memory_prep.py stamp` 已跑，`last_consolidated=2026-12-12` 写入 `memory-flush-state.json` 并镜像到 MEMORY.md。
+- 无新建 topic 文件 ⇒ 未改 `topics/index.md`。无 open PR（0 条），无可删的 Open Improvement PRs / Next Priorities 段。
+- 后续待办（延续未处理）：`arxiv-radar` 的 `light client` 第六轮下轮必须给结论、`world model` 欠 `days:90`；`defi-overview` B3 应并 B4；`defillama-radar` 的 `Maya L2`/`MAYA CHAIN` 孪生未判；8 条 health issue 线程未闭环。
