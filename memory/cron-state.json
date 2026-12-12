@@ -149,8 +149,8 @@
     "last_failed": "2026-12-11T00:31:14Z"
   },
   "digest": {
-    "last_dispatch": "2026-12-12T00:15:43Z",
-    "last_status": "failed",
+    "last_dispatch": "2026-12-12T01:00:46Z",
+    "last_status": "dispatched",
     "last_success": "2026-12-11T12:19:51Z",
     "total_runs": 16,
     "total_successes": 9,
