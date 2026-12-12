@@ -4,7 +4,7 @@
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **上游基线 12-07 推进到 `5ff405b`**（PR #32）；#29/#30 closed-unmerged 不推水位。★ **tree 已含内容而水位陈旧 = 假 delta** ⇒ 看 apply 后 `git status` 有无 OWNED 变化。**`deleted-locally` 先查 `git ls-files`。** → [ops](/topics/ops-plumbing.md) [source: 12-07#aeon-update]
-- **`defi-overview` 12-11 四条判据**：① 桶可上修（+2.03%，**「桶只会变小」作废**）；② **CG `/global` 的 `market_cap_change_percentage_24h_usd` 与总量互斥 ⇒ 弃用**；③ 7d 窗口须 `.[-8]` 非 `.[-7]`；④ 广度回暖看涨幅分布，不看绿盘数。**12-12**：B3 三维度不含价格与广度，横盘日与 B4 相反 ⇒ 应并 B4。→ [ctx](/topics/market-context.md) [source: 12-11#defi-overview]
+- **`defi-overview` 判据六条**：① 桶可上修（「桶只会变小」作废）；② **CG `/global` 的 `market_cap_change_percentage_24h_usd` 与总量互斥 ⇒ 弃用**；③ 7d 窗口须 `.[-8]`；④ 广度回暖走**双条件**（绿盘数 + 中位涨幅），12-12 16/20 & 中位 +1.22% 首个正例；⑤ **「量不动而价涨」= 卖压枯竭非买盘回归**（12-12 量 +0.08% 价 +2.71%）；⑥ B3 不含价格/广度，与 B4 两轮相反 ⇒ 应并 B4。→ [ctx](/topics/market-context.md) [source: 12-12#defi-overview]
 - **预算纪律：超 8KB 先砍已归档节。**
 - **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。**12-12 LTC 10/10 HIGH = 首个过基本面闸的高分**（全流通 99.997%、费率 −0.0156%/8h、OI 仅 0.56% 市值，PONS 症候全反向）。**门槛首现双翻正**：BTC 7d +7.58%、广度 125/239；ETH/BTC −1.44% 唯一反向。★ **高分须过基本面闸：垂直拉升 + 低流通 + 高费率，中两条即人工核**。 [source: logs/2026-12-12#token-pick]
 - **`narrative-brief`**：12-07 转 NEW 已推后，**12-08 三跑 + 12-09 一跑全 UNCHANGED**（sha256 四节未动）⇒ 加密线首位仍是量子计算威胁 BTC 签名，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md) [source: 12-09#narrative-brief]

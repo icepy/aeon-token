@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-11T23:08:14Z",
-  "quality_score": 5,
-  "assessment": "Complete one-pass crypto read hitting every element of the skill's job—regime verdict with evidence, TVL/chains, movers, fees, DEX volume, stables, real/incentive yields, breadth, F&G, and prediction markets—backed by per-source status, self-flagged data conflicts (CG /global contradiction, B3/B4 rule conflict, bucket revisions invalidating prior conclusions), and genuine insight (stablecoin real-yield overstatement ~2.5x, DEX volume drop isolated to Solana); internally coherent and plausibly sourced.",
+  "last_analyzed": "2026-12-12T23:08:13Z",
+  "quality_score": 4,
+  "assessment": "Comprehensive one-pass crypto read covering all required elements (regime take, DeFi verdict, chains, movers, fees, DEX vol, stables, yields split by sustainability, breadth, F&G, Polymarket) with internally consistent math, per-source status, and genuine insight (Hylo one-off fee exclusion, Uniswap V4 reversal, 'market承认反弹不承认新高' reading); held back slightly by a mislabeled Kalshi entry under DEX volume and a flash-loan-attack narrative asserted while websearch is noted as failing.",
   "flags": [],
   "avg_score": 3.93,
   "history": [
-    {
-      "date": "2026-10-30",
-      "score": 4,
-      "ts": "2026-10-30T23:15:41Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-31",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-11",
       "score": 5,
       "ts": "2026-12-11T23:08:14Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-12",
+      "score": 4,
+      "ts": "2026-12-12T23:08:13Z",
       "harness": "claude"
     }
   ]
