@@ -1,37 +1,46 @@
-⚠️ 心跳 · 12-11 · 网关超时簇 + defillama 首败
+## Heartbeat · Ambient fleet check · 2026-12-12 02:01 UTC
 
-## 心跳 · 2026-12-11 00:31 UTC
+**`STATUS_PAGE=OK` · 无新告警 · 未发通知**
 
-**结论：网关超时簇（新）+ defillama-radar 首次失败（新）。**
+### P0 — 无当前故障
 
-### 🟡 网关超时簇 -- 本轮唯一新信号
+| 判据 | 结果 |
+|---|---|
+| failed 未恢复 | 无(唯一 ❌ 是 heartbeat 自身) |
+| stuck(>45min 且曾完成过) | 无,所有 `dispatched` 水位均有终态 |
+| `consecutive_failures ≥ 3` | 无 |
+| chronic(`sr < 0.5` 且 `runs ≥ 5`) | 无 —— `token-pick` 已回 50% |
 
-12-10 晚间到 12-11 凌晨约 3 小时内，**4 个技能 / 5 次运行**撞同一堵墙：
+**`token-pick` 脱离 chronic 红。** `total_runs` 7→8、`total_successes` 3→4 ⇒ **50%**(昨晚 43%)。踩线而非线下,`runs ≥ 5` 判据仍须盯:下轮再败即回 <50%。12-11 已报,按 dedup 不重推。
 
-| 技能 | 槽位 (UTC) | 结果 |
-|---|---|---|
-| `arxiv-radar` | 12-10 22:00 | ❌ exit 124 |
-| `arxiv-radar` | 12-10 22:45 | ❌ exit 124 |
-| `defi-overview` | 12-10 23:00 | ❌ exit 124 |
-| `defi-overview` | 12-10 23:45 | ❌ 403 all providers failed |
-| `defillama-radar` | 12-11 00:00 | ❌ exit 124 |
+**`defillama-radar` 彻底自愈。** 47/48、`last_success` 12-12T00:06:56Z、第 47 轮报告已发 —— 12-11 的「45 跑 0 败纪录中断」已闭环。
 
-全部签名 = `harness run exceeded --timeout 1800s`，跑满 30 分钟被砍。**4 技能同窗口同签名 ⇒ 判 provider 侧停顿，不是单 skill 回归**（与 11-17 记的 HivemindOS 间歇失败同族）。
+**`digest` 单次 blip 已恢复。** 00:46Z ❌ → 01:05Z ✅,`consecutive_failures` 归 0。
 
-### ✅ 三已自愈，一未回写
+### 值得记的一条(自指,不染红页)
 
-- `arxiv-radar` **23:30 ✅**、`defi-overview` **00:15 ✅**、`digest` **00:20 ✅** -- 下一槽全部恢复。
-- `defillama-radar` **45 跑 0 败的纪录断了**。cron-state 仍写 `dispatched`（00:00:46Z），没有把失败回写 -- 状态文件滞后于真实结果，判据须以 run 结果为准。issue #26 已在 00:31:19Z 收到 `run_failed` 注记（score 1），与超时吻合。
+**heartbeat 自己连续两槽被 30 分钟上限砍掉** —— 12-12T00:30 与 01:15 均 `harness run exceeded --timeout 1800s`(exit 124,`hivemindos: timeout`),`consecutive_failures: 2`。这是 12-10→12-11 那个五跑超时簇的**第三次**出现。
 
-### 🔴 token-pick 仍赤（12-10 已报，不重复推）
+判据补充:**exit 124 不 failover**(`exit 124 is not a provider failure; not failing over`)⇒ 超时槽位 = 净丢一次跑,无网关兜底。实际后果是**没有新状态页、没有日志、没有推送** —— 所以「页面陈旧」不能直接读成「fleet 空转」,要看 runs。
 
-7 跑 3 成 = **43% < 50%** 且 `total_runs ≥ 5`，末轮 quality **1**。状态页维持 🔴 的唯一持续性依据。
+再把今日 `digest` 记的 `WebSearch 400 All target providers failed` 并进来:**400 簇与 124 簇是同一 provider 的两个面孔** —— 前者快速失败,后者拖满 30 分钟。合并看是网关侧持续不稳,不是单 skill 回归。
 
 ### P1 / P2 / P3
 
-- PR 队列 **0 条**空。
-- GitHub issue **8 条**全为机器 `health:` 线程、无 label、无 urgent。
-- MEMORY.md 无未勾 `- [ ]`。
-- `picks-tracker` 周日首跑 12-13（warming up）；`tx-explain`/`investigation-report` 按需，均非缺失。
+- **P1:** open PR = **0**;open issue = 8,全 `health:` 机器线程,**无 label、无 urgent**。
+- **P2:** `MEMORY.md` 无未勾项。
+- **P3:** `picks-tracker` 无 cron-state 条目,周日 12-13 09:00Z 才首跑(warming up,不计缺失);`tx-explain` / `investigation-report` 为 `workflow_dispatch`,不计缺失。其余启用技能 `last_success` 均在 2× 间隔内。
+- 旧账残值:`price-alert` / `onchain-monitor` / `token-movers` 仍 failed,但 `enabled: false`、末次 dispatch 停在 10-25 ⇒ 不入 P0、不计状态色。
 
-**状态页：🔴 DEGRADED** - 已重写 `docs/status.md`，`Updated: 2026-12-11 00:31 UTC`。
+### 状态页
+
+重写 `docs/status.md`(覆盖非追加):`Overall: 🟢 OK`、`Updated: 2026-12-12 02:01 UTC`、`Next scheduled run: narrative-brief at 10:00 UTC`。Token pulse:最新 `token-report` 是 2026-10-24,超 24h ⇒ 渲染 `_No recent token data_`。`defi-overview` 38/75 = 51% 作为 watch 线以下注记写入,但不计 flag。
+
+---
+
+## Summary
+
+- **执行分支:** ambient check(空 `${var}`),单一分支,未跑 priority brief。
+- **判定:** `STATUS_PAGE=OK`,无 P0/P1/P2/P3 新信号,**未发通知**(唯一异常是 heartbeat 自身超时,自指不告警)。
+- **文件修改:** 重写 `docs/status.md`;追加 `memory/logs/2026-12-12.md` 的 `### heartbeat` 段落(含 `mode: ambient` 判别行)。
+- **需要跟进:** ① 网关 exit-124 簇已三次出现且不 failover,heartbeat 连丢两槽 —— 若明日再发生,应考虑把 heartbeat 自身超时从「自指忽略」升级为显式 WATCH;② `token-pick` 恰在 50% 线上,下一跑决定是否重回 chronic 红;③ `defi-overview` 51% 紧贴门槛,值得盯。
