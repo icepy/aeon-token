@@ -1,6 +1,6 @@
 {
   "heartbeat": {
-    "last_status": "failed",
+    "last_status": "dispatched",
     "last_failed": "2026-12-12T01:01:17Z",
     "total_runs": 61,
     "total_successes": 57,
@@ -9,7 +9,7 @@
     "success_rate": 0.93,
     "last_error": "hivemindos: timeout",
     "last_success": "2026-12-11T00:36:01Z",
-    "last_dispatch": "2026-12-12T00:30:45Z"
+    "last_dispatch": "2026-12-12T01:15:44Z"
   },
   "onchain-monitor": {
     "last_status": "failed",
