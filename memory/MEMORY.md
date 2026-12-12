@@ -1,10 +1,10 @@
 # Long-term Memory
-*Last consolidated: 2026-12-11*
+*Last consolidated: 2026-12-12*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **上游基线 12-07 推进到 `5ff405b`**（PR #32）；#29/#30 closed-unmerged 不推水位。★ **tree 已含内容而水位陈旧 = 假 delta** ⇒ 看 apply 后 `git status` 有无 OWNED 变化。**`deleted-locally` 先查 `git ls-files`。** → [ops](/topics/ops-plumbing.md) [source: 12-07#aeon-update]
-- **`defi-overview` 12-11 四条判据**：① **12-10 桶上修 +2.03%（第五次改写，首次上修）⇒「桶只会变小」作废**；② **CG `/global` 的 `market_cap_change_percentage_24h_usd` 与自身总量互斥 ⇒ 弃用该字段，24h 自算**；③ **7d 窗口须 `.[-8]` 非 `.[-7]`**（后者是 6 日前，符号会反）；④ **广度回暖看涨幅分布不看绿盘计数**（10/20 但 8/10 <1.3% = 反抽）。★ **B3 与 B4 第二轮相反 ⇒ B3 应并入价格+广度**。→ [ctx](/topics/market-context.md) [source: logs/2026-12-11#defi-overview]
+- **`defi-overview` 12-11 四条判据**：① 桶可上修（+2.03%，**「桶只会变小」作废**）；② **CG `/global` 的 `market_cap_change_percentage_24h_usd` 与总量互斥 ⇒ 弃用**，24h 自算；③ 7d 窗口须 `.[-8]` 非 `.[-7]`（符号会反）；④ 广度回暖看涨幅分布，不看绿盘数。→ [ctx](/topics/market-context.md) [source: 12-11#defi-overview]
 - **预算纪律：超 8KB 先砍已归档节。**
 - **token-pick 门槛**：**BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳**。12-11 **GRASS 6/10 MEDIUM**，且**连续两日主动丢弃最高分**（12-10 PONS 9/10 日费用崩 99%；12-11 PROS 11/10 两小时 +55% + 低流通 13.6% + 费率 0.127%）⇒ ★ **高分须过基本面闸，形态症候 = 垂直拉升 + 低流通 + 高费率**。BTC $46,946（7d −7.12%）、广度 60/232 ⇒ **仍空仓**。 [source: logs/2026-12-11#token-pick]
 - **`narrative-brief`**：12-07 转 NEW 已推后，**12-08 三跑 + 12-09 一跑全 UNCHANGED**（sha256 四节未动）⇒ 加密线首位仍是量子计算威胁 BTC 签名，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md) [source: 12-09#narrative-brief]
@@ -12,7 +12,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **12-11 第 72 轮 raw 104→幸存 4**；`verifiable inference` 首次出货（加密侧本轮非零贡献）、WAM 三连同日出现「纯 egocentric vs 人类第一视角」对照组。★ **`egocentric` raw 36/新收 1 与上轮完全一致 ⇒ 召回瓶颈未恶化也未缓解**。`light client` 0/0/0 第五轮。→ [lessons](/topics/lessons.md) [source: logs/2026-12-11#arxiv-radar]
-- `defillama-radar` ✅ 12-11 第 46 轮 9222 / **+11** / 可报 **4**（$134.7k）；三窗配平第七次闭合。★ **「链命中升 = 集中补链」被反证**（本轮 `Base` +3 中 2 条真新增）⇒ 判据：**先减新增贡献，剩余才是 backfill**。★ **新增 `url` 100% 空且随龄单调 ⇒ 录入滞后，非「没官网」**。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-11#defillama-radar]
+- `defillama-radar` ✅ 12-12 第 47 轮 9235 / **+13** / 可报 **4**（$13.76M，`9628` 占 99.55%）。★ **三窗配平第八次闭合**，但**「滑入」须取全量新增，不按 `listedAt` 与上轮锚点截**（截了得 50/214/988 全错）⇒ 登记早 ≠ 上轮可见。★ **减新增贡献后剩余=0 = 零补链**。★ **`url` 空率非单调**，365d+ 桶回升 52%（近期滞后 + 早期从未录）。→ [topic](/topics/defillama-radar.md) [source: 12-12#defillama-radar]
 - `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-06 第 47 轮 2314→31→**9**（1.34%）：**加密侧连续第八轮零真代码仓**；★ 9/9 ★0 或 ★1 ⇒ **star 无判别力**；★ `jepa` 3 新仓同题材横向铺开 ⇒ 名字簇待 probe；★ `-web` 后缀 4 全丢待判收窄。carrier 未扩大（55% vs 97%）。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned

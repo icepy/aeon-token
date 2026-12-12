@@ -1,64 +1,64 @@
 [
  {
-  "id": "9614",
-  "name": "FOBO",
-  "slug": "fobo",
+  "id": "9628",
+  "name": "Allez Labs",
+  "slug": "allez-labs",
   "chains": [
-   "Robinhood Chain"
+   "Solana"
   ],
-  "tvl": 130849.51773634928,
-  "category": "Launchpad",
-  "listedAt": 1796867126,
+  "tvl": 13702134.639373545,
+  "category": "Risk Curators",
+  "listedAt": 1796950151,
   "url": "",
-  "description": "Token launchpad on Robinhood Chain built on Uniswap v4 hooks. Every token launches into a pool with a floor: a",
+  "description": "Allez Labs is a DeFi risk firm. It curates lending vaults on Kamino and Exponent and sets risk parameters for ",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9617",
-  "name": "Onrail",
-  "slug": "onrail",
+  "id": "9627",
+  "name": "Bower",
+  "slug": "bower",
   "chains": [
-   "Base"
+   "Solana"
   ],
-  "tvl": 3310.059298528503,
-  "category": "RWA",
-  "listedAt": 1796867497,
+  "tvl": 61321.17290257322,
+  "category": "Yield",
+  "listedAt": 1796950151,
   "url": "",
-  "description": "Onrail brings private credit onchain. Its vault on Base buys first-lien residential transition loans, each rec",
+  "description": "Bower is a SOL vault on Solana that deposits into Kamino Lend for base yield and adds optional incentive emiss",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9616",
-  "name": "lockout",
-  "slug": "lockout",
+  "id": "9621",
+  "name": "Aliora Vault Protocol",
+  "slug": "aliora-vault-protocol",
   "chains": [
-   "Robinhood Chain"
+   "Binance"
   ],
-  "tvl": 451.5330100527487,
-  "category": "Trading App",
-  "listedAt": 1796867414,
+  "tvl": 227.46597661676412,
+  "category": "Yield",
+  "listedAt": 1796934458,
   "url": "",
-  "description": "Self-custodial accounts for trading tokenized equities through owner-set session limits on Robinhood Chain. Ow",
+  "description": "Self-custody quantitative vault protocol on BNB Smart Chain featuring three 100% asset-backed BEP-20 strategy ",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9612",
-  "name": "Harbies",
-  "slug": "harbies",
+  "id": "9629",
+  "name": "Gerbami V2",
+  "slug": "gerbami-v2",
   "chains": [
-   "Base"
+   "Hyperliquid L1"
   ],
-  "tvl": 90.0300214708,
-  "category": "Gaming",
-  "listedAt": 1796866470,
+  "tvl": 139.13198437916452,
+  "category": "Dexs",
+  "listedAt": 1796950151,
   "url": "",
-  "description": "An onchain game on Base. 91 Harbies on a hex grid build up stress; players release it for points or risk a mel",
+  "description": "Gerbami is a Uniswap V2-style decentralized exchange on HyperEVM.",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
