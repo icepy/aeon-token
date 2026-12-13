@@ -1,8 +1,8 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-13T00:19:43Z",
-  "quality_score": 5,
-  "assessment": "A substantive, well-structured RSS-sourced crypto digest with a sharp TL;DR, four analytical items each carrying a 'Why it matters' takeaway, source URLs, and internally consistent figures (ETF flows sum correctly, implied BTC price matches stated AUM and unrealized losses, block height fits the date); insightful and actionable rather than boilerplate.",
+  "last_analyzed": "2026-12-13T12:22:10Z",
+  "quality_score": 4,
+  "assessment": "Well-structured RSS digest with a TL;DR, per-item analysis, actionable 'why it matters' context, and source URLs whose slugs match their stories; completes the skill's job substantively, though a couple of extraordinary claims would warrant direct verification.",
   "flags": [],
   "avg_score": 3.92,
   "history": [
@@ -76,6 +76,12 @@
       "date": "2026-12-13",
       "score": 5,
       "ts": "2026-12-13T00:19:43Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-13",
+      "score": 4,
+      "ts": "2026-12-13T12:22:10Z",
       "harness": "claude"
     }
   ]

@@ -1,25 +1,32 @@
+ℹ️ RSS Digest 12-13
+
 *rss - 2026-12-13*
 
-_TL;DR: 比特币周线九连跌有望终结，但资金先回 ETF 而不是回质押--Babylon 存款 17 天蒸发 92%，说明「收益叙事」率先出局。_
+_TL;DR: 量子/密码学一天内压过价格--MiniMax 称内部模型秒级攻破多个 NIST 候选方案，200+ 密码学家因 Anthropic 收紧研究权限联署；同时 Abstract 链 52 小时内关闭、仍有 $874 万资产未迁出。_
 
-1. *Babylon 质押存款 17 天蒸发 92%，Kraken 抽走约 3.3 万 BTC*
-   11-25 的约 41,600 BTC 到 12-03 只剩 5,400（8 天 −87%）；美元 TVL 从 $24.8 亿跌到 $1.94 亿，较 2025 年 10 月峰值 $71.4 亿低 97%。Kraken 在这 8 天提走约 33,000 BTC，占当期流出的九成以上，并于 12-10 停掉 BTC 质押服务。Babylon 转向 Trustless Bitcoin Vaults，拟把 BABY 年通胀从 5.5% 降到 2%；BABY 年内已跌 68%。
-   Why it matters: 质押收益是本轮「BTC 生息」叙事的核心，它先于价格彻底放弃，BTCFi 的存量需求需要重估。
-   https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits
+1. *Abstract 关闭倒计时不足 52 小时，链上仍有约 $874 万资产待迁出*
+   Yuga Labs 区块链副总裁 Quit 警告，Abstract 将于 12-15 00:00 UTC 关闭，链上尚余 4,132 枚 ETH、$177 万 USDC/USDT、$74.9 万 PENGU 等；约 4,132 枚 ETH 存放于 ZKsync 共享的 L1NativeTokenVault，Abstract 自身多签无法直接转移。
+   Why it matters: 与 Blast 关闭时有 Merkle 领取合约兜底不同，Abstract 无资产救援机制且无法启用 Priority Mode--错过时限的资金大概率取不回。
+   https://www.techflowpost.com/newsletter/149558/yuga-labs-executive-warns-abstract-closing-in-52-hours-8-74m-assets-migration
 
-2. *美国现货比特币 ETF 单周净流入 $5.709 亿，终结六连流出*
-   周一至周三 +$2.139 亿 / +$4.181 亿 / +$1.771 亿，周四、周五转负 −$4,110 万 / −$1.972 亿。全周 FBTC 独得 +$6.061 亿（超过其余 11 只之和），IBIT 仅 +$4,220 万。15 个品类里只有比特币和 Hyperliquid 为正，全美现货 ETF 合计 +$4.933 亿。
-   Why it matters: 六周累计撤出约 $77.8 亿后首次回正，但总量净值 $545.1 亿仍是 2024 年 9 月以来最低--流入是止跌，不是回补。
-   https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042
+2. *MiniMax 称内部模型把多个「无已知实用攻击」的密码学方案打到秒级*
+   据 MiniMax 官方公众号，其团队用最新内部模型做自动化密码分析，首次实际攻破 Waterfall-256、Blender-256 及后量子候选 LOCKER、ROLLO-I，对 ASIACRYPT 2025 的 SBC-VOLE 做到 0.06 秒私钥恢复、把 NSA 16 轮 ARADI 的密钥恢复推进到第 8 轮；TII McEliece 挑战赛恢复 94 个实例私钥，较 CRYPTO 2026 纪录及 Anthropic 此前方案快 6,180-43,400 倍。
+   Why it matters: 若成立，这是「AI 自动化密码分析」首次给出竞赛级战果，直接抬高整个后量子迁移的时间成本。
+   https://www.techflowpost.com/newsletter/149555/minimax-research-internal-model-breaks-crypto-schemes-intl-challenge-record
 
-3. *澳洲 App Bamboo 冻结提现，约 1,850 万客户资产变普通债权*
-   12-11 停掉提现与交易，FTI Consulting 的 Hayden White、Antonetta Carroll 任自愿管理人，首场债权人会议定在 12-22。约 10,579 名活跃客户、人均 A$2,677（总额币种原文未标明）。条款写明 Bamboo 以自身名义持有资产法律所有权，客户对币本身无直接请求权；触发原因是「关键服务商」破产叠加币价下跌，管理人未披露该敞口规模。
-   Why it matters: 托管条款一句「公司持法律所有权」就把用户从资产所有人降级为无担保债权人--这是可提前自查的合约风险，非事后意外。
-   https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo
+3. *200+ 密码学家联署反对 Anthropic 限制密码学研究*
+   据 Business Insider，联署者批评 Anthropic 周三更新的用户政策禁止模型回答密码学数学问题（OpenAI 亦有类似限制），指如今只有 AI 实验室有能力做这类研究；Berkeley 副教授 Henry Corrigan-Gibbs 称「恰恰最需要新密码学的时候，工具被收走」。签署者含纽约银行首席密码学家、微软云安全工程负责人。
+   Why it matters: 与第 2 条同源--攻破方案的能力被少数实验室独占，学界要的是「对合格研究者恢复访问」而非放开公众。
+   https://www.techflowpost.com/newsletter/149560/200-experts-oppose-ai-cryptography-research-restrictions
 
-4. *Hylo 事后披露：7 月审计已点名同一漏洞，协议以「价差小」为由不修*（攻击本身 12-12 已报，本轮新增为审计线索）
-   Accretion 在 2026 年 7 月审 V2 时指出存储价格「可能在一个 epoch 内过期」，攻击者可利用该窗口抽走价值；并指出攻击者所用兑换路径按质押池实时余额给 hyloSOL 定价。Hylo 两次认可问题、两次不修，理由是「epoch 内价差低」。实际攻击者把价差拉到约 13%，12 秒 11 笔闪电贷，销毁 986 万枚 hyUSD，净取 $519 万，协议收 $268 万手续费。
-   Why it matters: 「审计已提示 + 团队判定不值得修」是可检索的失败模式，审计报告结论行应作为尽调硬指标，而不只看有没有审计。
-   https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033
+4. *Hylo 向攻击者开 10% 白帽赏金：48 小时内归还九成即不追责*
+   Cointelegraph 报道，攻击者利用 hyloSOL 实时价与存储价之间约 13% 的价差，12 秒内 11 笔闪电贷烧掉 Earn Pool 约 986 万枚 hyUSD；协议称攻击者净得约 $519 万、协议留 $268 万手续费。攻击者已将 1,428 枚 ETH 换成 USDS 存入 Sky。
+   Why it matters: 攻击本体 12-12 已报，本条是**处置阶段首个动作**--48 小时期限决定这笔钱能否追回。
+   https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit
 
-*Also worth a glance:* 23.2 BTC（约 $110 万）因 Taproot 输出写成 20 字节而非 32 字节被重分类为无条件脚本，某矿工在 979,794 块零手续费扫走（私钥未破解，是把格式写错）· 蒂姆·拉芬称迁离 secp256k1 应是比特币「当前首要任务」，理由是攻击或需一次性巨额投入、之后逐钥破解很便宜 · Glassnode：BTC 持有者未实现亏损 $3,550 亿，长期持有者承担主要部分，12-05 低点曾达 $4,600 亿
+5. *Conflux 主网异常出块，部分交易所暂停 CFX 充提*
+   团队公告称主网 12-13 北京时间约 6:30 起出块异常，未发现大规模异常代币发行或恶意攻击，正紧急排查并计划尽快发布硬分叉；交易所恢复时间未定。
+   Why it matters: 硬分叉修复意味着未升级节点存在共识分裂风险，充提恢复前不宜在此链上做跨链结算。
+   https://www.techflowpost.com/newsletter/149580/conflux-mainnet-abnormal-block-production-no-attack
+
+*Also worth a glance:* Ledger 承认部分用户因近期安全事件实际损失资产并开放申诉，Kaspa 称其 Ledger 应用签名漏洞已修复、多次从同一地址转出的用户应迁移新账户，Ordinals 持有者抢在攻击前转走至少 25 枚 BTC 等值资产 · A7 被 FT 曝用 USDT 帮俄企规避制裁，169 个钱包累计收 108 亿美元、其中 104 亿在 2025 年六个月内流入，Tether 已冻结其中 6 个 · Unlock Labs 逐步停运，2027-01-15 关闭托管后台与银行卡支付，链上合约与已发 Key 仍有效。
