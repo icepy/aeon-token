@@ -186,8 +186,8 @@
     "last_failed": "2026-12-08T11:49:34Z"
   },
   "picks-tracker": {
-    "last_dispatch": "2026-12-13T09:00:48Z",
-    "last_status": "failed",
+    "last_dispatch": "2026-12-13T09:45:50Z",
+    "last_status": "dispatched",
     "last_failed": "2026-12-13T09:31:17Z",
     "total_runs": 1,
     "total_successes": 0,
