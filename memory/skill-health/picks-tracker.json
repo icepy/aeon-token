@@ -1,0 +1,16 @@
+{
+  "skill": "picks-tracker",
+  "last_analyzed": "2026-12-13T09:47:34Z",
+  "quality_score": 4,
+  "assessment": "Solid, well-structured retrospective: 5 token picks and 1 prediction-market pick with internally consistent math (all change percentages and the 27.4% trigger gap check out), sourced CoinGecko/Polymarket http=200 verification, honest caveats about the tiny 1-6 day sample and flat-market confound, and a sharp flag on the contradictory YES-position logging — substantive and verifiable though built on thin data.",
+  "flags": [],
+  "avg_score": 4,
+  "history": [
+    {
+      "date": "2026-12-13",
+      "score": 4,
+      "ts": "2026-12-13T09:47:34Z",
+      "harness": "claude"
+    }
+  ]
+}

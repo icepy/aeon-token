@@ -1,0 +1,305 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "picks scorecard 12-13",
+        "description": "picks scorecard · 2026-11-13 → 2026-12-13"
+      },
+      "children": [
+        "body"
+      ]
+    },
+    "body": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "note_window",
+        "sep1",
+        "h_tokens",
+        "tbl_tokens",
+        "h_record",
+        "grid_record",
+        "text_bestworst",
+        "sep2",
+        "h_three",
+        "p1h",
+        "p1",
+        "p2h",
+        "p2",
+        "p3h",
+        "p3",
+        "text_caliber",
+        "sep3",
+        "h_pm",
+        "pm_title",
+        "grid_pm",
+        "pm1",
+        "pm2",
+        "pm3",
+        "pm4",
+        "alert_pm",
+        "pm_skip",
+        "sep4",
+        "text_sources",
+        "text_disclaimer",
+        "story_scorecard"
+      ]
+    },
+    "note_window": {
+      "type": "Text",
+      "props": {
+        "text": "窗口内 memory/logs/ 只捞到 5 条 **Token:**，全部来自 token-pick（12-07 起）。11-13 至 12-06 为零 -- 那段时间 token-pick 长期空仓 + 多次运行失败（chronically 撞 400/128k），不是选币少。"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_tokens": {
+      "type": "Heading",
+      "props": {
+        "text": "代币选币（5 条）",
+        "level": "h3"
+      }
+    },
+    "tbl_tokens": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "代币",
+          "选币日",
+          "选币价",
+          "现价",
+          "涨跌",
+          "判定"
+        ],
+        "rows": [
+          [
+            "LTC",
+            "12-12",
+            "$38.74",
+            "$40.66",
+            "+5.0%",
+            "🟡"
+          ],
+          [
+            "GRASS",
+            "12-11",
+            "$0.3126",
+            "$0.320233",
+            "+2.4%",
+            "🟡"
+          ],
+          [
+            "ENA",
+            "12-09",
+            "$0.1028",
+            "$0.101099",
+            "−1.7%",
+            "🟡"
+          ],
+          [
+            "AAVE",
+            "12-10",
+            "$93.02",
+            "$91.45",
+            "−1.7%",
+            "🟡"
+          ],
+          [
+            "PEPE",
+            "12-07",
+            "$0.00000370",
+            "$0.00000362",
+            "−2.2%",
+            "🟡"
+          ]
+        ]
+      }
+    },
+    "h_record": {
+      "type": "Heading",
+      "props": {
+        "text": "战绩：0 胜 / 5 平 / 0 负 · 均值 +0.4% · 命中率（≥+10%）0%",
+        "level": "h4"
+      }
+    },
+    "grid_record": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": []
+    },
+    "text_bestworst": {
+      "type": "Text",
+      "props": {
+        "text": "最好 LTC +5.0% · 最差 PEPE −2.2%",
+        "variant": "muted"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_three": {
+      "type": "Heading",
+      "props": {
+        "text": "三点实话",
+        "level": "h3"
+      }
+    },
+    "p1h": {
+      "type": "Heading",
+      "props": {
+        "text": "1. 五条全在 ±10% 带内，没有破位。",
+        "level": "h4"
+      }
+    },
+    "p1": {
+      "type": "Text",
+      "props": {
+        "text": "但窗口只有 1-6 天、BTC 从 $48,146 走到 $48,221（+0.2%），大盘基本走平 -- 横盘样本不能给选币能力打分，只能说没把仓位送进坑里。"
+      }
+    },
+    "p2h": {
+      "type": "Heading",
+      "props": {
+        "text": "2. 分数与涨幅不相关甚至反向。",
+        "level": "h4"
+      }
+    },
+    "p2": {
+      "type": "Text",
+      "props": {
+        "text": "12-11 GRASS 只有 6/10 MEDIUM，跑赢 12-10 AAVE（8/10）和 12-09 ENA（HIGH 8/10）。与历史教训「高分 ≠ 可买」（PONS 9/10、PROS 11 分均被主动丢弃）一致。"
+      }
+    },
+    "p3h": {
+      "type": "Heading",
+      "props": {
+        "text": "3. 唯一过基本面闸的 LTC 也是唯一 +5%。",
+        "level": "h4"
+      }
+    },
+    "p3": {
+      "type": "Text",
+      "props": {
+        "text": "全流通 99.997%、费率 −0.0156%/8h、OI 仅市值 0.56% -- 一天没被打脸，但不足以验证 30d −21.66% 的趋势转向。"
+      }
+    },
+    "text_caliber": {
+      "type": "Text",
+      "props": {
+        "text": "口径：选币价 = 当日日志价，非建仓价（token-pick 全程 read-only，结论是「空仓形态 / signal feed」）。持仓 1-6 天不等，均值是等权混合口径，不可当年化读。",
+        "variant": "caption"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_pm": {
+      "type": "Heading",
+      "props": {
+        "text": "预测市场（1 条）",
+        "level": "h3"
+      }
+    },
+    "pm_title": {
+      "type": "Text",
+      "props": {
+        "text": "「Will Bitcoin dip to $35,000 by December 31, 2026?」 - ⏳ 未结算",
+        "variant": "lead"
+      }
+    },
+    "grid_pm": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": []
+    },
+    "pm1": {
+      "type": "Text",
+      "props": {
+        "text": "• 12-07 盘口 YES 17.1¢，当时判「高估约 7pp、公允 ~10%」"
+      }
+    },
+    "pm2": {
+      "type": "Text",
+      "props": {
+        "text": "• 现价 YES 9.15¢ ⇒ 盘口已贴到公允值，论点方向对了"
+      }
+    },
+    "pm3": {
+      "type": "Text",
+      "props": {
+        "text": "• 但日志记的仓位是「YES @17.1¢」，按仓位算 浮亏 −46.5% -- 论点是「盘口高估 YES 所以不买」，仓位记法与之矛盾，按日志原样记，标注为数据不一致"
+      }
+    },
+    "pm4": {
+      "type": "Text",
+      "props": {
+        "text": "• 触发还需再跌 27.4%（从 $48,221 到 $35,000）"
+      }
+    },
+    "alert_pm": {
+      "type": "Alert",
+      "props": {
+        "title": "数据不一致",
+        "message": "日志记的仓位是「YES @17.1¢」，按仓位算浮亏 −46.5%，与「盘口高估 YES 所以不买」的论点矛盾。按日志原样记录。",
+        "type": "warning"
+      }
+    },
+    "pm_skip": {
+      "type": "Text",
+      "props": {
+        "text": "其余四轮（12-09/10/11/12）均为 Market: SKIP，未取仓位。",
+        "variant": "muted"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "text_sources": {
+      "type": "Text",
+      "props": {
+        "text": "源：CoinGecko simple/price（http=200）· Polymarket events/89502（http=200）。无兜底触发、无空体。",
+        "variant": "caption"
+      }
+    },
+    "text_disclaimer": {
+      "type": "Text",
+      "props": {
+        "text": "no financial advice. just tracking the record.",
+        "variant": "muted"
+      }
+    },
+    "story_scorecard": {
+      "type": "StoryLink",
+      "props": {
+        "title": "picks scorecard 2026-12-13",
+        "href": "https://github.com/icepy/aeon-token/blob/main/output/articles/picks-scorecard-2026-12-13.md",
+        "source": "GitHub · aeon-token"
+      }
+    }
+  }
+}
