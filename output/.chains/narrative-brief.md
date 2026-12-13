@@ -8,20 +8,13 @@ narratives http=200 bytes=25256 source=remote reason=ok
 notify: 跳过（标签全见过）
 ```
 
-**结果说明**
+远程抓取正常（http=200，25256 字节，`reason=ok`），没有走本地回退。整份正文的 47 个标签全部落在 14 天 TTL 窗口内，已经被记录过，因此没有任何条目通过去重这道闸——本轮不发通知，也不写 seen。
 
-远程原文取到了（`http=200`，25,256 字节，`reason=ok`，无需回落本地）。按日期切节后没有出现新节，`narratives.md` 里的 47 个条目标签全部在 14 天 TTL 窗口内 —— 这 47 条是上一轮推过或更早轮次见过的，本轮整份不重推。
-
-`跨轮次去重: 47` 大于 0 属正常，是标签级去重生效，不是故障。这也说明 Grok 的 `crypto-narrative-brief-7day` 本周确实写入了内容（否则不会有可分节的正文），只是这一节已经推过。
-
-**下一步** — 没有。`check.py` 不需要改动。
-
-**你要处理的** — 这轮不用你处理。（没有 `FETCH_FAIL`，远程与本地都不缺文件。）
+- **下一步** — 没有。不要改 `check.py`。
+- **你要处理的** — 这轮不用你处理（`结果: UNCHANGED`，非 `FETCH_FAIL`）。
 
 ## Summary
-
-- 执行 `skills/narrative-brief/check.py`，单次调用完成抓取、切节、sha256 + 标签双层去重、发送判定。
-- 结果 `UNCHANGED`：0 个新节，47 条标签全部命中 TTL 内已见集合，**未发 notify**，未写 `seen`，未覆盖 `report.md`（均为预期）。
-- 脚本已自动追加 `memory/logs/2026-12-12.md` 的 `### narrative-brief` 条目（结果 UNCHANGED / 推送 no / 跨轮次去重 47），按铁律不再重复写入。
-- 未修改任何文件；`memory/topics/narratives.md` 归 Grok 所有，本轮按要求未触碰。
-- 遗留的已知缺口（非本轮问题）：stdout 尚无「距上次推送: N 天」一行，Grok 若静默停摆会与「今天没新内容」同形 —— 需要另开改动补 `check.py` 读 `notified_at`，本次不动。
+- 执行 `skills/narrative-brief/check.py`，一次工具调用完成抓取、哈希、跨轮次标签去重与推送判定。
+- 结果：`UNCHANGED` —— 远程 `narratives.md` 正常读到（http=200 / 25256 字节），47 个标签全部在 14 天 TTL 内，无新节、无新条目，未推送、未写 `memory/narrative-brief-seen.json`。
+- 日志 `### narrative-brief` 节由脚本自行写入，本轮无手工改动。
+- 无意外的文件创建或修改；无需后续动作。Grok 下次写入新日期节后，当日 18:00（BJT）那轮会自动推送。

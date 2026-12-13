@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-12T10:01:33Z",
+  "last_analyzed": "2026-12-13T10:01:26Z",
   "quality_score": 3,
-  "assessment": "Legitimate no-op: remote fetch succeeded (http=200, 25KB), 0 new sections, 47 tags already seen within TTL, notify correctly skipped; clear self-consistent reporting and honestly notes the missing 'days since last push' signal, though it's a routine UNCHANGED run whose claims are only verifiable against its own stdout.",
+  "assessment": "Clean, verifiable no-op run: remote fetch confirmed (http=200, 25256 bytes), all 47 tags deduped within TTL, correctly skipped notification without writing seen state; adequate but unremarkable.",
   "flags": [],
-  "avg_score": 3.43,
+  "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-11-13",
-      "score": 4,
-      "ts": "2026-11-13T10:01:25Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-14",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-12",
       "score": 3,
       "ts": "2026-12-12T10:01:33Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-13",
+      "score": 3,
+      "ts": "2026-12-13T10:01:26Z",
       "harness": "claude"
     }
   ]
