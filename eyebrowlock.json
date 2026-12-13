@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T11:30:55.452617443Z",
+  "generatedAt": "2026-12-13T06:16:15.148714781Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -235,7 +235,7 @@
         },
         {
           "path": "scan.py",
-          "hash": "e27448526fa2099bb330dcd3f39b887e14c4a73492f34047d6482da27e45fd79"
+          "hash": "e0d75caf2730bea6d1ca4d8ca646c023fbd7c61defd90a9af46856519641fbe6"
         }
       ],
       "findings": [
@@ -253,12 +253,12 @@
           "severity": "medium",
           "owasp": "ASK-03",
           "file": "scan.py",
-          "line": 761,
+          "line": 772,
           "snippet": "r = subprocess.run([\"./notify\", \"-f\", REPORT], capture_output=True, text=True)",
           "explanation": "uses a process-execution primitive"
         }
       ],
-      "contentHash": "sha256-b5ff5dc7ffe88d7724a2c32b60da2f32f30fb47fc0477a81d54700346fe08169",
+      "contentHash": "sha256-e37eefed21752365ee34649cab375f1c278c2f54bc9c4ad156f5536fb55916e9",
       "discoveredFrom": "skills/arxiv-radar/SKILL.md"
     },
     {
