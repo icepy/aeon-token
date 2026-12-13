@@ -1,0 +1,568 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Crypto - 2026-12-13",
+        "description": "chop→risk-on 试探停滞 (conviction low) | DeFi Mixed: TVL 稳、量塌 38%、广度假改善"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "summary",
+        "sep1",
+        "tvl-heading",
+        "tvl-grid",
+        "sep2",
+        "chains-heading",
+        "chains-table",
+        "sep3",
+        "movers-heading",
+        "movers-stack",
+        "sep4",
+        "fees-heading",
+        "fees-table",
+        "sep5",
+        "dex-heading",
+        "dex-stack",
+        "dex-note",
+        "sep6",
+        "stables-heading",
+        "stables-stack",
+        "sep7",
+        "yield-heading",
+        "yield-stack",
+        "sep8",
+        "incentive-heading",
+        "incentive-stack",
+        "sep9",
+        "macro-heading",
+        "macro-grid",
+        "macro-text",
+        "sep10",
+        "sources-text"
+      ]
+    },
+    "summary": {
+      "type": "Text",
+      "props": {
+        "text": "chop→risk-on 试探停滞 (conviction low) | DeFi Mixed: TVL 稳、量塌 38%、广度假改善",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "tvl-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "TVL",
+        "level": "h2"
+      }
+    },
+    "tvl-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "tvl-total",
+        "tvl-24h",
+        "tvl-7d"
+      ]
+    },
+    "tvl-total": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL",
+        "value": "$59.37B"
+      }
+    },
+    "tvl-24h": {
+      "type": "Stat",
+      "props": {
+        "label": "24h",
+        "value": "+0.63%",
+        "trend": "up"
+      }
+    },
+    "tvl-7d": {
+      "type": "Stat",
+      "props": {
+        "label": "7d",
+        "value": "+5.31%",
+        "trend": "up"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "chains-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Top chains",
+        "level": "h2"
+      }
+    },
+    "chains-table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "Chain",
+          "TVL",
+          "24h",
+          "7d"
+        ],
+        "rows": [
+          [
+            "1",
+            "Ethereum",
+            "$32.23B",
+            "+0.49%",
+            "+5.23%"
+          ],
+          [
+            "2",
+            "Solana",
+            "$4.02B",
+            "+0.43%",
+            "-0.50%（唯一 7d 负）"
+          ],
+          [
+            "3",
+            "Tron",
+            "$3.93B",
+            "+1.97%",
+            "+8.27%"
+          ]
+        ]
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "movers-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Movers",
+        "level": "h2"
+      }
+    },
+    "movers-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "mover1",
+        "mover2",
+        "mover3",
+        "mover4"
+      ]
+    },
+    "mover1": {
+      "type": "Stat",
+      "props": {
+        "label": "↑ GTBTC",
+        "value": "+14.47%",
+        "delta": "$166M - BTC 封装票据，无点对点催化",
+        "trend": "up"
+      }
+    },
+    "mover2": {
+      "type": "Stat",
+      "props": {
+        "label": "↓ RocketSwap Anubis V2",
+        "value": "-25.24%",
+        "delta": "$439M - 昨日 +35.76% 全额回吐",
+        "trend": "down"
+      }
+    },
+    "mover3": {
+      "type": "Stat",
+      "props": {
+        "label": "↑ Ethena USDtb",
+        "value": "+9.41%",
+        "delta": "$351M - 7d +10.26%，连续两日",
+        "trend": "up"
+      }
+    },
+    "mover4": {
+      "type": "Stat",
+      "props": {
+        "label": "↓ Re",
+        "value": "-11.01%",
+        "delta": "$273M / 7d -35.63% - 无明确催化，持续失血",
+        "trend": "down"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "fees-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Fees leaders (24h)",
+        "level": "h2"
+      }
+    },
+    "fees-table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "#",
+          "Protocol",
+          "Fees (24h)",
+          "Note"
+        ],
+        "rows": [
+          [
+            "1",
+            "Tether",
+            "$16.80M",
+            "0.95x 7d avg, 第十三轮不动"
+          ],
+          [
+            "2",
+            "Circle USDC",
+            "$6.87M",
+            "+0.14%"
+          ],
+          [
+            "3",
+            "Goldstein G-Funds",
+            "$3.07M",
+            "+103187%, 新异常点"
+          ]
+        ]
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "dex-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "DEX vol (24h)",
+        "level": "h2"
+      }
+    },
+    "dex-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "dex-vol",
+        "dex-top"
+      ]
+    },
+    "dex-vol": {
+      "type": "Stat",
+      "props": {
+        "label": "DEX volume (24h)",
+        "value": "$3.85B",
+        "delta": "-37.8%",
+        "trend": "down"
+      }
+    },
+    "dex-top": {
+      "type": "Text",
+      "props": {
+        "text": "Top: Kalshi $620M, Aero $482M, UniV4 $375M",
+        "variant": "body"
+      }
+    },
+    "dex-note": {
+      "type": "Alert",
+      "props": {
+        "title": "量塌为真",
+        "message": "UniV4 自有日线 $947M→$375M、Pancake $386M→$217M，同形状 ⇒ 非数据缺口",
+        "type": "info"
+      }
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stables-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Stables",
+        "level": "h2"
+      }
+    },
+    "stables-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "stables-stat",
+        "stables-detail"
+      ]
+    },
+    "stables-stat": {
+      "type": "Stat",
+      "props": {
+        "label": "Stables total",
+        "value": "$282.66B",
+        "delta": "+0.36% 24h / +1.32% 7d",
+        "trend": "up"
+      }
+    },
+    "stables-detail": {
+      "type": "Text",
+      "props": {
+        "text": "USDe +1.8%、U +2.26%、USDD +1.31% 三涨；USDT 折价 -71bp 重新走阔",
+        "variant": "body"
+      }
+    },
+    "sep7": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "yield-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Real yield (sustainable, ≥$10M, filtered)",
+        "level": "h2"
+      }
+    },
+    "yield-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "y1-wrap",
+        "y2",
+        "y3"
+      ]
+    },
+    "y1-wrap": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "y1",
+        "y1-warn"
+      ]
+    },
+    "y1": {
+      "type": "Stat",
+      "props": {
+        "label": "STUSDS (Sky, ETH)",
+        "value": "43.7% apyBase",
+        "delta": "$90M",
+        "trend": "neutral"
+      }
+    },
+    "y1-warn": {
+      "type": "Alert",
+      "props": {
+        "title": "⚠ 比值异常",
+        "message": "同生态 SKY 排放池仅 10.7%，比值 4.09 倍",
+        "type": "warning"
+      }
+    },
+    "y2": {
+      "type": "Stat",
+      "props": {
+        "label": "USDC (Midas RWA, ETH)",
+        "value": "26.1%",
+        "delta": "$20M",
+        "trend": "neutral"
+      }
+    },
+    "y3": {
+      "type": "Stat",
+      "props": {
+        "label": "APXUSD (Apyx, ETH)",
+        "value": "12.5%",
+        "delta": "$114M, 最大额真实收益池",
+        "trend": "neutral"
+      }
+    },
+    "sep8": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "incentive-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Incentive yield (points / emissions, ≥$25M)",
+        "level": "h2"
+      }
+    },
+    "incentive-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "i1",
+        "i2"
+      ]
+    },
+    "i1": {
+      "type": "Stat",
+      "props": {
+        "label": "SKY (sky-lending, ETH)",
+        "value": "10.7%",
+        "delta": "全靠排放 ($375M)",
+        "trend": "neutral"
+      }
+    },
+    "i2": {
+      "type": "Stat",
+      "props": {
+        "label": "USDG (kamino, SOL)",
+        "value": "10.0%",
+        "delta": "base 7.5 + reward 2.5, $27M",
+        "trend": "neutral"
+      }
+    },
+    "sep9": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "macro-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Macro",
+        "level": "h2"
+      }
+    },
+    "macro-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "m-btc",
+        "m-eth",
+        "m-ethbtc",
+        "m-fng",
+        "m-breadth",
+        "m-poly"
+      ]
+    },
+    "m-btc": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$47,729",
+        "delta": "+0.40%",
+        "trend": "up"
+      }
+    },
+    "m-eth": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,472",
+        "delta": "+1.10%",
+        "trend": "up"
+      }
+    },
+    "m-ethbtc": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH/BTC",
+        "value": "0.030851",
+        "delta": "+0.92%, 首次企稳",
+        "trend": "up"
+      }
+    },
+    "m-fng": {
+      "type": "Stat",
+      "props": {
+        "label": "F&G",
+        "value": "7",
+        "delta": "Extreme Fear, 连续两日",
+        "trend": "down"
+      }
+    },
+    "m-breadth": {
+      "type": "Stat",
+      "props": {
+        "label": "广度",
+        "value": "17/20",
+        "delta": "中位仅 +0.74%、7d 仅 9/20",
+        "trend": "neutral"
+      }
+    },
+    "m-poly": {
+      "type": "Stat",
+      "props": {
+        "label": "12-14 盘 \"BTC > $48k\"",
+        "value": "YES 43%",
+        "trend": "neutral"
+      }
+    },
+    "macro-text": {
+      "type": "Text",
+      "props": {
+        "text": "12-14 盘 \"BTC > $48k\" YES 43% · 广度 17/20 但中位仅 +0.74%、7d 仅 9/20",
+        "variant": "caption"
+      }
+    },
+    "sep10": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sources-text": {
+      "type": "Text",
+      "props": {
+        "text": "sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none",
+        "variant": "muted"
+      }
+    }
+  }
+}

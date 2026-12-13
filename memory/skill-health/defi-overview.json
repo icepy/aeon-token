@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-12T23:08:13Z",
+  "last_analyzed": "2026-12-13T23:39:11Z",
   "quality_score": 4,
-  "assessment": "Comprehensive one-pass crypto read covering all required elements (regime take, DeFi verdict, chains, movers, fees, DEX vol, stables, yields split by sustainability, breadth, F&G, Polymarket) with internally consistent math, per-source status, and genuine insight (Hylo one-off fee exclusion, Uniswap V4 reversal, 'market承认反弹不承认新高' reading); held back slightly by a mislabeled Kalshi entry under DEX volume and a flash-loan-attack narrative asserted while websearch is noted as failing.",
+  "assessment": "Complete one-pass DeFi read with TVL/chain breakdown, movers, fees, DEX volume with independent cross-check on the 38% drop, filtered real vs. incentive yields, stables, breadth, F&G, and a prediction market — with a clear low-conviction regime take; source status disclosed (websearch fail noted, non-blocking), though a few entries (Kalshi as top 'DEX' volume, Goldstein +103187%) are odd even if self-flagged.",
   "flags": [],
-  "avg_score": 3.93,
+  "avg_score": 3.97,
   "history": [
-    {
-      "date": "2026-10-31",
-      "score": 3,
-      "ts": "2026-10-31T23:13:56Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-01",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-12",
       "score": 4,
       "ts": "2026-12-12T23:08:13Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-13",
+      "score": 4,
+      "ts": "2026-12-13T23:39:11Z",
       "harness": "claude"
     }
   ]
