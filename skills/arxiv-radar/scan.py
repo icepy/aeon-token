@@ -111,6 +111,8 @@ verifiable training
 auditable training
 proof of training
 proof-of-useful-work
+# 第 74 轮降级：第六轮 win/60d/90d = 0/0/0，同义写法已量尽 ⇒ 留在 TERMS 继续测，
+# 但在 LOW_FREQ 里标记（梯子第二级：降频，不是删）。
 light client
 zero-knowledge
 # ── 链上机制 ──
@@ -169,6 +171,15 @@ LOW_FREQ = {
     # （zero-knowledge raw=9、consensus raw=12、MEV 60d=3），故不是限流吞零。
     # 按梯子「换写法 → 降频 → 删」降为低频探针，本轮不跳到删词。
     "restaking",
+    # 第 74 轮结清（连续 3 轮只记录不动作，本轮落地）：`light client` 第六轮 win/60d/90d
+    # = 0/0/0；同义写法三次量完 —— `cross-chain light client verification` 全 0、
+    # `client-side validation` 90d=1 且已在见、复数形式 0。
+    # 换写法一级已走尽；跨窗皆 0 且 **30d 及以上无更宽档**（CROSS_WINDOWS 顶到 90d），
+    # 故「无档可比」≠「跨窗皆 0」，判死只能靠同义写法量完 —— 已量完。
+    # 但 `轻客户端` 方向本身没死（桥的验证侧有真实流量，只是标题不用这个词），
+    # 故走梯子第二级：降为低频探针保留召回可能，不进主力词表、不删词。
+    # 下一轮起审计归入「低频探针」格；若再连续两轮 0，动作是**随方向下线**（删词）。
+    "light client",
 }
 
 if NAMES_MODE and os.path.exists(NAMES_FILE):
