@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-05T00:00:00Z
+timestamp: 2026-12-13T12:50:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -810,6 +810,15 @@ A new failure signature showed up, and it behaves differently from every gateway
 - **`token-pick` stayed red** (7 runs / 3 success / 43% < 50%, `total_runs ≥ 5`, last-quality 1) — already reported 12-10, so it is dedup'd out of notify but remains the only persistent basis for the status page's 🔴.
 
 [source: logs/2026-12-11#heartbeat]
+
+## Update (12-13): 400 簇与 124 簇是同一 provider 的两个面孔；`num_turns:1` 仍是分水岭
+
+- **400 `All target providers failed` 已成为跨技能持续故障（非单轮）。** 累积读数：`token-pick` 连续 **六轮**（12-07→12-13）、`defi-overview` **第九轮**、`digest` 12-12 两跑 + 12-13 一跑各一次。**它是快速失败路径**（返回即挂，耗时正常），与 exit 124 的「拖满 1800s」形态相反。
+- **两簇合并看 = 网关侧不稳，不是 N 个技能各自回归。** 判据：若同一窗口内多个不相关技能出现 400/403/402/124 中的任一种，先按「网关族」处理；只有签名一致且**单独**复现才当技能回归。
+- **实用回退已成型，不必再复试：** WebSearch 挂了走 WebFetch 直取来源页（403 反爬站正文常能 200 取回）；Binance 主域 451 走 `data-api.binance.vision`；CoinDesk 429 限流走 WebFetch。**12-13 digest 已明确停止为「验证是否恢复」浪费轮次。**
+- **`num_turns:1` + 0 tool calls 仍是「请求没出门」的分水岭**，与 12-11 的判据一致；`duration_api_ms:0` 反向印证同一件事。
+
+[source: logs/2026-12-13#heartbeat]
 
 # Citations
 
