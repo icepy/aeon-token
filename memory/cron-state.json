@@ -184,5 +184,9 @@
     "last_error": null,
     "last_quality_score": 1,
     "last_failed": "2026-12-08T11:49:34Z"
+  },
+  "picks-tracker": {
+    "last_dispatch": "2026-12-13T09:00:48Z",
+    "last_status": "dispatched"
   }
 }
