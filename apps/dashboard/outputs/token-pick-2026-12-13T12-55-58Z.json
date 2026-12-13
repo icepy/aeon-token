@@ -1,0 +1,58 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "token-pick",
+        "description": "Token deep-dive prompt"
+      },
+      "children": [
+        "stack"
+      ]
+    },
+    "stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading",
+        "badge",
+        "text",
+        "alert"
+      ]
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Token Movers Deep-Dive",
+        "level": "h2"
+      }
+    },
+    "badge": {
+      "type": "Badge",
+      "props": {
+        "text": "[token-movers::deep-dive]",
+        "variant": "secondary"
+      }
+    },
+    "text": {
+      "type": "Text",
+      "props": {
+        "text": "Want a deeper report on a token? Reply with a ticker or contract.",
+        "variant": "body"
+      }
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "Request a deep-dive",
+        "message": "Reply with a ticker or contract to get a deeper token report.",
+        "type": "info"
+      }
+    }
+  }
+}

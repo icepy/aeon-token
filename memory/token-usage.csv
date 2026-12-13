@@ -503,3 +503,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-13,picks-tracker,claude-opus-5-5,60975,13206,831744,0
 2026-12-13,narrative-brief,claude-opus-5-5,8920,1185,122368,0
 2026-12-13,digest,claude-opus-5-5,61596,72218,3175552,0
+2026-12-13,token-pick,claude-opus-5-5,75933,126497,7590656,0
