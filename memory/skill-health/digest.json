@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-12T12:21:29Z",
-  "quality_score": 4,
-  "assessment": "Substantive, well-structured crypto digest with precise figures, 'Why it matters' analysis, and cited source URLs; the only weakness is a partly unelaborated TD Cowen claim in the TL;DR that doesn't appear in the body.",
+  "last_analyzed": "2026-12-13T00:19:43Z",
+  "quality_score": 5,
+  "assessment": "A substantive, well-structured RSS-sourced crypto digest with a sharp TL;DR, four analytical items each carrying a 'Why it matters' takeaway, source URLs, and internally consistent figures (ETF flows sum correctly, implied BTC price matches stated AUM and unrealized losses, block height fits the date); insightful and actionable rather than boilerplate.",
   "flags": [],
-  "avg_score": 3.82,
+  "avg_score": 3.92,
   "history": [
     {
       "date": "2026-12-07",
@@ -70,6 +70,12 @@
       "date": "2026-12-12",
       "score": 4,
       "ts": "2026-12-12T12:21:29Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-13",
+      "score": 5,
+      "ts": "2026-12-13T00:19:43Z",
       "harness": "claude"
     }
   ]

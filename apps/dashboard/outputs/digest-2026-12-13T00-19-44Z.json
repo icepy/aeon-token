@@ -1,0 +1,585 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "digest - rss 2026-12-13",
+        "description": "比特币周线九连跌有望终结，但资金先回 ETF 而不是回质押--Babylon 存款 17 天蒸发 92%，说明「收益叙事」率先出局。"
+      },
+      "children": [
+        "tldr-stack",
+        "sep1",
+        "h-main",
+        "story1-badge-row",
+        "story1-heading",
+        "story1-stats",
+        "story1-body",
+        "story1-why",
+        "story1-link",
+        "sep2",
+        "story2-badge-row",
+        "story2-heading",
+        "story2-stats",
+        "story2-body",
+        "story2-why",
+        "story2-link",
+        "sep3",
+        "story3-badge-row",
+        "story3-heading",
+        "story3-stats",
+        "story3-body",
+        "story3-why",
+        "story3-link",
+        "sep4",
+        "story4-badge-row",
+        "story4-heading",
+        "story4-stats",
+        "story4-body",
+        "story4-why",
+        "story4-link",
+        "sep5",
+        "also-heading",
+        "also-text",
+        "sep6",
+        "misc-heading",
+        "misc-stack"
+      ]
+    },
+    "tldr-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tldr-label",
+        "tldr-text"
+      ]
+    },
+    "tldr-label": {
+      "type": "Badge",
+      "props": {
+        "text": "TL;DR",
+        "variant": "secondary"
+      }
+    },
+    "tldr-text": {
+      "type": "Text",
+      "props": {
+        "text": "比特币周线九连跌有望终结，但资金先回 ETF 而不是回质押--Babylon 存款 17 天蒸发 92%，说明「收益叙事」率先出局。",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-main": {
+      "type": "Heading",
+      "props": {
+        "text": "今日要闻",
+        "level": "h2"
+      }
+    },
+    "story1-badge-row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "story1-num",
+        "story1-tag"
+      ]
+    },
+    "story1-num": {
+      "type": "Badge",
+      "props": {
+        "text": "1",
+        "variant": "default"
+      }
+    },
+    "story1-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "Babylon / 质押",
+        "variant": "outline"
+      }
+    },
+    "story1-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Babylon 质押存款 17 天蒸发 92%，Kraken 抽走约 3.3 万 BTC",
+        "level": "h3"
+      }
+    },
+    "story1-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "s1-stat1",
+        "s1-stat2",
+        "s1-stat3"
+      ]
+    },
+    "s1-stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "质押 BTC（11-25 → 12-03）",
+        "value": "41,600 → 5,400 BTC",
+        "delta": "−87%（8 天）",
+        "trend": "down"
+      }
+    },
+    "s1-stat2": {
+      "type": "Stat",
+      "props": {
+        "label": "美元 TVL",
+        "value": "$24.8 亿 → $1.94 亿",
+        "delta": "较峰值低 97%",
+        "trend": "down"
+      }
+    },
+    "s1-stat3": {
+      "type": "Stat",
+      "props": {
+        "label": "BABY 年内跌幅",
+        "value": "−68%",
+        "delta": "年通胀拟 5.5% → 2%",
+        "trend": "down"
+      }
+    },
+    "story1-body": {
+      "type": "Text",
+      "props": {
+        "text": "11-25 的约 41,600 BTC 到 12-03 只剩 5,400（8 天 −87%）；美元 TVL 从 $24.8 亿跌到 $1.94 亿，较 2025 年 10 月峰值 $71.4 亿低 97%。Kraken 在这 8 天提走约 33,000 BTC，占当期流出的九成以上，并于 12-10 停掉 BTC 质押服务。Babylon 转向 Trustless Bitcoin Vaults，拟把 BABY 年通胀从 5.5% 降到 2%；BABY 年内已跌 68%。",
+        "variant": "body"
+      }
+    },
+    "story1-why": {
+      "type": "Alert",
+      "props": {
+        "title": "Why it matters",
+        "message": "质押收益是本轮「BTC 生息」叙事的核心，它先于价格彻底放弃，BTCFi 的存量需求需要重估。",
+        "type": "info"
+      }
+    },
+    "story1-link": {
+      "type": "Link",
+      "props": {
+        "label": "CoinDesk: Bitcoin staking pioneer Babylon sees deposits plunge 92% in 17 days as Kraken exits",
+        "href": "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "story2-badge-row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "story2-num",
+        "story2-tag"
+      ]
+    },
+    "story2-num": {
+      "type": "Badge",
+      "props": {
+        "text": "2",
+        "variant": "default"
+      }
+    },
+    "story2-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "现货 ETF / 资金流",
+        "variant": "outline"
+      }
+    },
+    "story2-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "美国现货比特币 ETF 单周净流入 $5.709 亿，终结六连流出",
+        "level": "h3"
+      }
+    },
+    "story2-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "s2-stat1",
+        "s2-stat2",
+        "s2-stat3"
+      ]
+    },
+    "s2-stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "全周净流入",
+        "value": "+$5.709 亿",
+        "delta": "终结六连流出",
+        "trend": "up"
+      }
+    },
+    "s2-stat2": {
+      "type": "Stat",
+      "props": {
+        "label": "FBTC 全周",
+        "value": "+$6.061 亿",
+        "delta": "超过其余 11 只之和",
+        "trend": "up"
+      }
+    },
+    "s2-stat3": {
+      "type": "Stat",
+      "props": {
+        "label": "IBIT 全周",
+        "value": "+$4,220 万",
+        "trend": "up"
+      }
+    },
+    "story2-body": {
+      "type": "Text",
+      "props": {
+        "text": "周一至周三 +$2.139 亿 / +$4.181 亿 / +$1.771 亿，周四、周五转负 −$4,110 万 / −$1.972 亿。全周 FBTC 独得 +$6.061 亿（超过其余 11 只之和），IBIT 仅 +$4,220 万。15 个品类里只有比特币和 Hyperliquid 为正，全美现货 ETF 合计 +$4.933 亿。",
+        "variant": "body"
+      }
+    },
+    "story2-daily-table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "日期",
+          "净流入"
+        ],
+        "rows": [
+          [
+            "周一",
+            "+$2.139 亿"
+          ],
+          [
+            "周二",
+            "+$4.181 亿"
+          ],
+          [
+            "周三",
+            "+$1.771 亿"
+          ],
+          [
+            "周四",
+            "−$4,110 万"
+          ],
+          [
+            "周五",
+            "−$1.972 亿"
+          ]
+        ]
+      }
+    },
+    "story2-why": {
+      "type": "Alert",
+      "props": {
+        "title": "Why it matters",
+        "message": "六周累计撤出约 $77.8 亿后首次回正，但总量净值 $545.1 亿仍是 2024 年 9 月以来最低--流入是止跌，不是回补。",
+        "type": "info"
+      }
+    },
+    "story2-link": {
+      "type": "Link",
+      "props": {
+        "label": "The Block: Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow despite Friday losses",
+        "href": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "story3-badge-row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "story3-num",
+        "story3-tag"
+      ]
+    },
+    "story3-num": {
+      "type": "Badge",
+      "props": {
+        "text": "3",
+        "variant": "default"
+      }
+    },
+    "story3-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "Bamboo / 托管风险",
+        "variant": "outline"
+      }
+    },
+    "story3-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "澳洲 App Bamboo 冻结提现，约 1,850 万客户资产变普通债权",
+        "level": "h3"
+      }
+    },
+    "story3-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "s3-stat1",
+        "s3-stat2",
+        "s3-stat3"
+      ]
+    },
+    "s3-stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "受影响活跃客户",
+        "value": "10,579",
+        "trend": "neutral"
+      }
+    },
+    "s3-stat2": {
+      "type": "Stat",
+      "props": {
+        "label": "客户资产总额",
+        "value": "约 A$1,850 万",
+        "trend": "neutral"
+      }
+    },
+    "s3-stat3": {
+      "type": "Stat",
+      "props": {
+        "label": "人均",
+        "value": "A$2,677",
+        "trend": "neutral"
+      }
+    },
+    "story3-body": {
+      "type": "Text",
+      "props": {
+        "text": "12-11 停掉提现与交易，FTI Consulting 的 Hayden White、Antonetta Carroll 任自愿管理人，首场债权人会议定在 12-22。约 10,579 名活跃客户、人均 A$2,677（总额币种原文未标明）。条款写明 Bamboo 以自身名义持有资产法律所有权，客户对币本身无直接请求权；触发原因是「关键服务商」破产叠加币价下跌，管理人未披露该敞口规模。",
+        "variant": "body"
+      }
+    },
+    "story3-why": {
+      "type": "Alert",
+      "props": {
+        "title": "Why it matters",
+        "message": "托管条款一句「公司持法律所有权」就把用户从资产所有人降级为无担保债权人--这是可提前自查的合约风险，非事后意外。",
+        "type": "info"
+      }
+    },
+    "story3-link": {
+      "type": "Link",
+      "props": {
+        "label": "CoinDesk: Australian crypto app Bamboo freezes withdrawals, leaving $18.5 million of customer funds in limbo",
+        "href": "https://www.coindesk.com/business/2026/12/12/australian-crypto-app-bamboo-freezes-withdrawals-leaving-usd18-5-million-of-customer-funds-in-limbo"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "story4-badge-row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "story4-num",
+        "story4-tag",
+        "story4-subtag"
+      ]
+    },
+    "story4-num": {
+      "type": "Badge",
+      "props": {
+        "text": "4",
+        "variant": "default"
+      }
+    },
+    "story4-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "Hylo / 审计线索",
+        "variant": "outline"
+      }
+    },
+    "story4-subtag": {
+      "type": "Badge",
+      "props": {
+        "text": "攻击 12-12 已报",
+        "variant": "secondary"
+      }
+    },
+    "story4-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Hylo 事后披露：7 月审计已点名同一漏洞，协议以「价差小」为由不修",
+        "level": "h3"
+      }
+    },
+    "story4-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "s4-stat1",
+        "s4-stat2",
+        "s4-stat3"
+      ]
+    },
+    "s4-stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "攻击者净取",
+        "value": "$519 万",
+        "delta": "价差拉至约 13%",
+        "trend": "up"
+      }
+    },
+    "s4-stat2": {
+      "type": "Stat",
+      "props": {
+        "label": "协议手续费收入",
+        "value": "$268 万",
+        "trend": "neutral"
+      }
+    },
+    "s4-stat3": {
+      "type": "Stat",
+      "props": {
+        "label": "攻击耗时",
+        "value": "12 秒 / 11 笔闪电贷",
+        "delta": "销毁 986 万枚 hyUSD",
+        "trend": "down"
+      }
+    },
+    "story4-body": {
+      "type": "Text",
+      "props": {
+        "text": "Accretion 在 2026 年 7 月审 V2 时指出存储价格「可能在一个 epoch 内过期」，攻击者可利用该窗口抽走价值；并指出攻击者所用兑换路径按质押池实时余额给 hyloSOL 定价。Hylo 两次认可问题、两次不修，理由是「epoch 内价差低」。实际攻击者把价差拉到约 13%，12 秒 11 笔闪电贷，销毁 986 万枚 hyUSD，净取 $519 万，协议收 $268 万手续费。",
+        "variant": "body"
+      }
+    },
+    "story4-why": {
+      "type": "Alert",
+      "props": {
+        "title": "Why it matters",
+        "message": "「审计已提示 + 团队判定不值得修」是可检索的失败模式，审计报告结论行应作为尽调硬指标，而不只看有没有审计。",
+        "type": "info"
+      }
+    },
+    "story4-link": {
+      "type": "Link",
+      "props": {
+        "label": "The Block: GG no re - Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds",
+        "href": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "also-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Also worth a glance",
+        "level": "h3"
+      }
+    },
+    "also-text": {
+      "type": "Text",
+      "props": {
+        "text": "23.2 BTC（约 $110 万）因 Taproot 输出写成 20 字节而非 32 字节被重分类为无条件脚本，某矿工在 979,794 块零手续费扫走（私钥未破解，是把格式写错）· 蒂姆·拉芬称迁离 secp256k1 应是比特币「当前首要任务」，理由是攻击或需一次性巨额投入、之后逐钥破解很便宜 · Glassnode：BTC 持有者未实现亏损 $3,550 亿，长期持有者承担主要部分，12-05 低点曾达 $4,600 亿",
+        "variant": "body"
+      }
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "misc-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "快讯数据一览",
+        "level": "h3"
+      }
+    },
+    "misc-stack": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "m-stat1",
+        "m-stat2",
+        "m-stat3"
+      ]
+    },
+    "m-stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "误分类 Taproot 输出",
+        "value": "23.2 BTC（约 $110 万）",
+        "delta": "20 字节而非 32 字节",
+        "trend": "down"
+      }
+    },
+    "m-stat2": {
+      "type": "Stat",
+      "props": {
+        "label": "Glassnode 未实现亏损",
+        "value": "$3,550 亿",
+        "delta": "12-05 低点 $4,600 亿",
+        "trend": "down"
+      }
+    },
+    "m-stat3": {
+      "type": "Stat",
+      "props": {
+        "label": "扫走区块",
+        "value": "979,794",
+        "delta": "零手续费",
+        "trend": "neutral"
+      }
+    }
+  }
+}
