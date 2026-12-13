@@ -1,64 +1,16 @@
 [
  {
-  "id": "9628",
-  "name": "Allez Labs",
-  "slug": "allez-labs",
+  "id": "9635",
+  "name": "goton",
+  "slug": "goton",
   "chains": [
-   "Solana"
+   "Robinhood Chain"
   ],
-  "tvl": 13702134.639373545,
-  "category": "Risk Curators",
-  "listedAt": 1796950151,
+  "tvl": 27.32102380326132,
+  "category": "Launchpad",
+  "listedAt": 1797022277,
   "url": "",
-  "description": "Allez Labs is a DeFi risk firm. It curates lending vaults on Kamino and Exponent and sets risk parameters for ",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- },
- {
-  "id": "9627",
-  "name": "Bower",
-  "slug": "bower",
-  "chains": [
-   "Solana"
-  ],
-  "tvl": 61321.17290257322,
-  "category": "Yield",
-  "listedAt": 1796950151,
-  "url": "",
-  "description": "Bower is a SOL vault on Solana that deposits into Kamino Lend for base yield and adds optional incentive emiss",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- },
- {
-  "id": "9621",
-  "name": "Aliora Vault Protocol",
-  "slug": "aliora-vault-protocol",
-  "chains": [
-   "Binance"
-  ],
-  "tvl": 227.46597661676412,
-  "category": "Yield",
-  "listedAt": 1796934458,
-  "url": "",
-  "description": "Self-custody quantitative vault protocol on BNB Smart Chain featuring three 100% asset-backed BEP-20 strategy ",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- },
- {
-  "id": "9629",
-  "name": "Gerbami V2",
-  "slug": "gerbami-v2",
-  "chains": [
-   "Hyperliquid L1"
-  ],
-  "tvl": 139.13198437916452,
-  "category": "Dexs",
-  "listedAt": 1796950151,
-  "url": "",
-  "description": "Gerbami is a Uniswap V2-style decentralized exchange on HyperEVM.",
+  "description": "goton is a non-custodial token launchpad on Robinhood Chain, Arc and Elysium. On Robinhood Chain, tokens launc",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false

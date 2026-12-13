@@ -6,7 +6,7 @@ tags:
   - discovery
   - defillama
 resource: https://api.llama.fi/protocols
-timestamp: 2026-12-12T00:20:00Z
+timestamp: 2026-12-13T00:20:00Z
 ---
 
 # DefiLlama Radar
@@ -2545,5 +2545,13 @@ id 9300–9363 **连续无缺口**（含本轮 9363），**连续六轮无「暂
 - 实测数据：`https://api.llama.fi/protocol/bond-capital` 与 `/protocol/camelot-v4`（2026-11-03；BOND `currentChainTvls={"Arbitrum": 177551.75638}`、`address=robinhood:0xEB288E3ca1607E7B921BCb47d5831E88331D65ef`、`audits: 0`、`twitter: BondDotCeo`、无 url）
 - 实测数据：`https://api.llama.fi/protocols`（2026-11-01 第 6 轮；两份 payload 各 8892 条，etag `W/"6ae67bf0-903d78"`）
 - 实测数据：`https://api.llama.fi/protocols`（2026-10-28 06:31Z 与 06:32Z 两次取数）
+- 实测数据：`https://api.llama.fi/protocols`（2026-12-13 06:01Z 第 48 轮；常规 `HIT` 9241 条、etag `W/"6b1dd27c-96a546"`、`last-modified Sat, 12 Dec 2026 23:02:20 GMT`、`age 299`；随机 token + `no-cache` 源站 `MISS`、etag 与 last-modified 与 HIT 份逐字符相同、`only_a=[] only_b=[]`、11 字段零差异、全量 TVL 两份同为 $373,407,175,778.37）；新增 6 条
+- 实测数据：同上 `9635 goton` · `chains=['Robinhood Chain']` · `category='Launchpad'` · `tvl=27.32102380326132` · `chainTvls={'Robinhood Chain':27.32}` · `parentProtocol=None` · `listedAt=1797022277`（2026-12-11T20:51:17Z）· `url=''` · **`domain='https://goton.fun'`** · `twitter='gotonfun'` · `github=['Goton-Labs']` · `audits='0'` · `module='goton/index.js'` · `methodology` 明写「只算未毕业联合曲线里的 ETH，已毕业与 Arc/Elysium 侧计入 Uniswap v4」
+- 实测数据：同上 `9634 Mine Drops`（`Wax`·$0.57·Gamified Mining·`addr='wax:gemstokensmd'`）· `9636 MeritSwap`（`chains=[]`·Bridge Aggregator）· `9637 Pons V3`（`parent#pons`·Launchpad·`addr='robinhood:0x39dbed3a…'`）· `9638 Bloxwap Papertrade`（`parent#bloxwap`·Interface）· `9639 SoneVibe V3`（`parent#sonevibe`·Dexs·$1,832.87·`chainTvls={'Soneium':0,'Astar':0,'Base':37.50,'Binance':1795.38}`）
+- 实测数据（`url` 与 `domain` 双字段，第 48 轮首测）：`url` 空 4101/9241 = 44.4%，其中 `domain` 非空仅 **456（11.1%）**，**3645 条两者皆空**；`domain` 全量非空仅 466 条。近 7 天空 `url` 39 条中 **38 条有 `domain`** ⇒ 新条目先填 `domain`、`url` 滞后；老条目两字段皆空
+- 实测数据（`url` 空分龄，第 48 轮）：0–1d 50%(2/4) · 1–2d 93%(13/14) · 2–7d 75%(24/32) · 7–30d 54%(86/160) · 30–60d 44%(135/304) · 60–120d 31%(204/654) · 120–365d 21%(162/757) · **365d+ 52%(2936/5637)**；按月 2026-12 76.5% / 11 月 46.9% / 10 月 32.0% / 9 月 38.1% / 8 月 20.3%
+- 实测数据（三窗，第 48 轮）：**53 / 217 / 991 → 50 / 210 / 992**，滑出 9 / 13 / 5 全为 `9581`–`9589`（12-05T03:54→19:34）；滑入 6 / 6 / 6。★ 其中 `9634`(12-11T20:43:52Z)/`9635`(20:51:17Z) 早于上轮锚点 12-12T00:06:56Z 却不在上轮 payload ⇒ 按时截只得 4 条滑入，得 48/208/990 全错
+- 实测数据（链命中，第 48 轮）：`Base` 958→959 · `Binance` 1176→1177 · `Robinhood Chain` 351→352 · `Solana` 496→497 · 其余 7 链不动。新增贡献 +4（Base/Binance 来自 `9639`、Robinhood 来自 `9635`）⇒ 剩余 **+1 落 Solana** = 老条目补 `chains`（12-10/11-27 同族）
+- 实测数据（结构，第 48 轮）：空链 1733(+3) · `tvl=null` 2606(+3) · 空链∩缺失 976(+0) · `listedAt` 缺失 1679(+0) · 未来 `listedAt` 0 · `max_id=9639` · 数字 id 9241 · 非数字 id 0 · 链标签 528 · 单条只因链 145 · 同秒 ≥3 簇 34（max 22）
 - 机制与铁律：[`skills/defillama-radar/SKILL.md`](/skills/defillama-radar/SKILL.md) · 实现 [`scan.py`](/skills/defillama-radar/scan.py)
 - 同族判据：[lessons · 假零与断层](/topics/lessons.md#假零与断层)
