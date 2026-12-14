@@ -124,16 +124,16 @@
     "last_error": null
   },
   "narrative-brief": {
-    "last_status": "dispatched",
-    "last_success": "2026-12-13T10:01:29Z",
-    "total_runs": 52,
-    "total_successes": 51,
+    "last_status": "success",
+    "last_success": "2026-12-14T10:47:15Z",
+    "total_runs": 53,
+    "total_successes": 52,
     "total_failures": 1,
-    "consecutive_failures": 1,
+    "consecutive_failures": 0,
     "success_rate": 0.98,
     "last_quality_score": 3,
     "last_dispatch": "2026-12-14T10:45:44Z",
-    "last_error": "hivemindos: timeout",
+    "last_error": null,
     "last_failed": "2026-12-14T10:31:09Z"
   },
   "defillama-radar": {
