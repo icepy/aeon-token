@@ -1,31 +1,43 @@
-All checks complete. Final status of the run:
+## 心跳巡检报告 · 2026-12-14 01:17 UTC
 
-## Ambient fleet check — 2026-12-13 00:32 UTC
+**`HEARTBEAT_OK · STATUS_PAGE=OK`** — 无当前故障，未发通知。
 
-**P0 — failed & stuck skills: none.**
-- `heartbeat` itself is out of the overnight timeout band: last success 12-12 02:04 UTC, `consecutive_failures` back to 0 (total 63 runs / 58 success / 92%).
-- `defillama-radar` 48/49 = 98%, last success 12-13 00:06 UTC (round 48 shipped, +6 new ids, 1 reportable).
-- `digest` 12/19 = 63%, last success 12-13 00:19 UTC (4-item RSS digest shipped).
-- No skill is hung; every dispatched entry has a terminal outcome.
-- Below the flag line: `defi-overview` 39/76 = 51% (just above the 50% chronic threshold, `total_runs ≥ 5`); `token-pick` 5/9 = 56% with `last_quality_score: 1`.
+### P0 — 失败与卡死技能
 
-**P1 — PRs & issues.**
-- 1 open PR: #34 `chore(arxiv-radar): 降级 light client 为低频探针`, opened 12-12 22:06 UTC (~2.5h), all checks green, awaiting merge. **Under the 24h stall line — not STALLED.**
-- 8 open issues, all unlabelled machine `health:` threads (#1, #5, #6, #13, #18, #26, #31, #33). None urgent, none labelled.
+- 无启用技能处于 hung / stuck 状态，全部技能最新一跑均有终态结论。
+- **`heartbeat` 自身 00:30 槽被 30 分钟上限砍掉**：`hivemindos: timeout`、exit 124（超时槽不 failover，等于净丢一次跑 —— 没有状态页、没有日志、没有推送）。本轮即补跑，`consecutive_failures` 归为 1，成功率 91%。按自指规则不染页面。
+- 旧账残值 `price-alert`(5 c.f.) / `onchain-monitor`(4) / `token-movers`(3) 仍 failed，但 `enabled: false`、末次 dispatch 停在 10-25 ⇒ 不入 P0。
 
-**P2 — memory:** no unchecked items. One stale line noted but not actionable: MEMORY.md line 14 still reads "`light client` 连续三轮只记不动作" while the 12-12 arxiv-radar run already landed PR #34 — flagged for the next memory-flush, not an alert.
+### P1 — PR 与 issue
 
-**P3 — missing skills:** `picks-tracker` has no cron-state entry but its first dispatch is today 09:00 UTC, still ahead of this run → warming up, not missing. `tx-explain` / `investigation-report` are `workflow_dispatch` only. All other enabled skills are within 2× their schedule interval (`aeon-update` 12-07 weekly, 6d < 14d).
+- **开放 PR = 0**。12-12 的 `arxiv-radar` 降频 PR #34 已合并，无停滞项。
+- 开放 issue = 9，全为 `health:` 机器线程，无 label、无 urgent（新增 #35 `health: picks-tracker`）。
 
-**Verdict: 🟢 OK** — no notification sent (nothing needs a human). `docs/status.md` rewritten wholesale, `Updated: 2026-12-13 00:32 UTC`, next scheduled run `picks-tracker at 09:00 UTC`, token pulse suppressed (latest report 2026-10-24, >24h stale).
+### P2 / P3
+
+- `MEMORY.md` 无未勾项。
+- 全部启用技能 `last_success` 均在 2× 间隔内（`aeon-update` 6.6d < 14d）。`tx-explain` / `investigation-report` 为按需触发，无状态条目属正常。
+
+### 数据读数
+
+| 技能 | 最近成功 | 成功率 | 判定 |
+|---|---|---|---|
+| `defillama-radar` | 12-14 00:53Z | 96% | 第 49 轮，可报 0（按铁律未发） |
+| `digest` | 12-14 00:20Z | 67% | RSS 5 主项已发 |
+| `defi-overview` | 12-13 23:39Z | 51% | 贴 chronic 门槛未跌破 |
+| `token-pick` | 12-13 12:56Z | 50% | 同上，最新一跑成功 |
+
+- 自检：heartbeat `last_success` 12-13T00:33Z ≈ 24.7h < 36h ⇒ 不触发。
+- Token pulse：最新 `token-report` 为 2026-10-24，超 24h ⇒ 渲染 `_No recent token data_`。
+
+### 状态页
+
+`docs/status.md` 已整体重写（非追加）：**Overall 🟢 OK**、`Updated: 2026-12-14 01:17 UTC`、`Next scheduled run: narrative-brief at 10:00 UTC`，12 个技能全列，`tx-explain` 显示 not yet run。
 
 ## Summary
 
-- **Ran**: `skills/heartbeat/SKILL.md`, ambient branch (`${var}` empty — the live scheduled path).
-- **Checked**: `memory/cron-state.json` (all 16 entries), `aeon.yml` enabled skills against state, `gh pr list` (1 open), `gh issue list` (8 open, none urgent), `memory/issues/INDEX.md` (0 open rows), `memory/MEMORY.md`, and 12-11→12-13 logs for dedup (existing signals were not re-reported).
-- **Files modified**:
-  - `docs/status.md` — full rewrite (overwrite, not append), verdict 🟢 OK, 12-skill health table sorted by last run, token pulse as "no recent data".
-  - `memory/logs/2026-12-13.md` — appended `### heartbeat` entry with `mode: ambient` discriminator and `STATUS_PAGE=OK`.
-- **Follow-ups needed**: none blocking. Optional cleanup for `memory-flush`: MEMORY.md line 14's `light client` note is now stale (PR #34 landed); `defi-overview` and `token-pick` sit just above their chronic-quality lines and are worth watching if either drops another run.
-
-HEARTBEAT_OK · STATUS_PAGE=OK
+- 执行了 `heartbeat` 的 ambient 分支（`${var}` 为空），未跑 priority brief。
+- 重写 `docs/status.md`：整体 🟢 OK，无 🔴/🟡 项。
+- 追加 `memory/logs/2026-12-14.md` 的 `### heartbeat` 条目（`mode: ambient`，含 `STATUS_PAGE=OK`）。
+- 通知未发 —— 唯一异常是 heartbeat 自身超时，自指不告警，且该签名 12-11/12-12 已报过（dedup）。
+- 后续：若 heartbeat 下一槽（12-15 00:30Z）再被 1800s 砍掉，`consecutive_failures` 将升至 2，届时需改从 `gateway.provider: hivemindos` 的模型上限或 skill 时长上找原因，而不是当单技能回归处理。
