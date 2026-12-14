@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-13T23:39:11Z",
-  "quality_score": 4,
-  "assessment": "Complete one-pass DeFi read with TVL/chain breakdown, movers, fees, DEX volume with independent cross-check on the 38% drop, filtered real vs. incentive yields, stables, breadth, F&G, and a prediction market — with a clear low-conviction regime take; source status disclosed (websearch fail noted, non-blocking), though a few entries (Kalshi as top 'DEX' volume, Goldstein +103187%) are odd even if self-flagged.",
+  "last_analyzed": "2026-12-14T23:54:37Z",
+  "quality_score": 5,
+  "assessment": "Comprehensive one-pass crypto read covering all required elements (regime, DeFi verdict, movers, yields, fees, breadth, F&G, prediction markets), internally consistent with source status logged and several genuine insights like settlement-fee dominance and the STUSDS/SKY yield distortion.",
   "flags": [],
-  "avg_score": 3.97,
+  "avg_score": 4.03,
   "history": [
-    {
-      "date": "2026-11-01",
-      "score": 3,
-      "ts": "2026-11-01T23:25:22Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-02",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-13",
       "score": 4,
       "ts": "2026-12-13T23:39:11Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-14",
+      "score": 5,
+      "ts": "2026-12-14T23:54:37Z",
       "harness": "claude"
     }
   ]
