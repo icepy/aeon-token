@@ -1,18 +1,1 @@
-[
- {
-  "id": "9635",
-  "name": "goton",
-  "slug": "goton",
-  "chains": [
-   "Robinhood Chain"
-  ],
-  "tvl": 27.32102380326132,
-  "category": "Launchpad",
-  "listedAt": 1797022277,
-  "url": "",
-  "description": "goton is a non-custodial token launchpad on Robinhood Chain, Arc and Elysium. On Robinhood Chain, tokens launc",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- }
-]
+[]

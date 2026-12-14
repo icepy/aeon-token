@@ -7,13 +7,13 @@
 - **`defi-overview` 判据**：① 桶可上修；② **CG `/global` 24h 字段与总量互斥 ⇒ 弃用**；③ 7d 须 `.[-8]`；④ 广度回暖走**双条件**（绿盘数+中位涨幅），12-12 16/20 & +1.22% 首例；⑤ **「量不动而价涨」= 卖压枯竭**；⑥ B3 缺价格/广度 ⇒ 应并 B4。★ fees-beating-TVL 无判别力，降为注释。→ [ctx](/topics/market-context.md) [source: 12-12#defi-overview]
 - **预算纪律：超 8KB 先砍已归档节。**
 - **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。**12-13 四项首次全绿**（BTC 7d +6.13%、广度 140/233、ETH/BTC +0.62%），但中位仅 +0.21% ⇒ **普涨无主线**。★ **高分须过基本面闸（三次生效）**：12-13 弃全池最高 **PONS 11/10**（费用仍峰值 0.9%、OI=市值 96.7%、正费率）。垂直拉升/低流通/高费率/OI 拥挤，中两条即人工核。 [source: logs/2026-12-13#token-pick]
-- **`narrative-brief`**：12-08→12-13 五跑全 UNCHANGED（sha256 四节未动）⇒ 加密线首位仍是量子计算威胁 BTC 签名，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md) [source: 12-13#narrative-brief]
+- **`narrative-brief`**：12-08→12-13 五跑全 UNCHANGED ⇒ 加密线首位仍是量子计算威胁 BTC 签名，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md)
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **第 74 轮 raw 100→幸存 0**。★ **差集连续两轮归零**（`egocentric` 34/0、`hand-object` 9/0）⇒ 池已饱和，瓶颈是**捞到的都在记忆里**；判死活靠 maxpub。★ 加密侧靠 `RWA` 单点 ⇒ 偶发。★ `light client` 六轮 0 **已结清**：降频留 `LOW_FREQ`（**PR #34 合并**），再两轮 0 下线。→ [lessons](/topics/lessons.md) [source: logs/2026-12-12#arxiv-radar]
-- `defillama-radar` ✅ 12-13 第 48 轮 9241 / **+6** / 可报 **1**。★ **三窗配平第九次闭合**（50/210/992）。★ **滑入取本轮全量新增，不按 `listedAt` 截**（第三次失效：按时截得 48/208/990 全错）。★ **链增量先减新增贡献再谈补链**（本轮剩 +1=老条目补链，勿先写「零补链」）。★ **`url` 空 ≠ 搬去 `domain`**。→ [topic](/topics/defillama-radar.md) [source: 12-13#defillama-radar]
-- `github-radar` 22:30 · 18 词 · **cron 不注入 `var` → 默认 30d 窗**。12-06 第 47 轮 2314→31→**9**（1.34%）：**加密侧连续第八轮零真代码仓**；★ 9/9 ★0 或 ★1 ⇒ **star 无判别力**；★ `jepa` 3 新仓同题材横向铺开 ⇒ 名字簇待 probe；★ `-web` 后缀 4 全丢待判收窄。carrier 未扩大（55% vs 97%）。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
+- `defillama-radar` ✅ 12-14 第 49 轮 9242 / **+1** / 可报 **0**。★ **三窗配平第十次闭合**（50/210/992→46/202/985），但**配平前须先钉死边界闭/开 + 单一锚点**——本轮混用开区间与两锚点得两套互斥读数并误判「记录不符」；低界无条目时闭/开同值，**只能靠锚点错配暴露**。★ **链命中剩余可为负**：`Robinhood Chain` −1 首次落白名单链，新增贡献 0 ⇒ 老条目改写非故障。★ **`url` 空 −45 是真回填**（domain 仅 +10，非搬迁），回填集中 30–365d，365d+ 逐字不动。→ [topic](/topics/defillama-radar.md) [source: 12-14#defillama-radar]
+- `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。12-06 第 47 轮 2314→31→**9**（1.34%）；★ 9/9 ★0–★1 ⇒ **star 无判别力**；★ `-web` 后缀待判收窄。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned
 > 全文 + 触发场景见 [lessons](/topics/lessons.md)。判据速查：
@@ -32,7 +32,7 @@
 
 ## Reference
 - [github-radar](/topics/github-radar.md) · [defillama-radar](/topics/defillama-radar.md) · [lessons](/topics/lessons.md) · [world-action-models](/topics/world-action-models.md) · [market-context](/topics/market-context.md)
-- [base-rpc-access](/topics/base-rpc-access.md) · [ops-plumbing](/topics/ops-plumbing.md) —— watch 重开须先建 `on-chain-state.json`、`last_block` 设当前块
+- [base-rpc-access](/topics/base-rpc-access.md) · [ops-plumbing](/topics/ops-plumbing.md) —— watch 重开先建 `on-chain-state.json`、`last_block` 设当前块
 
 ## 输出语言
 **一律简体中文。** 所有 notify、报告、日志正文都用中文写。代币名、合约地址、协议名、代码、命令保留原文，不翻译。
