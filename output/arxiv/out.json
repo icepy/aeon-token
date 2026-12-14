@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "id": "2612.18985",
+  "term": "robot data",
+  "terms": [
+   "robot data"
+  ],
+  "window": 30,
+  "name": "ERWBench",
+  "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+  "published": "2026-12-11",
+  "link": "https://arxiv.org/abs/2612.18985",
+  "carrier": "robotic"
+ },
+ {
+  "id": "2612.18207",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "MiroHand",
+  "title": "MiroHand: A Unified Multimodal Model for Egocentric Hand Reconstruction",
+  "published": "2026-12-11",
+  "link": "https://arxiv.org/abs/2612.18207",
+  "carrier": "embodied"
+ },
+ {
+  "id": "2612.18100",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "EgoReal2Sim",
+  "title": "EgoReal2Sim: Generating Physically Grounded Egocentric Interactions via Self-Improving Agentic Simulation",
+  "published": "2026-12-11",
+  "link": "https://arxiv.org/abs/2612.18100",
+  "carrier": "simulation"
+ },
+ {
+  "id": "2612.17691",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "HArMo",
+  "title": "HArMo: Keypose-Guided Hand Articulated Motion Forecasting in Egocentric Views",
+  "published": "2026-12-10",
+  "link": "https://arxiv.org/abs/2612.17691",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.17667",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "EgoREACH",
+  "title": "EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work",
+  "published": "2026-12-10",
+  "link": "https://arxiv.org/abs/2612.17667",
+  "carrier": "robot"
+ }
+]
