@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-13T12:22:10Z",
-  "quality_score": 4,
-  "assessment": "Well-structured RSS digest with a TL;DR, per-item analysis, actionable 'why it matters' context, and source URLs whose slugs match their stories; completes the skill's job substantively, though a couple of extraordinary claims would warrant direct verification.",
+  "last_analyzed": "2026-12-14T00:20:44Z",
+  "quality_score": 5,
+  "assessment": "Substantive, well-structured crypto digest with per-item source links, internally consistent math (buyback totals, queue-day calculations, BTC cost basis), real-world grounded entities (Scott Shay/Signet, Strategy STRC, Casascius), and genuine analytical value in the 'Why it matters' notes plus a delta note tracking prior coverage.",
   "flags": [],
-  "avg_score": 3.92,
+  "avg_score": 4,
   "history": [
     {
       "date": "2026-12-07",
@@ -82,6 +82,12 @@
       "date": "2026-12-13",
       "score": 4,
       "ts": "2026-12-13T12:22:10Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-14",
+      "score": 5,
+      "ts": "2026-12-14T00:20:44Z",
       "harness": "claude"
     }
   ]
