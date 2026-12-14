@@ -1,0 +1,626 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "叙事简报 · 14/12/2026"
+      },
+      "children": [
+        "hdr_stack",
+        "sep1",
+        "h_crypto",
+        "crypto_stack",
+        "sep2",
+        "h_tech",
+        "tech_stack",
+        "sep3",
+        "h_stocks",
+        "stocks_stack",
+        "sep4",
+        "h_summary",
+        "summary_stack"
+      ]
+    },
+    "hdr_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "src_text",
+        "src_link"
+      ]
+    },
+    "src_text": {
+      "type": "Text",
+      "props": {
+        "text": "来源：Grok 自动化 crypto-narrative-brief-7day",
+        "variant": "muted"
+      }
+    },
+    "src_link": {
+      "type": "Link",
+      "props": {
+        "label": "原文：https://github.com/icepy/aeon-token/blob/main/memory/topics/narratives.md",
+        "href": "https://github.com/icepy/aeon-token/blob/main/memory/topics/narratives.md"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_crypto": {
+      "type": "Heading",
+      "props": {
+        "text": "【加密线】",
+        "level": "h2"
+      }
+    },
+    "crypto_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ]
+    },
+    "c1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "c1_h",
+        "c1_acc",
+        "c1_l1",
+        "c1_l2",
+        "c1_men",
+        "c1_rev",
+        "c1_score"
+      ]
+    },
+    "c1_h": {
+      "type": "Heading",
+      "props": {
+        "text": "1. 标签：比特币极端恐惧持续（指数6），价格约47k，但出现10周来首次正周线收盘。",
+        "level": "h3"
+      }
+    },
+    "c1_acc": {
+      "type": "Text",
+      "props": {
+        "text": "账号：@BitcoinMagazine @BitcoinFear @TheRealPlanC",
+        "variant": "body"
+      }
+    },
+    "c1_l1": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/BitcoinMagazine/status/2132265509366448604",
+        "href": "https://x.com/BitcoinMagazine/status/2132265509366448604"
+      }
+    },
+    "c1_l2": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/BitcoinFear/status/2132279684469510434",
+        "href": "https://x.com/BitcoinFear/status/2132279684469510434"
+      }
+    },
+    "c1_men": {
+      "type": "Badge",
+      "props": {
+        "text": "提及量：饱和",
+        "variant": "outline"
+      }
+    },
+    "c1_rev": {
+      "type": "Text",
+      "props": {
+        "text": "反向：极端恐惧+首次绿周可能是短期底部信号，但宏观与加息仍压制。",
+        "variant": "body"
+      }
+    },
+    "c1_score": {
+      "type": "Text",
+      "props": {
+        "text": "打分：热度5 · 趋势↓ · 阶段见顶 · 情绪空 · 操作建议观望",
+        "variant": "caption"
+      }
+    },
+    "c2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "c2_h",
+        "c2_acc",
+        "c2_l1",
+        "c2_l2",
+        "c2_men",
+        "c2_rev",
+        "c2_score"
+      ]
+    },
+    "c2_h": {
+      "type": "Heading",
+      "props": {
+        "text": "2. 标签：量子威胁讨论仍热，但出现具体软分叉提案（Hashcover、Golditree）与推后量子交易，部分人认为被过度炒作。",
+        "level": "h3"
+      }
+    },
+    "c2_acc": {
+      "type": "Text",
+      "props": {
+        "text": "账号：@CorySwan @chaumdotcom @zackvoell",
+        "variant": "body"
+      }
+    },
+    "c2_l1": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/CorySwan/status/2132239149319246142",
+        "href": "https://x.com/CorySwan/status/2132239149319246142"
+      }
+    },
+    "c2_l2": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/chaumdotcom/status/2132255487320334845",
+        "href": "https://x.com/chaumdotcom/status/2132255487320334845"
+      }
+    },
+    "c2_men": {
+      "type": "Badge",
+      "props": {
+        "text": "提及量：增长",
+        "variant": "default"
+      }
+    },
+    "c2_rev": {
+      "type": "Text",
+      "props": {
+        "text": "反向：实际量子计算机仍远，提案显示社区在主动应对而非被动。",
+        "variant": "body"
+      }
+    },
+    "c2_score": {
+      "type": "Text",
+      "props": {
+        "text": "打分：热度4 · 趋势→ · 阶段上升 · 情绪混 · 操作建议观望",
+        "variant": "caption"
+      }
+    },
+    "c3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "c3_h",
+        "c3_acc",
+        "c3_l1",
+        "c3_l2",
+        "c3_men",
+        "c3_rev",
+        "c3_score"
+      ]
+    },
+    "c3_h": {
+      "type": "Heading",
+      "props": {
+        "text": "3. 标签：Hyperliquid/HYPE在BTC大跌中相对抗跌，Arthur Hayes累积并看好2-3倍，高收入与市场份额持续。",
+        "level": "h3"
+      }
+    },
+    "c3_acc": {
+      "type": "Text",
+      "props": {
+        "text": "账号：@scottmelker @BSCNews @blknoiz06",
+        "variant": "body"
+      }
+    },
+    "c3_l1": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/scottmelker/status/2132207310579896803",
+        "href": "https://x.com/scottmelker/status/2132207310579896803"
+      }
+    },
+    "c3_l2": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/BSCNews/status/2132103997574226425",
+        "href": "https://x.com/BSCNews/status/2132103997574226425"
+      }
+    },
+    "c3_men": {
+      "type": "Badge",
+      "props": {
+        "text": "提及量：增长",
+        "variant": "default"
+      }
+    },
+    "c3_rev": {
+      "type": "Text",
+      "props": {
+        "text": "反向：收入可能被波动夸大，宏观若继续恶化仍可能下探。",
+        "variant": "body"
+      }
+    },
+    "c3_score": {
+      "type": "Text",
+      "props": {
+        "text": "打分：热度4 · 趋势↑ · 阶段上升 · 情绪多 · 操作建议跟随",
+        "variant": "caption"
+      }
+    },
+    "c4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "c4_h",
+        "c4_acc",
+        "c4_l1",
+        "c4_l2",
+        "c4_men",
+        "c4_rev",
+        "c4_score"
+      ]
+    },
+    "c4_h": {
+      "type": "Heading",
+      "props": {
+        "text": "4. 标签：预测市场（Polymarket/Kalshi）继续高互动，围绕AI评论与事件下注。",
+        "level": "h3"
+      }
+    },
+    "c4_acc": {
+      "type": "Text",
+      "props": {
+        "text": "账号：@Polymarket @Kalshi @polysuccubus",
+        "variant": "body"
+      }
+    },
+    "c4_l1": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/Polymarket/status/2132279907023540699",
+        "href": "https://x.com/Polymarket/status/2132279907023540699"
+      }
+    },
+    "c4_l2": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/Kalshi/status/2132270316063699297",
+        "href": "https://x.com/Kalshi/status/2132270316063699297"
+      }
+    },
+    "c4_men": {
+      "type": "Badge",
+      "props": {
+        "text": "提及量：饱和",
+        "variant": "outline"
+      }
+    },
+    "c4_rev": {
+      "type": "Text",
+      "props": {
+        "text": "反向：监管与信任问题未解，热度可能随事件波动。",
+        "variant": "body"
+      }
+    },
+    "c4_score": {
+      "type": "Text",
+      "props": {
+        "text": "打分：热度3 · 趋势→ · 阶段上升 · 情绪混 · 操作建议观望",
+        "variant": "caption"
+      }
+    },
+    "c5": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "c5_h",
+        "c5_acc",
+        "c5_l1",
+        "c5_l2",
+        "c5_men",
+        "c5_rev",
+        "c5_score"
+      ]
+    },
+    "c5_h": {
+      "type": "Heading",
+      "props": {
+        "text": "5. 标签：Solana低位震荡（约58美元），迷因活动仍在但资本有限。",
+        "level": "h3"
+      }
+    },
+    "c5_acc": {
+      "type": "Text",
+      "props": {
+        "text": "账号：@Frezzesol @Investpold22 @CryptoBeast_7",
+        "variant": "body"
+      }
+    },
+    "c5_l1": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/Frezzesol/status/2132285052666921415",
+        "href": "https://x.com/Frezzesol/status/2132285052666921415"
+      }
+    },
+    "c5_l2": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/Investpold22/status/2132247241448632659",
+        "href": "https://x.com/Investpold22/status/2132247241448632659"
+      }
+    },
+    "c5_men": {
+      "type": "Badge",
+      "props": {
+        "text": "提及量：降温",
+        "variant": "secondary"
+      }
+    },
+    "c5_rev": {
+      "type": "Text",
+      "props": {
+        "text": "反向：生态使用仍强，低价可能吸引轮动资金。",
+        "variant": "body"
+      }
+    },
+    "c5_score": {
+      "type": "Text",
+      "props": {
+        "text": "打分：热度2 · 趋势→ · 阶段见顶 · 情绪混 · 操作建议忽略",
+        "variant": "caption"
+      }
+    },
+    "c6": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "c6_h",
+        "c6_acc",
+        "c6_l1",
+        "c6_l2",
+        "c6_men",
+        "c6_rev",
+        "c6_score"
+      ]
+    },
+    "c6_h": {
+      "type": "Heading",
+      "props": {
+        "text": "6. 标签：ETF流出后出现小额流入，恐惧中部分资金回流。",
+        "level": "h3"
+      }
+    },
+    "c6_acc": {
+      "type": "Text",
+      "props": {
+        "text": "账号：@Ldger_Logic @capacitr_xyz @BitcoinMagazine",
+        "variant": "body"
+      }
+    },
+    "c6_l1": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/Ldger_Logic/status/2131089085838340175",
+        "href": "https://x.com/Ldger_Logic/status/2131089085838340175"
+      }
+    },
+    "c6_l2": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/BitcoinMagazine/status/2132265509366448604",
+        "href": "https://x.com/BitcoinMagazine/status/2132265509366448604"
+      }
+    },
+    "c6_men": {
+      "type": "Badge",
+      "props": {
+        "text": "提及量：小众",
+        "variant": "outline"
+      }
+    },
+    "c6_rev": {
+      "type": "Text",
+      "props": {
+        "text": "反向：单日流入不代表趋势反转，宏观压力仍大。",
+        "variant": "body"
+      }
+    },
+    "c6_score": {
+      "type": "Text",
+      "props": {
+        "text": "打分：热度2 · 趋势↑ · 阶段萌芽 · 情绪混 · 操作建议观望",
+        "variant": "caption"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_tech": {
+      "type": "Heading",
+      "props": {
+        "text": "【科技线】",
+        "level": "h2"
+      }
+    },
+    "tech_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "t1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "t1_h",
+        "t1_acc",
+        "t1_l1",
+        "t1_l2",
+        "t1_men",
+        "t1_rev",
+        "t1_score"
+      ]
+    },
+    "t1_h": {
+      "type": "Heading",
+      "props": {
+        "text": "1. 标签：Anthropic CEO Dario Amodei高调谈AI自主复制、密码弱点、治病潜力，引发60 Minutes关注与市场热议，IPO后股价强势。",
+        "level": "h3"
+      }
+    },
+    "t1_acc": {
+      "type": "Text",
+      "props": {
+        "text": "账号：@Kalshi @60Minutes @APompliano",
+        "variant": "body"
+      }
+    },
+    "t1_l1": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/Kalshi/status/2132270316063699297",
+        "href": "https://x.com/Kalshi/status/2132270316063699297"
+      }
+    },
+    "t1_l2": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/60Minutes/status/2132268299794755920",
+        "href": "https://x.com/60Minutes/status/2132268299794755920"
+      }
+    },
+    "t1_men": {
+      "type": "Badge",
+      "props": {
+        "text": "提及量：增长",
+        "variant": "default"
+      }
+    },
+    "t1_rev": {
+      "type": "Text",
+      "props": {
+        "text": "反向：CEO言论偏激进安全叙事，可能为监管或竞争服务，实际商业验证仍待观察。",
+        "variant": "body"
+      }
+    },
+    "t1_score": {
+      "type": "Text",
+      "props": {
+        "text": "打分：热度5 · 趋势↑ · 阶段上升 · 情绪混 · 操作建议观望",
+        "variant": "caption"
+      }
+    },
+    "t2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "t2_h",
+        "t2_acc",
+        "t2_l1",
+        "t2_l2",
+        "t2_men",
+        "t2_rev",
+        "t2_score"
+      ]
+    },
+    "t2_h": {
+      "type": "Heading",
+      "props": {
+        "text": "2. 标签：Google Gemini企业Agent整合Claude与OpenAI模型，强调工作流而非单一模型。",
+        "level": "h3"
+      }
+    },
+    "t2_acc": {
+      "type": "Text",
+      "props": {
+        "text": "账号：@StoicStinka @AiToolsRecap @ericjojo",
+        "variant": "body"
+      }
+    },
+    "t2_l1": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/StoicStinka/status/2132122979525935470",
+        "href": "https://x.com/StoicStinka/status/2132122979525935470"
+      }
+    },
+    "t2_l2": {
+      "type": "Link",
+      "props": {
+        "label": "https://x.com/AiToolsRecap/status/2130902536718802993",
+        "href": "https://x.com/AiToolsRecap/status/2130902536718802993"
+      }
+    },
+    "t2_men": {
+      "type": "Badge",
+      "props": {
+        "text": "提及量：增长",
+        "variant": "default"
+      }
+    },
+    "t2_rev": {
+      "type": "Text",
+      "props": {
+        "text": "反向：多模型集成增加复杂度与成本，企业采纳速度可能慢于预期。",
+        "variant": "body"
+      }
+    },
+    "t2_score": {
+      "type": "Text",
+      "props": {
+        "text": "打分：热度3 · 趋势↑ · 阶段上升 · 情绪多 · 操作建议跟随",
+        "variant": "caption"
+      }
+    }
+  }
+}
