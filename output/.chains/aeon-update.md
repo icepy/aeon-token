@@ -1,22 +1,23 @@
-ℹ️ aeon-update · 38 commits → PR #32
+⚠️ aeon-update 2026-12-14
 
-## aeon-update · 2026-12-07
+**aeon-update - 2026-12-14**
 
-**已同步 38 个上游 commit → PR #32**
+判定：**MANUAL_ONLY，零 clean 条目，未开 PR。**
 
-上游 `aeonfun/aeon` 区间 `f94f39e..5ff405b`（11-24 → 12-06）。6 个文件自动三方合并、0 冲突，基线推进到 `5ff405b`。
+上游 `aeonfun/aeon` 在 `5ff405b..837751b` 区间有 12 个 commit，动了 36 个路径。我独立比对了本地树与上游 HEAD 的 tree：**36/36 逐字节相同**（`SAME-AS-HEAD`），所以 plan 全部判 SKIP，apply 返回 `AEON_UPDATE_MANUAL_ONLY`。
 
-值得注意：这 38 个 commit 的实质内容本地树里早就有了（逐个比对 blob sha 与上游 HEAD 全等），本轮真正变动的只有水位文件。所以这是个**补水位**的 PR，不是内容同步。
+原因不是冲突，是**假 delta**：fork main 在 `2026-12-14T06:00:54Z` 用 `7e6de07 Merge branch 'aeonfun:main' into main` 把上游 main 直接合进了树，**内容先进树、水位没动**，于是区间内的东西全都"已经有了"。
 
-- **新增第十个 harness：`droid`（Factory Droid CLI，`FACTORY_API_KEY`）**
-- **`skill-scan` 连补 7 处**：凭证上传 / env 倾倒 / `/dev/tcp`、base64 管道执行、nc·socat·解释器反弹 shell、持久化后门（authorized_keys、cron、shell rc、systemd），并加 SARIF + Security-tab advisory 工作流
-- **`validate-pack` 新增「代码超出声明能力」告警**
-- 本地定制全部保留：`messages.yml` 的 `BASE_RPC_URL`/`RH_RPC_URL` 与 1200s 超时、`.gitignore` 的 dry-run 快照条目
+区间内容（已全部在树上）：
+- `skill-scan` 三处新规则：`ld.so.preload`/`LD_PRELOAD` 动态链接器预载后门、sudoers/PAM 提权后门，各带 fixture 与 CI lane
+- `sc-audit` 支持 Robinhood Chain（4663）on-chain 模式
+- 新增校验器 `scripts/verify-secret-egress.py`（出箱密钥外泄检查）、`verify-pack-claims` 增加 reviewed baseline
+- 安装器保留 `security` slug，防社区包占用 `skills/security`
+- dashboard 路径解析加固（CodeQL critical/high）、`protobufjs` 7.6.6
+- 文档与 pack 注册表：WebRouter Pack、Enclaus Pack
 
-**待人工**：`aeon.yml`（上游把 harness 注释补到 ten，纯注释）与 `catalog/skills.json`（本地陈旧，按设计不复制，需要时跑 `bin/generate-skills-json`）。
+所以这轮没有可同步的东西，关闭分支后工作区干净（只剩未跟踪的 `notify`/`notify-jsonrender`/`secretcurl`）。
 
-`pending_conflicts` 6 → 2：`docs/examples/README.md`、`docs/skill-packs.md` 仍属本地定制，建议加进 `keep_local` 免得每轮重现。
+**待办（一条，operator 决策）**：水位仍停在 `5ff405b`，下次周跑会再生成同一段假 delta。推进方式二选一 -- 以 `reset=837751bbd6c5f7776b38d7aa218841d38546f367` 重跑本技能，或手工把 `memory/topics/aeon-update-state.json` 的 `baseline_sha` 改成该值。
 
-PR: https://github.com/icepy/aeon-token/pull/32
-
-🔗 https://github.com/icepy/aeon-token/pull/32
+`pending_conflicts` 仍是 2 条（`docs/examples/README.md`、`docs/skill-packs.md`，operator-customized），本轮未变。若这两份文档是有意改写的，建议加进 state 文件的 `keep_local`，否则每周都会再报一次。

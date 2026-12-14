@@ -1,0 +1,312 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "aeon-update 2026-12-14",
+        "description": "MANUAL_ONLY · 零 clean 条目 · 未开 PR"
+      },
+      "children": [
+        "body"
+      ]
+    },
+    "body": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "alert-status",
+        "heading-summary",
+        "text-summary",
+        "stat-grid",
+        "sep1",
+        "heading-reason",
+        "text-reason",
+        "sep2",
+        "heading-range",
+        "range-list",
+        "sep3",
+        "heading-workspace",
+        "text-workspace",
+        "sep4",
+        "heading-todo",
+        "alert-todo",
+        "text-todo-1",
+        "text-todo-2",
+        "sep5",
+        "heading-conflicts",
+        "stat-conflicts",
+        "badge-paths",
+        "text-conflicts",
+        "text-conflicts-note"
+      ]
+    },
+    "alert-status": {
+      "type": "Alert",
+      "props": {
+        "title": "判定：MANUAL_ONLY",
+        "message": "零 clean 条目，未开 PR。",
+        "type": "warning"
+      }
+    },
+    "heading-summary": {
+      "type": "Heading",
+      "props": {
+        "text": "概览",
+        "level": "h2"
+      }
+    },
+    "text-summary": {
+      "type": "Text",
+      "props": {
+        "text": "上游 aeonfun/aeon 在 5ff405b..837751b 区间有 12 个 commit，动了 36 个路径。我独立比对了本地树与上游 HEAD 的 tree：36/36 逐字节相同（SAME-AS-HEAD），所以 plan 全部判 SKIP，apply 返回 AEON_UPDATE_MANUAL_ONLY。",
+        "variant": "body"
+      }
+    },
+    "stat-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat-commits",
+        "stat-paths",
+        "stat-same"
+      ]
+    },
+    "stat-commits": {
+      "type": "Stat",
+      "props": {
+        "label": "上游 commit 数",
+        "value": "12"
+      }
+    },
+    "stat-paths": {
+      "type": "Stat",
+      "props": {
+        "label": "涉及路径",
+        "value": "36"
+      }
+    },
+    "stat-same": {
+      "type": "Stat",
+      "props": {
+        "label": "逐字节相同",
+        "value": "36/36",
+        "delta": "SAME-AS-HEAD",
+        "trend": "neutral"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-reason": {
+      "type": "Heading",
+      "props": {
+        "text": "原因：假 delta",
+        "level": "h2"
+      }
+    },
+    "text-reason": {
+      "type": "Text",
+      "props": {
+        "text": "原因不是冲突，是假 delta：fork main 在 2026-12-14T06:00:54Z 用 7e6de07 Merge branch 'aeonfun:main' into main 把上游 main 直接合进了树，内容先进树、水位没动，于是区间内的东西全都“已经有了”。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-range": {
+      "type": "Heading",
+      "props": {
+        "text": "区间内容（已全部在树上）",
+        "level": "h2"
+      }
+    },
+    "range-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ]
+    },
+    "r1": {
+      "type": "Text",
+      "props": {
+        "text": "• skill-scan 三处新规则：ld.so.preload/LD_PRELOAD 动态链接器预载后门、sudoers/PAM 提权后门，各带 fixture 与 CI lane",
+        "variant": "body"
+      }
+    },
+    "r2": {
+      "type": "Text",
+      "props": {
+        "text": "• sc-audit 支持 Robinhood Chain（4663）on-chain 模式",
+        "variant": "body"
+      }
+    },
+    "r3": {
+      "type": "Text",
+      "props": {
+        "text": "• 新增校验器 scripts/verify-secret-egress.py（出箱密钥外泄检查）、verify-pack-claims 增加 reviewed baseline",
+        "variant": "body"
+      }
+    },
+    "r4": {
+      "type": "Text",
+      "props": {
+        "text": "• 安装器保留 security slug，防社区包占用 skills/security",
+        "variant": "body"
+      }
+    },
+    "r5": {
+      "type": "Text",
+      "props": {
+        "text": "• dashboard 路径解析加固（CodeQL critical/high）、protobufjs 7.6.6",
+        "variant": "body"
+      }
+    },
+    "r6": {
+      "type": "Text",
+      "props": {
+        "text": "• 文档与 pack 注册表：WebRouter Pack、Enclaus Pack",
+        "variant": "body"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-workspace": {
+      "type": "Heading",
+      "props": {
+        "text": "工作区状态",
+        "level": "h2"
+      }
+    },
+    "text-workspace": {
+      "type": "Text",
+      "props": {
+        "text": "关闭分支后工作区干净（只剩未跟踪的 notify / notify-jsonrender / secretcurl）。",
+        "variant": "body"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-todo": {
+      "type": "Heading",
+      "props": {
+        "text": "待办（operator 决策）",
+        "level": "h2"
+      }
+    },
+    "alert-todo": {
+      "type": "Alert",
+      "props": {
+        "title": "水位仍停在 5ff405b",
+        "message": "下次周跑会再生成同一段假 delta。推进方式二选一。",
+        "type": "info"
+      }
+    },
+    "text-todo-1": {
+      "type": "Text",
+      "props": {
+        "text": "1. 以 reset=837751bbd6c5f7776b38d7aa218841d38546f367 重跑本技能",
+        "variant": "body"
+      }
+    },
+    "text-todo-2": {
+      "type": "Text",
+      "props": {
+        "text": "2. 或手工把 memory/topics/aeon-update-state.json 的 baseline_sha 改成该值",
+        "variant": "body"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-conflicts": {
+      "type": "Heading",
+      "props": {
+        "text": "pending_conflicts",
+        "level": "h2"
+      }
+    },
+    "stat-conflicts": {
+      "type": "Stat",
+      "props": {
+        "label": "pending_conflicts",
+        "value": "2",
+        "delta": "本轮未变",
+        "trend": "neutral"
+      }
+    },
+    "badge-paths": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "b1",
+        "b2"
+      ]
+    },
+    "b1": {
+      "type": "Badge",
+      "props": {
+        "text": "docs/examples/README.md",
+        "variant": "outline"
+      }
+    },
+    "b2": {
+      "type": "Badge",
+      "props": {
+        "text": "docs/skill-packs.md",
+        "variant": "outline"
+      }
+    },
+    "text-conflicts": {
+      "type": "Text",
+      "props": {
+        "text": "pending_conflicts 仍是 2 条（docs/examples/README.md、docs/skill-packs.md，operator-customized），本轮未变。",
+        "variant": "body"
+      }
+    },
+    "text-conflicts-note": {
+      "type": "Text",
+      "props": {
+        "text": "若这两份文档是有意改写的，建议加进 state 文件的 keep_local，否则每周都会再报一次。",
+        "variant": "muted"
+      }
+    }
+  }
+}

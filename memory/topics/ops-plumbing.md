@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-13T12:50:00Z
+timestamp: 2026-12-14T11:15:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -819,6 +819,17 @@ A new failure signature showed up, and it behaves differently from every gateway
 - **`num_turns:1` + 0 tool calls 仍是「请求没出门」的分水岭**，与 12-11 的判据一致；`duration_api_ms:0` 反向印证同一件事。
 
 [source: logs/2026-12-13#heartbeat]
+
+## Update (12-14, aeon-update): 直接 merge 上游 = 假 delta 的第三种成因；零 clean 条目就是 `MANUAL_ONLY`，不是故障
+
+`aeon-update` 12-14 跑 `5ff405b..837751b`（12 commits、36 个改动路径），plan 与 apply 都返回**零 clean 条目**，状态 `AEON_UPDATE_MANUAL_ONLY`，未开 PR。这不是冲突也不是回归，是**假 delta**：
+
+- 独立 tree 比对（`git/trees/<sha>?recursive=1` 两侧 + 本地 `git ls-tree -r HEAD`）显示 **36/36 路径与上游 HEAD 逐字节相同**（含 mode 位）。plan 里每条都命中「modified | local same as HEAD ⇒ SKIP」，所以 `entries` 为空、`counts` 为空、`clean` 为空。
+- **成因与前两次不同**：不是 PR 被 close-unmerged（#29/#30），而是 fork main 在 `2026-12-14T06:00:54Z` 用 `7e6de07 Merge branch 'aeonfun:main' into main` **直接合入了上游 main**。内容先进树、水位只认 sync PR 的 merge ⇒ 内容和水位脱钩。**第三种成因：branches 手动 merge 上游，绕过 `aeon-update`。**
+- **判据补一条：`apply` 返回 `AEON_UPDATE_MANUAL_ONLY` 且 `conflicts` 与 `operator` 都为空 = 假 delta，不是"需要人工合并"。** 技能文案把 MANUAL_ONLY 描述成「upstream 只改了 operator-owned / 冲突文件」，但零 conflict 零 operator 的 MANUAL_ONLY 只能由假 delta 产生 —— 两者要分开读，后者不需要任何人动手。
+- **水位仍停在 `5ff405b`，下次周跑会重演同一段。** 推进杠杆只有两个：`reset=837751bbd6c5f7776b38d7aa218841d38546f367` 重跑，或手工改 `memory/topics/aeon-update-state.json` 的 `baseline_sha`。`compute_pending` 会把仍分歧的 `pending_conflicts` 带过去，推进水位不会静默丢冲突。
+
+[source: logs/2026-12-14#aeon-update]
 
 # Citations
 
