@@ -1,1 +1,1 @@
-[token-movers::deep-dive] Want a deeper report on a token? Reply with a ticker or contract.
+[token-movers::deep-dive] 要不要某只代币的深度报告？回一个 ticker 或合约地址。

@@ -1,0 +1,128 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "token-pick"
+      },
+      "children": [
+        "stack"
+      ]
+    },
+    "stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h1",
+        "msg",
+        "badge",
+        "sep1",
+        "envh",
+        "envstack",
+        "sep2",
+        "date"
+      ]
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "token-movers :: deep-dive",
+        "level": "h2"
+      }
+    },
+    "msg": {
+      "type": "Text",
+      "props": {
+        "text": "要不要某只代币的深度报告？回一个 ticker 或合约地址。",
+        "variant": "lead"
+      }
+    },
+    "badge": {
+      "type": "Badge",
+      "props": {
+        "text": "awaiting ticker or contract address",
+        "variant": "secondary"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "envh": {
+      "type": "Heading",
+      "props": {
+        "text": "Environment",
+        "level": "h4"
+      }
+    },
+    "envstack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "env1",
+        "env2",
+        "env3",
+        "env4",
+        "env5"
+      ]
+    },
+    "env1": {
+      "type": "Text",
+      "props": {
+        "text": "Primary working directory: /tmp/jsonrender.vvnWIQ",
+        "variant": "body"
+      }
+    },
+    "env2": {
+      "type": "Text",
+      "props": {
+        "text": "Is a git repository: false",
+        "variant": "body"
+      }
+    },
+    "env3": {
+      "type": "Text",
+      "props": {
+        "text": "Platform: linux",
+        "variant": "body"
+      }
+    },
+    "env4": {
+      "type": "Text",
+      "props": {
+        "text": "Shell: bash",
+        "variant": "body"
+      }
+    },
+    "env5": {
+      "type": "Text",
+      "props": {
+        "text": "OS Version: Linux 7.0.0-1020-azure",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "date": {
+      "type": "Text",
+      "props": {
+        "text": "Today's date is 2026-12-14.",
+        "variant": "muted"
+      }
+    }
+  }
+}
