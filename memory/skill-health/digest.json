@@ -1,10 +1,12 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-14T00:20:44Z",
-  "quality_score": 5,
-  "assessment": "Substantive, well-structured crypto digest with per-item source links, internally consistent math (buyback totals, queue-day calculations, BTC cost basis), real-world grounded entities (Scott Shay/Signet, Strategy STRC, Casascius), and genuine analytical value in the 'Why it matters' notes plus a delta note tracking prior coverage.",
-  "flags": [],
-  "avg_score": 4,
+  "last_analyzed": "2026-12-15T00:17:56Z",
+  "quality_score": 1,
+  "assessment": "Only a progress status update — no digest was actually written or delivered, so the skill's core job is unfulfilled.",
+  "flags": [
+    "empty_output"
+  ],
+  "avg_score": 3.8,
   "history": [
     {
       "date": "2026-12-07",
@@ -88,6 +90,12 @@
       "date": "2026-12-14",
       "score": 5,
       "ts": "2026-12-14T00:20:44Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 1,
+      "ts": "2026-12-15T00:17:56Z",
       "harness": "claude"
     }
   ]
