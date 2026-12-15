@@ -1,50 +1,43 @@
-⚠️ Crypto 2026-12-14 · risk-off 破位
+ℹ️ Crypto 2026-12-15 · risk-off (medium)
 
-**Crypto - 2026-12-14** - risk-off（conviction high）| DeFi Mixed: TVL 滞后正、量能枯竭
+*Crypto - 2026-12-15* - risk-off (conviction medium) | DeFi Mixed: 跌幅腰斩、广度回补，F&G 续创新低
 
-**破位**：BTC **$45,697（−4.13% 24h / −5.09% 7d）** 跌破 12-13 判定的 $46-48k 箱体下沿；Polymarket 12-14 盘「↓$46,000」已 YES 结算。广度 **2/20**（昨 17/20），中位 **−3.33%**（昨 +0.74%）。F&G **6**（连续第三日个位数）。
+*TVL:* $59.19B (12-14 桶, −1.4% 24h, +0.8% 7d) | 今日 live $57.66B（对桶 −2.57%）
 
-**TVL:** 12-13 桶 $60.00B（+1.70% 24h / +6.43% 7d）-- ★ 但这是 T+1 滞后桶，今日 live 已回落 $57.93B（对桶 −3.45%）。
+*Top chains*（12-14 桶）
+1. Ethereum - $32.14B (1d −1.35%, 7d +0.11%)
+2. Solana - $4.01B (1d +0.06%, 7d −4.18%)
+3. Tron - $3.93B (1d +0.01%, 7d +5.60%)
 
-**Top chains（12-13 桶）**
-1. Ethereum - $32.58B（+1.56%）
-2. Solana - $4.00B（+0.15%，7d −0.77% 唯一负）
-3. Tron - $3.93B（+2.06%，7d +8.37%）
-4. Ink - $0.69B（+3.86%，7d **+25.01%**）
+*Movers*
+↑ Stellar DeFi Hub +12.1% ($144M) - 7d +100.9%，新协议上量非承接
+↓ Bitvavo −19.2% ($295M) - 7d −26.0%，CEX 托管流出
+↓ PumpSwap −11.1% ($182M) - 7d −13.8%，Solana DEX 份额让于 Orca
 
-★ **今日 live 链级才是真实链路：Ethereum −4.40% / Base −3.57% / BSC −1.88% / Arbitrum −1.49% / Solana −1.26%，仅 Ink +3.08% 与 Hyperliquid +2.43% 为正。**
+*Fees leaders (24h)*
+1. Tether - $16.85M (+0.2% 1d / −1.3% 7do7) 第十五轮不动
+2. Circle USDC - $6.89M (+0.1% / +0.8%)
+3. Aave V3 - $4.70M (1d +460% / 7do7 −83%) 脉冲后均值仍崩
 
-**Movers（协议，24h）**
-↑ Figure Markets +60.4%（$140M）
-↑ Nexus BTC +43.0%（$113M，7d −63.9%）
-↑ Stellar DeFi Hub +11.3%（$142M，7d +143.6%）
-↓ Optimism Bridge **−39.2%**（$406M，7d −42.8%）
-↓ Bitvavo −13.7%（$357M）· EigenCloud −6.8%（$2.90B，7d −15.3%）
+注意：fees 24h $60.43M 对 7d 日均 $58.04M，**比值 1.041，首次反超 1.0** = 今日费用放量
 
-**Fees leaders（24h）**
-1. Tether - $16.82M（c7o7 −1.77%，第十四轮纹丝不动）
-2. Circle USDC - $6.88M（+0.39%）
-3. Polymarket US - $4.52M（1d +17.9%）
+*DEX vol (24h):* $6.10B (+44.5% 1d, 7do7 −47.1%) top: Uniswap V4 $0.91B, Kalshi $0.83B, Aero Slipstream $0.82B
 
-★ 支付结算端（Tether+Circle $23.70M）占总费用 **44.9%** -- 恐慌日里结算端不减、交易类全跌。
+*Stables:* $282.02B (+0.10% 1d, +0.71% 7d) - **首次内部换仓**：USDC −0.98%（−$0.69B）被 USDS +6.66% 抵消；USDT 折价续走阔至 −125bp
 
-**DEX vol（24h）:** $4.13B（1d +7.1%，但 7d **−43.1%** / 7do7 −43.5% / 1m −58.1%）
-top: Kalshi $728M、Uniswap V4 $714M、Aero Slipstream $699M
+*Real yield (sustainable, ≥$10M, filtered)*
+• USDC-WETH (uniswap-v3, ETH) - 68.2% apyBase ($65M) - LP 波动补偿，非稳定收益
+• STUSDS (sky-lending, ETH) - 50.0% apyBase ($90M) - 六轮连涨后停滞
+• USDC (midas-rwa, ETH) - 26.1% apyBase ($20M)
 
-**Stables:** $282.40B（1d **+0.20%** / 7d +1.10%）-- 价格跌 4% 而稳定币净流入，**资金回撤到稳定币而非离开加密**，本轮唯一多头证据。脱锚：USDf −434bp、**USDD −284bp（一日走阔 167bp）**、USDT −79bp。
+*Incentive yield (points / emissions, ≥$25M)*
+• USDG (kamino, Solana) - 8.6% apy，6.4 base + $2.25 reward ($27M)
+• SKY (sky-lending, ETH) - 8.5% apy，100% 靠排放 ($472M) - 对 STUSDS 比值 **5.87×**（上轮 4.53×）
 
-**Real yield（sustainable，≥$10M，已过滤）**
-• STUSDS（Sky，ETH）- **48.74%** apyBase（$91M，m30 32.62，第五轮连涨）
-• USDC/midas-rwa（ETH）- 26.10% apyBase（$20M）
-• USDC-WETH（Uni v3，ETH）- 22.16% apyBase（$65M）★ m30 72.68 ⇒ 收益在衰减
+*Macro:* BTC $44,388 (−2.63%) / ETH $1,385 (+0.23%) · ETH/BTC 0.031212 (**+3.07%**) · F&G **5** (Extreme Fear, 昨 6) · 广度 **8/19**（中位 −0.02%）· 7d 广度 5/20
 
-**Incentive yield（points / emissions，≥$25M）**
-• USDG/kamino（Solana）- 15.70%（base 13.47 + $2.22 奖励，$27M）
-• SKY/sky-lending（ETH）- 10.75%（$374M，`apyBase=null` 第 22 轮全靠排放）
+热点盘：「BTC 12 月跌破 $40,000」YES **48.2%**（昨 36.1%，**首次过半**）；「跌破 $42,500」76.6%（昨 58.9%）
 
-★ **结构警示第十二轮**：STUSDS 48.74% vs SKY 10.75% = **4.53 倍**（上轮 4.09）-- 同属 Sky 生态，当稳定收益读会高估 4.5 倍。
+_判读：昨日 −4.13% 塌方 → 今日 −2.63% 且中位归零、广度从 2/19 回到 8/19，是止血；但 F&G 6→5 创新低，价格与情绪背离。DEX 量 +44.5% 但 7do7 −47.1%，是低位脉冲，双条件（量升+价企稳）不成立故不判承接。_
 
-**Macro:** BTC $45,697（−4.13%）/ ETH $1,383.88（−5.87%）· ETH/BTC 0.030284（−1.84%）· F&G 6（Extreme Fear）· 广度 2/20（唯一真绿 TRX +0.66%）
-**Polymarket:** 12 月「跌破 $42,500」YES **58.9%**（昨 41%）、「跌破 $40,000」**36.1%**（昨 25%）-- **下沿三日来首次追价**；「触及 $50,000」72%→**47.5%**。12-14 单日盘中枢 $44-45k。
-
-_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail（第十一轮 400）| var: none_
+_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none_
