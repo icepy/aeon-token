@@ -1,70 +1,81 @@
-`report.md` mtime (00:46:02) predates this run (00:46:41) — last round's report left untouched, as the rule requires.
-
-Now the run output.
+第 50 轮完成。以下是本轮报告。
 
 ---
 
-## defillama-radar · 第 49 轮
+# defillama-radar 第 50 轮
 
-**全量 9242（上轮 9241，+1）· 新增 id 1 · 可报 0 · 过滤标记 1 · 重报 0**
-`STATUS: DEFILLAMA_RADAR_OK` — 非基线轮、无 degraded、无 ⚠️。
-报告级 0 ⇒ **未发通知、未重写 `report.md`**。seen 写入 9245 条。
+**全量 9249（+7）· 新增 id 7 · 可报 0 · `STATUS: DEFILLAMA_RADAR_OK`**
 
-### 唯一新增
+报告级 0 ⇒ 未发通知、未重写 `report.md`。`out.json` 为空数组。seen 写入 9252 条。
 
-| id | 名称 | 链 | TVL | 类目 | listedAt |
+## 7 条新增，全部被过滤
+
+| id | 名称 | 类目 | parent | chains |
+|---|---|---|---|---|
+| 9641 | Kalos Launch | Launchpad | `parent#kalos` | Elysium Kinetiq · **Robinhood Chain** · **Base** · **Binance** · **Hyperliquid L1** |
+| 9642 | Qubyt DEX | Dexs | `parent#qubyt` | Starknet |
+| 9643 | HERMES | Derivatives | — | `[]` |
+| 9644 | Doggy Diamondz Vault | Indexes | `parent#doggy-diamondz` | **Base** · **Arbitrum** · **Robinhood Chain** · **Hyperliquid L1** |
+| 9645 | Doggy Diamondz Lockz | Token Locker | `parent#doggy-diamondz` | **Arbitrum** · **Robinhood Chain** · **Base** |
+| 9646 | Comet | Launchpad | — | `[]` |
+| 9647 | Hypurr Desk | **Interface** | — | `[]` |
+
+## 判据级 ①：`parent` 桶首次成为主因
+
+7 条新增 4 条被 `parentProtocol` 挡。其中 `9641`/`9644`/`9645` 三条**合计挂 11 个白名单链槽**（Base 3 · Robinhood Chain 3 · Arbitrum 2 · Hyperliquid L1 2 · Binance 1），且都已有真实 TVL：$27,990.66 / $45.75 / $10.31。被丢掉的正是最像信号的三条。
+
+`9642` 双桶同挡（parent + Starknet 不在白名单）；`9643`/`9646` 单因空链；`9647` 是本轮 `EXCL_CATEGORY` 唯一真实命中。这是版本号铺开规则的既定代价，不是故障——但这三条若要进报告，只能靠父条目重新登记，实际等于永久排除。
+
+## 判据级 ②：三窗配平第十一次连续闭合，7d 首次净增
+
+锚点 12-15T00:01Z、闭区间 `lo ≤ t ≤ ref`：
+
+| 窗 | 记录 | 滑出 | 滑入 | 预测 | 实测 |
 |---|---|---|---|---|---|
-| 9640 | `Backpack Tokenized Stocks` | `[]` | null | RWA | 2026-12-13T19:23:28Z |
+| 7d | 46 | 3 | 7 | 50 | **50** ✓ |
+| 30d | 202 | 12 | 7 | 197 | **197** ✓ |
+| 90d | 985 | 7 | 7 | 985 | **985** ✓ |
 
-**双桶同时挡**：`parentProtocol = parent#backpack`（父 `4266 Backpack Exchange` 在册），且 `chains=[]`。按铁律写 `filtered`，永不补报 —— 日后即便接上 Solana 也进不来。`url=https://backpack.exchange` 非空，是近 7d 里少见的「url 先行」样本，与上轮记的「先 domain 后 url」次序相反。
+7d 是三窗里唯一净增（+4）。7 条新增有 6 条挤在 12-14T16:38–17:47 的 69 分钟内，但跨 5 个 category、分属 4 个 parent 或独立条目 ⇒ 按 12-07 判据不算批量指纹。30d 滑出 12 条为近十三轮最高，仍逐格闭合。
 
-### 判据级发现
+## 判据级 ③：链命中首次「贡献 +11 / 净变 +3 / 剩余 −8」
 
-**① 三窗配平第十次连续逐格闭合**（锚点 12-14T00:47Z、闭区间）
-
-| 窗 | 上轮记录 | 滑出 | 滑入 | 本轮 | 校验 |
+| 链 | R49 | R50 | Δ | 新增贡献 | 剩余 |
 |---|---|---|---|---|---|
-| 7d | 50 | 5 | 1 | **46** | 50−5+1=46 ✓ |
-| 30d | 210 | 9 | 1 | **202** | 210−9+1=202 ✓ |
-| 90d | 992 | 8 | 1 | **985** | 992−8+1=985 ✓ |
+| Base | 961 | 961 | 0 | +3 | **−3** |
+| Arbitrum | 1067 | 1067 | 0 | +2 | **−2** |
+| Hyperliquid L1 | 231 | 231 | 0 | +2 | **−2** |
+| Binance | 1178 | 1178 | 0 | +1 | **−1** |
+| Robinhood Chain | 351 | **354** | **+3** | +3 | 0 |
 
-滑出折日各为单日：12-06（`9581`–`9589`）· 11-13/11-14（`9413`–`9425`）· 09-14（`8633`–`8637`）。
+三项排除：非链名漂移（含 robinhood 的链名仍只一种，Elysium 写法稳定）；**非 `chains`/`chainTvls` 脱节**（9 条白名单链「chainTvls 有非零量但 chains 缺槽」全为 0 条，该假设彻底否掉）；非 parent 子卡下架（三个 parent 全部在册）。
 
-★ **本轮踩的是模型侧口径事故，不是数据异常。** 前三版脚本用开区间 `lo < t` 并混用 `now` / `now−24h` 两个锚点，得出 50/210/992 与 46/202/985 两套互斥读数，一度误判「记录值与实测不符」。回到历史脚本的闭区间 + 单一锚点定义后一次闭合。**新判据：配平前先确证边界闭/开与锚点；本轮低界上恰有 0 条，闭开同值，错误只由锚点错配暴露。**
+⇒ 只能归**老条目直接改写 `chains`，净丢 8 个白名单槽**。本轮 6 条白名单链 Δ 为 0，其中 4 条实为「+贡献 −改写」相消——**Δ=0 从此完全不可读，必须逐轮拆新增贡献。**
 
-**② 链命中首个「新增贡献 0 而剩余为负」样本**
+## 判据级 ④：`url` 空率高龄段三轮逐字冻结
 
-`Solana` 497→499（+2）· `Binance` 1177→1178（+1）· **`Robinhood Chain` 352→351（−1）**，其余七链逐格不动；新增贡献 **+0** ⇒ 全为老条目改写 `chains`。
+`url` 空 4056→4063(+7) · `domain` 非空 466→473(+7) · 两者皆空 **3639(+0)**。7 条新增 7/7 `url` 为空、7/7 有 `domain`（kalos.fun、qubyt.fun、hermesliquid.xyz、vault/lockz.diamondz.one、comet.space、hypurr.app）。
 
-`Robinhood Chain` 的 −1 是**白名单链首次净减**。排除链名漂移：含 `robinhood` 的链名仍只有一种、成员 351；`chainTvls` 含 Robinhood 键 349 条。按 `address` 前缀 `robinhood:` 反查，**48 条地址条目已无 `chains`**（含 `9637 Pons V3`、`8237 Pons V1`、`8369 Pons V2`）⇒ 改写而非新增/下架。
+分龄复算：120–365d 17.5%（与 R49 同）· **365d+ 2936/5637 = 52.1%（连续第三轮逐字相同）**。⇒ 老条目永不补 `url`，R49 的 −45 回填本轮未延续——**「回填」是事件不是趋势**。
 
-**③ `url` 空 4101→4056（−45）是真回填，非字段迁移**
+## 结构读数
 
-全量只 +1，`domain` 非空仅 456→466（+10）；若搬迁，domain 应 +45。两者皆空 3645→3639。分龄复算与上轮逐格吻合，**两段形状不变**：中段 30–365d 被回填（120–365d 17.5%），365d+ 仍 2936/5637 = **52.1% 逐字不动**。
+空链 1734→**1738(+4)** · `tvl=null` 2607→**2611(+4)** · 空链 ⊂ `tvl=null` 第二十三轮成立 · `listedAt` 缺失 1679(+0) · 未来 `listedAt` 0（第二十四轮）· `max_id=9647`、**`9648` 缺席** · 数字 id 9249、非数字 id 0（第六轮）· 链标签 528(+0) · 单条只因链 145(+0) · 同秒 ≥3 簇 34(+0) · 链槽合计 15869(+15)。
 
-**结构读数**：空链 1733→1734 · `tvl=null` 2606→2607 · 空链 ⊂ `tvl=null` 第二十二轮成立 · `listedAt` 缺失 1679(+0) · 未来 `listedAt` 0（连续第二十三轮）· `max_id=9640`、**`9641` 缺席**（暂未回填）· 数字 id 9242、非数字 id 0 · 链标签 528 · 单条只因链 145 · 同秒 ≥3 簇 34（max 22）· `url` 空 43.9%。
+**新记口径缺口**：空链 +4 但新增只占 3 条，第 4 条来自老条目改写而本轮无法给 id——`output/defillama/cb/` 只有 10-28 旧档（8919 条、`max_id=9312`），没有 R49 payload 快照。要定位单轮结构性 ±1，必须在当轮存快照。
 
-**缓存校验**：常规 `HIT`（etag `W/"6b1f320f-96c749"`）vs `?_cb=` + `no-cache` 源站 `MISS`，etag 与 last-modified **逐字符相同**；两份各 9242 id、字段差异 0 条、全量 TVL 同为 **$372,959,761,432.75** ⇒ +1 非假差集，**0 可报不是缓存假零**。
+## seen 与缓存
+
+`<5471>` 非数字键仍在；`4818`/`5496` 连续第二轮不在 payload（下架未回流）。`notified is None` 计数 0。
+
+常规与随机 `?_cb` + `no-cache` **两份均 `MISS`**（源站 12-14T23:02:19 刚更新）。etag 同为 `W/"6b20757b-96e2dd"`、各 9249 条、`only_a=only_b=[]`、字段差异 0 条、全量 TVL 两份同为 **$362,313,675,124.41** ⇒ +7 非假差集，0 可报非缓存假零。双 `MISS` 不是异常：内容逐字相同即证源站稳定。
 
 **单侧读数**：加密侧 0 / AI 侧 0（源偏差，每轮必记）。
 
----
-
 ## Summary
 
-**做了什么**：执行 `defillama-radar` 第 49 轮（`python3 skills/defillama-radar/scan.py ""`），结果 `STATUS: DEFILLAMA_RADAR_OK`，全量 9242、新增 1、可报 0。按铁律报告级 0 ⇒ 不发通知、不重写 `report.md`。随后做了 9 项只读核查：集合差、新增逐条判定、链增量归属、三窗配平（含锚点扫描）、`url`/`domain` 回填分龄、结构读数、seen 残留、缓存复取。
-
-**发现的核心问题（需注意）**：我一个**自建核查脚本的口径错误**（开区间 + 混用 `now`/`now−24h` 锚点）产出过两套互斥窗口读数，并一度据此误判「记录值与实测不符」。已回到历史脚本的闭区间 + 单锚点定义并一次闭合；错误只发生在我自己的审计脚本里，`scan.py` 的产出未受影响。
-
-**文件**：
-- 修改 `memory/logs/2026-12-14.md` — 新增 `### defillama-radar（第 49 轮）` 与 under-the-hood 两条
-- 修改 `memory/topics/defillama-radar.md` — 新增「12-14 第 49 轮」整节，`timestamp` 推进到 `2026-12-14T00:55:00Z`
-- 修改 `memory/MEMORY.md` — 改写 defillama-radar 一行；为压回 8 KB 预算顺带精简 `github-radar`、`narrative-brief` 两行（**只删已归档细节，未动判据**），终值 8162 B < 8192 B
-- 新增只读审计脚本 `output/defillama/audit49{,b,c,d,e,f,g,h,i,j,k,l,m,n}.py`（这些是当日排查留档，非产物）
-- `scan.py` 自身写入：`memory/defillama-seen.json`、`output/defillama/out.json`（空数组）、`output/defillama/audit.log`
-
-**后续需要**：
-1. **`scan.py:301` 审计行四态缺陷**仍未修（12-13 已点名，本轮延续未处理）
-2. `Robinhood Chain` 的 −1 未定位到具体 id —— 需一份上轮 payload 快照才能逐条对；本轮只能用 `address` 前缀与 `chainTvls` 计数侧面证明「改写非漂移」。**下轮起可考虑落一份 payload 快照**，否则这个判据永远只能侧面证
-3. `Maya L2` / `MAYA CHAIN` 孪生判定仍未做
-4. 工作区既有未跟踪文件 `notify` / `notify-jsonrender` / `secretcurl` 与 ` D AGENTS.md` 非本 skill 产生，未处理
+- 执行 `skills/defillama-radar/scan.py`（无 var，正式轮），一次 `GET /protocols`，未碰 RPC。
+- 结果：全量 9249 / 新增 7 / 可报 0 / `DEFILLAMA_RADAR_OK`；**未发通知**（报告级 0 铁律），`report.md` 未重写，`out.json` 为空数组。
+- 写入：`memory/defillama-seen.json`（脚本写，9252 条）、`output/defillama/audit.log`、`memory/topics/defillama-radar.md`（新增第 50 轮节 + frontmatter 摘要与 `timestamp: 2026-12-15T00:20:00Z`）、`memory/MEMORY.md`（`defillama-radar` 行更新，压缩回 8163 字节）、`memory/logs/2026-12-15.md`（新建）。
+- 审计脚本留在 `output/defillama/audit50a–k.py`。
+- 后续：若要定位单轮结构 ±1，需改为每轮落 payload 快照（属 `skills/` 内改动，未动框架层）。

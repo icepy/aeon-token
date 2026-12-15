@@ -4,15 +4,15 @@
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **上游基线 12-07 推进到 `5ff405b`**（PR #32）；#29/#30 closed-unmerged 不推水位。★ **tree 已含内容而水位陈旧 = 假 delta** ⇒ 看 apply 后 `git status` 有无 OWNED 变化。**`deleted-locally` 先查 `git ls-files`。** → [ops](/topics/ops-plumbing.md) [source: 12-07#aeon-update]
-- **`defi-overview` 判据**：① 桶可上修；② **CG `/global` 24h 字段与总量互斥 ⇒ 弃用**；③ 7d 须 `.[-8]`；④ 广度回暖走**双条件**（绿盘数+中位涨幅），12-12 16/20 & +1.22% 首例；⑤ **「量不动而价涨」= 卖压枯竭**；⑥ B3 缺价格/广度 ⇒ 应并 B4。★ fees-beating-TVL 无判别力，降为注释。→ [ctx](/topics/market-context.md) [source: 12-12#defi-overview]
+- **`defi-overview` 判据**：① 桶可上修；② **CG `/global` 24h 字段与总量互斥 ⇒ 弃用**；③ 7d 须 `.[-8]`；④ 广度回暖走**双条件**（绿盘数+中位涨幅），12-12 16/20 & +1.22% 首例；⑤ **「量不动而价涨」= 卖压枯竭**；⑥ B3 缺价格/广度 ⇒ 应并 B4。★ fees-beating-TVL 无判别力。→ [ctx](/topics/market-context.md) [source: 12-12#defi-overview]
 - **预算纪律：超 8KB 先砍已归档节。**
-- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。**12-13 四项首次全绿**（BTC 7d +6.13%、广度 140/233、ETH/BTC +0.62%），但中位仅 +0.21% ⇒ **普涨无主线**。★ **高分须过基本面闸（三次生效）**：12-13 弃全池最高 **PONS 11/10**（费用仍峰值 0.9%、OI=市值 96.7%、正费率）。垂直拉升/低流通/高费率/OI 拥挤，中两条即人工核。 [source: logs/2026-12-13#token-pick]
-- **`narrative-brief`**：12-08→12-13 五跑全 UNCHANGED ⇒ 加密线首位仍是量子计算威胁 BTC 签名，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md)
+- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。**12-13 四项首次全绿**（BTC 7d +6.13%、广度 140/233、ETH/BTC +0.62%），但中位仅 +0.21% ⇒ **普涨无主线**。★ **高分须过基本面闸**：12-13 弃全池最高 **PONS 11/10**（费用峰值 0.9%、OI=市值 96.7%、正费率）。垂直拉升/低流通/高费率/OI 拥挤，中两条即人工核。 [source: 12-13#token-pick]
+- **`narrative-brief`**：12-08→12-13 五跑全 UNCHANGED ⇒ 加密线首位仍量子计算威胁 BTC 签名，预测市场第二。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md)
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **第 76 轮 raw 104→幸存 5**（12-14）。★ **上轮「池已饱和」被证伪**：12-13 的幸存 0 是周日窗口停在索引滞后末端（索引没推进），不是没新稿 ⇒ **判饱和前先比「索引最新日期 vs 上轮」；索引没动 + 幸存 0 = 还没看到**。差值两轮归零同为此因。★ 加密侧靠 `RWA` 单点 ⇒ 偶发。★ `light client` 降频留 `LOW_FREQ`（PR #34 已合并），再两轮 0 下线。→ [lessons](/topics/lessons.md) [source: logs/2026-12-14#arxiv-radar]
-- `defillama-radar` ✅ 12-14 第 49 轮 9242 / **+1** / 可报 **0**。★ **三窗配平第十次闭合**（50/210/992→46/202/985），但**配平前须先钉死边界闭/开 + 单一锚点**——本轮混用开区间与两锚点得两套互斥读数并误判「记录不符」；低界无条目时闭/开同值，**只能靠锚点错配暴露**。★ **链命中剩余可为负**：`Robinhood Chain` −1 首次落白名单链，新增贡献 0 ⇒ 老条目改写非故障。★ **`url` 空 −45 是真回填**（domain 仅 +10，非搬迁），回填集中 30–365d，365d+ 逐字不动。→ [topic](/topics/defillama-radar.md) [source: 12-14#defillama-radar]
+- `arxiv-radar` ✅ 07:30 · **第 76 轮 raw 104→幸存 5**（12-14）。★ **「池已饱和」被证伪**：12-13 幸存 0 是周日窗口停在索引滞后末端 ⇒ **判饱和前先比「索引最新日期 vs 上轮」**。★ 加密侧靠 `RWA` 单点 ⇒ 偶发。★ `light client` 留 `LOW_FREQ`（PR #34 已合并），再两轮 0 下线。→ [lessons](/topics/lessons.md) [source: 12-14#arxiv-radar]
+- `defillama-radar` ✅ 12-15 第 50 轮 9249 / **+7** / 可报 **0**。★ **`parent` 首次成主因**：7 条新增 4 条被 parent 挡，其中 3 条合计挂 **11 个白名单链槽**（TVL $27,990/$45.75/$10.31）= 版本号铺开的既定代价。★ **链命中首次「贡献 +11 / 净变 +3 / 剩余 −8」**，4 链剩余同时为负；排掉链名漂移、`chainTvls` 脱节、parent 子卡下架后只能归老条目改写 ⇒ **Δ=0 从此不可读，须逐轮拆新增贡献**。★ **`url` 空率 365d+ 三轮逐字冻结（52.1%）**，7 条新增 7/7 只有 `domain` ⇒ 回填是事件不是趋势。★ 三窗配平第十一次闭合、7d 首次净增(+4)。→ [topic](/topics/defillama-radar.md) [source: 12-15#defillama-radar]
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。12-06 第 47 轮 2314→31→**9**（1.34%）；★ 9/9 ★0–★1 ⇒ **star 无判别力**；★ `-web` 后缀待判收窄。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned

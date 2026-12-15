@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-14T00:53:45Z",
+  "last_analyzed": "2026-12-15T00:06:56Z",
   "quality_score": 4,
-  "assessment": "Completed the discovery job cleanly: 1 new protocol (id 9640 'Backpack Tokenized Stocks', chains=[], TVL null) correctly filtered as unfilterable, 0 reportable is a legitimate no-op not an empty run; arithmetic (window balance 50-5+1=46 etc.) closes exactly and the cache cross-check (identical etag/TVL across two fetches, 0 field diffs) gives the specific figures real verifiability. Marks off for drifting far beyond the skill's narrow 'discovery-only, names+floor fields' scope into heavy judgment/analysis and self-diagnostic meta-commentary about the agent's own audit-script bug, which is noise relative to the stated job.",
+  "assessment": "Substantive, internally-consistent clean-scan report that fulfills discovery (7 new IDs listed with chain/floor fields, 0 reportable, all filters accounted for); verifiable-looking schema-conforming data with window reconciliations and cache checks — slightly over-scoped into judgment/analysis the skill says to avoid, but substantive and insightful.",
   "flags": [],
   "avg_score": 3.8,
   "history": [
-    {
-      "date": "2026-11-14",
-      "score": 4,
-      "ts": "2026-11-14T00:07:00Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-15",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-14",
       "score": 4,
       "ts": "2026-12-14T00:53:45Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 4,
+      "ts": "2026-12-15T00:06:56Z",
       "harness": "claude"
     }
   ]
