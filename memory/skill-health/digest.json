@@ -1,12 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-15T00:17:56Z",
-  "quality_score": 1,
-  "assessment": "Only a progress status update — no digest was actually written or delivered, so the skill's core job is unfulfilled.",
-  "flags": [
-    "empty_output"
-  ],
-  "avg_score": 3.8,
+  "last_analyzed": "2026-12-15T13:06:01Z",
+  "quality_score": 4,
+  "assessment": "Well-structured, substantive digest that fulfills the skill's job: five sourced items with dates, figures, and 'why it matters' analysis plus a secondary roundup, all internally consistent and using correct real-world technical specifics (SLH-DSA-SHA2-128s, ML-DSA-65, ERC-4337, NEU CP, Pontes); held back from 5 only by inconsistent/possibly reconstructed source URLs and a topic/title mismatch between 'RSS supply-side' framing and crypto-news content, with specifics unverifiable from here but plausible for an RSS-fed run.",
+  "flags": [],
+  "avg_score": 3.81,
   "history": [
     {
       "date": "2026-12-07",
@@ -96,6 +94,12 @@
       "date": "2026-12-15",
       "score": 1,
       "ts": "2026-12-15T00:17:56Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 4,
+      "ts": "2026-12-15T13:06:01Z",
       "harness": "claude"
     }
   ]
