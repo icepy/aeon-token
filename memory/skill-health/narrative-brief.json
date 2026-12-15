@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-14T10:46:46Z",
-  "quality_score": 3,
-  "assessment": "Complete, well-structured three-track narrative brief with per-item counter-arguments, heat/stage/action calls, and a change-and-reflexivity recap that fits the skill's push-if-new workflow; however the brief shows no sha256/repeated-tag dedupe evidence and its tweet IDs, prices, and claims (Anthropic IPO, Gemini Carbon/GPT Astra) rest entirely on an unverifiable upstream scrape, limiting confidence.",
+  "last_analyzed": "2026-12-15T10:01:42Z",
+  "quality_score": 4,
+  "assessment": "Clean, verifiable no-op run: fetched remote narratives.md (http=200, 13505 bytes), 26 tags all within TTL dedupe, correctly reported UNCHANGED and suppressed notify per design, with concrete state details and no unsupported claims.",
   "flags": [],
   "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-11-15",
-      "score": 4,
-      "ts": "2026-11-15T10:01:35Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-16",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-14",
       "score": 3,
       "ts": "2026-12-14T10:46:46Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-15",
+      "score": 4,
+      "ts": "2026-12-15T10:01:42Z",
       "harness": "claude"
     }
   ]
