@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-14T11:15:00Z
+timestamp: 2026-12-15T00:40:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -830,6 +830,16 @@ A new failure signature showed up, and it behaves differently from every gateway
 - **水位仍停在 `5ff405b`，下次周跑会重演同一段。** 推进杠杆只有两个：`reset=837751bbd6c5f7776b38d7aa218841d38546f367` 重跑，或手工改 `memory/topics/aeon-update-state.json` 的 `baseline_sha`。`compute_pending` 会把仍分歧的 `pending_conflicts` 带过去，推进水位不会静默丢冲突。
 
 [source: logs/2026-12-14#aeon-update]
+
+## Update (12-15, heartbeat): 同一 gateway 的第三副面孔 —— 403 握手即挂，且"未赶上恢复槽位"会伪装成持续故障
+
+**`memory-flush` 12-14 18:00 / 18:45 / 19:30 UTC 三连挂**，`last_success` 停在 12-13T19:37Z ⇒ `last_failed ≥ last_success` 且 `cf≥2`，过 🔴 门槛。三次签名完全相同：`hivemindos: Failed to authenticate. API Error: 403 All target providers failed.`，且 **`num_turns:1` / 0 tool calls / `duration_api_ms ≈ 1900`** —— 请求没出门。
+
+- **三副面孔同一族**：**400** 快速失败（返回即挂、耗时正常）· **403** 握手即挂（本轮新增，`num_turns:1` + ~1.9s）· **exit 124** 拖满 1800s 且 `exit 124 is not a provider failure; not failing over`（超时槽无网关兜底）。判据一致：**同窗多个不相关技能同挂 ⇒ 按网关族处理，只有签名一致且单独复现才当技能回归。**
+- **同窗证据**：`digest` 6 跑 5 挂、`token-pick` 5 跑 3 挂 —— 与 `memory-flush` 同期；12-14T22:00Z 之后调度的 `arxiv-radar` / `defi-overview` / `defillama-radar` 全部成功 ⇒ **网关在 12-14 晚间已恢复**。
+- **★ 新判据：`consecutive_failures` 高不等于持续故障 —— 要看失败的绝对时间是否都落在恢复之前。** 本轮三次失败全部早于恢复点，`memory-flush` 只是没赶上恢复后的槽位（下一个 18:00Z），**按当前状态应自愈，不该建议人工介入**。反过来，若失败跨越恢复点仍在继续，才是真回归。
+
+[source: logs/2026-12-15#heartbeat]
 
 # Citations
 
