@@ -1,28 +1,13 @@
 {
-  "baseline_sha": "5ff405baf6edc461f0e808719e46e24b2e6308d1",
+  "baseline_sha": "d57c8ac32603f70d722882edf7d1d2cd8710add0",
   "upstream": "aeonfun/aeon",
-  "last_run": "2026-12-07",
+  "last_run": "2026-12-15",
   "last_pr": "https://github.com/icepy/aeon-token/pull/32",
-  "pending_conflicts": [
-    {
-      "path": "docs/examples/README.md",
-      "reason": "operator-customized",
-      "upstream_commits": [
-        "9e6c758"
-      ]
-    },
-    {
-      "path": "docs/skill-packs.md",
-      "reason": "operator-customized",
-      "upstream_commits": [
-        "9e6c758"
-      ]
-    }
-  ],
+  "pending_conflicts": [],
   "applied": {
-    "added": 0,
+    "added": 3,
     "updated": 0,
-    "merged": 6,
+    "merged": 0,
     "deleted": 0
   }
 }

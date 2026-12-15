@@ -18,6 +18,7 @@ const slugOf = (s) => (typeof s === 'string' ? s : s?.slug)
 const FILES = [
   '.github/README.md',
   'docs/skill-packs.md',
+  'docs/setup.md',
   'docs/aeon-setup.md',
   'docs/examples/README.md',
 ]
