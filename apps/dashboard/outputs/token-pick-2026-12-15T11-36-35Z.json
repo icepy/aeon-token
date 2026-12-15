@@ -1,0 +1,115 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "token-pick",
+        "description": "token-movers deep-dive"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "badgeRow",
+        "heading",
+        "alertBox",
+        "sep1",
+        "envHeading",
+        "envTable"
+      ]
+    },
+    "badgeRow": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge1"
+      ]
+    },
+    "badge1": {
+      "type": "Badge",
+      "props": {
+        "text": "token-movers::deep-dive",
+        "variant": "secondary"
+      }
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Token Deep-Dive",
+        "level": "h2"
+      }
+    },
+    "alertBox": {
+      "type": "Alert",
+      "props": {
+        "title": "想要某只代币的深度报告？",
+        "message": "回一个 ticker 或合约地址。",
+        "type": "info"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "envHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Runtime Environment",
+        "level": "h4"
+      }
+    },
+    "envTable": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Skill",
+            "token-pick"
+          ],
+          [
+            "Primary working directory",
+            "/tmp/jsonrender.wDVKc3"
+          ],
+          [
+            "Is a git repository",
+            "false"
+          ],
+          [
+            "Platform",
+            "linux"
+          ],
+          [
+            "Shell",
+            "bash"
+          ],
+          [
+            "OS Version",
+            "Linux 7.0.0-1020-azure"
+          ],
+          [
+            "Today's date",
+            "2026-12-15"
+          ]
+        ]
+      }
+    }
+  }
+}
