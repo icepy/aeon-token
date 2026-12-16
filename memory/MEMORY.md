@@ -3,7 +3,7 @@
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
-- **上游水位**：`5ff405b`（12-07 PR #32）→ 12-14 **假 delta 第三种成因**：fork main 直接 merge 上游，内容进树而水位不动 ⇒ **零 clean 条目的 `MANUAL_ONLY` 不是「等人工合并」**。state 记 `d57c8ac`（上游真 commit）却无日志 ⇒ 下轮核对。★ 看 apply 后 `git status` 的 OWNED 变化。→ [ops](/topics/ops-plumbing.md) [source: 12-14#aeon-update]
+- **上游水位**：`cb7bbbc6`（12-16 合并上游 Diel Cloud 更新，配置迁移到 `diel-cloud.yml`）。12-14 **假 delta 第三种成因**：fork main 直接 merge 上游，内容进树而水位不动 ⇒ **零 clean 条目的 `MANUAL_ONLY` 不是「等人工合并」**。★ 看 apply 后 `git status` 的 OWNED 变化。→ [ops](/topics/ops-plumbing.md) [source: 12-14#aeon-update]
 - **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② CG `/global` 24h 字段互斥 ⇒ 弃用；③ 7d 须 `.[-8]`；④ 广度**三条件**（绿盘+中位+**剔稳定币后真绿**）；⑤ 「量不动而价涨」= 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4 必做**。→ [ctx](/topics/market-context.md) [source: 12-14#defi-overview]
 - **预算纪律：超 8KB 先砍已归档节。**
 - **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。12-13 四项首绿但中位仅 +0.21% ⇒ 普涨无主线；12-14 起全红退回空仓。★ **高分须过基本面闸**：12-13 弃 PONS 11/10、12-14 弃 TRUMP/XPL/CFX、12-15 弃 O/ICNT/BR/FIGHT 四个 9/10 —— **四日连中**。★ 12-15 选 TRAC 9/10 MEDIUM（流通 89.5%、无永续），但 **Upbit 占量 59%**。 [source: 12-15#token-pick]

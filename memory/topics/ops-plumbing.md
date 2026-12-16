@@ -1,6 +1,6 @@
 ---
 title: Scheduler and notification plumbing state
-description: What actually fires this agent's schedules, what "enabled" in aeon.yml does and does not prove, how a gateway 403 differs from a skill regression and from a 402 balance exhaustion, **why a flapping code sequence (`402`→`max_output_tokens`→`403` in one slot) means the gateway state itself is unstable so no diagnosis can rest on the code alone — `duration_api_ms:0` tells you it never left the gateway, real turns tell you it died mid-session**, **and why two enabled skills failing inside the same 23:00–23:31Z half hour with a byte-identical signature makes the shared gateway the object and any per-skill cron/verbosity fix the wrong layer — plus why a growing `total_runs` denominator makes `chronic` self-reinforcing so "recovered once" never clears it**, why the max_output_tokens failure needs its own fix, the daily-log append-only rule, and the notification-format rules that supersede the old hand-formatting notes.
+description: What actually fires this agent's schedules, what "enabled" in diel-cloud.yml does and does not prove, how a gateway 403 differs from a skill regression and from a 402 balance exhaustion, **why a flapping code sequence (`402`→`max_output_tokens`→`403` in one slot) means the gateway state itself is unstable so no diagnosis can rest on the code alone — `duration_api_ms:0` tells you it never left the gateway, real turns tell you it died mid-session**, **and why two enabled skills failing inside the same 23:00–23:31Z half hour with a byte-identical signature makes the shared gateway the object and any per-skill cron/verbosity fix the wrong layer — plus why a growing `total_runs` denominator makes `chronic` self-reinforcing so "recovered once" never clears it**, why the max_output_tokens failure needs its own fix, the daily-log append-only rule, and the notification-format rules that supersede the old hand-formatting notes.
 tags:
   - ops
   - runbook
@@ -20,7 +20,7 @@ named `scheduler: cron` completed successfully. Scheduled dispatch is live.
 
 Keep the distinction that made the original finding easy to misread:
 
-- `enabled: true` in `aeon.yml` only means the skill is *eligible* to be dispatched. It says nothing
+- `enabled: true` in `diel-cloud.yml` only means the skill is *eligible* to be dispatched. It says nothing
   about whether the scheduler has ever fired, and it does **not** create missing state files.
 - A skill with `enabled: true` and no state file has simply never completed a run. `price-alert`
   was in exactly that spot until its state was seeded by hand.
@@ -31,8 +31,8 @@ Keep the distinction that made the original finding easy to misread:
 ## Fleet dispatch — the "never ran" finding is closed
 
 `token-movers`, `defi-overview`, `unlock-monitor` were once recorded as never dispatched. That was
-wrong: all three were only enabled in `aeon.yml` at 2026-10-23 09:01Z and their first slot had not
-yet arrived. **Before judging a skill "never dispatched", check the `aeon.yml` change time for that
+wrong: all three were only enabled in `diel-cloud.yml` at 2026-10-23 09:01Z and their first slot had not
+yet arrived. **Before judging a skill "never dispatched", check the `diel-cloud.yml` change time for that
 skill's line.** `token-movers` first ran 2026-10-23 12:00Z (single-token on NOTE).
 
 ## Catch-up bursts collapse the clock — "when did it run" is not "when is its cron"
@@ -47,7 +47,7 @@ overnight is replayed **all at once**. On 2026-10-28 three skills whose crons si
 - A dispatch with no state write-back within ~45 min is `⏳ in flight`, not `failed` — the window is
   wide enough to absorb a 130 s scan plus retries.
 - **Orphan entries in `cron-state.json` persist forever.** `arxvi-radar` (a one-off successful run on
-  10-26, `total_runs: 1`) matches no skill in `aeon.yml` — a typo for `arxiv-radar` from some past
+  10-26, `total_runs: 1`) matches no skill in `diel-cloud.yml` — a typo for `arxiv-radar` from some past
   dispatch. It never affects scheduling, but it keeps showing up as an unexplainable row whenever the
   status page cross-checks cron state against the skill list. Delete it when a write path is handy.
 
@@ -319,7 +319,7 @@ One full run log (`44195522715`, 2026-11-17) settles it for `defi-overview`: `nu
   bucket this round.** A 42-run mean cannot be moved by one green night. `STATUS_PAGE` moved
   🔴 DEGRADED → 🟡 WATCH, not 🟢. Rule unchanged from 11-14: several consecutive green runs before
   calling it a durable fix.
-- **Remaining orphan: `arxvi-radar`'s cron-state row (22nd consecutive round).** `aeon.yml` has zero
+- **Remaining orphan: `arxvi-radar`'s cron-state row (22nd consecutive round).** `diel-cloud.yml` has zero
   mentions of that skill, but `state` still holds a `total_runs:1` record from 10-26.
   [source: logs/2026-11-19#heartbeat]
 
@@ -335,7 +335,7 @@ One full run log (`44195522715`, 2026-11-17) settles it for `defi-overview`: `nu
   forward movement this round.**
 - **`consecutive_failures` does not decay when a skill is disabled.** Three rows sit at cf≥3 —
   `price-alert` cf=5, `onchain-monitor` cf=4, `token-movers` cf=3 — but all three are `enabled: false` in
-  `aeon.yml` with last dispatch stuck at 10-25, and one shared error signature (`hivemindos 403 All
+  `diel-cloud.yml` with last dispatch stuck at 10-25, and one shared error signature (`hivemindos 403 All
   target providers failed`, a gateway-layer refusal). **Read: the cf counter is a ledger, not a status
   light — it says the 10-25 gateway outage was never reconciled, not that anything is failing now.**
   [source: logs/2026-11-20#heartbeat]
@@ -414,7 +414,7 @@ produced by a different window, not by a change in the topic.
 
 ## Nothing merges PRs — `auto-merge` is off, so a write-mode skill's output can stall indefinitely
 
-`aeon.yml` has `auto-merge: { enabled: false }`. That skill is the only thing in the fleet that would
+`diel-cloud.yml` has `auto-merge: { enabled: false }`. That skill is the only thing in the fleet that would
 merge; with it disabled, **every PR a write-mode skill opens sits until a human merges it.** This is a
 structural stall, not "wait a while".
 
@@ -532,7 +532,7 @@ rather than a permission rule:
 - Write the state file directly with `Write` rather than trying to shell-copy the old one first. A
   missing backup is survivable; a half-written state file is not.
 
-## `aeon-update` can report `CLEAN-MERGE 4` and have changed nothing
+## `diel-cloud-update` can report `CLEAN-MERGE 4` and have changed nothing
 
 2026-11-16: the plan counted 4 `CLEAN-MERGE` files (`.github/workflows/aeon.yml`,
 `.github/workflows/messages.yml`, `AGENTS.md`, `apps/dashboard/lib/skill-icons.data.ts`), the 3-way
@@ -544,7 +544,7 @@ commit. So the local tree already carried upstream's HEAD content; a 3-way merge
 `local`/`head` produces no hunks, which the plan still records as `CLEAN-MERGE`.
 
 **Reading rule:** a non-zero `CLEAN-MERGE`/`CLEAN-UPDATE` count is *not* evidence of synced content.
-After `apply`, check `git diff --stat HEAD`; if it lists only `memory/topics/aeon-update-state.json`,
+After `apply`, check `git diff --stat HEAD`; if it lists only `memory/topics/diel-cloud-update-state.json`,
 the run was a watermark advance — say so in the PR body instead of implying 4 fixes landed.
 
 Two related traps found the same run:
@@ -573,7 +573,7 @@ Two things this round clarifies:
   `docs/examples/README.md`, `docs/skill-packs.md` — the delta is the newly added `icp-mcp` skill
   (Crypto & Markets 22→23). **The count moves every time upstream adds a skill, so the `keep_local`
   glob (`docs/**`, `.github/README.md`) is the only fix that stops it recurring**, not a one-off number edit.
-- **`OPERATOR` entries are not conflicts and never land.** `aeon.yml`, `catalog/*.json`, `eyebrowlock.json`
+- **`OPERATOR` entries are not conflicts and never land.** `diel-cloud.yml`, `catalog/*.json`, `eyebrowlock.json`
   are held for the operator by design; their presence in the plan should not be read as pending work.
 
 PR #28 opened at `f94f39e`, `pending_conflicts` 6 (the 5 doc files plus the long-carried `.gitignore`).
@@ -601,7 +601,7 @@ The clone is `--depth=1` (`.git/shallow`), so all history judgements route throu
 
 ## Update (11-25): PR #28 merged 04:13Z — the stalled-PR flag cleared itself
 
-`aeon-update` 11-23's sync PR (#28, opened 11-23T11:06Z) was **merged 2026-11-25T04:13:55Z**, 41 hours after
+`diel-cloud-update` 11-23's sync PR (#28, opened 11-23T11:06Z) was **merged 2026-11-25T04:13:55Z**, 41 hours after
 opening. `heartbeat` had flagged it at 37.4h/37.7h as **P1 stalled** and sent the first warn notification of
 the week (11-25T00:31Z) — the finding was correct at the time and cleared 3.5h later with no action by the
 skill. **Reading rule: a stalled-PR P1 is self-clearing once the operator merges; do not carry it into the
@@ -680,7 +680,7 @@ footnote — not a new fault, just a re-confirmation). [source: logs/2026-11-29#
 29/55 = **53%** — still above the 50% chronic line. Breaker stays reset. No yellow "warming up", no unresolved
 `dispatched` watermark. `defillama-radar` 00:00 dispatch → 00:04 success (round 35, cf=0).
 
-**P1 queue changed shape:** `gh pr list --state open` = **1** (#29, the `aeon-update` sync branch), whereas the
+**P1 queue changed shape:** `gh pr list --state open` = **1** (#29, the `diel-cloud-update` sync branch), whereas the
 `improve:`-search is still `[]`. So the five-round empty queue (11-25…11-29) ends — but the single open PR is the
 baseline-shift one, not an improvement PR. Reading rule being tested: a **non-empty PR queue means baseline-shifted
 numbers must not be read as mainline truth until it merges** (a word-list/threshold change only counts once merged).
@@ -718,7 +718,7 @@ numbers must not be read as mainline truth until it merges** (a word-list/thresh
 
 ## Update (12-04): the baseline is a watermark — closing a PR is not syncing
 
-`aeon-update` 12-04 synced `f94f39e..fd41f44` (30 upstream commits, 11-24→12-03): plan declared
+`diel-cloud-update` 12-04 synced `f94f39e..fd41f44` (30 upstream commits, 11-24→12-03): plan declared
 `CLEAN-MERGE 6 / CONFLICT 0 / OPERATOR 2`, PR #30 opened, **but the baseline did not move** — and it
 couldn't have. The earlier PR #29 (`f94f39e..8567459`) was **CLOSED unmerged 2026-12-02T07:23Z**, so the
 watermark stayed at `f94f39e` and this run had to redo the whole 30-commit range whose *content* was
@@ -746,14 +746,14 @@ still applies: `git restore -- AGENTS.md` before starting.
 
 ## Update (12-05): PR #30 closed unmerged too — the watermark stays put, and the lesson now has two instances
 
-`aeon-update`'s PR #30 (`f94f39e..fd41f44`, the 30-commit sync above) was **CLOSED unmerged at
+`diel-cloud-update`'s PR #30 (`f94f39e..fd41f44`, the 30-commit sync above) was **CLOSED unmerged at
 2026-12-05T02:13Z**, exactly as #29 was three days earlier. So `baseline_sha` is *still* `f94f39e` and
-the next `aeon-update` run will redo the same 30-commit range a third time, re-reporting content that
+the next `diel-cloud-update` run will redo the same 30-commit range a third time, re-reporting content that
 has been on `main` since November. Two consecutive closed-unmerged sync PRs make this a **pattern, not
 an accident**: nothing in this fleet merges PRs (see "Nothing merges PRs" above), and the operator is
 closing rather than merging. Two operational consequences worth keeping:
 
-- **The weekly `aeon-update` run is partly a no-op generator** until someone actually merges. Its
+- **The weekly `diel-cloud-update` run is partly a no-op generator** until someone actually merges. Its
   `applied` count is real work on the branch, but the watermark — and therefore the "is upstream
   synced?" answer — only moves on merge. Don't read "PR opened" as "sync in progress".
 - **Closing is not a rejection signal to act on.** Both closes came with no comment and no follow-up
@@ -820,14 +820,14 @@ A new failure signature showed up, and it behaves differently from every gateway
 
 [source: logs/2026-12-13#heartbeat]
 
-## Update (12-14, aeon-update): 直接 merge 上游 = 假 delta 的第三种成因；零 clean 条目就是 `MANUAL_ONLY`，不是故障
+## Update (12-14, diel-cloud-update): 直接 merge 上游 = 假 delta 的第三种成因；零 clean 条目就是 `MANUAL_ONLY`，不是故障
 
-`aeon-update` 12-14 跑 `5ff405b..837751b`（12 commits、36 个改动路径），plan 与 apply 都返回**零 clean 条目**，状态 `AEON_UPDATE_MANUAL_ONLY`，未开 PR。这不是冲突也不是回归，是**假 delta**：
+`diel-cloud-update` 12-14 跑 `5ff405b..837751b`（12 commits、36 个改动路径），plan 与 apply 都返回**零 clean 条目**，状态 `AEON_UPDATE_MANUAL_ONLY`，未开 PR。这不是冲突也不是回归，是**假 delta**：
 
 - 独立 tree 比对（`git/trees/<sha>?recursive=1` 两侧 + 本地 `git ls-tree -r HEAD`）显示 **36/36 路径与上游 HEAD 逐字节相同**（含 mode 位）。plan 里每条都命中「modified | local same as HEAD ⇒ SKIP」，所以 `entries` 为空、`counts` 为空、`clean` 为空。
-- **成因与前两次不同**：不是 PR 被 close-unmerged（#29/#30），而是 fork main 在 `2026-12-14T06:00:54Z` 用 `7e6de07 Merge branch 'aeonfun:main' into main` **直接合入了上游 main**。内容先进树、水位只认 sync PR 的 merge ⇒ 内容和水位脱钩。**第三种成因：branches 手动 merge 上游，绕过 `aeon-update`。**
+- **成因与前两次不同**：不是 PR 被 close-unmerged（#29/#30），而是 fork main 在 `2026-12-14T06:00:54Z` 用 `7e6de07 Merge branch 'aeonfun:main' into main` **直接合入了上游 main**。内容先进树、水位只认 sync PR 的 merge ⇒ 内容和水位脱钩。**第三种成因：branches 手动 merge 上游，绕过 `diel-cloud-update`。**
 - **判据补一条：`apply` 返回 `AEON_UPDATE_MANUAL_ONLY` 且 `conflicts` 与 `operator` 都为空 = 假 delta，不是"需要人工合并"。** 技能文案把 MANUAL_ONLY 描述成「upstream 只改了 operator-owned / 冲突文件」，但零 conflict 零 operator 的 MANUAL_ONLY 只能由假 delta 产生 —— 两者要分开读，后者不需要任何人动手。
-- **水位仍停在 `5ff405b`，下次周跑会重演同一段。** 推进杠杆只有两个：`reset=837751bbd6c5f7776b38d7aa218841d38546f367` 重跑，或手工改 `memory/topics/aeon-update-state.json` 的 `baseline_sha`。`compute_pending` 会把仍分歧的 `pending_conflicts` 带过去，推进水位不会静默丢冲突。
+- **水位仍停在 `5ff405b`，下次周跑会重演同一段。** 推进杠杆只有两个：`reset=837751bbd6c5f7776b38d7aa218841d38546f367` 重跑，或手工改 `memory/topics/diel-cloud-update-state.json` 的 `baseline_sha`。`compute_pending` 会把仍分歧的 `pending_conflicts` 带过去，推进水位不会静默丢冲突。
 
 [source: logs/2026-12-14#aeon-update]
 
@@ -846,6 +846,6 @@ A new failure signature showed up, and it behaves differently from every gateway
 - `gh run list` showing `scheduler: cron` with `event: schedule`, `success`, 2026-10-21T10:09:10Z.
 - `scripts/notify_format.py` module docstring (channel limits + Markdown→HTML normalization).
 - `CLAUDE.md` § Tools / § Network & Secrets.
-- `aeon.yml:18` (`auto-merge: enabled: false`) · `git merge-tree --write-tree` exit=1 on PR #21 (`CONFLICT (content): memory/topics/lessons.md`), exit=0 on PR #22 · `memory/topics/market-context.md` `timestamp: 2026-10-30T23:05:00Z` on main, 2026-11-02.
+- `diel-cloud.yml:18` (`auto-merge: enabled: false`) · `git merge-tree --write-tree` exit=1 on PR #21 (`CONFLICT (content): memory/topics/lessons.md`), exit=0 on PR #22 · `memory/topics/market-context.md` `timestamp: 2026-10-30T23:05:00Z` on main, 2026-11-02.
 - `logs/2026-11-02#heartbeat` (both PRs merged by the operator 2026-11-02T09:26Z / 09:29Z).
 - `logs/2026-11-03#merge-conflict-cleanup（手工会话）` — `eyebrow scan` wrote 4 `.pyc` into `eyebrowlock.json`; `eyebrow verify --ci` OK after removing local `__pycache__` · `bin/generate-skills-json` `count_files` patch reverted in `523bfe02`.

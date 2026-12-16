@@ -1,5 +1,5 @@
 {
-  "skill": "aeon-update",
+  "skill": "diel-cloud-update",
   "last_analyzed": "2026-12-14T11:08:25Z",
   "quality_score": 4,
   "assessment": "Legitimate no-op correctly diagnosed as a false delta (content merged without watermark advance), with byte-identical tree verification, concrete remediation (reset=...) and keep_local suggestion; substantive and internally consistent, though it stops short of resolving the baseline itself.",

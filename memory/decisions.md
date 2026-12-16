@@ -15,7 +15,7 @@
 - 2026-10-28 · **但这条「丢 0」此前被误读**：26 词里 14 个从未配 `CARRIER_BY_TERM`，压根没进 robot 域判断。**先补齐 carrier 表，再谈要不要收紧** —— 空转不等于安全。
 
 ## 工程
-- 2026-10-24 · 本地只写 SKILL.md + aeon.yml，其余交给 CI · 避免本地装 eyebrow 和手改派生文件
+- 2026-10-24 · 本地只写 SKILL.md + diel-cloud.yml，其余交给 CI · 避免本地装 eyebrow 和手改派生文件
 - 2026-10-24 · 不修改框架层（`scripts/` `bin/` `.github/`）· 保证上游合并干净，新文件只加在 `skills/` 下
 - 2026-10-24 · 上游 PR 从 `upstream/main` 起，fork PR 从 `origin/main` 起 · PR #1265 踩过 293-commit diff
 - 2026-10-24 · `export DRY DAYS NAMES` 必须单独一行 · 前缀赋值会被权限层拒且静默失效

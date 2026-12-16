@@ -3,7 +3,7 @@
 本仓库是 `aeonfun/aeon` 的 fork。这张卡片记录「改哪里安全、改哪里要收尾」，
 以及加一个自定义 skill 的标准流程。
 
-放在 `memory/` 是因为它是 OPERATOR-owned：`aeon-update` 永远不会写入它。
+放在 `memory/` 是因为它是 OPERATOR-owned：`diel-cloud-update` 永远不会写入它。
 
 ---
 
@@ -11,8 +11,8 @@
 
 | 想干的事 | 动哪里 | 安全吗 |
 |---|---|---|
-| 启用 / 停用官方 skill | `aeon.yml` 改一个词 | 安全 |
-| 改调度 / 模型 / 通知渠道 | `aeon.yml` | 安全 |
+| 启用 / 停用官方 skill | `diel-cloud.yml` 改一个词 | 安全 |
+| 改调度 / 模型 / 通知渠道 | `diel-cloud.yml` | 安全 |
 | 加自己的 skill | `skills/<自己的slug>/SKILL.md` | 安全（fork-only，上游从不碰） |
 | 写策略 / 记忆 / 观察清单 | `STRATEGY.md`、`memory/`、`soul/` | 安全 |
 | 加完 skill 的收尾 | README + `docs/skill-packs.md`、`docs/aeon-setup.md`、`docs/examples/README.md` | **已自动化** —— push 后 `register-skill` 会改 |
@@ -22,14 +22,14 @@
 
 ---
 
-## 为什么前四行安全：aeon-update 的文件分类
+## 为什么前四行安全：diel-cloud-update 的文件分类
 
-`skills/aeon-update/SKILL.md` 把仓库分成两类。
+`skills/diel-cloud-update/SKILL.md` 把仓库分成两类。
 
 **OPERATOR-owned —— 上游改了只写进 PR 正文，绝不写入树：**
 
-    aeon.yml            STRATEGY.md         soul/**             memory/**
-    output/**           .mcp.json           .env*               aeon.db
+    diel-cloud.yml      STRATEGY.md         soul/**             memory/**
+    output/**           .mcp.json           .env*               diel-cloud.db
     skills.lock         eyebrowlock.json    .claude/**
     catalog/*.json（除 catalog/skill-packs.json）
     apps/dashboard/outputs/**               .github/dependabot.yml
@@ -71,7 +71,7 @@
 本地只做三件事：
 
 1. 写 `skills/<slug>/SKILL.md`（frontmatter 必须有 `name` / `description` / `metadata.category`）
-2. 在 `aeon.yml` 加一行：`<slug>: { enabled: false, schedule: "..." }`
+2. 在 `diel-cloud.yml` 加一行：`<slug>: { enabled: false, schedule: "..." }`
 3. `git add -A && git commit -m "feat(<slug>): ..." && git push`
 
 push 之后 `register-skill` 自动完成旧流程的第 3–6 步：生成 `skills.json` / `packs.json` /
@@ -111,9 +111,9 @@ bash scripts/tests/test_validate_readme_catalog.sh
 
 ## 触发链
 
-    Cloudflare Worker（外部闹钟）→ Aeon · Scheduler（读 aeon.yml）→ Skill Runner
+    Cloudflare Worker（外部闹钟）→ Diel Cloud · Scheduler（读 diel-cloud.yml）→ Skill Runner
 
-**Worker 里没有任何 skill 名单**，加 skill 只改 aeon.yml。
+**Worker 里没有任何 skill 名单**，加 skill 只改 diel-cloud.yml。
 
 判调度有没有真跑：看 `memory/cron-state.json` 里有没有该 skill 的 `last_dispatch`。
 **`enabled: true` ≠ 跑过。**
