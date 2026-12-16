@@ -39,15 +39,15 @@
   },
   "memory-flush": {
     "last_dispatch": "2026-12-16T18:45:44Z",
-    "last_status": "dispatched",
-    "last_success": "2026-12-15T18:10:47Z",
-    "total_runs": 68,
-    "total_successes": 56,
+    "last_status": "success",
+    "last_success": "2026-12-16T18:50:30Z",
+    "total_runs": 69,
+    "total_successes": 57,
     "total_failures": 12,
-    "consecutive_failures": 1,
-    "success_rate": 0.82,
+    "consecutive_failures": 0,
+    "success_rate": 0.83,
     "last_failed": "2026-12-16T18:31:17Z",
-    "last_error": "hivemindos: timeout"
+    "last_error": null
   },
   "token-movers": {
     "last_dispatch": "2026-10-25T13:00:45Z",
