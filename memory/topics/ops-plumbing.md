@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-15T00:40:00Z
+timestamp: 2026-12-16T18:55:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -840,6 +840,20 @@ A new failure signature showed up, and it behaves differently from every gateway
 - **★ 新判据：`consecutive_failures` 高不等于持续故障 —— 要看失败的绝对时间是否都落在恢复之前。** 本轮三次失败全部早于恢复点，`memory-flush` 只是没赶上恢复后的槽位（下一个 18:00Z），**按当前状态应自愈，不该建议人工介入**。反过来，若失败跨越恢复点仍在继续，才是真回归。
 
 [source: logs/2026-12-15#heartbeat]
+
+## Update (12-16, heartbeat): 兄弟技能全绿时，「同签名」不足以归网关族 —— 又一条「N 连挂 ≠ 一个故障」
+
+**`arxiv-radar` 12-15 22:00 / 22:45 / 23:30 UTC 三连 `harness run exceeded --timeout 1800s`（exit 124），`last_success` 停在 12-14T23:32Z** ⇒ 过 🔴 门槛。按 12-15 立的「同签名 ⇒ 网关族」本可直接归因，但本轮不成立：
+
+- **关键否定证据：同窗口兄弟技能全绿。** `defi-overview`（23:30 派发、10 min 成功）/ `defillama-radar`（00:00、8 min）/ `digest`（00:15、4 min）全部 success ⇒ 不是全会话级网关宕机，也不是 provider 恢复中。
+- **任务形态证据：三次 audit log 都只有 138 字节**（`Uploaded bytes 138`）⇒ 零 tool call、零产出。对照 arXiv API 从本机 **42 ms 返 200**、上次成功轮（第 76 轮）**4m49s** 跑完 —— 300 秒的活干不出 30 分钟静默 ⇒ 请求压根没拿到响应。
+- **`exit 124` 不 failover 再次确认**：框架日志逐字 `exit 124 is not a provider failure; not failing over`。
+
+**★ 判据更新（收紧 12-15 那条）：`同窗多技能同挂按网关族处理` 的前提是「跨技能」；同签名但只有单个技能挂、兄弟全绿时，该当技能/任务形态问题处理。12-11 与 12-14 的可归因前提正是跨技能同挂，本轮不满足。**
+
+- **熔断交互的未解口径**：三次派发间隔 45 min，但 cron 是 `0 22 * * *`（每日一次）⇒ 后两次是 **scheduler failure-retry** 在推，不是 cron 重复。**若 retry 绕开 `breaker.sh`（默认 3 / cooldown 360 min），今晚仍会三次各烧 30 min** —— 待观察。
+
+[source: logs/2026-12-16#heartbeat]
 
 # Citations
 

@@ -7,7 +7,7 @@ tags:
   - defi
   - market-context
 resource: https://defillama.com
-timestamp: 2026-12-15T23:40:00Z
+timestamp: 2026-12-16T18:58:00Z
 ---
 # Market Context (as of 2026-12-15)
 
@@ -122,6 +122,7 @@ USDT $172.23B（1d +0.02% / 7d +0.34%）· **USDC $68.99B（1d −0.98% / 7d −
 | 2026-12-13 | ETC | $4.90 | **6/10 MEDIUM** · +6.35% 24h / +11.50% 7d，量/mcap 0.077，FDV=市值（PoW 无解锁）。OKX 费率 −0.0321%/8h、OI 仅 0.58% 市值 ⇒ 过闸；但催化仅「altcoin 板块普涨」，无项目级事件，故压 MEDIUM。**同日弃全池最高分 PONS 11/10**：日费用仍 $108k（峰值 0.9%）、聚合 OI $98M=市值 96.7%、费率 +0.02%/8h、合约/现货 29.4× —— 三症候全中 [source: logs/2026-12-13#token-pick] |
 | 2026-12-14 | PI | $0.0577 | **6/10 MEDIUM** · +1.99% 24h / +18.54% 7d，过基本面闸（流通 65%、OI 仅 0.3% 市值、费率 −0.0005%/8h）—— PONS/PROS/TRUMP 三症候全反向。催化薄：12 月 Pi DataLab beta 为唯一归因，另有媒体称无明确催化；涨幅建立在 vol/mcap 仅 **0.025** 的薄量上，解锁表未披露。**同日弃全池最高分 TRUMP 9/10**（流通 32.4%、OI 53% 市值、费率 −0.0375%/8h、perps/现货 18×）、**XPL 7/10**（OI 51.8%、perps/现货 24×、12-25 解锁 2.278 亿枚、日费用仅 $176）、**CFX 6/10**（紧急硬分叉、Upbit/Bithumb/Kraken 存提未恢复、费率 −0.2746%/8h）[source: logs/2026-12-14#token-pick] |
 | 2026-12-15 | TRAC | $0.2496 | **9/10 MEDIUM** · +23.9% 24h / +25.3% 7d，量/mcap 0.21。**四个 9/10 里唯一过基本面闸**：流通 **89.5%**（447.3M/500M）、500M 硬顶无通胀、OKX/Bybit 均无 `TRAC-USDT-SWAP` ⇒ **无 OI 拥挤读数**。压到 MEDIUM 的唯一理由：**Upbit TRAC/KRW 占全量 59.07%**（$15.13M/$25.6M），Coinbase 仅 6.78% —— 与 12-11 弃 PROS（韩所 58%）同一把尺。催化薄：AI Marketplace 最终测试网 8 天前、官方归因称「未能打动市场」。**同日弃 O / ICNT / BR / FIGHT 四个 9/10**（16% 流通 / OI 48.85%+35× perps / 无催化+30% 流通 / 流通 20.5%+当日 ATH）[source: logs/2026-12-15#token-pick] |
+| 2026-12-16 | PEARL | $1.624 | **8/10 MEDIUM** · +10.3% 24h / +17.3% 7d，vol/mcap 仅 **0.021**（量能项 0 分）。过基本面闸（流通 409.8M/410.0M = **99.96%**、OKX 无 `PEARL-USDT-SWAP` ⇒ 无 OI 拥挤读数）。分数全来自价格方向与相对强度。`Pearl Blockchain / proof of useful work` 在代币通道**首次点亮**（论文 `2610.25347`/`2606.06700`、代码 `pearl-research-labs/pearl` 507★ 今日仍有提交）。**倒在新形态**：结构三项全反向于 PONS 症候，却被 `2606.04819` 实证论文否掉核心卖点（812 矿工无推理代码、零有用 AI 计算；链上 24h 费用 $72、P/F 逾 2 万倍）⇒ MEDIUM 不给 HIGH [source: logs/2026-12-16#token-pick] |
 
 ---
 
