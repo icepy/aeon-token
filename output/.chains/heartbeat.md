@@ -1,18 +1,25 @@
-⚠️ Heartbeat · memory-flush 网关 403 三连挂
+⚠️ Heartbeat · arxiv-radar 三连超时
 
-## 🔴 P0 - memory-flush 连续三次失败
+## 🔴 arxiv-radar 三连超时（当前唯一故障）
 
-`memory-flush` 12-14 三轮全挂（18:00 / 18:45 / 19:30 UTC），`consecutive_failures: 3`，最后一次成功停在 **12-13 19:37 UTC**，此后未恢复。
+**12-15 三次调度全部撞满 30 分钟墙**：22:00 / 22:45 / 23:30 UTC，签名一致 `harness run exceeded --timeout 1800s` → `hivemindos: timeout` → exit 124。末次成功停在 12-14 23:32 UTC，`consecutive_failures=3`。
 
-**错误签名统一**：`hivemindos: Failed to authenticate. API Error: 403 All target providers failed.`（`num_turns: 1`、0 tool calls、`duration_api_ms ≈ 1900` - 是网关握手就挂，不是技能跑错）。
+**判 hang，不判技能变重**：
+- 三次 run 的 audit log 都只有 **138 字节** -- 零 tool call、零产出。300s 的活干不出 30 分钟的静默。
+- arXiv 源本身此刻 **42ms 返 200**；上一成功轮（第 76 轮）**4 分 49 秒**跑完。
+- `exit 124 is not a provider failure; not failing over` -- 超时槽位直接判死，无网关回退。
 
-**这不是技能本身的问题。** 同一窗口内 403 集群打穿了多个技能：
-- `digest` 48h 内 6 跑 5 挂（12-14 12:15 / 13:00 / 13:30）
-- `token-pick` 48h 内 5 跑 3 挂（12-14 11:30）
+**不是 12-11 那种网关簇**：同窗口 `defi-overview`(23:30, 10min) / `defillama-radar`(00:00, 8min) / `digest`(00:15, 4min) 全绿。故障锁在 arxiv-radar 自己的派发窗口，不是全会话级。
 
-两项**现已自行恢复**：`digest` 12-15 00:17 成功、`token-pick` 12-14 12:28 成功，`consecutive_failures` 均归 0。12-14 22:00Z 之后调度的技能（`arxiv-radar`、`defi-overview`、`defillama-radar`）全部正常 ⇒ 网关已恢复。
+**下一步看什么**：连败 3 次已过 `BREAKER_THRESHOLD=3`，今晚 22:00 槽应被熔断跳过（cooldown 360min），不再白烧 30 分钟。**判据分界 = 冷却后首次 probe 是否成功** -- 成功算一次性抖动结案；再超时则要动 skill（拆窗口 / 砍 90d 回补），不该继续等自愈。
 
-**`memory-flush` 只是没赶上恢复后的槽位。** 下一次调度 **今日 18:00 UTC**，按当前网关状态应自愈。若无人工介入的必要，**只需盯今晚这一槽**：再挂就说明不是网关而是技能自身，需要单独查。
+## 🟡 defi-overview 单发 403（已自愈）
 
----
-STATUS_PAGE=DEGRADED（`memory-flush` c.f.=3 命中 API 降级线）
+23:00 UTC 一次 `403 All target providers failed`（与 12-14 簇同签名），23:30 重跑成功。单次，不入 🔴。
+
+## 其余
+
+- PR **0**，Issue 9 条全 `health:` 机器线程、无 urgent、无 label。
+- heartbeat 自检 last_success 12-15 00:34Z ≈ 24.0h < 36h，不触发。
+- `price-alert` / `onchain-monitor` / `token-movers` 仍带 failed，但 `enabled: false`、10-25 起未派发，属结账记录。
+- `docs/status.md` 已重写 → **DEGRADED**，Next: narrative-brief 10:00 UTC。
