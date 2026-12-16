@@ -1,1 +1,1 @@
-[token-movers::deep-dive] 想要某只代币的深度报告？回一个 ticker 或合约地址。
+[token-movers::deep-dive] 要不要某只代币的深度报告？回一个 ticker 或合约地址。

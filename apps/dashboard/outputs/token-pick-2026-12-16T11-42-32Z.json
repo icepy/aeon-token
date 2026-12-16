@@ -1,0 +1,50 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "token-pick",
+        "description": "token-movers deep-dive"
+      },
+      "children": [
+        "stack"
+      ]
+    },
+    "stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading",
+        "prompt",
+        "alert"
+      ]
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Token Movers - Deep Dive",
+        "level": "h2"
+      }
+    },
+    "prompt": {
+      "type": "Text",
+      "props": {
+        "text": "要不要某只代币的深度报告？回一个 ticker 或合约地址。",
+        "variant": "lead"
+      }
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "回复以获取深度报告",
+        "message": "发送一个 ticker（如 ETH、SOL）或合约地址，即可获取该代币的深度分析报告。",
+        "type": "info"
+      }
+    }
+  }
+}
