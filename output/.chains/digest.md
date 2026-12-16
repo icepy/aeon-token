@@ -1,32 +1,32 @@
-ℹ️ RSS 供给侧简报 2026-12-15
+ℹ️ RSS Digest 2026-12-16
 
-*RSS 供给侧简报 · 2026-12-15*
+*rss - 2026-12-16*
 
-_TL;DR: 量子迁移从口号变成可核查的工程动作 -- 一天之内三家机构给出具体的算法、日期和链上交易；同期加密巨头在监管与事故上失血。_
+_TL;DR: 代币化从「另发一只基金」变成「同一只基金多一种份额」--SEC 给了 WisdomTree 第一份不行动函；同日 Zcash 把抗量子签名定在明早激活。_
 
-1. *Circle 把抗量子期限定死在 2027-03-31，并点名 USDC/EURC/Arc/CCTP 全线*
-   Circle 给出硬日期：高价值管理、铸造、托管密钥须在此前可抗量子，且要求能关掉椭圆曲线与 RSA。Arc 已支持 SLH-DSA-SHA2-128s 预编译，计划加 ML-DSA-65，并在本周开放 PQ Key Registry（任一账户可签名登记后量子所有权，作为经典签名失效后的兜底）。
-   Why it matters: 稳定币发行方第一次把「量子安全」写成带日期的产品承诺 -- 下游钱包与托管方要么跟上，要么在 2027 年 4 月后成为合规与安全的短板。
-   https://www.theblock.co/news/business/2026-12-15-circle-march-2027-deadline-quantum-safe-455418
+1. *SEC 不行动函：代币份额即基金份额本身，1:1 可换*
+   WisdomTree 500 Digital ETF 可同时发行传统份额与链上份额，二者同 NAV、同投票权、同分红，持有人可 1:1 互换，无需另设一只代币化基金。SEC 投资管理部员工 12-15 出具；该函仅适用其事实，但被称可为其他资管提供蓝本。代币份额可在 SEC 五年「创新豁免」下的代币化证券场所交易，价格靠套利贴近 NAV。
+   Why it matters: 打通的是申赎与结算的中间层，不是多发一个产品--参照系是美国 ETF 行业 $16 万亿。
+   https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization
 
-2. *Vitalik 提议以太坊安全强度从 128 位升到 160 位*
-   在 Ethereum Magicians 发帖「Why 160 bits should be Ethereum's long-term security level」并同步 X：128 位不够抗 AI 驱动的密码分析，160 位代价是体积与算力增加约 25-50%、哈希宽度 32→40 字节；256 位以上属 overkill，因为要改地址格式而以太坊没有可行机制。leanSPHINCS 与 leanXMSS 已承诺更强参数，LeanVM 本月跟进。
-   Why it matters: 这是以太坊长期参数的口径之争 -- 一旦定在 160 位，所有 CL/EL/DL 层组件下次大改都要按这个水位对齐。
-   https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403
+2. *英格兰银行敲定英镑稳定币终规：单一产品上限 £400 亿*
+   对应 $513 亿，按每个系统性英镑稳定币的存量计，而非全市场合计；上限为临时性。储备须 ≥30% 存于英格兰银行且**无息**，其余 ≤70% 投六个月以内英债；新进入者可从 95% 英债起步逐步降至 70%。禁止向持有者付息（可按支付或流动性活动给奖励）。须在收到有效请求后 24 小时内平价赎回，运营中断期间亦然。
+   Why it matters: 切掉的是发行方靠储备吃息的主商业模式，$513 亿的上限决定这条线在英国的规模天花板。
+   https://www.theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499
 
-3. *法国央行与 Euroclear 上线商业票据代币化，瞄准 3,000 亿欧元存量市场*
-   面向欧洲可转让商业票据（NEU CP）的运营基础设施，覆盖代币化证券从发行到偿还的全生命周期，并接入 Eurosystem 的 Pontes 结算平台（可用批发央行数字货币结算）。首批 8 家发行人本周开始发行，已点名 Crédit Agricole 与 Bpifrance；法国央行目标 2028 年前把该市场整体搬上这套设施。
-   Why it matters: 这是欧元区最大短期债务市场（约 3,000 亿欧元 / 3,220 亿美元）第一次有央行背书的全生命周期代币化通道，直接对标上周 Euroclear 与 Clearstream 的 2028 欧洲代币化资产网络。
-   https://cointelegraph.com/news/euroclear-french-central-bank-tokenized-debt
+3. *Zcash 明早激活抗量子签名，区块 3,685,000*
+   Zebra 8.0.0 已发布，NU8 预计 2026-12-17 03:22 UTC（北京 11:22）在高度 3,685,000 激活，引入 Bonsai 签名（由 SPHINCS+ 派生、纯哈希、单签名 7,812 字节），透明 ZEC 可存抗量子地址。Sapling 池停止新存款、仍可提取。单键 PQ 交易最低转发费由 20,000 降至 4,000 zatoshi。2027-01-12 前有强制后续升级。
+   Why it matters: 这是第一条按区块高度真正激活 PQ 签名的主网，此前 Circle、Vitalik 都只是期限与参数表态；且新地址是透明的--抗量子不等于隐私。
+   https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet
 
-4. *24 州起诉 CFTC，直指预测市场「公共利益」规则越权*
-   12-14 在俄亥俄南区联邦法院提起 Ohio et al. v. CFTC and Michael S. Selig，24 州横跨两党。争点：12-04 新规宣称只有 CFTC 有权判定事件合约是否违背公共利益，各州认为这等于允许体育博彩借道受监管交易所绕开州赌博法。同日马萨诸塞州最高法院裁定州方有权禁止 Kalshi 体育合约。
-   Why it matters: 预测市场的联邦-州管辖权之争进入正面诉讼阶段，Kalshi 已据此请求最高法院暂不受理；结果决定这类产品能否在美国大规模铺开。
-   https://www.coindesk.com/policy/2026/12/14/twenty-four-u-s-states-sue-cftc-over-prediction-markets-public-interest-rule
+4. *Ledger 随机数缺陷复盘：八个应用、全系设备，须换助记词*
+   根因是 OS 函数 `cx_bn_rng()` 低六位恒为 `000001`--取 40 随机字节却按 64 字节缓冲归约，余 24 字节全零。Schnorr 随机 nonce 模式直接取用该输出，同一地址签名足够多即可恢复私钥。受影响应用：Bitcoin Taproot、Kaspa、Qtum、Acre、Babylon Vault、Core、Hashi、Solar；所有 Ledger 设备含 Nano S。12-11 OS 更新已修，Bitcoin app v2.6.0 已改用 BIP-340 合成 nonce。Galaxy 估潜在敞口约 1,211 BTC / 约 52,000 个 Taproot 地址，22 个地址已被清空。助记词与硬件 RNG 未受影响。
+   Why it matters: 泄露的是地址级密钥而非设备级--刷新固件不会让已经暴露的 nonce 变安全，用过旧版 app 的 bc1p 地址必须换新助记词或转 bc1q。
+   https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps
 
-5. *Velocity 关停：Drift 2.95 亿美元被盗案的赔偿方案实质落空*
-   4-01 被盗 2.95 亿美元（归因朝鲜）、9 月以 Velocity 重启并绑定收入赔偿；因成交量太低（近七日永续成交仅 16.6 万美元），Tether 等伙伴的 1.475 亿美元附条件资金一分未投。赔偿池仅 311 万美元，自 10-01 开放赎回以来只兑付 6,300 美元，受害者当前约可回收 1.04%。12-16 转只减仓、12-31 App 下线、2027-01-07 退还余额。
-   Why it matters: 「用新交易所收入赔偿旧受害者」的模式第一次以完整失败收场 -- 同类重启式赔偿方案的假设被证伪。
-   https://cointelegraph.com/news/drifts-recovery-plan-falls-apart-successor-exchange-velocity-shuts-down
+5. *Aave 风控方提议停止四个长尾资产新增借入*
+   LlamaRisk 以 Direct-to-AIP 提交：暂停以太坊核心市场 LINK、BNB Chain WBNB、Gnosis GNO 的新增借入，并限制 Avalanche WAVAX 借入；四项仍可作抵押、清算条款不变。E-Mode 之外这四项未偿债 $405 万、年收入约 $1.02 万。另一条建议把以太坊核心 USDC 借入上限由 $29 亿降至 $27.5 亿。待链上投票。
+   Why it matters: 长尾抵押品开始按「收入对尾部风险」而不是 TVL 定价，$405 万敞口对 $1 万年费意味着这类市场随时可能整批关停。
+   https://cointelegraph.com/news/aave-proposal-scale-back-token-borrowing-risks-revenue
 
-*Also worth a glance:* Swissquote 与 Taurus 在 Circle Arc 上用 ERC-4337 账户验签 SLH-DSA，完成一笔不改共识规则的银行级抗量子 USDC 转账（Taurus 已部署 40+ 家受监管机构）· Trezor 发货合作方 Skladon 泄露扩至 114,133 名客户（含 2026-11-08 至 12-04 的 10,169 单），数据保留期由 90 天砍到 24 小时 · CertiK：2026 年加密盗窃 96 亿美元、同比 +149%，其中 10 月下旬币安 64 亿占三分之二，剔除重大交易所事件后仍 +33.9% 至 32.3 亿 · Etherscan 承认服务器遭利用两个微软 Web 服务器漏洞（CVE-2026-142748 远程代码执行、CVE-2026-145705 泄露加密密钥）入侵，是否波及用户数据未披露
+*Also worth a glance:* Chainlink DataLink 把 NYSE 实时报价与成交送到 70+ 条链，底层标的口径逾 $30 万亿 · Google Cloud 的 Blockchain Node Engine 与 Blockchain RPC 于 12-15 关闭，节点与端点当日删除、官方指向 Quicknode · Coinbase 在 CFTC 监管平台上线 57 个美股与 ETF 永续，合约面值为标的价 1%、24/5 交易 · Strategy 的 IR 负责人承认「市场狂热时确实超额发行了 STRC」，累计发行约 $105 亿，已回购 3,810 万股耗资 $37.1 亿（12-14 回购线的 material 更新）

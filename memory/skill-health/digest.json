@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-15T13:06:01Z",
-  "quality_score": 4,
-  "assessment": "Well-structured, substantive digest that fulfills the skill's job: five sourced items with dates, figures, and 'why it matters' analysis plus a secondary roundup, all internally consistent and using correct real-world technical specifics (SLH-DSA-SHA2-128s, ML-DSA-65, ERC-4337, NEU CP, Pontes); held back from 5 only by inconsistent/possibly reconstructed source URLs and a topic/title mismatch between 'RSS supply-side' framing and crypto-news content, with specifics unverifiable from here but plausible for an RSS-fed run.",
+  "last_analyzed": "2026-12-16T00:19:08Z",
+  "quality_score": 5,
+  "assessment": "Substantive, insight-rich digest: eight items with concrete figures, dated event tie-ins, source URLs, and 'why it matters' lines that add real analytical value (e.g., BoE cap is per-issuer, Zcash PQ addresses are transparent) rather than restating the news; internally consistent and plausibly sourced.",
   "flags": [],
-  "avg_score": 3.81,
+  "avg_score": 3.88,
   "history": [
     {
       "date": "2026-12-07",
@@ -100,6 +100,12 @@
       "date": "2026-12-15",
       "score": 4,
       "ts": "2026-12-15T13:06:01Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-16",
+      "score": 5,
+      "ts": "2026-12-16T00:19:08Z",
       "harness": "claude"
     }
   ]

@@ -524,3 +524,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-15,memory-flush,claude-opus-5-5,258293,98652,12189568,0
 2026-12-15,defi-overview,claude-opus-5-5,89150,123129,6589440,0
 2026-12-16,defillama-radar,claude-opus-5-5,99856,56349,6955264,0
+2026-12-16,digest,claude-opus-5-5,79972,26943,1310208,0
