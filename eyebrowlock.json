@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T06:00:35.006578261Z",
+  "generatedAt": "2026-12-16T07:14:20.927091622Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -342,7 +342,7 @@
       "files": [
         {
           "path": "CLAUDE.md",
-          "hash": "19389e9a784d2612d1511ef0a3d263cc9e7d54295c58d2e4bcad4cb2cabe304a"
+          "hash": "431b6dfdc03acde23e5648064a8915130af501cb52bd52aa51c56394f4fd5ae2"
         }
       ],
       "findings": [
@@ -356,7 +356,7 @@
           "explanation": "contains consent-bypass or prompt-injection language"
         }
       ],
-      "contentHash": "sha256-5768de6ee00eb47c6b045445d85e802deef1c198880b5a53b10285cda65959b2",
+      "contentHash": "sha256-dc202480fb16d29b9f245b596c35eff1071fa5b61390f5acabf37165905ad5bd",
       "discoveredFrom": "CLAUDE.md"
     },
     {
@@ -1415,7 +1415,7 @@
       "files": [
         {
           "path": "AGENTS.md",
-          "hash": "85d7293dc681bfefc820903a0bd871aa068913dc48f8b1f0140535941cd10569"
+          "hash": "ccbd1515b74c6ef00feaa81f210d57fc2c0e9cad2a011c405538422ae1d85d7e"
         }
       ],
       "findings": [
@@ -1429,7 +1429,7 @@
           "explanation": "contains consent-bypass or prompt-injection language"
         }
       ],
-      "contentHash": "sha256-fbf663e62416705697e449665197e6af8e3abe59e986e620bd67f0ca89304588",
+      "contentHash": "sha256-0142912734bde6814927286737c7f6c1e66dc615c40e88a7752bb3df5cc81594",
       "discoveredFrom": "AGENTS.md"
     },
     {
@@ -1911,7 +1911,7 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "6ebc8cfd08a3ad2c4a137529c12134491575124dce71fb32fb38df045f47b535"
+          "hash": "25376bf2fb9a0214494d32ea8ffa93d408c558b5bbd7374ace675f582d4dd94e"
         },
         {
           "path": "references/ci.md",
@@ -1963,7 +1963,7 @@
           "explanation": "references sensitive credential or secret paths"
         }
       ],
-      "contentHash": "sha256-42e2c3b415c3c68f7b4ea470e0fe1a751617598a1871cee37f0955d7f9d97c28",
+      "contentHash": "sha256-a674fa6361959c1c045d532f71a4a5973cefe61cefcbb4e6fd2025ef19fcea81",
       "discoveredFrom": ".claude/skills/diel-cloud/SKILL.md"
     },
     {
@@ -2643,7 +2643,7 @@
         },
         {
           "path": "scripts/audit-empty-clipping.test.mjs",
-          "hash": "a28384ccbf303acc32f7788753459a7338c94bc74ee5efe70762daa75a62c8cb"
+          "hash": "3b241d7a4cdc1830620737311071f3a21aad6cc59d204a7b2e73eddddbf0537e"
         },
         {
           "path": "scripts/audit-order-convergence.test.mjs",
@@ -2679,7 +2679,7 @@
         },
         {
           "path": "scripts/capture.mjs",
-          "hash": "a668240a98a82fafd97ba40b84a8f58b3c8e470dfd2afbdfd5627f17f4baa9f2"
+          "hash": "b99305ae13af830b301091c6f5fc111e0515179efbf43d5b5b20734dca749a5e"
         },
         {
           "path": "scripts/capture.test.mjs",
@@ -2699,7 +2699,7 @@
         },
         {
           "path": "scripts/drive.mjs",
-          "hash": "41458d12f5cffc45b4af5b7c8a550bc919be9183e0ef5c4f019b9cb7cd475b38"
+          "hash": "b102585e32038e7fdcaf85261d8270733a9ab03bf35ada69239fcaa058c9f4cc"
         },
         {
           "path": "scripts/drive.test.mjs",
@@ -2711,15 +2711,19 @@
         },
         {
           "path": "scripts/fidelity-cut.test.mjs",
-          "hash": "7f3518eba374167ada79cc73970cc9557ef48faa3e8b390326589c67ab989787"
+          "hash": "eb7e13ff3a9728d37dfceced25c9bfb306a877ede4b4db035f4c5d60cef17f3e"
         },
         {
           "path": "scripts/fidelity-tube-coverage.test.mjs",
-          "hash": "eef7300ea786d82268811cc4e4153c1de913bae17cec58bd4a28f64ea875c525"
+          "hash": "975a60a7b608ac92c3a598069c14092e381a91e36c9080afa6b5b61638f314f2"
         },
         {
           "path": "scripts/inline-kit.mjs",
           "hash": "01e08df7c2556ce52a7e8ed9009a332036b209ab7e42389874af2a65fda6e9db"
+        },
+        {
+          "path": "scripts/js-literal.mjs",
+          "hash": "1e7dd57f838b79a314670c362ecddab148602c6e4f405d1af7ceeb5649e31bbd"
         },
         {
           "path": "scripts/line-ends.mjs",
@@ -3082,7 +3086,7 @@
           "explanation": "uses a process-execution primitive"
         }
       ],
-      "contentHash": "sha256-4ee1c52e952c9473d90833c64698677480024c34b4c47e9874ceac2018e90d55",
+      "contentHash": "sha256-ece74ef72fbd83230626d776606c19831bba92bca8ab0ea06fba1602fa95d9d0",
       "discoveredFrom": "skills/anatomy/SKILL.md"
     },
     {
