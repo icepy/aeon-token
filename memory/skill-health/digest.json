@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-16T00:19:08Z",
-  "quality_score": 5,
-  "assessment": "Substantive, insight-rich digest: eight items with concrete figures, dated event tie-ins, source URLs, and 'why it matters' lines that add real analytical value (e.g., BoE cap is per-issuer, Zcash PQ addresses are transparent) rather than restating the news; internally consistent and plausibly sourced.",
+  "last_analyzed": "2026-12-16T13:04:41Z",
+  "quality_score": 4,
+  "assessment": "A well-structured, substantive RSS digest with a TL;DR, five sourced items, consistent 'why it matters' analysis that goes beyond summary, and a bonus roundup; held back from top marks only because the dense specific figures (vote tallies, TVL, break-even price) cannot be verified here and one ETH price/market-cap pairing looks internally tense.",
   "flags": [],
-  "avg_score": 3.88,
+  "avg_score": 3.89,
   "history": [
     {
       "date": "2026-12-07",
@@ -106,6 +106,12 @@
       "date": "2026-12-16",
       "score": 5,
       "ts": "2026-12-16T00:19:08Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-16",
+      "score": 4,
+      "ts": "2026-12-16T13:04:41Z",
       "harness": "claude"
     }
   ]

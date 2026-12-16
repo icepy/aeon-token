@@ -2,31 +2,31 @@
 
 *rss - 2026-12-16*
 
-_TL;DR: 代币化从「另发一只基金」变成「同一只基金多一种份额」--SEC 给了 WisdomTree 第一份不行动函；同日 Zcash 把抗量子签名定在明早激活。_
+_TL;DR: 代币化在 24 小时内走了两步--SEC 给 WisdomTree 开「同一只基金多一种份额」，Coinbase 转头把 11 只 BlackRock iShares ETF 搬上 Base；同时 USDT 首次持久超过 ETH 成为第二大加密资产。_
 
-1. *SEC 不行动函：代币份额即基金份额本身，1:1 可换*
-   WisdomTree 500 Digital ETF 可同时发行传统份额与链上份额，二者同 NAV、同投票权、同分红，持有人可 1:1 互换，无需另设一只代币化基金。SEC 投资管理部员工 12-15 出具；该函仅适用其事实，但被称可为其他资管提供蓝本。代币份额可在 SEC 五年「创新豁免」下的代币化证券场所交易，价格靠套利贴近 NAV。
-   Why it matters: 打通的是申赎与结算的中间层，不是多发一个产品--参照系是美国 ETF 行业 $16 万亿。
-   https://www.coindesk.com/tokenization/2026/12/15/wisdomtree-gets-sec-relief-that-could-open-usd16-trillion-etf-market-for-tokenization
+1. *dYdX 投票关闭 27 个代币市场，投票 12-18 16:52 UTC 截止*
+   涉 APT、ARB、ATOM、BCH、BONK、CRV、DOT、DYDX、ETC、FIL、HBAR、ICP、IMX、INJ、JUP、LDO、PEPE、POL、PUMP、PYTH、RENDER、SEI、SUI、TAO、TIA、WLD、XLM 全为 -USD 永续。提案方给出的口径：这 27 个市场占活跃市场数 57%，但四周成交量只占 0.14%（131 万美元 / 9.07 亿美元）。关闭后转 STATUS_FINAL_SETTLEMENT 并停价格喂价。
+   Why it matters: 57% 的市场数换 0.14% 的量--这是「长尾永续没有需求」的第一次量化，其它 perp DEX 的长尾清单大概率被同一把尺子量。
+   https://dydx.forum/t/drc-wind-down-27-dead-and-low-activity-markets/5411
 
-2. *英格兰银行敲定英镑稳定币终规：单一产品上限 £400 亿*
-   对应 $513 亿，按每个系统性英镑稳定币的存量计，而非全市场合计；上限为临时性。储备须 ≥30% 存于英格兰银行且**无息**，其余 ≤70% 投六个月以内英债；新进入者可从 95% 英债起步逐步降至 70%。禁止向持有者付息（可按支付或流动性活动给奖励）。须在收到有效请求后 24 小时内平价赎回，运营中断期间亦然。
-   Why it matters: 切掉的是发行方靠储备吃息的主商业模式，$513 亿的上限决定这条线在英国的规模天花板。
-   https://www.theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499
+2. *Coinbase 把 11 只 BlackRock iShares ETF 代币化，只对非美国人开放*
+   覆盖 IBIT、IVV、SOXX、IAU 等 11 只，在 Base 上 24 小时可交易，接入 Aerodrome、0x、LiFi、KyberSwap。每个代币是 Coinbase 自行发行的产品、由 ETF 份额在受监管托管下背书，而不是 ETF 份额本身。Base 代币化股票累计成交自 8 月以来已超 110 亿美元、覆盖 200 多只股票。
+   Why it matters: 与昨日 WisdomTree 那条是两个不同机制--那条是「代币即基金份额」，这条是「代币是券商的镜像凭证」；后者绕开 1940 法案更简单，但拿到的是交易敞口不是股东权利。
+   https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714
 
-3. *Zcash 明早激活抗量子签名，区块 3,685,000*
-   Zebra 8.0.0 已发布，NU8 预计 2026-12-17 03:22 UTC（北京 11:22）在高度 3,685,000 激活，引入 Bonsai 签名（由 SPHINCS+ 派生、纯哈希、单签名 7,812 字节），透明 ZEC 可存抗量子地址。Sapling 池停止新存款、仍可提取。单键 PQ 交易最低转发费由 20,000 降至 4,000 zatoshi。2027-01-12 前有强制后续升级。
-   Why it matters: 这是第一条按区块高度真正激活 PQ 签名的主网，此前 Circle、Vitalik 都只是期限与参数表态；且新地址是透明的--抗量子不等于隐私。
-   https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet
+3. *USDT 市值超过 ETH，首次不是日内闪现*
+   USDT 约 1720 亿美元升至第二，ETH 约 1670 亿美元退第三，差距约 50 亿、约为 ETH 市值的 3%；BTC 约 8900 亿仍第一、占全市场约 54%。此前 6 月的两次翻转均未满一天，这次是 12 月初 ETH 跌破 1300 美元后的持续状态。
+   Why it matters: 稳定币超越原生资产是资金结构的读数--链上闲置美元存量已大于以太坊本身，ETH 的价格弹性被这条天花板压住。
+   https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token
 
-4. *Ledger 随机数缺陷复盘：八个应用、全系设备，须换助记词*
-   根因是 OS 函数 `cx_bn_rng()` 低六位恒为 `000001`--取 40 随机字节却按 64 字节缓冲归约，余 24 字节全零。Schnorr 随机 nonce 模式直接取用该输出，同一地址签名足够多即可恢复私钥。受影响应用：Bitcoin Taproot、Kaspa、Qtum、Acre、Babylon Vault、Core、Hashi、Solar；所有 Ledger 设备含 Nano S。12-11 OS 更新已修，Bitcoin app v2.6.0 已改用 BIP-340 合成 nonce。Galaxy 估潜在敞口约 1,211 BTC / 约 52,000 个 Taproot 地址，22 个地址已被清空。助记词与硬件 RNG 未受影响。
-   Why it matters: 泄露的是地址级密钥而非设备级--刷新固件不会让已经暴露的 nonce 变安全，用过旧版 app 的 bc1p 地址必须换新助记词或转 bc1q。
-   https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps
+4. *ZKsync 通过 ZIP-21：协议升级不再需要代币持有人事前批准*
+   支持票 8.5378 亿 ZK、99.99% 通过。改为「乐观治理」--升级默认通过，社区有 5 天否决窗，否决门槛 6.3 亿 ZK（占总供应 3%），推翻否决需 12.6 亿 ZK 赞成；基金会多签亦可独立阻止升级。承接 11 月撤除 ZKsync Guardians 的改组。
+   Why it matters: 否决门槛从「赞成需 6.3 亿」变成「反对需 6.3 亿」，同一数字下通过难度反转--这是治理参数被悄悄反向复用的典型形态，其它 L2 跟进时值得盯同一处。
+   https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval
 
-5. *Aave 风控方提议停止四个长尾资产新增借入*
-   LlamaRisk 以 Direct-to-AIP 提交：暂停以太坊核心市场 LINK、BNB Chain WBNB、Gnosis GNO 的新增借入，并限制 Avalanche WAVAX 借入；四项仍可作抵押、清算条款不变。E-Mode 之外这四项未偿债 $405 万、年收入约 $1.02 万。另一条建议把以太坊核心 USDC 借入上限由 $29 亿降至 $27.5 亿。待链上投票。
-   Why it matters: 长尾抵押品开始按「收入对尾部风险」而不是 TVL 定价，$405 万敞口对 $1 万年费意味着这类市场随时可能整批关停。
-   https://cointelegraph.com/news/aave-proposal-scale-back-token-borrowing-risks-revenue
+5. *Curve 区块预言机接入 Chainlink，与 LayerZero 组成三选二*
+   Chainlink（CRE/CCIP）与 LayerZero 各自独立验证同一个以太坊区块哈希，两者一致即自动接受；Curve 紧急 DAO 只在两者分歧或一方失联时作为最终裁决，且不能单独确认区块。动机是 4 月 KelpDAO rsETH 跨链被盗约 2.92 亿美元--那次是 LayerZero 桥上单一验证者被攻破。Curve TVL 约 9 亿美元，前一周 DEX 成交约 6.38 亿。
+   Why it matters: 单验证者桥是今年最大损失的共同项，Curve 把「分歧处理」显式写进合约而非留给治理--这是可复制的修复模板。
+   https://www.theblock.co/news/defi/2026-12-16-curve-finance-chainlink-layerzero-455755
 
-*Also worth a glance:* Chainlink DataLink 把 NYSE 实时报价与成交送到 70+ 条链，底层标的口径逾 $30 万亿 · Google Cloud 的 Blockchain Node Engine 与 Blockchain RPC 于 12-15 关闭，节点与端点当日删除、官方指向 Quicknode · Coinbase 在 CFTC 监管平台上线 57 个美股与 ETF 永续，合约面值为标的价 1%、24/5 交易 · Strategy 的 IR 负责人承认「市场狂热时确实超额发行了 STRC」，累计发行约 $105 亿，已回购 3,810 万股耗资 $37.1 亿（12-14 回购线的 material 更新）
+*Also worth a glance:* Roman Storm 无罪动议定 2027-01-08 14:30 ET 口头裁决，三项指控全涉，重审排 2027-04-26 · Strategy BTC 保本线降至 $16,152（5 月以来 −36%），上周仅买 500 BTC／2380 万，同期 3.072 亿回购 STRC、卖 MSTR 募 3.649 亿（承接今晨 STRC 超额发行那条，属 material 更新）· Mozi 永续聚合器 12-31 停运，官方称 PerpDEX 向少数大平台集中 · Drift 追回进展：CCTP 3,364,010.85 USDC、Wormhole 59.369 WBTC 等已冻结或受阻，但未追回
