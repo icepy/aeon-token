@@ -1,67 +1,251 @@
 [
  {
-  "id": "2612.18985",
+  "id": "2612.20492",
+  "term": "verifiable inference",
+  "terms": [
+   "verifiable inference"
+  ],
+  "window": 30,
+  "name": "GraphRAG",
+  "title": "Policy-Gated Verifiable Inference for GraphRAG",
+  "published": "2026-12-13",
+  "link": "https://arxiv.org/abs/2612.20492",
+  "carrier": "verify"
+ },
+ {
+  "id": "2612.19644",
+  "term": "verifiable computation",
+  "terms": [
+   "verifiable computation"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "VeriChain-FL: Decentralized federated learning via verifiable computation and consensus",
+  "published": "2026-12-12",
+  "link": "https://arxiv.org/abs/2612.19644",
+  "carrier": "incentive"
+ },
+ {
+  "id": "2612.22346",
+  "term": "light client",
+  "terms": [
+   "light client"
+  ],
+  "window": 30,
+  "name": "BEEFY",
+  "title": "Formal Modeling and Verification of BEEFY, a Protocol for Supporting Light Clients",
+  "published": "2026-12-14",
+  "link": "https://arxiv.org/abs/2612.22346",
+  "carrier": "deployed"
+ },
+ {
+  "id": "2612.24596",
+  "term": "zero-knowledge",
+  "terms": [
+   "zero-knowledge"
+  ],
+  "window": 30,
+  "name": "ZK-HMC",
+  "title": "ZK-HMC: Certifying Sequential Circuit Safety in Zero Knowledge",
+  "published": "2026-12-15",
+  "link": "https://arxiv.org/abs/2612.24596",
+  "carrier": "protocol"
+ },
+ {
+  "id": "2612.22355",
+  "term": "zero-knowledge",
+  "terms": [
+   "zero-knowledge"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Verifiable Data Readiness: A Zero-Knowledge Approach to Privacy-Preserving Dataset Auditing",
+  "published": "2026-12-14",
+  "link": "https://arxiv.org/abs/2612.22355",
+  "carrier": "proof"
+ },
+ {
+  "id": "2612.20280",
+  "term": "zero-knowledge",
+  "terms": [
+   "zero-knowledge"
+  ],
+  "window": 30,
+  "name": "OPAL",
+  "title": "Hide It All, Prove It Anyway: OPAL, a Function-Hiding, Anytime-Valid Zero-Knowledge Proof of Model Ownership",
+  "published": "2026-12-12",
+  "link": "https://arxiv.org/abs/2612.20280",
+  "carrier": "protocol"
+ },
+ {
+  "id": "2612.24063",
+  "term": "ti:\"consensus\" AND cat:cs.DC",
+  "terms": [
+   "ti:\"consensus\" AND cat:cs.DC"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Binary and Majority Consensus with Programmable Matter",
+  "published": "2026-12-15",
+  "link": "https://arxiv.org/abs/2612.24063",
+  "carrier": "epoch"
+ },
+ {
+  "id": "2612.21054",
+  "term": "cat:cs.CR AND ti:\"MEV\"",
+  "terms": [
+   "cat:cs.CR AND ti:\"MEV\""
+  ],
+  "window": 30,
+  "name": "MEV",
+  "title": "Sybil-Proof Allocation Mechanisms for Block-Production Rights: Participation, Concentration, and MEV Capture",
+  "published": "2026-12-13",
+  "link": "https://arxiv.org/abs/2612.21054",
+  "carrier": "protocol"
+ },
+ {
+  "id": "2612.21253",
+  "term": "embodied data",
+  "terms": [
+   "embodied data",
+   "ti:\"human demonstration\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Mix and Match: Amplifying Human Demonstrations with Mixed-Embodiment Data",
+  "published": "2026-12-14",
+  "link": "https://arxiv.org/abs/2612.21253",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.19892",
   "term": "robot data",
   "terms": [
    "robot data"
   ],
   "window": 30,
-  "name": "ERWBench",
-  "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
-  "published": "2026-12-11",
-  "link": "https://arxiv.org/abs/2612.18985",
-  "carrier": "robotic"
- },
- {
-  "id": "2612.18207",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "MiroHand",
-  "title": "MiroHand: A Unified Multimodal Model for Egocentric Hand Reconstruction",
-  "published": "2026-12-11",
-  "link": "https://arxiv.org/abs/2612.18207",
-  "carrier": "embodied"
- },
- {
-  "id": "2612.18100",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "EgoReal2Sim",
-  "title": "EgoReal2Sim: Generating Physically Grounded Egocentric Interactions via Self-Improving Agentic Simulation",
-  "published": "2026-12-11",
-  "link": "https://arxiv.org/abs/2612.18100",
-  "carrier": "simulation"
- },
- {
-  "id": "2612.17691",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "HArMo",
-  "title": "HArMo: Keypose-Guided Hand Articulated Motion Forecasting in Egocentric Views",
-  "published": "2026-12-10",
-  "link": "https://arxiv.org/abs/2612.17691",
+  "name": "",
+  "title": "Ego-MINT: Learning Generalist Manipulation Policies from Ego-Centric Human and Robot Data",
+  "published": "2026-12-12",
+  "link": "https://arxiv.org/abs/2612.19892",
   "carrier": "robot"
  },
  {
-  "id": "2612.17667",
+  "id": "2612.24283",
+  "term": "embodied AI",
+  "terms": [
+   "embodied AI"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Orderbench: A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems",
+  "published": "2026-12-15",
+  "link": "https://arxiv.org/abs/2612.24283",
+  "carrier": "robotic"
+ },
+ {
+  "id": "2612.21936",
+  "term": "embodied AI",
+  "terms": [
+   "embodied AI"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
+  "published": "2026-12-14",
+  "link": "https://arxiv.org/abs/2612.21936",
+  "carrier": "robotic"
+ },
+ {
+  "id": "2612.24835",
   "term": "ti:\"egocentric\" AND cat:cs.RO",
   "terms": [
    "ti:\"egocentric\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "EgoREACH",
-  "title": "EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work",
-  "published": "2026-12-10",
-  "link": "https://arxiv.org/abs/2612.17667",
+  "name": "",
+  "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+  "published": "2026-12-15",
+  "link": "https://arxiv.org/abs/2612.24835",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.22349",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO",
+   "ti:\"hand-object\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "SuperDexGen",
+  "title": "SuperDexGen: Generating Dexterous Manipulation Demonstrations from Egocentric Human Videos via Hand-Object Tracking and Contact-Guided Curriculum Learning",
+  "published": "2026-12-14",
+  "link": "https://arxiv.org/abs/2612.22349",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.21340",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "TATE",
+  "title": "TATE: Teleoperation-Anchored Transformation of Egocentric Data for Robot Learning",
+  "published": "2026-12-14",
+  "link": "https://arxiv.org/abs/2612.21340",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.19403",
+  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"egocentric\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "CoEgoGuide",
+  "title": "CoEgoGuide: Learning Handler-Aware Navigation for Robot Guide Dogs from Paired Robot and Human Egocentric Views",
+  "published": "2026-12-11",
+  "link": "https://arxiv.org/abs/2612.19403",
+  "carrier": "robotic"
+ },
+ {
+  "id": "2612.22931",
+  "term": "ti:\"human demonstration\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"human demonstration\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "ImPress",
+  "title": "ImPress: Imitation Learning from VR Human Demonstrations via Contact Pressure-Guided Retargeting",
+  "published": "2026-12-14",
+  "link": "https://arxiv.org/abs/2612.22931",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.19550",
+  "term": "ti:\"human demonstration\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"human demonstration\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "DemoEvo",
+  "title": "DemoEvo: Agentic Evolution beyond a Single Human Demonstration toward Deployable Robot Skills",
+  "published": "2026-12-12",
+  "link": "https://arxiv.org/abs/2612.19550",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.19342",
+  "term": "ti:\"human demonstration\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"human demonstration\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "",
+  "title": "3D Value Maps from Human Demonstrations for Learning Scene-Aware Humanoid Locomotion",
+  "published": "2026-12-11",
+  "link": "https://arxiv.org/abs/2612.19342",
   "carrier": "robot"
  }
 ]

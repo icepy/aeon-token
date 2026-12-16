@@ -1,0 +1,495 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar · 第 77 轮",
+        "description": "窗口 30 天 · 原始 123 → 幸存 19 · 索引最新 2026-12-15"
+      },
+      "children": [
+        "title",
+        "subtitle",
+        "stats-grid",
+        "sep-top",
+        "sec-vc-h",
+        "sec-vc-list",
+        "sec-zk-h",
+        "sec-zk-list",
+        "sec-cons-h",
+        "sec-cons-list",
+        "sec-lc-h",
+        "sec-lc-list",
+        "sec-ord-h",
+        "sec-ord-list",
+        "sep-mid",
+        "sec-emb-h",
+        "sec-emb-list",
+        "sec-ego-h",
+        "sec-ego-list",
+        "sec-dex-h",
+        "sec-dex-list",
+        "sec-grasp-h",
+        "sec-grasp-list",
+        "sec-agent-h",
+        "sec-agent-list",
+        "sec-wm-h",
+        "sec-wm-list",
+        "sec-other-h",
+        "sec-other-list"
+      ]
+    },
+    "title": {
+      "type": "Heading",
+      "props": {
+        "text": "arxiv-radar",
+        "level": "h1"
+      }
+    },
+    "subtitle": {
+      "type": "Text",
+      "props": {
+        "text": "加密侧本轮 8 条 -- 近十轮首次成片点亮。机器人侧 11 条继续占量。",
+        "variant": "lead"
+      }
+    },
+    "stats-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "stat-raw",
+        "stat-surv",
+        "stat-round",
+        "stat-window"
+      ]
+    },
+    "stat-raw": {
+      "type": "Stat",
+      "props": {
+        "label": "原始",
+        "value": "123",
+        "trend": "neutral"
+      }
+    },
+    "stat-surv": {
+      "type": "Stat",
+      "props": {
+        "label": "幸存",
+        "value": "19",
+        "trend": "neutral"
+      }
+    },
+    "stat-round": {
+      "type": "Stat",
+      "props": {
+        "label": "轮次",
+        "value": "77"
+      }
+    },
+    "stat-window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天"
+      }
+    },
+    "sep-top": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-vc-h": {
+      "type": "Heading",
+      "props": {
+        "text": "可验证计算",
+        "level": "h3"
+      }
+    },
+    "sec-vc-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-vc-1",
+        "p-vc-2",
+        "p-vc-3"
+      ]
+    },
+    "p-vc-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "GraphRAG - 面向 GraphRAG 的策略门控可验证推理",
+        "href": "https://arxiv.org/abs/2612.20492",
+        "source": "arXiv",
+        "score": "可验证计算"
+      }
+    },
+    "p-vc-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "VeriChain-FL - 可验证计算 + 共识驱动的去中心化联邦学习",
+        "href": "https://arxiv.org/abs/2612.19644",
+        "source": "arXiv",
+        "score": "可验证计算"
+      }
+    },
+    "p-vc-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Verifiable Data Readiness - 用零知识做隐私保护的数据集审计",
+        "href": "https://arxiv.org/abs/2612.22355",
+        "source": "arXiv",
+        "score": "可验证计算"
+      }
+    },
+    "sec-zk-h": {
+      "type": "Heading",
+      "props": {
+        "text": "零知识",
+        "level": "h3"
+      }
+    },
+    "sec-zk-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-zk-1",
+        "p-zk-2"
+      ]
+    },
+    "p-zk-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "ZK-HMC - 在零知识下为时序电路安全性出具证明",
+        "href": "https://arxiv.org/abs/2612.24596",
+        "source": "arXiv",
+        "score": "零知识"
+      }
+    },
+    "p-zk-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "OPAL - 函数隐藏、任意时刻有效的模型所有权零知识证明",
+        "href": "https://arxiv.org/abs/2612.20280",
+        "source": "arXiv",
+        "score": "零知识"
+      }
+    },
+    "sec-cons-h": {
+      "type": "Heading",
+      "props": {
+        "text": "共识",
+        "level": "h3"
+      }
+    },
+    "sec-cons-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-cons-1"
+      ]
+    },
+    "p-cons-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Binary and Majority Consensus with Programmable Matter - 可编程物质上的二元/多数共识",
+        "href": "https://arxiv.org/abs/2612.24063",
+        "source": "arXiv",
+        "score": "共识"
+      }
+    },
+    "sec-lc-h": {
+      "type": "Heading",
+      "props": {
+        "text": "轻客户端",
+        "level": "h3"
+      }
+    },
+    "sec-lc-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-lc-1"
+      ]
+    },
+    "p-lc-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "BEEFY - 支撑轻客户端的 BEEFY 协议形式化建模与验证",
+        "href": "https://arxiv.org/abs/2612.22346",
+        "source": "arXiv",
+        "score": "轻客户端"
+      }
+    },
+    "sec-ord-h": {
+      "type": "Heading",
+      "props": {
+        "text": "交易排序",
+        "level": "h3"
+      }
+    },
+    "sec-ord-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-ord-1"
+      ]
+    },
+    "p-ord-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Sybil-Proof Allocation Mechanisms for Block-Production Rights - 出块权的抗女巫分配：参与度、集中度与 MEV 攫取",
+        "href": "https://arxiv.org/abs/2612.21054",
+        "source": "arXiv",
+        "score": "交易排序"
+      }
+    },
+    "sep-mid": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-emb-h": {
+      "type": "Heading",
+      "props": {
+        "text": "具身数据",
+        "level": "h3"
+      }
+    },
+    "sec-emb-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-emb-1",
+        "p-emb-2",
+        "p-emb-3"
+      ]
+    },
+    "p-emb-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Mix and Match - 用混合具身数据放大人类演示",
+        "href": "https://arxiv.org/abs/2612.21253",
+        "source": "arXiv",
+        "score": "具身数据"
+      }
+    },
+    "p-emb-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Ego-MINT - 从第一视角人类 + 机器人数据学通用操作策略",
+        "href": "https://arxiv.org/abs/2612.19892",
+        "source": "arXiv",
+        "score": "具身数据"
+      }
+    },
+    "p-emb-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "3D Value Maps - 从人类演示建 3D 价值图，学场景感知的人形行走",
+        "href": "https://arxiv.org/abs/2612.19342",
+        "source": "arXiv",
+        "score": "具身数据"
+      }
+    },
+    "sec-ego-h": {
+      "type": "Heading",
+      "props": {
+        "text": "第一视角感知",
+        "level": "h3"
+      }
+    },
+    "sec-ego-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-ego-1",
+        "p-ego-2",
+        "p-ego-3"
+      ]
+    },
+    "p-ego-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "CoEgoGuide - 机器导盲犬的 handler-aware 导航，成对人类/机器人第一视角",
+        "href": "https://arxiv.org/abs/2612.19403",
+        "source": "arXiv",
+        "score": "第一视角感知"
+      }
+    },
+    "p-ego-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Anneal - 单个世界模型同时输出手部姿态、相机轨迹与动作语言",
+        "href": "https://arxiv.org/abs/2612.24835",
+        "source": "arXiv",
+        "score": "第一视角感知"
+      }
+    },
+    "p-ego-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "TATE - 以遥操作为锚，把第一视角数据转换成机器人学习数据",
+        "href": "https://arxiv.org/abs/2612.21340",
+        "source": "arXiv",
+        "score": "第一视角感知"
+      }
+    },
+    "sec-dex-h": {
+      "type": "Heading",
+      "props": {
+        "text": "灵巧操作",
+        "level": "h3"
+      }
+    },
+    "sec-dex-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-dex-1"
+      ]
+    },
+    "p-dex-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "SuperDexGen - 从第一视角人手视频生成灵巧操作演示（手物跟踪 + 接触引导课程）",
+        "href": "https://arxiv.org/abs/2612.22349",
+        "source": "arXiv",
+        "score": "灵巧操作"
+      }
+    },
+    "sec-grasp-h": {
+      "type": "Heading",
+      "props": {
+        "text": "抓取与操作",
+        "level": "h3"
+      }
+    },
+    "sec-grasp-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-grasp-1"
+      ]
+    },
+    "p-grasp-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "ImPress - 从 VR 人类演示模仿学习，接触压力引导的 retargeting",
+        "href": "https://arxiv.org/abs/2612.22931",
+        "source": "arXiv",
+        "score": "抓取与操作"
+      }
+    },
+    "sec-agent-h": {
+      "type": "Heading",
+      "props": {
+        "text": "agent",
+        "level": "h3"
+      }
+    },
+    "sec-agent-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-agent-1"
+      ]
+    },
+    "p-agent-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "DemoEvo - 越过单条人类演示的 agent 式演进，通向可部署机器人技能",
+        "href": "https://arxiv.org/abs/2612.19550",
+        "source": "arXiv",
+        "score": "agent"
+      }
+    },
+    "sec-wm-h": {
+      "type": "Heading",
+      "props": {
+        "text": "世界模型",
+        "level": "h3"
+      }
+    },
+    "sec-wm-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-wm-1"
+      ]
+    },
+    "p-wm-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Orderbench - 跨多模态 / 世界模型 / 具身 AI 的时序与因果推理统一基准",
+        "href": "https://arxiv.org/abs/2612.24283",
+        "source": "arXiv",
+        "score": "世界模型"
+      }
+    },
+    "sec-other-h": {
+      "type": "Heading",
+      "props": {
+        "text": "?（方向表装不下）",
+        "level": "h3"
+      }
+    },
+    "sec-other-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "p-other-1"
+      ]
+    },
+    "p-other-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Embodied-SafeWorld - 具身 AI 中以人为中心的安全基准",
+        "href": "https://arxiv.org/abs/2612.21936",
+        "source": "arXiv",
+        "score": "未分类"
+      }
+    }
+  }
+}
