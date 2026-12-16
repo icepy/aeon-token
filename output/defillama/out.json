@@ -1,1 +1,98 @@
-[]
+[
+ {
+  "id": "9663",
+  "name": "SUPRO Finance",
+  "slug": "supro-finance",
+  "chains": [
+   "Binance"
+  ],
+  "tvl": 2092477.0005505118,
+  "category": "RWA",
+  "listedAt": 1797344031,
+  "url": "",
+  "description": "SUPRO Finance is a maritime private-credit platform that connects stablecoin capital with short-duration finan",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9650",
+  "name": "Plether",
+  "slug": "plether",
+  "chains": [
+   "Arbitrum"
+  ],
+  "tvl": 85625.469075,
+  "category": "Derivatives",
+  "listedAt": 1797297718,
+  "url": "",
+  "description": "Onchain perpetuals DEX on Arbitrum for trading and hedging U.S. dollar strength (PLXY, a 6-currency FX basket)",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9656",
+  "name": "XClear",
+  "slug": "xclear",
+  "chains": [
+   "Binance"
+  ],
+  "tvl": 508.4978637531677,
+  "category": "Derivatives",
+  "listedAt": 1797302684,
+  "url": "",
+  "description": "Multi-asset perpetuals DEX on BNB Chain: FX, gold, oil, indices, crypto, HK and US stocks from one wallet, set",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9652",
+  "name": "Spin Trading",
+  "slug": "spin-trading",
+  "chains": [
+   "Robinhood Chain"
+  ],
+  "tvl": 362.7564704953073,
+  "category": "AI Agents",
+  "listedAt": 1797301193,
+  "url": "",
+  "description": "No-code trading agent builder on Robinhood Chain. Users can create and backtest strategies, then run them with",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9649",
+  "name": "MintTerminal",
+  "slug": "mintterminal",
+  "chains": [
+   "Solana"
+  ],
+  "tvl": 9.623175945761806,
+  "category": "Launchpad",
+  "listedAt": 1797222555,
+  "url": "",
+  "description": "MintTerminal is a Solana token launchpad and trading terminal. Tokens launch on a bonding curve and graduate t",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9662",
+  "name": "BELL Pools",
+  "slug": "bell-pools",
+  "chains": [
+   "Robinhood Chain"
+  ],
+  "tvl": 2.4599520120504526,
+  "category": "Dexs",
+  "listedAt": 1797306197,
+  "url": "",
+  "description": "BELL builds market-hours infrastructure for tokenized stocks on Robinhood Chain. BELL Pools are Uniswap v4 poo",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ }
+]

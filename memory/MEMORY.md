@@ -1,5 +1,5 @@
 # Long-term Memory
-*Last consolidated: 2026-12-15*
+*Last consolidated: 2026-12-16*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
@@ -13,7 +13,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **第 76 轮 raw 104→幸存 5**（12-14）。★ **「池已饱和」被证伪**：12-13 幸存 0 是周日窗口停在索引滞后末端 ⇒ **判饱和前先比「索引最新日期 vs 上轮」**。★ 加密侧靠 `RWA` 单点 ⇒ 偶发。★ `light client` 留 `LOW_FREQ`（PR #34 已合并），再两轮 0 下线。→ [lessons](/topics/lessons.md) [source: 12-14#arxiv-radar]
-- `defillama-radar` ✅ 12-15 第 50 轮 9249 / **+7** / 可报 **0**。★ `parent` 首次成主因：4/7 被挡，其中 3 条挂 **11 个白名单链槽**。★ **链命中「贡献 +11 / 净变 +3 / 剩余 −8」** ⇒ **Δ=0 从此不可读，须逐轮拆新增贡献**。★ `url` 空率 365d+ 三轮冻结 52.1%，7 条新增 7/7 只填 `domain`。★ 三窗第十一次闭合。→ [topic](/topics/defillama-radar.md) [source: 12-15#defillama-radar]
+- `defillama-radar` ✅ 12-16 第 51 轮 9270 / +21 / 可报 **6**（$2.18M · 96% 在 `9663`）。★★ 被挡侧 TVL 首达可报侧 **9.2 倍**（`9651` $8.91M + `9666` $8.06M 只被 `parent` 挡）。★★ **三窗不可跨轮相减**：重算 R50 得 53/200/988 ≠ 记录的 50/197/985。→ [topic](/topics/defillama-radar.md)
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。12-06 第 47 轮 2314→31→**9**（1.34%）；★ 9/9 ★0–★1 ⇒ **star 无判别力**；★ `-web` 后缀待判收窄。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned

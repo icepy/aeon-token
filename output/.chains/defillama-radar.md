@@ -1,81 +1,35 @@
-第 50 轮完成。以下是本轮报告。
+**defillama-radar · 第 51 轮** · 可报 **6** / 新增 21
 
----
+**SUPRO Finance** · Binance · TVL **$2,092,477** · RWA · `listedAt` 2026-12-15T14:13:51Z · `parentProtocol=null` · `url=''`（`domain=https://suprofinance.xyz`）
+海事私募信贷平台，把稳定币资金对接短久期航运融资。本轮唯一 TVL 破百万的新增，且是 `RWA` 类目 -- 与本轮其余 5 条（Derivatives / AI Agents / Launchpad / Dexs）不同赛道。
 
-# defillama-radar 第 50 轮
+**Plether** · Arbitrum · TVL **$85,625** · Derivatives · `listedAt` 2026-12-15T01:21:58Z · `parentProtocol=null` · `url=''`（`domain=https://plether.com`）
+Arbitrum 上的链上永续合约 DEX，标的是 PLXY -- 一篮 6 种货币的美元强弱指数，做的是「对冲美元」而非交易加密资产。
 
-**全量 9249（+7）· 新增 id 7 · 可报 0 · `STATUS: DEFILLAMA_RADAR_OK`**
+**XClear** · Binance · TVL **$508** · Derivatives · `listedAt` 2026-12-15T02:44:44Z · `parentProtocol=null` · `url=''`（`domain=https://www.xcleardex.com`）
+BNB Chain 上的多资产永续 DEX：外汇、黄金、原油、指数、加密、港股与美股，一个钱包全覆盖。
 
-报告级 0 ⇒ 未发通知、未重写 `report.md`。`out.json` 为空数组。seen 写入 9252 条。
+**Spin Trading** · Robinhood Chain · TVL **$363** · AI Agents · `listedAt` 2026-12-15T02:19:53Z · `parentProtocol=null` · `url=''`（`domain=https://spin.trading`）
+Robinhood Chain 上的无代码交易智能体搭建器，可创建与回测策略再自动执行。本轮唯一 `AI Agents` 类目。
 
-## 7 条新增，全部被过滤
+**MintTerminal** · Solana · TVL **$9.62** · Launchpad · `listedAt` 2026-12-14T04:29:15Z · `parentProtocol=null` · `url=''`（`domain=https://mintterminal.app`）
+Solana 代币发射台 + 交易终端，代币走联合曲线、毕业后迁移。
 
-| id | 名称 | 类目 | parent | chains |
-|---|---|---|---|---|
-| 9641 | Kalos Launch | Launchpad | `parent#kalos` | Elysium Kinetiq · **Robinhood Chain** · **Base** · **Binance** · **Hyperliquid L1** |
-| 9642 | Qubyt DEX | Dexs | `parent#qubyt` | Starknet |
-| 9643 | HERMES | Derivatives | — | `[]` |
-| 9644 | Doggy Diamondz Vault | Indexes | `parent#doggy-diamondz` | **Base** · **Arbitrum** · **Robinhood Chain** · **Hyperliquid L1** |
-| 9645 | Doggy Diamondz Lockz | Token Locker | `parent#doggy-diamondz` | **Arbitrum** · **Robinhood Chain** · **Base** |
-| 9646 | Comet | Launchpad | — | `[]` |
-| 9647 | Hypurr Desk | **Interface** | — | `[]` |
+**BELL Pools** · Robinhood Chain · TVL **$2.46** · Dexs · `listedAt` 2026-12-15T03:43:17Z · `parentProtocol=null` · `url=''`（`domain=https://bellstocks.tech`）
+为 Robinhood Chain 上的代币化股票做盘前盘后时段基础设施，BELL Pools 是 Uniswap v4 池。
 
-## 判据级 ①：`parent` 桶首次成为主因
+**被过滤 15**（首次出现即钉死 `filtered`，永不补报）
+- `parentProtocol` 挡 9：`9648 Taco V3`（`parent#taco`·空链·$0）· `9651 SUBFROSTAMM`（`parent#subfrost`·**Bitcoin**·**$8,905,353**）· `9653 Carbium xMM`（`parent#carbium`·Solana·$1,614）· `9655 AssetClaw Swap`（`parent#assetclaw`·空链）· `9661 Figure Tokenized Securities`（`parent#figure-markets`·空链·RWA）· `9664`/`9665` RATS Finance Aggregator/Bridge（同 `parent#rats-finance`·同秒·空链）· `9666 HyperLink hlHYPE`（`parent#hyperlink`·**Hyperliquid L1**·**$8,064,116**）· `9668 CheeseLock`（`parent#cheesepad`·**Binance**·$399,375）
+- `EXCL_CATEGORY` 挡 2：`9658 Planemo Trading`（Interface·空链）· `9660 ApexL4`（Interface·空链）
+- 链白名单挡 4：`9654 STRK20`（Starknet·Privacy·**$1,517,731**）· `9657 MNX`（MegaETH·Derivatives·**$1,602,325**）· `9659 InoLotto`（Cronos·Gaming·$1,422）· `9667 Strike Labs`（空链·Options）
 
-7 条新增 4 条被 `parentProtocol` 挡。其中 `9641`/`9644`/`9645` 三条**合计挂 11 个白名单链槽**（Base 3 · Robinhood Chain 3 · Arbitrum 2 · Hyperliquid L1 2 · Binance 1），且都已有真实 TVL：$27,990.66 / $45.75 / $10.31。被丢掉的正是最像信号的三条。
+★ **被挡的 15 条里 TVL 破百万的有 4 条**（`9651` $8.91M、`9666` $8.06M、`9657` $1.60M、`9654` $1.52M），合计 **$20.1M**，是可报侧 6 条合计（$2.18M）的 **9.2 倍**。全部按铁律钉死。
 
-`9642` 双桶同挡（parent + Starknet 不在白名单）；`9643`/`9646` 单因空链；`9647` 是本轮 `EXCL_CATEGORY` 唯一真实命中。这是版本号铺开规则的既定代价，不是故障——但这三条若要进报告，只能靠父条目重新登记，实际等于永久排除。
+**读数** · 全量 **9270**（上轮 9249，**+21**）· 新增 21（可报 6 / 过滤 15）· seen 写入 9273 · 重报 0 · 非基线轮 · `STATUS: DEFILLAMA_RADAR_OK`，无 ⚠️、无 degraded。
 
-## 判据级 ②：三窗配平第十一次连续闭合，7d 首次净增
+- **链命中**：`Binance` 1178→**1182(+4)** · `Solana` 499→**502(+3)** · `Robinhood Chain` 354→**356(+2)** · `Base` 961→**962(+1)** · `Arbitrum` 1067→**1068(+1)** · `Hyperliquid L1` 231→**232(+1)** · 其余 5 链逐格不动。新增 21 条贡献白名单槽 **+9**，合计净变 **+12** ⇒ 剩余 **+3**（`Base`/`Solana`/`Binance` 各 +1）为老条目补 `chains`。
+- **三窗配平第十二次连续闭合**：以 R50 锚点 12-15T00:01Z 重算基线 53 / 200 / 988（**与 R50 记录值 50 / 197 / 985 齐差 +3**），本轮 63 / 213 / 997，滑出 8 / 5 / 9、滑入 18 / 18 / 18，逐格 `53−8+18=63` ✓ · `200−5+18=213` ✓ · `988−9+18=997` ✓。
+- **结构**：空链 1738→**1744(+6)** · `tvl=null` 2611→**2616(+5)** · **空链 ⊂ `tvl=null` 第二十四轮成立（1744 条空链中 tvl 非空 0）** · `listedAt` 缺失 **1679(+0)** · 空链∩缺失 976→**974(−2)** · 未来 `listedAt` **0（连续第二十五轮）** · `max_id=9668` · 数字 id 9270 · 非数字 id **0（连续第七轮）** · 链标签 **528(+0)** · 单条只因链 **145(+0)** · 同秒 ≥3 簇 **34(+0)**、最大仍 22 · 链数组长度合计 15869→**15885(+16)** · `url` 空 **4080/9270 = 44.0%**。
+- **缓存校验**：常规 `HIT`（etag `W/"6b21c6f5-97423d"`、`last-modified Tue, 15 Dec 2026 23:02:13 GMT`、age 109）；`?_cb` + `no-cache` 取 **`MISS`**，etag 与 last-modified 与 HIT 份逐字符相同，两份各 9270 id、`only_a=[] only_b=[]`、7 字段差异 **0 条**、全量 TVL 两份同为 **$361,227,855,595.18** ⇒ +21 非假差集，6 可报非缓存假零。
 
-锚点 12-15T00:01Z、闭区间 `lo ≤ t ≤ ref`：
-
-| 窗 | 记录 | 滑出 | 滑入 | 预测 | 实测 |
-|---|---|---|---|---|---|
-| 7d | 46 | 3 | 7 | 50 | **50** ✓ |
-| 30d | 202 | 12 | 7 | 197 | **197** ✓ |
-| 90d | 985 | 7 | 7 | 985 | **985** ✓ |
-
-7d 是三窗里唯一净增（+4）。7 条新增有 6 条挤在 12-14T16:38–17:47 的 69 分钟内，但跨 5 个 category、分属 4 个 parent 或独立条目 ⇒ 按 12-07 判据不算批量指纹。30d 滑出 12 条为近十三轮最高，仍逐格闭合。
-
-## 判据级 ③：链命中首次「贡献 +11 / 净变 +3 / 剩余 −8」
-
-| 链 | R49 | R50 | Δ | 新增贡献 | 剩余 |
-|---|---|---|---|---|---|
-| Base | 961 | 961 | 0 | +3 | **−3** |
-| Arbitrum | 1067 | 1067 | 0 | +2 | **−2** |
-| Hyperliquid L1 | 231 | 231 | 0 | +2 | **−2** |
-| Binance | 1178 | 1178 | 0 | +1 | **−1** |
-| Robinhood Chain | 351 | **354** | **+3** | +3 | 0 |
-
-三项排除：非链名漂移（含 robinhood 的链名仍只一种，Elysium 写法稳定）；**非 `chains`/`chainTvls` 脱节**（9 条白名单链「chainTvls 有非零量但 chains 缺槽」全为 0 条，该假设彻底否掉）；非 parent 子卡下架（三个 parent 全部在册）。
-
-⇒ 只能归**老条目直接改写 `chains`，净丢 8 个白名单槽**。本轮 6 条白名单链 Δ 为 0，其中 4 条实为「+贡献 −改写」相消——**Δ=0 从此完全不可读，必须逐轮拆新增贡献。**
-
-## 判据级 ④：`url` 空率高龄段三轮逐字冻结
-
-`url` 空 4056→4063(+7) · `domain` 非空 466→473(+7) · 两者皆空 **3639(+0)**。7 条新增 7/7 `url` 为空、7/7 有 `domain`（kalos.fun、qubyt.fun、hermesliquid.xyz、vault/lockz.diamondz.one、comet.space、hypurr.app）。
-
-分龄复算：120–365d 17.5%（与 R49 同）· **365d+ 2936/5637 = 52.1%（连续第三轮逐字相同）**。⇒ 老条目永不补 `url`，R49 的 −45 回填本轮未延续——**「回填」是事件不是趋势**。
-
-## 结构读数
-
-空链 1734→**1738(+4)** · `tvl=null` 2607→**2611(+4)** · 空链 ⊂ `tvl=null` 第二十三轮成立 · `listedAt` 缺失 1679(+0) · 未来 `listedAt` 0（第二十四轮）· `max_id=9647`、**`9648` 缺席** · 数字 id 9249、非数字 id 0（第六轮）· 链标签 528(+0) · 单条只因链 145(+0) · 同秒 ≥3 簇 34(+0) · 链槽合计 15869(+15)。
-
-**新记口径缺口**：空链 +4 但新增只占 3 条，第 4 条来自老条目改写而本轮无法给 id——`output/defillama/cb/` 只有 10-28 旧档（8919 条、`max_id=9312`），没有 R49 payload 快照。要定位单轮结构性 ±1，必须在当轮存快照。
-
-## seen 与缓存
-
-`<5471>` 非数字键仍在；`4818`/`5496` 连续第二轮不在 payload（下架未回流）。`notified is None` 计数 0。
-
-常规与随机 `?_cb` + `no-cache` **两份均 `MISS`**（源站 12-14T23:02:19 刚更新）。etag 同为 `W/"6b20757b-96e2dd"`、各 9249 条、`only_a=only_b=[]`、字段差异 0 条、全量 TVL 两份同为 **$362,313,675,124.41** ⇒ +7 非假差集，0 可报非缓存假零。双 `MISS` 不是异常：内容逐字相同即证源站稳定。
-
-**单侧读数**：加密侧 0 / AI 侧 0（源偏差，每轮必记）。
-
-## Summary
-
-- 执行 `skills/defillama-radar/scan.py`（无 var，正式轮），一次 `GET /protocols`，未碰 RPC。
-- 结果：全量 9249 / 新增 7 / 可报 0 / `DEFILLAMA_RADAR_OK`；**未发通知**（报告级 0 铁律），`report.md` 未重写，`out.json` 为空数组。
-- 写入：`memory/defillama-seen.json`（脚本写，9252 条）、`output/defillama/audit.log`、`memory/topics/defillama-radar.md`（新增第 50 轮节 + frontmatter 摘要与 `timestamp: 2026-12-15T00:20:00Z`）、`memory/MEMORY.md`（`defillama-radar` 行更新，压缩回 8163 字节）、`memory/logs/2026-12-15.md`（新建）。
-- 审计脚本留在 `output/defillama/audit50a–k.py`。
-- 后续：若要定位单轮结构 ±1，需改为每轮落 payload 快照（属 `skills/` 内改动，未动框架层）。
+**方向**：加密侧 **6** / AI 侧 0（源偏差，每轮必记 -- 第三层 join 时的高命中率不代表词表变准）。
