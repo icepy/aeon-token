@@ -2,25 +2,19 @@
   <img src="../docs/assets/readme-hero.jpg" alt="Diel Cloud - AI agents that ship PRs, find bugs and write your reports, 24/7. Shown as the Diel mark, a dashed arc with an orange crescent, inside a white ring over a dusk sky and a sea of clouds." width="100%" />
 </p>
 
+<h1 align="center">Diel Cloud</h1>
+
 <p align="center">
   <strong>Star us&nbsp;❤️&nbsp;→</strong>&nbsp;&nbsp;
   <a href="https://www.aeon.fun/connect"><img src="../docs/assets/btn-run.svg" alt="Run now: start your Diel Cloud agent in the browser" height="34" align="absmiddle"></a>&nbsp;&nbsp;
   <a href="https://github.com/aeonfun/diel-cloud/stargazers"><img src="../docs/assets/btn-star.svg" alt="Star Diel Cloud on GitHub" height="34" align="absmiddle"></a>&nbsp;&nbsp;
-  <a href="https://www.aeon.fun"><img src="../docs/assets/btn-site.svg" alt="aeon.fun" height="34" align="absmiddle"></a>&nbsp;&nbsp;
-  <a href="https://www.aeon.fun/docs"><img src="../docs/assets/btn-docs.svg" alt="Diel Cloud docs" height="34" align="absmiddle"></a>&nbsp;&nbsp;
-  <a href="https://x.com/aeonframework"><img src="../docs/assets/btn-x.svg" alt="@aeonframework on X" height="34" align="absmiddle"></a>&nbsp;&nbsp;
-  <a href="https://bankr.bot/discover/0xbf8e8f0e8866a7052f948c16508644347c57aba3"><img src="../docs/assets/btn-bankr.svg" alt="$AEON on Bankr" height="34" align="absmiddle"></a>
+  <a href="https://www.aeon.fun/products#diel"><img src="../docs/assets/btn-site.svg" alt="Diel Cloud on aeon.fun" height="34" align="absmiddle"></a>&nbsp;&nbsp;
+  <a href="https://x.com/aeonframework"><img src="../docs/assets/btn-x.svg" alt="@aeonframework on X" height="34" align="absmiddle"></a>
 </p>
 
 <p align="center">
   <strong>AI agents that ship PRs, find bugs and write your reports, 24/7.</strong>
 </p>
-
-> **▶ Start in your browser:** **[www.aeon.fun/connect](https://www.aeon.fun/connect)** - sign in with GitHub, connect a model, pick skills. No clone, no terminal.
->
-> **🤖 Using a coding agent?** Point it here: **read https://www.aeon.fun/skills/diel-cloud.md and follow the instructions to set up your Diel Cloud agent.**
->
-> **Already have an agent?** Drive it from ChatGPT, Claude or Cursor: add **https://www.aeon.fun/connect/mcp** as a connector and sign in with GitHub.
 
 <div align="center">
 
@@ -29,13 +23,15 @@
 [![license](https://img.shields.io/badge/license-MIT-F4EFE1?style=flat-square&labelColor=0d0c0a)](../LICENSE)
 [![node](https://img.shields.io/badge/node-20+-F4EFE1?style=flat-square&labelColor=0d0c0a)](https://nodejs.org/)
 
-[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
-
 </div>
 
-<p align="center">
-  <img src="../docs/assets/diel-cloud-demo.gif" alt="Diel Cloud live demo — the dashboard configures skills, schedules them on cron, and Diel Cloud runs unattended: shipping PRs, disclosing vulnerabilities, and reporting back to your channels." />
-</p>
+> **▶ Start in your browser:** **[www.aeon.fun/connect](https://www.aeon.fun/connect)** - sign in with GitHub, connect a model, pick skills. No clone, no terminal.
+>
+> **🤖 Using a coding agent?** Point it here: **read https://www.aeon.fun/skills/diel-cloud.md and follow the instructions to set up your Diel Cloud agent.**
+>
+> **Already have an agent?** Drive it from ChatGPT, Claude or Cursor: add **https://www.aeon.fun/connect/mcp** as a connector and sign in with GitHub.
+>
+> **Rather run it on your own machine?** **[Diel](https://github.com/aeonfun/diel)** runs the same kind of skills locally with one Go binary: Markdown skills, git-backed memory, your own keys. More at **[www.aeon.fun/diel](https://www.aeon.fun/diel)**.
 
 ---
 
@@ -128,13 +124,13 @@ The prompt *is* the skill. You schedule it, hand it a `var`, chain it into other
 
 fetch-tweets, shiplog, and mention-radar read X through [TwitterAPI.io](https://twitterapi.io/?ref=wa6is4im) when `TWITTER_API_KEY` is set. Disclosure: I receive TwitterAPI.io credits for this post through their Community Rewards program. Referral: https://twitterapi.io/?ref=wa6is4im
 
-## Support ten harnesses: Claude, Grok, Codex, Pi, Vibe, Kimi, fx, Cursor, Hermes, Droid
+## Support eleven harnesses: Claude, Grok, Codex, Pi, Vibe, Kimi, fx, Cursor, Hermes, Droid, Qwen
 
 <p align="center">
   <img src="../docs/assets/harnesses-diel-cloud.jpg" alt="Ten engines, one socket - a SKILL.md flows through run-harness into any of ten agent CLIs: Claude, Grok, Codex, Pi, Vibe, Kimi, fx, Cursor, Hermes, Droid. Every harness honors the same contract: result, usage, session." width="100%" />
 </p>
 
-The same `SKILL.md` runs on any of ten agent CLIs - **Claude**, **Grok**, **Codex**, **Pi**, **Vibe**, **Kimi**, **fx**, **Cursor**, **Hermes**, **Droid** - behind one `run-harness` contract (same result, usage, and session shape). Swap the harness; nothing else changes. How the contract works: [`docs/harnesses.md`](../docs/harnesses.md). GLM Coding Plan is a Claude AI Gateway hop (`GLM_API_KEY`), not a harness.
+The same `SKILL.md` runs on any of eleven agent CLIs - **Claude**, **Grok**, **Codex**, **Pi**, **Vibe**, **Kimi**, **fx**, **Cursor**, **Hermes**, **Droid**, **Qwen** - behind one `run-harness` contract (same result, usage, and session shape). Swap the harness; nothing else changes. How the contract works: [`docs/harnesses.md`](../docs/harnesses.md). GLM Coding Plan is a Claude AI Gateway hop (`GLM_API_KEY`), not a harness.
 
 ## Why it runs on its own
 
@@ -238,7 +234,7 @@ The deep reference lives in [`docs/`](../docs) - jump in:
 
 <p align="center">
   <a href="../docs/CONFIGURATION.md"><img src="../docs/assets/doc-config.svg" alt="Configuration - chaining, triggers, scheduler, capability modes, gateways, Fleet Watcher" height="30" align="absmiddle"></a>&nbsp;
-  <a href="../docs/harnesses.md"><img src="../docs/assets/doc-harnesses.svg" alt="Harnesses - run skills on any of ten agent CLIs behind one contract" height="30" align="absmiddle"></a>&nbsp;
+  <a href="../docs/harnesses.md"><img src="../docs/assets/doc-harnesses.svg" alt="Harnesses - run skills on any of eleven agent CLIs behind one contract" height="30" align="absmiddle"></a>&nbsp;
   <a href="../docs/skill-packs.md"><img src="../docs/assets/doc-packs.svg" alt="Skill Packs - how packs work and how to build your own" height="30" align="absmiddle"></a>&nbsp;
   <a href="../docs/CORE.md"><img src="../docs/assets/doc-core.svg" alt="Core - the self-healing health and repair loop" height="30" align="absmiddle"></a>
 </p>
