@@ -41,7 +41,7 @@ _No recent token data (latest report 2026-10-24)._
 | token-pick | 2026-12-15 11:36 UTC | ✅ success | 53% | 0 |
 | narrative-brief | 2026-12-15 10:01 UTC | ✅ success | 98% | 0 |
 | heartbeat | 2026-12-15 00:34 UTC | ✅ success | 91% | 0 |
-| aeon-update | 2026-12-14 11:08 UTC | ✅ success | 100% | 0 |
+| diel-cloud-update | 2026-12-14 11:08 UTC | ✅ success | 100% | 0 |
 | picks-tracker | 2026-12-13 09:47 UTC | ✅ success | 50% | 0 |
 | investigation-report | 2026-12-07 09:42 UTC | ✅ success | 100% | 0 |
 | tx-explain | — | not yet run | — | — |

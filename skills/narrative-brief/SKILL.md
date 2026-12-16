@@ -17,7 +17,7 @@ metadata:
 
 转发层。判断在 Grok 自动化 `crypto-narrative-brief-7day` 里已经做完，写进 `memory/topics/narratives.md`。本 skill 只回答一件事：这份正文是不是新的，是就原样推过来。
 
-**已启用，每天一次。** `aeon.yml` 里 `enabled: true, schedule: "0 10 * * *"`（UTC）= 北京时间 18:00。**不写 `var`**（走 metadata 的空串）。
+**已启用，每天一次。** `diel-cloud.yml` 里 `enabled: true, schedule: "0 10 * * *"`（UTC）= 北京时间 18:00。**不写 `var`**（走 metadata 的空串）。
 
 **为什么是 18:00。** 正文由 Grok 自动化 `crypto-narrative-brief-7day` 写，写入时刻不受本仓控制。2026-10-29 实测：本 skill 在 23:46Z（07:46 北京）跑时文件还是旧节，Grok 在 00:50Z（08:50 北京）才写入 —— 跑在写之前，那一天静默丢掉。放到 18:00，当天写入早已落盘，且留出整天余量，不必卡着 Grok 的时刻猜。代价是简报晚上才到，早上 9 点看的是前一天那份。
 

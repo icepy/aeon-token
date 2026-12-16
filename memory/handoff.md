@@ -24,7 +24,7 @@
 它带打分和操作建议，是四个源里唯一有判断的，比对时别拿它的结论当输入。
 
 **已停（2026-10-25）：** `price-alert` · `token-movers` · `onchain-monitor` · `unlock-monitor`。
-**仍在跑：** `defi-overview` · `heartbeat` · `memory-flush` · `aeon-update`（周一）
+**仍在跑：** `defi-overview` · `heartbeat` · `memory-flush` · `diel-cloud-update`（周一）
 
 **已排未启：** `narrative-convergence` —— 第四个 skill 写之前先读本页待办 5。
 
@@ -52,7 +52,7 @@ narratives 是加工层（叙事标签、带判断）。而且 AI 线是 论文�
 
 - **arxiv**：只用 `ti:` · 写长短语 · 多词必须带引号 · 零命中不删词 · 看到 0 先看 `raw_term` 和收录日期
 - **github**：star 地板反向 · 判真伪只看 commits（30d+7d）· 采样按簇不按 star · 缩写换全称前先量两口径 · `per_term==0` 要分四类（饱和≠查不到）· 窄窗会把稀有词读成假零
-- **harness**：`--timeout 1800` **硬编码**在 `.github/workflows/aeon.yml` 的 `RH_ARGS`，没有 env / repo var 可调。
+- **harness**：`--timeout 1800` **硬编码**在 `.github/workflows/diel-cloud.yml` 的 `RH_ARGS`，没有 env / repo var 可调。
   **超时不算 provider 失败 → 永不降级**，且 `gateway: provider:` 显式指定 = 单候选。判据：`exit 124` + `not a provider failure`。
 - **工具调用数是真正的成本**：213 次 = 30 分钟超时；脚本只占 284 秒。**省调用 = 省时间 = 省额度**（每次调用重读 ~53k 上下文）。
 - **gh 并发太高会触发二级限流**：`gh api` 掉线后原代码整轮不恢复。已改成 60s 冷却自动重试 + 并发降到 6。
