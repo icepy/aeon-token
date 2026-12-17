@@ -13,7 +13,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **第 76 轮 raw 104→幸存 5**（12-14）。★ **「池已饱和」被证伪**：12-13 幸存 0 是周日窗口停在索引滞后末端 ⇒ **判饱和前先比「索引最新日期 vs 上轮」**。★ 加密侧靠 `RWA` 单点 ⇒ 偶发。★ `light client` 留 `LOW_FREQ`（PR #34 已合并），再两轮 0 下线。→ [lessons](/topics/lessons.md) [source: 12-14#arxiv-radar]
-- `defillama-radar` ✅ 12-16 第 51 轮 9270 / +21 / 可报 **6**（$2.18M · 96% 在 `9663`）。★★ 被挡侧 TVL 首达可报侧 **9.2 倍**（`9651` $8.91M + `9666` $8.06M 只被 `parent` 挡）。★★ **三窗不可跨轮相减**（重算 R50 得 53/200/988 ≠ 记录 50/197/985）⇒ 先确认上轮 ref 口径。→ [topic](/topics/defillama-radar.md) [source: 12-16#defillama-radar]
+- `defillama-radar` ✅ 12-17 R52 9275 / +5 / 可报 **1**（`9670 Quadra` Base 发射台；与 R51 连成「代币化股票＝Base 配对」两例）。★★ **R50/R51 偏差真因是「晚挂载」**：剔除当轮 payload 尚无的条目后逐格复现 50/197/985 与 63/213/997，37 个 ref 全不中 ⇒ **三窗不可由同一 payload 反推历史，滑入须用当轮新增 id**（推翻 R51）。★ 近30d 白名单挡 53 条。→ [topic](/topics/defillama-radar.md) [12-17]
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。12-06 第 47 轮 2314→31→**9**（1.34%）；★ 9/9 ★0–★1 ⇒ **star 无判别力**；★ `-web` 后缀待判收窄。→ [topic](/topics/github-radar.md) [source: 12-06#github-radar]
 
 ## Lessons Learned

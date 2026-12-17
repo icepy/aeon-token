@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-16T00:07:36Z",
-  "quality_score": 4,
-  "assessment": "Clean, well-structured discovery pass: 6 new protocols with the floor fields (name, chain, TVL, category, listedAt, parentProtocol, url) plus a filter log and cache cross-check confirming the +21 delta isn't a cache artifact; exceeds the 'names + floor fields only' scope with per-protocol prose and heavy stats, and the qualitative descriptions of what each protocol does are the least verifiable part.",
+  "last_analyzed": "2026-12-17T00:07:36Z",
+  "quality_score": 5,
+  "assessment": "Substantive, self-verifying discovery run: names the one reportable protocol with all floor fields (chain, TVL, category, listedAt, parentProtocol, url), accounts for the 4 filtered entries, and backs the diff with a byte-identical cache cross-check plus a reconciled three-window balance; the late-mounting correction of prior logs is genuinely insightful and actionable.",
   "flags": [],
-  "avg_score": 3.87,
+  "avg_score": 3.9,
   "history": [
-    {
-      "date": "2026-11-16",
-      "score": 4,
-      "ts": "2026-11-16T00:06:15Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-17",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-16",
       "score": 4,
       "ts": "2026-12-16T00:07:36Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-17",
+      "score": 5,
+      "ts": "2026-12-17T00:07:36Z",
       "harness": "claude"
     }
   ]

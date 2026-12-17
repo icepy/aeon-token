@@ -1,12 +1,7 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9249 · parent=9 · category=2 · 链白名单=4 · 拉取失败=0
-全量 9270 · 新增 id 21（可报 6 / 过滤标记 15）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9270 · parent=2 · category=0 · 链白名单=2 · 拉取失败=0
+全量 9275 · 新增 id 5（可报 1 / 过滤标记 4）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1922 · Base=962 · Solana=502 · Arbitrum=1068 · Ink=35 · Binance=1182 · BSC=0 · Optimism=401 · OP Mainnet=0 · Hyperliquid L1=232 · Robinhood Chain=356
-单侧读数: 加密侧 6 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-  SUPRO Finance · Binance · tvl=2092477.0005505118 · RWA · 1797344031
-  Plether · Arbitrum · tvl=85625.469075 · Derivatives · 1797297718
-  XClear · Binance · tvl=508.4978637531677 · Derivatives · 1797302684
-  Spin Trading · Robinhood Chain · tvl=362.7564704953073 · AI Agents · 1797301193
-  MintTerminal · Solana · tvl=9.623175945761806 · Launchpad · 1797222555
-  BELL Pools · Robinhood Chain · tvl=2.4599520120504526 · Dexs · 1797306197
+链命中: Ethereum=1922 · Base=963 · Solana=503 · Arbitrum=1068 · Ink=35 · Binance=1182 · BSC=0 · Optimism=401 · OP Mainnet=0 · Hyperliquid L1=232 · Robinhood Chain=356
+单侧读数: 加密侧 1 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
+  Quadra · Base · tvl=50944.87736690973 · Launchpad · 1797377897

@@ -1,0 +1,601 @@
+{
+  "root": "root",
+  "state": {},
+  "elements": {
+    "root": {
+      "type": "Card",
+      "props": {
+        "title": "defillama-radar · 第 52 轮",
+        "description": "可报 1 / 新增 5"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "h_header",
+        "badges",
+        "sep_a",
+        "h_quadra",
+        "stats_q",
+        "text_q_meta",
+        "link_q",
+        "text_q_desc",
+        "alert_q",
+        "sep_b",
+        "h_filtered",
+        "tbl_filtered",
+        "alert_filtered",
+        "sep_c",
+        "h_readings",
+        "grid_read",
+        "text_status",
+        "tbl_chains",
+        "text_slots",
+        "sep_d",
+        "text_win1",
+        "text_win2",
+        "alert_criterion",
+        "sep_e",
+        "text_structure",
+        "text_listed",
+        "sep_f",
+        "h_cache",
+        "text_cache",
+        "sep_g",
+        "h_seen",
+        "text_seen",
+        "sep_h",
+        "h_blind",
+        "text_blind",
+        "tbl_blind_chains",
+        "tbl_blind_big",
+        "alert_blind",
+        "sep_i",
+        "h_dir",
+        "text_dir"
+      ]
+    },
+    "h_header": {
+      "type": "Heading",
+      "props": {
+        "text": "defillama-radar · 第 52 轮",
+        "level": "h2"
+      }
+    },
+    "badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "b1": {
+      "type": "Badge",
+      "props": {
+        "text": "可报 1",
+        "variant": "default"
+      }
+    },
+    "b2": {
+      "type": "Badge",
+      "props": {
+        "text": "新增 5",
+        "variant": "secondary"
+      }
+    },
+    "b3": {
+      "type": "Badge",
+      "props": {
+        "text": "DEFILLAMA_RADAR_OK",
+        "variant": "outline"
+      }
+    },
+    "sep_a": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_quadra": {
+      "type": "Heading",
+      "props": {
+        "text": "Quadra · Base",
+        "level": "h3"
+      }
+    },
+    "stats_q": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "st_q_tvl",
+        "st_q_cat"
+      ]
+    },
+    "st_q_tvl": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL",
+        "value": "$50,945"
+      }
+    },
+    "st_q_cat": {
+      "type": "Stat",
+      "props": {
+        "label": "类型",
+        "value": "Launchpad"
+      }
+    },
+    "text_q_meta": {
+      "type": "Text",
+      "props": {
+        "text": "listedAt 2026-12-15T23:38:17Z · parentProtocol=null · url='' · domain:",
+        "variant": "caption"
+      }
+    },
+    "link_q": {
+      "type": "Link",
+      "props": {
+        "label": "https://quadra.xyz",
+        "href": "https://quadra.xyz"
+      }
+    },
+    "text_q_desc": {
+      "type": "Text",
+      "props": {
+        "text": "Base 上的代币发射台。每个币开在 Uniswap v4 池里，对手方要么是 ETH、要么是 Coinbase 的代币化股票；全部供应量一次性铺成流动性且工厂不能撤池，创作者拿 80% 交易费。",
+        "variant": "body"
+      }
+    },
+    "alert_q": {
+      "type": "Alert",
+      "props": {
+        "title": "★ 与 R51 的 BELL Pools 同一条线",
+        "message": "代币化股票正在成为 Base 侧发射台的默认配对资产。",
+        "type": "info"
+      }
+    },
+    "sep_b": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_filtered": {
+      "type": "Heading",
+      "props": {
+        "text": "被过滤 4（首次出现即钉死 filtered，永不补报）",
+        "level": "h3"
+      }
+    },
+    "tbl_filtered": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "ID / 名称",
+          "链 / parent",
+          "TVL",
+          "类型 / 备注"
+        ],
+        "rows": [
+          [
+            "9671 DashsWallet Aggregator",
+            "parent#dashswallet · 空链",
+            "tvl=null",
+            "DEX Aggregator"
+          ],
+          [
+            "9669 Lean Launch",
+            "parent#lean-client · Solana",
+            "$9,461",
+            "Launchpad（SOL/USDC 公平发射、未认购退款）"
+          ],
+          [
+            "9672 AiLGNS OTC",
+            "Anubis / Polygon",
+            "$178,386",
+            "OTC Marketplace"
+          ],
+          [
+            "9673 ONTRENCH",
+            "Elysium Kinetiq",
+            "$4.42",
+            "Launchpad"
+          ]
+        ]
+      }
+    },
+    "alert_filtered": {
+      "type": "Alert",
+      "props": {
+        "title": "★ 9672 是本轮最干净的一条被挡项",
+        "message": "parent=null、有完整描述、TVL $178K 高于唯一可报的 Quadra（$50.9K）3.5 倍，唯一挡它的理由是 Anubis / Polygon 不在白名单。9673 同型--它描述里的「instant HYPE creator royalties」说明 Elysium 是 Hyperliquid 生态链，而 Hyperliquid L1 在白名单内、Elysium 不在。按铁律两条都钉死。",
+        "type": "warning"
+      }
+    },
+    "sep_c": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_readings": {
+      "type": "Heading",
+      "props": {
+        "text": "读数",
+        "level": "h3"
+      }
+    },
+    "grid_read": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "st_full",
+        "st_new",
+        "st_seen",
+        "st_repost",
+        "st_reportable",
+        "st_filtered"
+      ]
+    },
+    "st_full": {
+      "type": "Stat",
+      "props": {
+        "label": "全量",
+        "value": "9275",
+        "delta": "+5",
+        "trend": "up"
+      }
+    },
+    "st_new": {
+      "type": "Stat",
+      "props": {
+        "label": "新增",
+        "value": "5"
+      }
+    },
+    "st_seen": {
+      "type": "Stat",
+      "props": {
+        "label": "seen 写入",
+        "value": "9278"
+      }
+    },
+    "st_repost": {
+      "type": "Stat",
+      "props": {
+        "label": "重报",
+        "value": "0"
+      }
+    },
+    "st_reportable": {
+      "type": "Stat",
+      "props": {
+        "label": "可报",
+        "value": "1"
+      }
+    },
+    "st_filtered": {
+      "type": "Stat",
+      "props": {
+        "label": "过滤",
+        "value": "4"
+      }
+    },
+    "text_status": {
+      "type": "Text",
+      "props": {
+        "text": "上轮 9270 → 本轮 9275（+5）· 新增 5（可报 1 / 过滤 4）· seen 写入 9278 · 重报 0 · 非基线轮 · STATUS: DEFILLAMA_RADAR_OK，无 ⚠️、无 degraded。",
+        "variant": "body"
+      }
+    },
+    "tbl_chains": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "链",
+          "上轮",
+          "本轮",
+          "变化"
+        ],
+        "rows": [
+          [
+            "Base",
+            "962",
+            "963",
+            "+1"
+          ],
+          [
+            "Solana",
+            "502",
+            "503",
+            "+1"
+          ],
+          [
+            "Ethereum",
+            "1922",
+            "1922",
+            "0"
+          ],
+          [
+            "Arbitrum",
+            "1068",
+            "1068",
+            "0"
+          ],
+          [
+            "Binance",
+            "1182",
+            "1182",
+            "0"
+          ],
+          [
+            "Optimism",
+            "401",
+            "401",
+            "0"
+          ],
+          [
+            "Hyperliquid L1",
+            "232",
+            "232",
+            "0"
+          ],
+          [
+            "Robinhood Chain",
+            "356",
+            "356",
+            "0"
+          ],
+          [
+            "Ink",
+            "35",
+            "35",
+            "0"
+          ]
+        ]
+      }
+    },
+    "text_slots": {
+      "type": "Text",
+      "props": {
+        "text": "链命中：Base 962→963(+1) · Solana 502→503(+1) · 其余 9 链逐格不动（Ethereum 1922 · Arbitrum 1068 · Binance 1182 · Optimism 401 · Hyperliquid L1 232 · Robinhood Chain 356 · Ink 35）。新增 5 条贡献白名单槽 +2（Quadra→Base、Lean Launch→Solana），净变 +2 ⇒ 剩余 0，本轮首次出现「贡献 = 净变」的零残差。R50 剩余 −8、R51 剩余 +3，本轮 0。",
+        "variant": "body"
+      }
+    },
+    "sep_d": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "text_win1": {
+      "type": "Text",
+      "props": {
+        "text": "三窗配平第十三次连续闭合，且首次逐格可复现。以 R51 真锚点 12-16T00:01Z 重算基线 65 / 215 / 999，本轮 64 / 213 / 989，滑出 4 / 5 / 13、滑入 3 / 3 / 3，逐格 65−4+3=64 ✓ · 215−5+3=213 ✓ · 999−13+3=989 ✓。",
+        "variant": "body"
+      }
+    },
+    "text_win2": {
+      "type": "Text",
+      "props": {
+        "text": "滑入 3 条 9671（12-16T00:06:14Z）/ 9672（01:12:19Z）/ 9673（10:13:14Z）逐条对上；90d 滑出的 13 条全部落在 09-17T08:37Z-18:19Z 单日窗口。",
+        "variant": "body"
+      }
+    },
+    "alert_criterion": {
+      "type": "Alert",
+      "props": {
+        "title": "★★ 判据级：R50 与 R51 记录值的偏差不是「参考时刻错配」，是「晚挂载」",
+        "message": "R51 日志把 R50 的 50/197/985 归因为「按 last-modified 取窗」，本轮用同一份 payload 穷举 5 分钟粒度的 ref（0-180 分钟）无任何时刻能复现该三格；改按 id 排除法，剔除「当轮 payload 里还不存在、但 listedAt 早于锚点」的条目后，R50 得 50 / 197 / 985（剔除 9648 Taco V3 / 9649 MintTerminal / 9651 SUBFROSTAMM）、R51 得 63 / 213 / 997（剔除 9669 Lean Launch / 9670 Quadra）--两次逐格精确命中记录值。⇒ 偏差机制是 DefiLlama 在 listedAt 之后数小时才把条目挂进 /protocols，三窗计数因此不可由同一份 payload 反推历史。R50/R51 日志里「按 last-modified 取窗」的归因是错的，应更正。",
+        "type": "warning"
+      }
+    },
+    "sep_e": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "text_structure": {
+      "type": "Text",
+      "props": {
+        "text": "结构：空链 1744→1745(+1) · tvl=null 2616→2617(+1) · 空链 ⊂ tvl=null 第二十五轮成立（1745 条空链中 tvl 非空 0） · listedAt 缺失 1679(+0) · 空链∩缺失 974→974(0) · 未来 listedAt 0（连续第二十六轮） · max_id=9673 · 数字 id 9275 · 非数字 id 0（连续第八轮） · 链标签 528(+0) · 单条只因链 145(+0) · 同秒 ≥3 簇 34(+0)、最大仍 22 · 链数组长度合计 15885→15891(+6) · url 空 4080→4083(+3) / 9275 = 44.0%。新增 5 条里 url 仅 9671 非空。",
+        "variant": "body"
+      }
+    },
+    "text_listed": {
+      "type": "Text",
+      "props": {
+        "text": "新增 5 条 listedAt 跨 12-15T23:27Z→12-16T10:13Z = 10.8h，无同秒对、无同 parent 批量 ⇒ 不计版本铺开。",
+        "variant": "body"
+      }
+    },
+    "sep_f": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_cache": {
+      "type": "Heading",
+      "props": {
+        "text": "缓存校验",
+        "level": "h3"
+      }
+    },
+    "text_cache": {
+      "type": "Text",
+      "props": {
+        "text": "常规 HIT（etag W/\"6b231873-9758e6\"、last-modified Wed, 16 Dec 2026 23:02:11 GMT）；?_cb + no-cache 取 MISS，etag 与 last-modified 与 HIT 份逐字符相同、两份各 9275 id、only_a=[] only_b=[]、7 字段差异 0 条、全量 payload JSON 排序后逐字节相同、全量 TVL 两份同为 $354,863,608,613.55 ⇒ +5 非假差集，1 可报非缓存假零。",
+        "variant": "body"
+      }
+    },
+    "sep_g": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_seen": {
+      "type": "Heading",
+      "props": {
+        "text": "seen 残留",
+        "level": "h3"
+      }
+    },
+    "text_seen": {
+      "type": "Text",
+      "props": {
+        "text": "seen 残留 3 条：<5471> / 4818 / 5496（均 baseline）。4818、5496 连续第四轮不在 payload（下架未回流）。notified is None 计数 1（仅 9670 Quadra，本轮待报）。",
+        "variant": "body"
+      }
+    },
+    "sep_h": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_blind": {
+      "type": "Heading",
+      "props": {
+        "text": "白名单盲区（本轮首次量化）",
+        "level": "h3"
+      }
+    },
+    "text_blind": {
+      "type": "Text",
+      "props": {
+        "text": "近 30d 新协议 213 条里，仅因链白名单被挡 53 条，合计 TVL $3.20M，是被挡侧主体。",
+        "variant": "body"
+      }
+    },
+    "tbl_blind_chains": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "链",
+          "被挡次数"
+        ],
+        "rows": [
+          [
+            "Elysium Kinetiq",
+            "6"
+          ],
+          [
+            "Cronos",
+            "2"
+          ],
+          [
+            "MegaETH",
+            "1"
+          ],
+          [
+            "Starknet",
+            "1"
+          ],
+          [
+            "Anubis",
+            "1"
+          ],
+          [
+            "Polygon",
+            "1"
+          ],
+          [
+            "Bitcoincash",
+            "1"
+          ],
+          [
+            "Canton",
+            "1"
+          ],
+          [
+            "Tezos",
+            "1"
+          ],
+          [
+            "Coti",
+            "1"
+          ],
+          [
+            "Kaspa",
+            "1"
+          ],
+          [
+            "Maya L2",
+            "1"
+          ]
+        ]
+      }
+    },
+    "tbl_blind_big": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "ID / 名称",
+          "链",
+          "TVL"
+        ],
+        "rows": [
+          [
+            "9657 MNX",
+            "MegaETH",
+            "$1.60M"
+          ],
+          [
+            "9654 STRK20",
+            "Starknet",
+            "$1.52M"
+          ]
+        ]
+      }
+    },
+    "alert_blind": {
+      "type": "Alert",
+      "props": {
+        "title": "★ Elysium Kinetiq 是近 30d 被挡次数最多的链（6 次），且不在白名单",
+        "message": "它与 Hyperliquid 生态的关系（ONTRENCH 描述称「instant HYPE creator royalties」）值得下一轮判一次是否该并入 Hyperliquid L1。",
+        "type": "info"
+      }
+    },
+    "sep_i": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_dir": {
+      "type": "Heading",
+      "props": {
+        "text": "方向",
+        "level": "h3"
+      }
+    },
+    "text_dir": {
+      "type": "Text",
+      "props": {
+        "text": "加密侧 1 / AI 侧 0（源偏差，每轮必记 -- 第三层 join 时的高命中率不代表词表变准）。",
+        "variant": "body"
+      }
+    }
+  }
+}
