@@ -1,32 +1,34 @@
-ℹ️ RSS Digest 2026-12-16
+ℹ️ RSS Digest 2026-12-17 · 更正版
 
-*rss - 2026-12-16*
+*rss - 2026-12-17（更正版）*
 
-_TL;DR: 代币化在 24 小时内走了两步--SEC 给 WisdomTree 开「同一只基金多一种份额」，Coinbase 转头把 11 只 BlackRock iShares ETF 搬上 Base；同时 USDT 首次持久超过 ETH 成为第二大加密资产。_
+_更正:上条中 Coinbase iShares 代币与 ZKsync ZIP-21 两条与 12-16 13:01Z 那轮重复(窗口误设 26h 越过上轮切点),以下只含其后新稿。_
 
-1. *dYdX 投票关闭 27 个代币市场，投票 12-18 16:52 UTC 截止*
-   涉 APT、ARB、ATOM、BCH、BONK、CRV、DOT、DYDX、ETC、FIL、HBAR、ICP、IMX、INJ、JUP、LDO、PEPE、POL、PUMP、PYTH、RENDER、SEI、SUI、TAO、TIA、WLD、XLM 全为 -USD 永续。提案方给出的口径：这 27 个市场占活跃市场数 57%，但四周成交量只占 0.14%（131 万美元 / 9.07 亿美元）。关闭后转 STATUS_FINAL_SETTLEMENT 并停价格喂价。
-   Why it matters: 57% 的市场数换 0.14% 的量--这是「长尾永续没有需求」的第一次量化，其它 perp DEX 的长尾清单大概率被同一把尺子量。
-   https://dydx.forum/t/drc-wind-down-27-dead-and-low-activity-markets/5411
+_TL;DR: SEC 把「无人能改收益的链上借贷池」划出证券法,同一天 Initia 的 MoveVM 第三次被打穿、损失 $350 万 -- 监管在给无须信任的合约开口子,而「已审计、创世以来未改动」的代码今年已丢 $680 万。_
 
-2. *Coinbase 把 11 只 BlackRock iShares ETF 代币化，只对非美国人开放*
-   覆盖 IBIT、IVV、SOXX、IAU 等 11 只，在 Base 上 24 小时可交易，接入 Aerodrome、0x、LiFi、KyberSwap。每个代币是 Coinbase 自行发行的产品、由 ETF 份额在受监管托管下背书，而不是 ETF 份额本身。Base 代币化股票累计成交自 8 月以来已超 110 亿美元、覆盖 200 多只股票。
-   Why it matters: 与昨日 WisdomTree 那条是两个不同机制--那条是「代币即基金份额」，这条是「代币是券商的镜像凭证」；后者绕开 1940 法案更简单，但拿到的是交易敞口不是股东权利。
-   https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714
+1. *SEC 公司财务部:符合条件的链上借贷池不构成证券发行*
+   12-16 员工声明《Statement on Onchain Lending Pools》:无需许可、以智能合约借贷非证券类加密资产的池子,不涉及证券要约,无需注册。覆盖两类:部署后无人可改的合约,以及有权限控制但无人能实质影响出借人收益的。改利率参数、增删可借/抵押资产、改 LTV、改留存利息比例、转资产去别的池子,均属「实质影响」,有则不覆盖。声明明言委员会未予批准、无法律效力。
+   Why it matters: 这是给 vault 类产品划的第一条边界,600+ 借贷协议 / 近 $370 亿 TVL 的合规成本取决于池子代码可不可改。
+   https://www.sec.gov/newsroom/speeches-statements/corpfin-statement-onchain-lending-pools-121626
 
-3. *USDT 市值超过 ETH，首次不是日内闪现*
-   USDT 约 1720 亿美元升至第二，ETH 约 1670 亿美元退第三，差距约 50 亿、约为 ETH 市值的 3%；BTC 约 8900 亿仍第一、占全市场约 54%。此前 6 月的两次翻转均未满一天，这次是 12 月初 ETH 跌破 1300 美元后的持续状态。
-   Why it matters: 稳定币超越原生资产是资金结构的读数--链上闲置美元存量已大于以太坊本身，ETH 的价格弹性被这条天花板压住。
-   https://www.coindesk.com/daybook-us/2026/12/16/ether-s-slump-leaves-tether-s-usdt-as-crypto-s-second-largest-token
+2. *Initia 第三次被攻破,MoveVM 漏洞让攻击者冒充任意地址*
+   12-16 约 $350 万 USDC(后换 DAI),攻击者冒充治理地址解除一条 USDC 出账路由限额,链在 12:56:45 UTC 停块、多个 rollup 暂停。团队称涉事代码「已审计、创世以来未改动」。前两次:10-23 造币约 $270 万、11-10 伪造跨链交易掏空托管约 $61.5 万,合计约 $680 万。Upbit、Bithumb 已冻结 INIT 提现。
+   Why it matters: 三次都在自家 VM 而非第三方合约,「审计过」在这条链上不构成保证。
+   https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-less-two-months-455821
 
-4. *ZKsync 通过 ZIP-21：协议升级不再需要代币持有人事前批准*
-   支持票 8.5378 亿 ZK、99.99% 通过。改为「乐观治理」--升级默认通过，社区有 5 天否决窗，否决门槛 6.3 亿 ZK（占总供应 3%），推翻否决需 12.6 亿 ZK 赞成；基金会多签亦可独立阻止升级。承接 11 月撤除 ZKsync Guardians 的改组。
-   Why it matters: 否决门槛从「赞成需 6.3 亿」变成「反对需 6.3 亿」，同一数字下通过难度反转--这是治理参数被悄悄反向复用的典型形态，其它 L2 跟进时值得盯同一处。
-   https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval
+3. *稳定币总量跌至 $2,780 亿,2025 年 9 月以来最低*
+   12-06 读数 $2,780 亿,较 5 月高点低约 10%。下滑是多月的、非事件驱动:早于量子恐慌,10 月 Binance 事件后加速。10-01 起稳定币供应与全市场市值相关性升到 0.96(全年 0.47),指向资金流出而非板块轮动。滚动 7 日变化 12-10 转正,到 12-11 一周增约 $10 亿。
+   Why it matters: 稳定币是场内存量现金,与市值 0.96 同向塌缩说明这是抽血不是换仓。
+   https://www.theblock.co/newsletters/data-and-insights/2026-12-16-stablecoin-supply-lowest-level-since-2025-455785
 
-5. *Curve 区块预言机接入 Chainlink，与 LayerZero 组成三选二*
-   Chainlink（CRE/CCIP）与 LayerZero 各自独立验证同一个以太坊区块哈希，两者一致即自动接受；Curve 紧急 DAO 只在两者分歧或一方失联时作为最终裁决，且不能单独确认区块。动机是 4 月 KelpDAO rsETH 跨链被盗约 2.92 亿美元--那次是 LayerZero 桥上单一验证者被攻破。Curve TVL 约 9 亿美元，前一周 DEX 成交约 6.38 亿。
-   Why it matters: 单验证者桥是今年最大损失的共同项，Curve 把「分歧处理」显式写进合约而非留给治理--这是可复制的修复模板。
-   https://www.theblock.co/news/defi/2026-12-16-curve-finance-chainlink-layerzero-455755
+4. *Robinhood 申请 OCC 全国信托银行牌照,专做加密托管*
+   本月递交,实体名 Robinhood National Trust Bank,拟提供受托加密资产托管及客户指令型交易;现有银行产品继续走合作银行。OCC 自 2025 年收 56 份 de novo 申请、批 28、拒 2;Kraken 母公司 Payward 12-05 刚获有条件批准,OKX 与 MoonPay 近周亦在申请。
+   Why it matters: 托管从州牌照迁往联邦信托牌照,拿到即跨州统一标准,而非逐州申请。
+   https://www.theblock.co/news/regulation/2026-12-16-robinhood-seeks-occ-national-trust-bank-charter-provide-crypto-custody-455856
 
-*Also worth a glance:* Roman Storm 无罪动议定 2027-01-08 14:30 ET 口头裁决，三项指控全涉，重审排 2027-04-26 · Strategy BTC 保本线降至 $16,152（5 月以来 −36%），上周仅买 500 BTC／2380 万，同期 3.072 亿回购 STRC、卖 MSTR 募 3.649 亿（承接今晨 STRC 超额发行那条，属 material 更新）· Mozi 永续聚合器 12-31 停运，官方称 PerpDEX 向少数大平台集中 · Drift 追回进展：CCTP 3,364,010.85 USDC、Wormhole 59.369 WBTC 等已冻结或受阻，但未追回
+5. *CFTC 圆桌:24/7 交易只对部分商品成立,CME 原油合约 7 月已被停牌*
+   12-15 圆桌共识:全球需求、现金结算、有对应现货的可支持全天候;牲畜与农产品排除;原油与天然气分歧未解。API 的 Niemeyer-Tieskoette 警告只延期时段不延商业交易,会造出投机性周末市场并反噬实货定价。CME 的 24/7 原油合约(10 桶、非 1,000 桶)7 月被 CFTC 停牌、10 月撤回申请;11 月另递清算修订,为接受代币化抵押品铺路。Hyperliquid 布伦特+WTI 永续截至 12-15 的 30 日成交 $41.5 亿,周末日均约为工作日四分之一。
+   Why it matters: 传统交易所被自己的监管卡住期间,离岸永续已在承接周末定价,代币化抵押品是 CME 想拿回的下一环。
+   https://cointelegraph.com/news/commodity-markets-split-24-trading-crypto-platforms-gain-ground
+
+*Also worth a glance:* CryptoQuant:公钥已暴露的 BTC 供应 12-03 峰值 727 万枚降至 12-13 的 635 万枚,减 91.9 万,主因 Binance(34.05 万+16.59 万)与 Upbit(20 万)转入未花过的冷钱包;Moreno 强调这是「上限而非当前敞口」 [The Block](https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839) · 荷兰参议院 12-15 通过税改:直接持有的加密 2029 年起按未实现收益征税(ETF 仍按实现),35.5%/38.5% 两档 [Cointelegraph](https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax) · 乌克兰首拍没收加密资产:830 万 USDT 经 WhiteBIT 换 720 万欧元入 ARMA 账户 [CoinDesk](https://www.coindesk.com/business/2026/12/16/ukraine-raises-usd7-7-million-for-war-effort-with-first-ever-sale-of-seized-crypto)
