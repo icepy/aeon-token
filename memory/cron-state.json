@@ -138,8 +138,8 @@
     "last_failed": "2026-12-14T00:31:19Z"
   },
   "digest": {
-    "last_dispatch": "2026-12-17T00:53:54Z",
-    "last_status": "success",
+    "last_dispatch": "2026-12-17T12:15:48Z",
+    "last_status": "dispatched",
     "last_success": "2026-12-17T01:06:30Z",
     "total_runs": 32,
     "total_successes": 19,
@@ -162,8 +162,8 @@
     "last_quality_score": 3
   },
   "token-pick": {
-    "last_dispatch": "2026-12-17T11:30:47Z",
-    "last_status": "failed",
+    "last_dispatch": "2026-12-17T12:15:48Z",
+    "last_status": "dispatched",
     "last_success": "2026-12-16T11:42:40Z",
     "total_runs": 17,
     "total_successes": 9,
