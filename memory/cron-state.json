@@ -63,8 +63,8 @@
     "last_error": "hivemindos: Failed to authenticate. API Error: 403 All target providers failed."
   },
   "defi-overview": {
-    "last_dispatch": "2026-12-17T00:00:48Z",
-    "last_status": "failed",
+    "last_dispatch": "2026-12-17T23:00:45Z",
+    "last_status": "dispatched",
     "last_success": "2026-12-15T23:40:43Z",
     "total_runs": 85,
     "total_successes": 42,
