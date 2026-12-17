@@ -1,0 +1,322 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "RSS Digest 2026-12-17 午后轮",
+        "description": "rss - 2026-12-17（午后轮）"
+      },
+      "children": [
+        "tldr-label",
+        "tldr-text",
+        "sep-1",
+        "item1-h",
+        "item1-body",
+        "item1-why",
+        "item1-link",
+        "sep-2",
+        "item2-h",
+        "item2-body",
+        "item2-why",
+        "item2-link",
+        "sep-3",
+        "item3-h",
+        "item3-body",
+        "item3-why",
+        "item3-link",
+        "sep-4",
+        "item4-h",
+        "item4-body",
+        "item4-stats",
+        "item4-why",
+        "item4-link",
+        "sep-5",
+        "item5-h",
+        "item5-body",
+        "item5-why",
+        "item5-link",
+        "sep-6",
+        "also-h",
+        "also-1",
+        "also-2",
+        "also-3",
+        "also-4"
+      ]
+    },
+    "tldr-label": {
+      "type": "Badge",
+      "props": {
+        "text": "TL;DR",
+        "variant": "secondary"
+      }
+    },
+    "tldr-text": {
+      "type": "Text",
+      "props": {
+        "text": "Justin Drake 把 Tornado Cash 的撤离窗口从「几周」压成「几天」,同时承认 EF 七人组找到了一种更致命的椭圆曲线攻击尚未公开 -- 判定「多久算安全」的参数正在被现场改写。",
+        "variant": "lead"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item1-h": {
+      "type": "Heading",
+      "props": {
+        "text": "1. Drake 敦促 Tornado Cash 用户「未来几天内」退出",
+        "level": "h3"
+      }
+    },
+    "item1-body": {
+      "type": "Text",
+      "props": {
+        "text": "12-16 的线上活动上,Drake 称 BN254(用于验证提款证明)「很可能出现一次非常糟糕的攻击」,池内仍有约 $3.62 亿,攻击成本「显著低于数亿美元」即经济上成立。他提到 IoTeX 联创 Raullen Chai 的方法降低了攻破 BN254 所需计算量(仅在较小曲线验证)。这比 EF 12-06 首次警告给的「数周」又收紧一档。",
+        "variant": "body"
+      }
+    },
+    "item1-why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 恐慌窗口在缩短,但真正的变量是那句未公开的「更致命」-- 持有者为它重新定价的时点早于论文发表。",
+        "variant": "muted"
+      }
+    },
+    "item1-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Drake 敦促 Tornado Cash 用户「未来几天内」退出",
+        "href": "https://cointelegraph.com/news/justin-drake-urges-tornado-cash-users-to-exit-over-the-coming-days",
+        "source": "Cointelegraph"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item2-h": {
+      "type": "Heading",
+      "props": {
+        "text": "2. 内布拉斯加起诉 Crypto.com 与 Underdog,被告同日反诉「CFTC 独占管辖」",
+        "level": "h3"
+      }
+    },
+    "item2-body": {
+      "type": "Text",
+      "props": {
+        "text": "12-17 州检察长 Mike Hilgers 宣布起诉 OG.com(Crypto.com 运营)与 Underdog,指控其以「事件合约」之名做无牌体育博彩,申禁制令要求全面停售(连带选举、娱乐类)。Kalshi 上周已被诉。同周一 OG.com 与 Underdog 分别在联邦法院起诉,主张自己是 CFTC 监管的 DCM、州执法「meritless」。Kalshi 本周二向密歇根付 $15 万了结一项蔑视动议。",
+        "variant": "body"
+      }
+    },
+    "item2-why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 每多一个州,CFTC「独占管辖」的抗辩就多一份判例风险;Kalshi 已在犹他、内华达、华盛顿、路易斯安那停运。",
+        "variant": "muted"
+      }
+    },
+    "item2-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Nebraska sues Crypto.com and Underdog over prediction markets",
+        "href": "https://www.theblock.co/news/regulation/2026-12-17-nebraska-sues-crypto-com-underdog-prediction-markets-455872",
+        "source": "The Block"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item3-h": {
+      "type": "Heading",
+      "props": {
+        "text": "3. 欧盟第 22 轮对俄制裁首次启用「加密反规避机制」",
+        "level": "h3"
+      }
+    },
+    "item3-body": {
+      "type": "Text",
+      "props": {
+        "text": "12-17 通过:对吉尔吉斯斯坦全部加密平台设交易禁令(2027-01-07 生效),系该机制首次动用;点名 KuCoin(经其特克斯和凯科斯实体 Peken Global)、Cryptomus、Heleket、Asterium、TokenSpot,禁令周五生效。另禁 7 家俄矿企(Bitcluster、Promminer、GIS Mining 等)、新增 6 家银行资产冻结与 63 家金融机构交易禁令。对俄经济制裁延至 2029 年底。",
+        "variant": "body"
+      }
+    },
+    "item3-why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 制裁首次按「司法辖区」而非实体名单下刀,吉国整套平台一刀切,规避路径的下一步会外溢到邻国。",
+        "variant": "muted"
+      }
+    },
+    "item3-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EU 22nd Russia sanctions package targets crypto firms",
+        "href": "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms",
+        "source": "Cointelegraph"
+      }
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item4-h": {
+      "type": "Heading",
+      "props": {
+        "text": "4. 比特币未平仓量仍钉在 80 万枚 BTC 的纪录附近",
+        "level": "h3"
+      }
+    },
+    "item4-body": {
+      "type": "Text",
+      "props": {
+        "text": "Coinglass 口径 80 万枚(约 $360 亿),接近 BTC 市值的 4%;同期 BTC 本季跌 45% 至 $45,000,为 2024 年以来最低。10x Research 的 Thielen:「杠杆需要动量维持」,否则资金费成持续持有成本;Primal Fund 的 Ardern 认为这不是全市场去杠杆,而是「风险被转移与再中介」,期权下行 skew 变陡显示机构在主动对冲而非单边做空。",
+        "variant": "body"
+      }
+    },
+    "item4-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat-oi",
+        "stat-notional",
+        "stat-btc"
+      ]
+    },
+    "stat-oi": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC 未平仓量 (Coinglass)",
+        "value": "80 万枚 BTC",
+        "delta": "接近纪录",
+        "trend": "neutral"
+      }
+    },
+    "stat-notional": {
+      "type": "Stat",
+      "props": {
+        "label": "名义价值 · 占市值",
+        "value": "$360 亿",
+        "delta": "≈4%",
+        "trend": "neutral"
+      }
+    },
+    "stat-btc": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC 价格 (本季)",
+        "value": "$45,000",
+        "delta": "-45%",
+        "trend": "down"
+      }
+    },
+    "item4-why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 高位 OI + 下跌,参照 2022 年更像熊市中前段而非底部;方向两边都可能被放大。",
+        "variant": "muted"
+      }
+    },
+    "item4-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Nobody is leaving bitcoin futures even at bear market depths - here's why that matters",
+        "href": "https://www.coindesk.com/markets/2026/12/17/nobody-is-leaving-bitcoin-futures-even-at-bear-market-depths-here-s-why-that-matters",
+        "source": "CoinDesk"
+      }
+    },
+    "sep-5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item5-h": {
+      "type": "Heading",
+      "props": {
+        "text": "5. Yakovenko:Solana 抗量子最终性「Q1 交付很容易」",
+        "level": "h3"
+      }
+    },
+    "item5-body": {
+      "type": "Text",
+      "props": {
+        "text": "他回复 Haseeb Qureshi 的抗量子日历帖,称 Q1 2027 可达成 PQC finality,并把范围收窄为「共识安全」--已最终确定的区块在 ECC 被破后仍不可回滚。明确不改用户签名、不保活性:「活性更难,快路径的实时活性是最终 Boss」。基金会目标:2027 Q1 末用恢复密钥护资产,2027 年底全网络密码学升级。",
+        "variant": "body"
+      }
+    },
+    "item5-why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: 这是「只保历史不保未来」的最小口径 -- 抗量子叙事落地时,活性都被切掉了。",
+        "variant": "muted"
+      }
+    },
+    "item5-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Solana's Anatoly Yakovenko: Q1 post-quantum finality 'pretty easy'",
+        "href": "https://www.theblock.co/news/defi/2026-12-17-solana-anatoly-yakovenko-q1-post-quantum-finality-pretty-easy-455887",
+        "source": "The Block"
+      }
+    },
+    "sep-6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "also-h": {
+      "type": "Heading",
+      "props": {
+        "text": "Also worth a glance",
+        "level": "h3"
+      }
+    },
+    "also-1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "香港证监会 1-11 月发出 183 项虚拟资产警告,认可代币化产品增至 18 只(翻倍),前 10 月代币化类别股份 AUM 增 24% 至 1,030 亿港元",
+        "href": "https://www.techflowpost.com/newsletter/150182/hong-kong-sfc-issues-183-virtual-asset-warnings-tokenized-products-to-18",
+        "source": "深潮"
+      }
+    },
+    "also-2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Conflux 复盘 12-13 确认停滞约 30 小时:Octopus PoW 用 64 位 nonce、旧规则允许 128 位,同一份工作量证明可被多区块复用",
+        "href": "https://www.techflowpost.com/newsletter/150150/conflux-block-anomaly-investigation-mainnet-stalled-30-hours",
+        "source": "深潮"
+      }
+    },
+    "also-3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Ammalgam 因 wPLP siUSD/USDC 池清算漏洞暂停,损失约 $1.3 万",
+        "href": "https://www.techflowpost.com/newsletter/150186/defi-ammalgam-pauses-wplp-liquidation-vulnerability-investigation",
+        "source": "深潮"
+      }
+    },
+    "also-4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Dymension 恢复进入治理:Prop 46 投票中(补偿 + 流动性池退出),v4.0.4 滚动升级",
+        "href": "https://www.techflowpost.com/newsletter/150176/dymension-security-recovery-compensation-liquidity-pool-vote-validator-upgrade",
+        "source": "深潮"
+      }
+    }
+  }
+}

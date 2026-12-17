@@ -1,34 +1,32 @@
-ℹ️ RSS Digest 2026-12-17 · 更正版
+ℹ️ RSS Digest 2026-12-17 午后轮
 
-*rss - 2026-12-17（更正版）*
+*rss - 2026-12-17（午后轮）*
 
-_更正:上条中 Coinbase iShares 代币与 ZKsync ZIP-21 两条与 12-16 13:01Z 那轮重复(窗口误设 26h 越过上轮切点),以下只含其后新稿。_
+_TL;DR:Justin Drake 把 Tornado Cash 的撤离窗口从「几周」压成「几天」,同时承认 EF 七人组找到了一种更致命的椭圆曲线攻击尚未公开 -- 判定「多久算安全」的参数正在被现场改写。_
 
-_TL;DR: SEC 把「无人能改收益的链上借贷池」划出证券法,同一天 Initia 的 MoveVM 第三次被打穿、损失 $350 万 -- 监管在给无须信任的合约开口子,而「已审计、创世以来未改动」的代码今年已丢 $680 万。_
+1. *Drake 敦促 Tornado Cash 用户「未来几天内」退出*
+   12-16 的线上活动上,Drake 称 BN254(用于验证提款证明)「很可能出现一次非常糟糕的攻击」,池内仍有约 $3.62 亿,攻击成本「显著低于数亿美元」即经济上成立。他提到 IoTeX 联创 Raullen Chai 的方法降低了攻破 BN254 所需计算量(仅在较小曲线验证)。这比 EF 12-06 首次警告给的「数周」又收紧一档。
+   Why it matters: 恐慌窗口在缩短,但真正的变量是那句未公开的「更致命」--持有者为它重新定价的时点早于论文发表。
+   https://cointelegraph.com/news/justin-drake-urges-tornado-cash-users-to-exit-over-the-coming-days
 
-1. *SEC 公司财务部:符合条件的链上借贷池不构成证券发行*
-   12-16 员工声明《Statement on Onchain Lending Pools》:无需许可、以智能合约借贷非证券类加密资产的池子,不涉及证券要约,无需注册。覆盖两类:部署后无人可改的合约,以及有权限控制但无人能实质影响出借人收益的。改利率参数、增删可借/抵押资产、改 LTV、改留存利息比例、转资产去别的池子,均属「实质影响」,有则不覆盖。声明明言委员会未予批准、无法律效力。
-   Why it matters: 这是给 vault 类产品划的第一条边界,600+ 借贷协议 / 近 $370 亿 TVL 的合规成本取决于池子代码可不可改。
-   https://www.sec.gov/newsroom/speeches-statements/corpfin-statement-onchain-lending-pools-121626
+2. *内布拉斯加起诉 Crypto.com 与 Underdog,被告同日反诉「CFTC 独占管辖」*
+   12-17 州检察长 Mike Hilgers 宣布起诉 OG.com(Crypto.com 运营)与 Underdog,指控其以「事件合约」之名做无牌体育博彩,申禁制令要求全面停售(连带选举、娱乐类)。Kalshi 上周已被诉。同周一 OG.com 与 Underdog 分别在联邦法院起诉,主张自己是 CFTC 监管的 DCM、州执法「meritless」。Kalshi 本周二向密歇根付 $15 万了结一项蔑视动议。
+   Why it matters: 每多一个州,CFTC「独占管辖」的抗辩就多一份判例风险;Kalshi 已在犹他、内华达、华盛顿、路易斯安那停运。
+   https://www.theblock.co/news/regulation/2026-12-17-nebraska-sues-crypto-com-underdog-prediction-markets-455872
 
-2. *Initia 第三次被攻破,MoveVM 漏洞让攻击者冒充任意地址*
-   12-16 约 $350 万 USDC(后换 DAI),攻击者冒充治理地址解除一条 USDC 出账路由限额,链在 12:56:45 UTC 停块、多个 rollup 暂停。团队称涉事代码「已审计、创世以来未改动」。前两次:10-23 造币约 $270 万、11-10 伪造跨链交易掏空托管约 $61.5 万,合计约 $680 万。Upbit、Bithumb 已冻结 INIT 提现。
-   Why it matters: 三次都在自家 VM 而非第三方合约,「审计过」在这条链上不构成保证。
-   https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-less-two-months-455821
+3. *欧盟第 22 轮对俄制裁首次启用「加密反规避机制」*
+   12-17 通过:对吉尔吉斯斯坦全部加密平台设交易禁令(2027-01-07 生效),系该机制首次动用;点名 KuCoin(经其特克斯和凯科斯实体 Peken Global)、Cryptomus、Heleket、Asterium、TokenSpot,禁令周五生效。另禁 7 家俄矿企(Bitcluster、Promminer、GIS Mining 等)、新增 6 家银行资产冻结与 63 家金融机构交易禁令。对俄经济制裁延至 2029 年底。
+   Why it matters: 制裁首次按「司法辖区」而非实体名单下刀,吉国整套平台一刀切,规避路径的下一步会外溢到邻国。
+   https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms
 
-3. *稳定币总量跌至 $2,780 亿,2025 年 9 月以来最低*
-   12-06 读数 $2,780 亿,较 5 月高点低约 10%。下滑是多月的、非事件驱动:早于量子恐慌,10 月 Binance 事件后加速。10-01 起稳定币供应与全市场市值相关性升到 0.96(全年 0.47),指向资金流出而非板块轮动。滚动 7 日变化 12-10 转正,到 12-11 一周增约 $10 亿。
-   Why it matters: 稳定币是场内存量现金,与市值 0.96 同向塌缩说明这是抽血不是换仓。
-   https://www.theblock.co/newsletters/data-and-insights/2026-12-16-stablecoin-supply-lowest-level-since-2025-455785
+4. *比特币未平仓量仍钉在 80 万枚 BTC 的纪录附近*
+   Coinglass 口径 80 万枚(约 $360 亿),接近 BTC 市值的 4%;同期 BTC 本季跌 45% 至 $45,000,为 2024 年以来最低。10x Research 的 Thielen:「杠杆需要动量维持」,否则资金费成持续持有成本;Primal Fund 的 Ardern 认为这不是全市场去杠杆,而是「风险被转移与再中介」,期权下行 skew 变陡显示机构在主动对冲而非单边做空。
+   Why it matters: 高位 OI + 下跌,参照 2022 年更像熊市中前段而非底部;方向两边都可能被放大。
+   https://www.coindesk.com/markets/2026/12/17/nobody-is-leaving-bitcoin-futures-even-at-bear-market-depths-here-s-why-that-matters
 
-4. *Robinhood 申请 OCC 全国信托银行牌照,专做加密托管*
-   本月递交,实体名 Robinhood National Trust Bank,拟提供受托加密资产托管及客户指令型交易;现有银行产品继续走合作银行。OCC 自 2025 年收 56 份 de novo 申请、批 28、拒 2;Kraken 母公司 Payward 12-05 刚获有条件批准,OKX 与 MoonPay 近周亦在申请。
-   Why it matters: 托管从州牌照迁往联邦信托牌照,拿到即跨州统一标准,而非逐州申请。
-   https://www.theblock.co/news/regulation/2026-12-16-robinhood-seeks-occ-national-trust-bank-charter-provide-crypto-custody-455856
+5. *Yakovenko:Solana 抗量子最终性「Q1 交付很容易」*
+   他回复 Haseeb Qureshi 的抗量子日历帖,称 Q1 2027 可达成 PQC finality,并把范围收窄为「共识安全」--已最终确定的区块在 ECC 被破后仍不可回滚。明确不改用户签名、不保活性:「活性更难,快路径的实时活性是最终 Boss」。基金会目标:2027 Q1 末用恢复密钥护资产,2027 年底全网络密码学升级。
+   Why it matters: 这是「只保历史不保未来」的最小口径 -- 抗量子叙事落地时,活性都被切掉了。
+   https://www.theblock.co/news/defi/2026-12-17-solana-anatoly-yakovenko-q1-post-quantum-finality-pretty-easy-455887
 
-5. *CFTC 圆桌:24/7 交易只对部分商品成立,CME 原油合约 7 月已被停牌*
-   12-15 圆桌共识:全球需求、现金结算、有对应现货的可支持全天候;牲畜与农产品排除;原油与天然气分歧未解。API 的 Niemeyer-Tieskoette 警告只延期时段不延商业交易,会造出投机性周末市场并反噬实货定价。CME 的 24/7 原油合约(10 桶、非 1,000 桶)7 月被 CFTC 停牌、10 月撤回申请;11 月另递清算修订,为接受代币化抵押品铺路。Hyperliquid 布伦特+WTI 永续截至 12-15 的 30 日成交 $41.5 亿,周末日均约为工作日四分之一。
-   Why it matters: 传统交易所被自己的监管卡住期间,离岸永续已在承接周末定价,代币化抵押品是 CME 想拿回的下一环。
-   https://cointelegraph.com/news/commodity-markets-split-24-trading-crypto-platforms-gain-ground
-
-*Also worth a glance:* CryptoQuant:公钥已暴露的 BTC 供应 12-03 峰值 727 万枚降至 12-13 的 635 万枚,减 91.9 万,主因 Binance(34.05 万+16.59 万)与 Upbit(20 万)转入未花过的冷钱包;Moreno 强调这是「上限而非当前敞口」 [The Block](https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839) · 荷兰参议院 12-15 通过税改:直接持有的加密 2029 年起按未实现收益征税(ETF 仍按实现),35.5%/38.5% 两档 [Cointelegraph](https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax) · 乌克兰首拍没收加密资产:830 万 USDT 经 WhiteBIT 换 720 万欧元入 ARMA 账户 [CoinDesk](https://www.coindesk.com/business/2026/12/16/ukraine-raises-usd7-7-million-for-war-effort-with-first-ever-sale-of-seized-crypto)
+*Also worth a glance:* 香港证监会 1-11 月发出 183 项虚拟资产警告,认可代币化产品增至 18 只(翻倍),前 10 月代币化类别股份 AUM 增 24% 至 1,030 亿港元 [深潮](https://www.techflowpost.com/newsletter/150182/hong-kong-sfc-issues-183-virtual-asset-warnings-tokenized-products-to-18) · Conflux 复盘 12-13 确认停滞约 30 小时:Octopus PoW 用 64 位 nonce、旧规则允许 128 位,同一份工作量证明可被多区块复用 [深潮](https://www.techflowpost.com/newsletter/150150/conflux-block-anomaly-investigation-mainnet-stalled-30-hours) · Ammalgam 因 wPLP siUSD/USDC 池清算漏洞暂停,损失约 $1.3 万 [深潮](https://www.techflowpost.com/newsletter/150186/defi-ammalgam-pauses-wplp-liquidation-vulnerability-investigation) · Dymension 恢复进入治理:Prop 46 投票中(补偿 + 流动性池退出),v4.0.4 滚动升级 [深潮](https://www.techflowpost.com/newsletter/150176/dymension-security-recovery-compensation-liquidity-pool-vote-validator-upgrade)

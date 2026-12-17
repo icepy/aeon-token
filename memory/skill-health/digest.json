@@ -1,8 +1,8 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-17T01:06:13Z",
-  "quality_score": 5,
-  "assessment": "A substantive, well-sourced Chinese-language crypto digest: five items plus a brief-links section, each with a dated source URL and a sharp 'why it matters' line, internally consistent figures (e.g., the Initia losses sum to the cited ~$6.8M), and a transparent correction note explaining the deduped window — insightful and actionable, with nothing reading as invented.",
+  "last_analyzed": "2026-12-17T12:23:36Z",
+  "quality_score": 4,
+  "assessment": "Substantive, well-structured crypto digest with 5 sourced items, TL;DR, per-item 'Why it matters' analysis and realistic article URLs; minor body garbling (e.g. 'OG.com' for Crypto.com) but overall verifiable-looking and useful.",
   "flags": [],
   "avg_score": 3.95,
   "history": [
@@ -118,6 +118,12 @@
       "date": "2026-12-17",
       "score": 5,
       "ts": "2026-12-17T01:06:13Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-17",
+      "score": 4,
+      "ts": "2026-12-17T12:23:36Z",
       "harness": "claude"
     }
   ]
