@@ -125,14 +125,14 @@
     "last_failed": "2026-12-14T10:31:09Z"
   },
   "defillama-radar": {
-    "last_status": "dispatched",
-    "last_success": "2026-12-16T00:08:41Z",
-    "total_runs": 53,
-    "total_successes": 51,
+    "last_status": "success",
+    "last_success": "2026-12-17T00:08:14Z",
+    "total_runs": 54,
+    "total_successes": 52,
     "total_failures": 2,
     "consecutive_failures": 0,
     "success_rate": 0.96,
-    "last_quality_score": 4,
+    "last_quality_score": 5,
     "last_dispatch": "2026-12-17T00:00:48Z",
     "last_error": null,
     "last_failed": "2026-12-14T00:31:19Z"
