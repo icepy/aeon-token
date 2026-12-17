@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-16T10:01:47Z",
-  "quality_score": 4,
-  "assessment": "Well-structured no-op run: script reported http=200/13,505 bytes, 4 sections, 26 cross-round tags deduped, UNCHANGED verdict with notify correctly skipped; explains the 2-day gap and confirms no artifacts were written, giving a verifiable and complete account of the skill's own job.",
+  "last_analyzed": "2026-12-17T10:01:26Z",
+  "quality_score": 3,
+  "assessment": "Legitimate no-op: remote fetch succeeded (200/13505 B), 26 items deduped against seen tags, 0 new sections, so notification correctly skipped per the skill's rules; task completed adequately though with no substantive content to judge.",
   "flags": [],
   "avg_score": 3.47,
   "history": [
-    {
-      "date": "2026-11-17",
-      "score": 3,
-      "ts": "2026-11-17T10:01:30Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-18",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-16",
       "score": 4,
       "ts": "2026-12-16T10:01:47Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-17",
+      "score": 3,
+      "ts": "2026-12-17T10:01:26Z",
       "harness": "claude"
     }
   ]

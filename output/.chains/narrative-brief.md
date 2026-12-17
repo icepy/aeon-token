@@ -1,4 +1,4 @@
-```text
+```
 narratives http=200 bytes=13505 source=remote reason=ok
 节: 0
 新: 0
@@ -8,17 +8,15 @@ narratives http=200 bytes=13505 source=remote reason=ok
 notify: 跳过（标签全见过）
 ```
 
----
+远程 raw 正文取到（`http=200`，13,505 字节，`reason=ok`，未走本地回退）。切出的条目全部命中 14 天窗口内的已见标签，跨轮次去重丢掉 26 条，剩 0 节新内容，所以不推送、不写 seen。这轮是常态静默。
 
-- **下一步** — 没有。不要改 `check.py`。
-- **你要处理的** — 这轮不用你处理。
+**下一步** — 没有。不改 `check.py`。
 
-补充一条事实（脚本还没实现「距上次推送: N 天」那行，手工补上）：上一份真正推出去的是 **12-14** 的 NEW 轮，今天 12-16 已是连续第二轮 UNCHANGED（12-15、12-16），距上次推送 **2 天**，未到 5 天告警线。本轮 26 条标签全部命中 14 天 TTL 内的已见集合，说明 `narratives.md` 正文与上轮落盘内容一致 —— 既不新，也不是 Grok 停摆的迹象（文件 http=200、13,505 字节，仍是那四节）。
+**你要处理的** — 这轮不用你处理。`结果: UNCHANGED` 不是 `FETCH_FAIL`，Grok 侧写入正常。
 
 ## Summary
 
-- 读取 `skills/narrative-brief/SKILL.md` 与 `memory/MEMORY.md`，按 skill 规定只跑一次 `check.py`，未自行抓取或改写正文。
-- 远程 `raw.githubusercontent.com/icepy/aeon-token/main/memory/topics/narratives.md` 返回 http=200 / 13,505 字节，`reason=ok`，无需本地 fallback。
-- 去重结果：4 个日期节全部被跨轮次标签去重吃掉（26 条标签命中），`新: 0` ⇒ `结果: UNCHANGED`，`notify` 由脚本判定跳过。
-- 无文件改动：`report.md` / `report.dry.md` / `pending.json` / `narrative-brief-seen.json` 本轮均未写入（UNCHANGED 轮按设计不落这些产物）；日志由脚本自行写入，未重复追加 `### narrative-brief`。
-- 后续动作：无。不需补发，不需 `--commit-sent`，不改 `check.py`。
+- 执行 `skills/narrative-brief/SKILL.md`，单次调用 `python3 skills/narrative-brief/check.py ""`。
+- 结果 `UNCHANGED`：远程 `memory/topics/narratives.md` 抓取成功（200 / 13505 B），标签去重 26 条后无新节，按铁律不发通知。
+- 未创建或修改任何文件（日志 `### narrative-brief` 由脚本自行写入，未重复追加）；`check.py` 未改动。
+- 无后续动作。
