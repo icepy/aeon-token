@@ -1,11 +1,10 @@
 {
   "skill": "token-pick",
-  "last_analyzed": "2026-12-16T11:42:31Z",
+  "last_analyzed": "2026-12-17T12:24:54Z",
   "quality_score": 1,
-  "assessment": "No recommendation, no prediction-market pick, no scoring or skip branch — just a one-line prompt asking the user for a ticker, so the skill's actual job was never attempted.",
+  "assessment": "Output is only a follow-up prompt asking for a ticker or contract address; it delivers no token recommendation, no prediction-market pick, no scoring or quantification, and no explicit skip-branch verdict, so the skill's job was not completed.",
   "flags": [
-    "empty_output",
-    "low_quality"
+    "empty_output"
   ],
   "avg_score": 1,
   "history": [
@@ -61,6 +60,12 @@
       "date": "2026-12-16",
       "score": 1,
       "ts": "2026-12-16T11:42:31Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-17",
+      "score": 1,
+      "ts": "2026-12-17T12:24:54Z",
       "harness": "claude"
     }
   ]
