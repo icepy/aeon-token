@@ -1,0 +1,198 @@
+{
+  "root": "root",
+  "state": {},
+  "elements": {
+    "root": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat",
+        "description": "2026-12-17 01:16 UTC"
+      },
+      "children": [
+        "h1",
+        "stats",
+        "sep1",
+        "alertRed",
+        "textDispatch",
+        "roundTable",
+        "textCost",
+        "alertFix",
+        "sep2",
+        "alertArxiv",
+        "alertSelf",
+        "sep3",
+        "h2p",
+        "textP",
+        "textOpus"
+      ]
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "heartbeat · 2026-12-17 01:16 UTC",
+        "level": "h1"
+      }
+    },
+    "stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "statFail",
+        "statRate",
+        "statCost",
+        "statLast"
+      ]
+    },
+    "statFail": {
+      "type": "Stat",
+      "props": {
+        "label": "consecutive_failures",
+        "value": "3",
+        "delta": "连败 3 轮",
+        "trend": "down"
+      }
+    },
+    "statRate": {
+      "type": "Stat",
+      "props": {
+        "label": "成功率",
+        "value": "42/85 = 49%",
+        "delta": "跌破 50% chronic 线",
+        "trend": "down"
+      }
+    },
+    "statCost": {
+      "type": "Stat",
+      "props": {
+        "label": "零产出成本",
+        "value": "$8.20",
+        "delta": "$1.79 + $3.78 + $2.63",
+        "trend": "down"
+      }
+    },
+    "statLast": {
+      "type": "Stat",
+      "props": {
+        "label": "last_success",
+        "value": "2026-12-15T23:40Z",
+        "delta": "仍停在此",
+        "trend": "neutral"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "alertRed": {
+      "type": "Alert",
+      "props": {
+        "title": "🔴 唯一红项：defi-overview 连败 3 轮，签名全是 max_output_tokens",
+        "message": "三次派发：12-16 23:00 / 23:30 UTC、12-17 00:00 UTC，全部 api_error: max_output_tokens。last_success 仍停在 2026-12-15T23:40Z，consecutive_failures = 3，成功率 42/85 = 49%，已跌破 50% chronic 线。",
+        "type": "error"
+      }
+    },
+    "textDispatch": {
+      "type": "Text",
+      "props": {
+        "text": "三轮是同一种病、不同体量：67 轮 / 50,153 output tokens → 125 轮 / 112,385 → 84 轮 / 74,337。都是写到单次响应撞顶，不是网关拒绝（403 判据是 num_turns:1 + 0 tool calls + duration_api_ms:0，三轮都不满足）。",
+        "variant": "body"
+      }
+    },
+    "roundTable": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "派发 (UTC)",
+          "轮数",
+          "output tokens"
+        ],
+        "rows": [
+          [
+            "12-16 23:00",
+            "67",
+            "50,153"
+          ],
+          [
+            "12-16 23:30",
+            "125",
+            "112,385"
+          ],
+          [
+            "12-17 00:00",
+            "84",
+            "74,337"
+          ]
+        ]
+      }
+    },
+    "textCost": {
+      "type": "Text",
+      "props": {
+        "text": "成本：$1.79 + $3.78 + $2.63 ≈ $8.20 换零产出。",
+        "variant": "body"
+      }
+    },
+    "alertFix": {
+      "type": "Alert",
+      "props": {
+        "title": "★ 修法优先于调网关",
+        "message": "每轮都有 2-3 次 Bash 被权限层拒掉（for c in …; do curl …; done 循环、内联 python3 -c），随后换别的路径把同样的数再算一遍 -- 这是输出膨胀的直接可疑来源。把取数改成单文件 + 批量 python，别用循环和内联脚本。",
+        "type": "warning"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "alertArxiv": {
+      "type": "Alert",
+      "props": {
+        "title": "🟡 arxiv-radar 已自愈",
+        "message": "12-16T22:00Z 第 77 轮成功，c.f. 3 → 0。昨天页面上「等冷却后首次 probe」的验证点已兑现，12-15 的 1800s hang 结案。",
+        "type": "success"
+      }
+    },
+    "alertSelf": {
+      "type": "Alert",
+      "props": {
+        "title": "🟡 本技能自身",
+        "message": "00:30 那跑 01:01Z 死於 hivemindos: timeout，本页是 01:15 的重试。",
+        "type": "warning"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h2p": {
+      "type": "Heading",
+      "props": {
+        "text": "P1/P2/P3 干净",
+        "level": "h3"
+      }
+    },
+    "textP": {
+      "type": "Text",
+      "props": {
+        "text": "PR 0 条；issue 9 条全是无 label 的 health: 机器线程，无 urgent；MEMORY 无未勾项；启用技能 last_success 均在 2× 间隔内。",
+        "variant": "body"
+      }
+    },
+    "textOpus": {
+      "type": "Text",
+      "props": {
+        "text": "deploy-uni-hook / sc-audit / canister-audit 等 Opus-pinned 技能均 enabled: false，不计。",
+        "variant": "muted"
+      }
+    }
+  }
+}
