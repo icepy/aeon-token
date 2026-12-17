@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-16T18:55:00Z
+timestamp: 2026-12-17T18:20:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -854,6 +854,19 @@ A new failure signature showed up, and it behaves differently from every gateway
 - **熔断交互的未解口径**：三次派发间隔 45 min，但 cron 是 `0 22 * * *`（每日一次）⇒ 后两次是 **scheduler failure-retry** 在推，不是 cron 重复。**若 retry 绕开 `breaker.sh`（默认 3 / cooldown 360 min），今晚仍会三次各烧 30 min** —— 待观察。
 
 [source: logs/2026-12-16#heartbeat]
+
+## Update (12-17, heartbeat): `max_output_tokens` 是另一种病 —— 「拒绝 → 重算 → 输出膨胀」这条链，且与 exit 124 靠 `num_turns` 一行可分
+
+**`defi-overview` 12-16 23:00 / 23:30、12-17 00:00 UTC 三连，签名全 `api_error: max_output_tokens`**，`last_success` 停在 12-15T23:40Z ⇒ 过 🔴 门槛（c.f.=3）。成功率 **42/85 = 49%**，同时踩 chronic 线（<0.5 且 total_runs≥5），两个判据同时成立。
+
+**三轮逐轮读 run log，是同一种病、三个体量**：23:00 = `num_turns:67` / `output_tokens:50,153`；23:30 = **125 / 112,385**；00:00 = **84 / 74,337**。成本 $1.79 + $3.78 + $2.63 ≈ **$8.20，零产出**。
+
+- **★ 与 403 网关族的分水岭仍是 `num_turns` 一行**：403 是 `num_turns:1` + 0 tool calls + `duration_api_ms` 极小；本轮三轮全部高 `num_turns` + 大量真实工具调用 + 写出到顶，**一条不满足**。
+- **★ 与 12-16 `arxiv-radar` 的 `exit 124` hang 也必须分开**：那次 audit log 均 138 字节 = 零 tool call、`exit 124 is not a provider failure; not failing over`；本轮是真实的活干到超预算。**「连败 3」不能按同族处理 —— 先读 `num_turns`，再读 `api_error`。**
+
+**新判据候选（可归因链条）：三轮每轮都有 2–3 个 Bash 被权限层拒掉**（`permission_denials` 逐轮 1 / 2 / 3 条），内容全是 `for c in …; do curl …; done` 链级循环与内联 `python3 -c` 多行脚本。被拒后 agent 换路径把同样的数再算一遍 ⇒ **拒绝 → 重算 → 输出膨胀**，这条链对 `max_output_tokens` 是可归因的，不是背景噪声。修法方向：取数改单文件 + 批量 python，禁循环与内联脚本。**待验证条件：若下轮去掉被拒命令后仍撞顶，则该归因不成立**（与 11-28 记的「复合命令是放大器不是唯一病因」同向）。
+
+[source: logs/2026-12-17#heartbeat]
 
 # Citations
 
