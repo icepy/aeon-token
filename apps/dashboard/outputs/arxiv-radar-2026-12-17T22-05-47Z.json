@@ -1,0 +1,169 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar"
+      },
+      "children": [
+        "stats",
+        "sep1",
+        "section-ego",
+        "sep2",
+        "section-embodied",
+        "sep3",
+        "section-dexterous"
+      ]
+    },
+    "stats": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat-window",
+        "stat-survivors"
+      ]
+    },
+    "stat-window": {
+      "type": "Stat",
+      "props": {
+        "label": "窗口",
+        "value": "30 天"
+      }
+    },
+    "stat-survivors": {
+      "type": "Stat",
+      "props": {
+        "label": "幸存",
+        "value": "6"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "section-ego": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "heading-ego",
+        "story-egoreal",
+        "story-egotrack",
+        "story-quorum",
+        "story-comet"
+      ]
+    },
+    "heading-ego": {
+      "type": "Heading",
+      "props": {
+        "text": "第一视角感知",
+        "level": "h2"
+      }
+    },
+    "story-egoreal": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EgoReal - 野外第一视角 3D 人体姿态估计的规模化",
+        "href": "https://arxiv.org/abs/2612.26540",
+        "source": "arXiv"
+      }
+    },
+    "story-egotrack": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EgoTrack - 从人类第一视角示范学习人形机器人移动操作",
+        "href": "https://arxiv.org/abs/2612.25410",
+        "source": "arXiv"
+      }
+    },
+    "story-quorum": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Quorum - 第一视角视频字幕的多参考评测基准",
+        "href": "https://arxiv.org/abs/2612.25726",
+        "source": "arXiv"
+      }
+    },
+    "story-comet": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Comet - 从第一视角观测生长全身动作",
+        "href": "https://arxiv.org/abs/2612.25656",
+        "source": "arXiv"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "section-embodied": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "heading-embodied",
+        "story-communityweaver"
+      ]
+    },
+    "heading-embodied": {
+      "type": "Heading",
+      "props": {
+        "text": "具身数据",
+        "level": "h2"
+      }
+    },
+    "story-communityweaver": {
+      "type": "StoryLink",
+      "props": {
+        "title": "CommunityWeaver - 分层生成室内外连通社区，用作具身 AI 环境",
+        "href": "https://arxiv.org/abs/2612.26777",
+        "source": "arXiv"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "section-dexterous": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "heading-dexterous",
+        "story-eventgate"
+      ]
+    },
+    "heading-dexterous": {
+      "type": "Heading",
+      "props": {
+        "text": "灵巧操作 / 第一视角感知",
+        "level": "h2"
+      }
+    },
+    "story-eventgate": {
+      "type": "StoryLink",
+      "props": {
+        "title": "EventGate - 手物交互加权的事件门控，用于主动式机器人辅助",
+        "href": "https://arxiv.org/abs/2612.26362",
+        "source": "arXiv"
+      }
+    }
+  }
+}

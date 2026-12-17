@@ -12,7 +12,7 @@
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **第 77 轮 raw 123→幸存 19**（12-16）。★ **加密侧 8 条首度成片点亮**，且全落**证明系统周边**（可验证推理/联邦学习/模型所有权/电路安全）⇒ **饱和的是旧 warp，不是加密侧整体**。`egocentric` 41 刷新纪录独扛 4 条。★ **判饱和前先比「索引最新日期 vs 上轮」**。→ [lessons](/topics/lessons.md) [source: 12-16#arxiv-radar]
+- `arxiv-radar` ✅ 07:30 · R77 幸存 19（加密侧 8 条成片，全落证明系统周边）；**R78 幸存 6 全在 AI 侧、加密 0/6**（12-17）—— 加密切换回 0 是**同一批被 seen 吸收**：饱和词 maxpub 全在近 30 天内，`zero-knowledge`/`consensus` 均 12-15 ⇒ 无一达标降温。★ **判饱和前先比「索引最新日期 vs 上轮」，单轮单侧归零先看 maxpub**。`egocentric` 45 三连刷新。→ [lessons](/topics/lessons.md) [source: 12-17#arxiv-radar]
 - `defillama-radar` ✅ 12-17 R52 9275 / +5 / 可报 **1**（`9670 Quadra` Base 发射台）。★★ **R50/R51 偏差真因是「晚挂载」**（非 R51 的「参考时刻错配」）：剔当轮 payload 尚无的条目后两次逐格复现 ⇒ **三窗不可由同一 payload 反推历史，滑入须用当轮新增 id**。★ **白名单盲区量化**：近 30d 被链白名单挡 53 条（24.9%）/ $3.20M。→ [topic](/topics/defillama-radar.md) [source: 12-17#defillama-radar]
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md) [12-06]
 
