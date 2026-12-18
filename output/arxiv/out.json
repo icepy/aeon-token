@@ -1,80 +1,41 @@
 [
  {
-  "id": "2612.26777",
-  "term": "embodied AI",
+  "id": "2612.28856",
+  "term": "zero-knowledge",
   "terms": [
-   "embodied AI"
-  ],
-  "window": 30,
-  "name": "CommunityWeaver",
-  "title": "CommunityWeaver: Hierarchical Generation of Connected Indoor-Outdoor Communities for Embodied AI",
-  "published": "2026-12-16",
-  "link": "https://arxiv.org/abs/2612.26777",
-  "carrier": "simulation"
- },
- {
-  "id": "2612.26540",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "EgoReal",
-  "title": "EgoReal: Scaling Egocentric 3D Human Pose Estimation in the Wild",
-  "published": "2026-12-16",
-  "link": "https://arxiv.org/abs/2612.26540",
-  "carrier": "dataset"
- },
- {
-  "id": "2612.25726",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
+   "zero-knowledge"
   ],
   "window": 30,
   "name": "",
-  "title": "Quorum: A Multi-Reference Benchmark for Egocentric Video Captioning",
-  "published": "2026-12-16",
-  "link": "https://arxiv.org/abs/2612.25726",
-  "carrier": "robot"
+  "title": "ZK-Bind: Stealing-Resistant Zero-Knowledge Watermarking for Large Language Models",
+  "published": "2026-12-17",
+  "link": "https://arxiv.org/abs/2612.28856",
+  "carrier": "token"
  },
  {
-  "id": "2612.25656",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
+  "id": "2612.29411",
+  "term": "robot data",
   "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
+   "robot data"
   ],
   "window": 30,
   "name": "",
-  "title": "Comet: Growing Full-Body Motion from Egocentric Observations",
-  "published": "2026-12-16",
-  "link": "https://arxiv.org/abs/2612.25656",
+  "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+  "published": "2026-12-17",
+  "link": "https://arxiv.org/abs/2612.29411",
   "carrier": "robot"
  },
  {
-  "id": "2612.25410",
+  "id": "2612.28251",
   "term": "ti:\"egocentric\" AND cat:cs.RO",
   "terms": [
    "ti:\"egocentric\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "EgoTrack",
-  "title": "EgoTrack: Learning Humanoid Loco-Manipulation from Human Egocentric Demonstrations",
-  "published": "2026-12-15",
-  "link": "https://arxiv.org/abs/2612.25410",
+  "name": "Ego2Robot",
+  "title": "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra",
+  "published": "2026-12-17",
+  "link": "https://arxiv.org/abs/2612.28251",
   "carrier": "robot"
- },
- {
-  "id": "2612.26362",
-  "term": "ti:\"hand-object\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"hand-object\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "EventGate",
-  "title": "EventGate: Hand-Object Interaction-Weighted Event Gating for Proactive Robotic Assistance",
-  "published": "2026-12-16",
-  "link": "https://arxiv.org/abs/2612.26362",
-  "carrier": "robotic"
  }
 ]

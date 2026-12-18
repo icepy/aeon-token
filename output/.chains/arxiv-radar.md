@@ -1,13 +1,12 @@
-**arxiv-radar** · 窗口 30 天 · 幸存 6
+ℹ️ arxiv-radar · 幸存 3
 
-**第一视角感知**
-- `EgoReal` - 野外第一视角 3D 人体姿态估计的规模化 · https://arxiv.org/abs/2612.26540
-- `EgoTrack` - 从人类第一视角示范学习人形机器人移动操作 · https://arxiv.org/abs/2612.25410
-- `Quorum` - 第一视角视频字幕的多参考评测基准 · https://arxiv.org/abs/2612.25726
-- `Comet` - 从第一视角观测生长全身动作 · https://arxiv.org/abs/2612.25656
+**arxiv-radar** · 第 79 轮 · 窗口 30 天 · 词 27 · 幸存 3
+
+**零知识**
+- `ZK-Bind` - LLM 文本出处的抗窃取零知识水印：反仿射子空间 + Poseidon2 承诺，零乘法门约束，Groth16 128 字节证明 · https://arxiv.org/abs/2612.28856
 
 **具身数据**
-- `CommunityWeaver` - 分层生成室内外连通社区，用作具身 AI 环境 · https://arxiv.org/abs/2612.26777
+- `What Your Policy Cannot See` - 用可观测性估计做机器人数据策展，筛掉策略「看不见」的状态 · https://arxiv.org/abs/2612.29411
 
-**灵巧操作 / 第一视角感知**
-- `EventGate` - 手物交互加权的事件门控，用于主动式机器人辅助 · https://arxiv.org/abs/2612.26362
+**具身数据 / 第一视角感知**
+- `Ego2Robot` - 从第一视角视频生成以物体为中心的机器人示范（Astra） · https://arxiv.org/abs/2612.28251
