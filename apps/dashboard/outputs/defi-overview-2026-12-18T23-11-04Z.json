@@ -1,0 +1,6 @@
+{
+  "type": "Separator",
+  "props": {
+    "orientation": "horizontal"
+  }
+}
