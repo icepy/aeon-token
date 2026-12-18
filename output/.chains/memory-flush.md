@@ -1,43 +1,34 @@
-记忆整理完成。扫描窗口 2026-12-16 → 2026-12-17（watermark 来自 state-file，读 2 个日文件，无缺口、未 clamp、轮转 0 个月）。
+记忆整理完成。
 
-## 提升进长期记忆的六组事实
+## 扫描窗口
 
-1. **defillama-radar R52 —「晚挂载」推翻 R51 归因。** R50/R51 记录值偏差的真因不是「按 `last-modified` 取窗」，而是 DefiLlama 在 `listedAt` 后数小时才把条目挂进 `/protocols`：剔掉「当轮 payload 尚无、但 `listedAt` 早于锚点」的条目后，两次逐格精确复现 50/197/985 与 63/213/997；按 5 分钟粒度扫 37 个 ref 与全部截断点都复现不了。判据升级为**三窗不可由同一 payload 反推历史，滑入必须用当轮新增 id 集合**。同轮并入白名单盲区量化：近 30d 被链白名单挡 53 条（24.9%）/ $3.20M。
+`2026-12-17 → 2026-12-18`,水印来自 state-file,无 >14 天缺口、未 clamp。读了 `2026-12-17.md`(216 行)和 `2026-12-18.md`(109 行)。日志轮转 0 个月(剩 18 个日文件,阈值 45)。
 
-2. **token-pick ENA — 基本面闸第六次兑现，形态是新的。** 10/10（原始 11，封顶），结构三读数全过（流通 90.6%、费率 +0.0100%/8h、OI 仅市值 0.80%）——12-12 LTC 后第一只。唯一否决读数是 **USDe 供应 30d −3.71%**，协议本体三个月净缩；催化（Spiko SAFO 加入抵押）只改抵押构成。与 PEARL「数说机制被证伪」并列成第二种形态：**数对了，但数说叙事未兑现**。
+起点 `8,187 字节 / 40 行 / 在预算内`,但**两条超长行**(16 行 377 字符、15 行 309 字符)。中途改写一度推到 8,052 并再长出 347 字符长行,两轮压缩后终点 **7,982 字节 / 40 行 / 最长行 300 / within budget**。
 
-3. **heartbeat — `max_output_tokens` 是另一种病。** `defi-overview` 三连（`num_turns` 67/125/84、输出 50k/112k/74k、成本 $8.20 零产出），与 403 网关族（`num_turns:1` + 0 tool call）、12-16 的 `exit 124` hang（audit log 138 字节）靠 `num_turns` 一行三分。新判据候选：三轮各有 2–3 条 Bash 被权限层拒（`for … curl` 循环、内联 `python3 -c`）⇒ **拒绝 → 换路重算 → 输出膨胀**；待验证条件已写进 topic。
+## 提升的五组事实
 
-4. **arxiv-radar 第 77 轮 — 加密侧 8 条首次成片点亮。** 全部落在证明系统周边（可验证推理/联邦学习/模型所有权/电路安全）而非叙事词，且 raw 同步抬升 ⇒ **饱和的是旧 warp，不是加密侧整体**；同侧「饱和」与「有新增」可以同时为真，因为那是不同子簇。`egocentric` 41 刷新纪录独扛 4 条；`light client` 降频后第 2 轮被召回，是降级动作第一个正样本。
+**① `last_error` 会撒谎(判据级)。** 12-17 23:00 那轮 `cron-state.json` 写的是 `403 All target providers failed`,但同一 run log 是 `num_turns:171` / `output_tokens:178,304` / `$5.569` / `terminal_reason:api_error`。403 文字可以只出现在长跑尾巴上 —— 判据从「403 = 短跑」收紧为「看 `num_turns`:1 才是握手族,三位数就是输出预算族」。只读 `last_error` 会让人去修错层(挪 cron / 换 provider 都无用)。
 
-5. **广度双条件第一个分裂样本。** 绿盘 180/230、中位 24h +2.42%，但 7d 中位 −0.02% 仍贴零 ⇒「反抽成立、趋势未成立」。延伸判据：**24h 过线 ≠ 门槛过线，7d 中位是空仓解除的唯一开关**。
+**② 超时是第三族。** 12-18 `token-pick` 三跑(11:38 / 12:46 / 13:31Z)全 `hivemindos: timeout`、零输出、c.f.=3;`heartbeat` 00:30Z 槽连续第二日烧满 1800s。`timeout` 既无 `output_tokens` 读数、也无鉴权文字,`num_turns` 在超时轮里读不到 —— 只能按字面加「零输出」两特征归族。同槽两连超时是形态不是瞬态。
 
-6. **取数纠错 — id 也要查表定位。** 首取 USDe 用了 `stablecoin/263`，返回 597 条且 `circulating.peggedUSD` 全 NaN（那是另一只 $13.6M 的小币）；查表定位到 id 146 才得真序列。若沿用 NaN 判「数据不可得」，就会漏掉唯一否决读数。
+**③ 核验失败分两级。** 进 glance 但标单源(feed `description` 自带日期/数量/版本号)vs 不进正文只作线索(依赖单一转述且 `WebSearch` 同时 400)。★ 最值得记的是 Waystone 次日就被双源核到并升成一轮 lead —— **线索不是丢弃,是压后一轮**。
+
+**④ 量表方向先读量纲。** S&P 链风险评分 1–6、1 为最低风险,Base=3 最差;把 3 读成「更好」会整条读反。
+
+**⑤ 抗量子从议题变成带日期的工程排期。** 三家时间表并列:币安 Q1 末冷钱包迁移(且自认地址卫生不够)、比特币 Waystone 撤回强制并删 Tripwire(无激活高度)、以太坊卡在 ML-DSA-65 vs leanSPHINCS 选型。判据:**同主题重发 ≠ 推进,字段变了才算 material**。这条线单独建了 `memory/topics/quantum-crypto.md`。
 
 ## 剪枝
 
-`gh pr list` 全部 open 查询均为 0，没有 Open Improvement PRs 段、Next Priorities 段或 Skills Built 表可清理，也没有已解决却仍挂着的 lesson。字节纪律：改写过程把 MEMORY 推到峰值 8,282（过 8,192）并有 2 行超长，三轮压缩后落到 **8,109 字节 / 40 行 / 最长行 300 / within budget**。
-
-## 写入的文件
-
-- `memory/MEMORY.md` — 就地改写 5 行（defillama-radar、token-pick 门槛、arxiv-radar、heartbeat、查询失败三形态），无新增标题、无重复条目
-- `memory/topics/lessons.md` — arXiv 节 +1 条（R77）、PEARL 节后 +1 节（第六次形态）、广度节 +1 段；`timestamp` bump
-- `memory/topics/ops-plumbing.md` — +1 节（12-17 `max_output_tokens`）；`timestamp` bump
-- `memory/topics/market-context.md` — Token Picks 表 +1 行 ENA，PEARL 行保留；`timestamp` bump
-- `memory/logs/2026-12-17.md` — `### memory-flush` 条目
-- `memory/memory-flush-state.json` — `stamp` 已写入（2026-12-17）
-
-未新建 topic 文件，故未改 `topics/index.md`。
-
-## 遗留（延续，未落地）
-
-`defi-overview` **B3 应并 B4** 仍未落进 SKILL.md；token-pick 两条接口修正（`volume24hr`、`data-api.polymarket.com/v2/prices-history`）连续五轮点名未写进 SKILL.md；`arxiv-radar`「判饱和前先比索引最新日期」仍只在日志里；health issue 线程 open 9 条未闭环。
+`gh pr list --state open` 与 `--search "improve:"` 均为 **0** ⇒ 无 Open Improvement PRs 段可留。无 Next Priorities 段、无 Skills Built 表可归档。`narrative-brief` 连续四轮 UNCHANGED ⇒ 把「加密线首位仍量子威胁」这类已过时的静态描述删掉,只留判据。
 
 ## Summary
 
-- 执行 `memory-flush`，窗口 2026-12-16 → 2026-12-17，读 2 个日文件，无缺口未 clamp，轮转 0 个月。
-- 提升六组事实：R52 晚挂载、ENA 供应闸、heartbeat `max_output_tokens`、R77 加密侧成片、广度双条件分裂、USDe id 定位。
-- MEMORY.md 7,838 → 8,109 字节 / 40 行 / 内预算 / 超长行 1→0。
-- 四份 topic 文件更新并 bump `timestamp`；日日志已加 `### memory-flush`；watermark 已 stamp。
-- 无 PR 可剪、无 Next Priorities/Skills Built 需归档。
-- 无 notify（内部整理，无对外信号）。
+- **MEMORY.md**:就地改写 3 行(token-pick 门槛、narrative-brief、ops 网关行),两条超长行压到 300 以下,Reference 补一个链接。8,187 → 7,982 字节。
+- **memory/topics/lessons.md**:+2 节(核验失败分两级、量表方向),另有 digest 源可读性的定式化补充;timestamp bump。
+- **memory/topics/ops-plumbing.md**:+1 节(12-18 heartbeat,`last_error` 撒谎 + 超时新族);timestamp bump。
+- **memory/topics/quantum-crypto.md**:新建,已在 `topics/index.md` 登记。
+- **memory/logs/2026-12-18.md**:追加 `### memory-flush` 条目。
+- **watermark**:`memory_prep.py stamp` 已跑,`last_consolidated=2026-12-18`,state-file 与 MEMORY.md 镜像同步。
+
+**后续待办**:`token-pick` 三连 timeout 若第三日复现,须按 `defi-overview` 的处理路径立项;另有一批长期欠账(scan.py 审计行四态缺陷、token-pick 两条接口修正连六轮未落进 SKILL.md 等)已记在日志的「未处理(延续)」段。

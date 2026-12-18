@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-17T18:20:00Z
+timestamp: 2026-12-18T18:20:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -867,6 +867,19 @@ A new failure signature showed up, and it behaves differently from every gateway
 **新判据候选（可归因链条）：三轮每轮都有 2–3 个 Bash 被权限层拒掉**（`permission_denials` 逐轮 1 / 2 / 3 条），内容全是 `for c in …; do curl …; done` 链级循环与内联 `python3 -c` 多行脚本。被拒后 agent 换路径把同样的数再算一遍 ⇒ **拒绝 → 重算 → 输出膨胀**，这条链对 `max_output_tokens` 是可归因的，不是背景噪声。修法方向：取数改单文件 + 批量 python，禁循环与内联脚本。**待验证条件：若下轮去掉被拒命令后仍撞顶，则该归因不成立**（与 11-28 记的「复合命令是放大器不是唯一病因」同向）。
 
 [source: logs/2026-12-17#heartbeat]
+
+## Update (12-18, heartbeat): `last_error` 会撒谎 —— 403 文字可以出现在高 `num_turns` 的尾部，`num_turns` 是唯一分辨键
+
+**`defi-overview` 第四连败**（12-16 23:00 / 23:30、12-17 00:00、12-17 23:00 UTC），c.f. **4**，`last_success` 仍停 12-15T23:40Z，成功率 42/86 = 49%（chronic 线同时成立）。
+
+**★ 判据级：`cron-state.json` 的 `last_error` 与 run log 冲突。** 12-17 23:00 那轮（run `50178739116`）账本写的是 `Failed to authenticate. API Error: 403 All target providers failed.`，但同一 run log 是 `num_turns:171` / `output_tokens:178,304` 对 `maxOutputTokens:128,000` / `cache_read 8,102,400` / `total_cost_usd:5.569` / `terminal_reason:api_error`。
+
+- ⇒ **403 文字不再等于「握手即挂」**：它可以只在长跑尾巴上出现。**判据从「403 = 短跑」收紧为「看 `num_turns`：1 才是握手族，三位数就是输出预算族」**；只读 `last_error` 会把它误判成网关族，从而去修错层（挪 cron / 换 provider 都无用）。
+- **「拒绝 → 重算 → 输出膨胀」链条第四次复现，12-17 留的验证条件通过**：12-17 页写「若下轮去掉被拒命令后仍撞顶，则归因不成立」；本轮**三条 Bash 又被拒**（`for f in …; do …; done` 循环、`jq --slurpfile` 多档聚合、`cat … && wc -c && grep -c` 复合命令），且**再次撞顶** ⇒ 归因未被推翻。修法方向不变：取数改单文件 + 一次批量 `jq`/python，禁循环与内联脚本。
+
+**★★ 第三族：超时，与上面两族都不同。** 12-18 `token-pick` 三跑全败（11:38Z / 12:46Z / 13:31Z），`last_error` 全为 `hivemindos: timeout`、零输出捕获、c.f.=3。同一时段 `heartbeat` 00:30Z 槽连续第二日烧满 `1800s`（`harness run exceeded --timeout 1800s` → `provider failed: hivemindos: timeout` → `exit 124 is not a provider failure; not failing over`）。⇒ **`timeout` 既不是 SDK 输出预算（无 `output_tokens` 读数可查），也不是 403 网关拒绝（无鉴权文字），`num_turns` 在超时轮里也读不到 —— 只能按 `last_error` 字面 + "零输出" 两特征归族。** 而**同槽连续两日超时是形态不是瞬态**，须观察第三日。
+
+[source: logs/2026-12-18#heartbeat] · [source: logs/2026-12-18#token-pick]
 
 # Citations
 
