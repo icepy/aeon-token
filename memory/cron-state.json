@@ -1,13 +1,13 @@
 {
   "heartbeat": {
-    "last_status": "dispatched",
-    "last_failed": "2026-12-17T01:01:15Z",
-    "total_runs": 70,
+    "last_status": "failed",
+    "last_failed": "2026-12-18T01:01:19Z",
+    "total_runs": 71,
     "total_successes": 63,
-    "total_failures": 7,
-    "consecutive_failures": 0,
-    "success_rate": 0.9,
-    "last_error": null,
+    "total_failures": 8,
+    "consecutive_failures": 1,
+    "success_rate": 0.89,
+    "last_error": "hivemindos: timeout",
     "last_success": "2026-12-17T01:20:43Z",
     "last_dispatch": "2026-12-18T00:30:49Z"
   },
