@@ -1,12 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-18T00:21:02Z",
-  "quality_score": 1,
-  "assessment": "Final output is only the stub 'digest 已生成' with no digest content, analysis, sources, or notification text — nothing usable was delivered.",
-  "flags": [
-    "empty_output"
-  ],
-  "avg_score": 3.81,
+  "last_analyzed": "2026-12-18T12:20:47Z",
+  "quality_score": 4,
+  "assessment": "Substantive, well-structured multi-item digest with dated sourcing, specific figures, and genuinely analytical 'why it matters' lines; correctly notes pending/unconfirmed status (votes, activation) rather than overclaiming.",
+  "flags": [],
+  "avg_score": 3.82,
   "history": [
     {
       "date": "2026-12-07",
@@ -132,6 +130,12 @@
       "date": "2026-12-18",
       "score": 1,
       "ts": "2026-12-18T00:21:02Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 4,
+      "ts": "2026-12-18T12:20:47Z",
       "harness": "claude"
     }
   ]
