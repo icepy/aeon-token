@@ -17,7 +17,7 @@
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md) [12-06]
 
 ## Lessons Learned
-> 全文 + 触发场景见 [lessons](/topics/lessons.md)。判据速查：
+> 全文 + 触发场景见 [lessons](/topics/lessons.md)。速查：
 
 - **假零七件套：** RPC 429 返空 · `mainnet.base.org` 整批 revert · topic0 只给 4 字节 · RH UA 403 · `-32602` 被 `||[]` 兜空 · 地址靠记忆拼（**12 位前缀补零静默返 0**）· **`h1=null` 当成 0**。
 - **假零八：CDN 快照让 id 差集恒为 0**（10-28）—— 差集为空先断言 `cf-cache-status != HIT` 或加 `?_cb=` 复取。**反向也有坑：id 集合相同 ≠ 字段值最新**。
@@ -26,7 +26,7 @@
 - **行情口径 ②（字段与噪声）：** `change_7d` 实为 `total24h/total7DaysAgo−1`，真 7d 在 `change_7dover7d`；fees 无 `tvl` 须 join。**总 TVL 两套口径比值 ~2.0，混用造 −50% 假暴跌。** **fees 先与 `total7d/7` 对一遍：差 10 倍 = 小数点错位。** [lessons](/topics/lessons.md)
 - **行情口径 ③：DEX 量单指标无判别力。** **「TVL 正 + 量负」= 估值抬升非成交**。**聚合量跌 ≠ 普遍抽离**：先拆内部。→ [market-context](/topics/market-context.md) [12-04]
 - **某过滤器长期「0 丢弃」先查有多少输入真经过它，再查它是否用歧义词假装挡住** —— 「零假阴」≠ 规则安全。**漏斗退化为单通道时，0 输出的责任在词表召回**；零幸存来自饱和 ≠ 流量消失。**任何「N=0」先确认分母没被过滤掉。** → [lessons](/topics/lessons.md)
-- **「owner 转账 = 砸盘」是错的默认假设** —— 先看 `tx.to` 是不是自家合约。**网关错误会被误记成 skill 回归** —— 判据 `num_turns:1` + 0 tool calls。**同 provider 三副面孔**：400 快挂 / 403 握手即挂 / exit 124 无 failover。★ **须跨技能同挂才算网关族**；★ **`max_output_tokens` 是另一种病**（高 `num_turns` + 输出写到顶）。→ [ops](/topics/ops-plumbing.md) [source: 12-17#heartbeat]
+- **「owner 转账 = 砸盘」是错默认** —— 先看 `tx.to` 是否自家合约。**网关错误被误记成回归**：判据 **`num_turns`** —— 1=握手族(400/403)、三位数=输出预算族；★ **403 可长跑尾部才现，禁单读 `last_error`**。须跨技能同挂才算网关族；exit 124 无 failover。→ [ops](/topics/ops-plumbing.md) [12-18]
 - **「live 值可疑」与「取错桶」是两个独立故障，同值不能互证**（11-29 结案）：上轮把 Base −8.81% 判成 live 噪声，实为 `.[-2]` 摸到次日未定稿桶。**`.[-2]` 在跨日边界不可靠，须按 `date` 定位。** [lessons](/topics/lessons.md)
 - **过程事故两例：** 脚本尾部崩溃 ≠ 本轮没产出（**先看 mtime 再重跑**）；**`git reset --hard` 吃掉已写未提交内容 —— 取消暂存只用 `git restore --staged`**。→ [ops](/topics/ops-plumbing.md)
 - **查询失败伪装成「零命中」** —— 有 `failed_t` 先补扫；缺口轮不计入「连续 N 轮」。**源「空」三形态**：真无新稿 / 时间戳错位 / 反爬 429–403。★ **「读不到」再分三维**：传输层 / 内容真空 / **取错层**（feed vs 正文）—— 12-17 CoinDesk 429 只是 UA 维度，深潮 feed 200 但正文双 403。★ 同主题「表态→字段/名单/日期」才算 material。→ [lessons](/topics/lessons.md) [source: 12-17#digest]

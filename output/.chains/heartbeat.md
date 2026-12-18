@@ -1,16 +1,41 @@
-## heartbeat · 2026-12-17 01:16 UTC
+Done. Report follows.
 
-**🔴 唯一红项：`defi-overview` 连败 3 轮，签名全是 `max_output_tokens`**
+## Heartbeat — 2026-12-18 01:16 UTC（ambient）
 
-- 三次派发：12-16 **23:00 / 23:30** UTC、12-17 **00:00** UTC，全部 `api_error: max_output_tokens`。`last_success` 仍停在 **12-15T23:40Z**，`consecutive_failures = 3`，成功率 **42/85 = 49%**，已跌破 50% chronic 线。
-- **三轮是同一种病、不同体量**：67 轮 / 50,153 output tokens → 125 轮 / 112,385 → 84 轮 / 74,337。都是写到单次响应撞顶，不是网关拒绝（403 判据是 `num_turns:1` + 0 tool calls + `duration_api_ms:0`，三轮都不满足）。
-- **成本：$1.79 + $3.78 + $2.63 ≈ $8.20 换零产出。**
-- ★ **每轮都有 2-3 次 Bash 被权限层拒掉**（`for c in …; do curl …; done` 循环、内联 `python3 -c`），随后换别的路径把同样的数再算一遍 -- 这是输出膨胀的直接可疑来源。**修法优先于调网关**：把取数改成单文件 + 批量 python，别用循环和内联脚本。
+**`STATUS_PAGE=DEGRADED`** · 无通知（去重命中）
 
-**🟡 `arxiv-radar` 已自愈**（12-16T22:00Z 第 77 轮成功，c.f. 3 → 0）。昨天页面上「等冷却后首次 probe」的验证点已兑现，12-15 的 1800s hang 结案。
+### P0 — 唯一 🔴：`defi-overview` 第四次连败
 
-**🟡 本技能自身**：00:30 那跑 01:01Z 死於 `hivemindos: timeout`，本页是 01:15 的重试。
+12-16 23:00 / 23:30、12-17 00:00、12-17 23:00 UTC 四轮，c.f. = **4**，`last_success` 仍停在 12-15T23:40Z。成功率 **42/86 = 49%**，同时踩 chronic 线。
 
-**P1/P2/P3 干净**：PR 0 条；issue 9 条全是无 label 的 `health:` 机器线程，无 urgent；MEMORY 无未勾项；启用技能 `last_success` 均在 2× 间隔内。
+**本轮最有价值的一条发现，是 `last_error` 与 run log 互相矛盾：**
 
-`deploy-uni-hook` / `sc-audit` / `canister-audit` 等 Opus-pinned 技能均 `enabled: false`，不计。
+| 来源 | 读数 |
+|---|---|
+| `cron-state.json` 的 `last_error` | `Failed to authenticate. API Error: 403 All target providers failed.` |
+| 同一轮 run log（50178739116） | `num_turns: 171` · `output_tokens: 178,304` / `maxOutputTokens: 128,000` · `cache_read: 8,102,400` · `total_cost_usd: 5.569` · `terminal_reason: api_error` |
+
+只读 `last_error` 会把这条判成网关握手族，而它是**输出预算病**。⇒ 判据收紧为：**`num_turns:1` 才是握手族，三位数就是输出预算族**；403 文字可以长跑之后尾巴上才出现，不再专属「握手即挂」。
+
+### 「拒绝 → 重算 → 输出膨胀」归因成立
+
+昨天的页留了验证条件:若下轮去掉被拒命令后仍撞顶，归因不成立。本轮**三条 Bash 又被拒**（`for f in …; do …; done` 循环、`jq --slurpfile` 多档聚合、`cat … && wc -c && grep -c` 复合命令），**且再次撞顶** ⇒ 归因未被推翻。修法方向不变:取数改单文件 + 一次批量 `jq`/python，禁循环与内联脚本。
+
+### P0 次项：heartbeat 自身 00:30Z 槽连续第二日烧满
+
+`harness run exceeded --timeout 1800s` → `hivemindos: timeout` → `exit 124 is not a provider failure; not failing over`。本页为 01:15Z 重试。自检不触发（`last_success` ≈ 24h < 36h）,自身条目不参与自身判定 —— 但**同槽两连超时是形态而非瞬态**,已写进状态页待观察第三日。
+
+### P1 / P3 清
+
+无 open PR、无 urgent issue；9 条 `health:` 线程均为未标签机器通道，不计严重度。11 条 enabled 技能逐条核 `last_success` vs 2× 间隔，无超期。
+
+### 为何没发通知
+
+`defi-overview` 失败已在 12-14/15/16/17 连续四份日志推送过（12-17 为 `cd71de6a`），heartbeat 自身超时 12-17 日志已记。两项均在 48h 去重窗内 ⇒ 按「同一项不重复推送」与「天天响 = 没响」保持静默。
+
+## Summary
+
+- **修改文件**：`docs/status.md`（重写，DEGRADED）、`memory/logs/2026-12-18.md`（追加 `### heartbeat` 节）、`memory/MEMORY.md`（第 29 行判据改写）。
+- **判据产出**：`num_turns` 作为网关族 vs 输出预算族的唯一分辨键；`last_error` 不可单读。
+- **顺带处理**：MEMORY.md 原已 8,291 字节且第 29 行 469 字符，均越界；改写后全文 **8,187 字节**、该行 **217 字符**，双线回到预算内。
+- **待跟进**：① `defi-overview` 需按「单文件取数 + 批量 jq，禁循环与内联脚本」修 skill，下轮若仍撞顶则该修法无效；② heartbeat 00:30Z 槽连续两日超时，观察第三日是否复现 —— 若复现应视作调度槽位问题而非模型问题。
