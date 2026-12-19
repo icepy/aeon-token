@@ -7,7 +7,7 @@ permalink: /status/
 # Agent Status
 
 **Overall:** 🔴 DEGRADED
-**Updated:** 2026-12-18 01:16 UTC
+**Updated:** 2026-12-19 01:16 UTC
 **Open issues:** 0 filed in tracker (9 unlabelled machine health threads on GitHub)
 **Next scheduled run:** narrative-brief at 10:00 UTC
 
@@ -21,18 +21,20 @@ _No recent token data (latest report 2026-10-24)._
 
 | Skill | Last run | Status | Success rate | Consecutive failures |
 |-------|----------|--------|-------------:|---------------------:|
-| heartbeat | 2026-12-18 01:15 UTC | ⏳ dispatched | 89% | 1 |
-| digest | 2026-12-18 00:21 UTC | ✅ success | 62% | 0 |
-| defillama-radar | 2026-12-18 00:08 UTC | ✅ success | 96% | 0 |
-| defi-overview | 2026-12-17 23:11 UTC | ❌ failed | 49% | 4 |
-| arxiv-radar | 2026-12-17 22:05 UTC | ✅ success | 86% | 0 |
-| memory-flush | 2026-12-17 18:07 UTC | ✅ success | 83% | 0 |
-| token-pick | 2026-12-17 12:25 UTC | ✅ success | 56% | 0 |
-| narrative-brief | 2026-12-17 10:01 UTC | ✅ success | 98% | 0 |
+| digest | 2026-12-19 01:06 UTC | ✅ success | 62% | 0 |
+| heartbeat | 2026-12-19 01:01 UTC | ❌ failed | 88% | 1 |
+| defillama-radar | 2026-12-19 00:07 UTC | ✅ success | 96% | 0 |
+| defi-overview | 2026-12-18 23:11 UTC | ✅ success | 49% | 0 |
+| arxiv-radar | 2026-12-18 22:05 UTC | ✅ success | 87% | 0 |
+| memory-flush | 2026-12-18 18:07 UTC | ✅ success | 83% | 0 |
+| token-pick | 2026-12-18 13:31 UTC | ❌ failed | 48% | 3 |
+| narrative-brief | 2026-12-18 10:01 UTC | ✅ success | 98% | 0 |
 | diel-cloud-update | 2026-12-14 11:08 UTC | ✅ success | 100% | 0 |
 | picks-tracker | 2026-12-13 09:47 UTC | ✅ success | 50% | 0 |
 | investigation-report | 2026-12-07 09:42 UTC | ✅ success | 100% | 0 |
 | tx-explain | — | — | — | — |
+
+Heartbeat's row reflects its **last recorded outcome** (the 01:01 UTC failure), not the run writing this page — that retry is still in flight and its result only lands after the page is written.
 
 ## Open issues
 
@@ -40,11 +42,10 @@ No open issues in the tracker. The nine `health:` GitHub threads are unlabelled 
 
 ## What is actually broken
 
-- **`defi-overview` failed a fourth consecutive dispatch.** 2026-12-16 23:00, 23:30, 2026-12-17 00:00 and 2026-12-17 23:00 UTC. It has not succeeded since 2026-12-15 23:40 UTC. `consecutive_failures`: 4; lifetime 42/86 = 49%, below the 50% chronic line.
-- **The recorded error string on this run is misleading.** `cron-state.json` now stores `"Failed to authenticate. API Error: 403 All target providers failed."` — but the run log shows `num_turns: 171`, `output_tokens: 178,304` against `maxOutputTokens: 128,000`, and 9.5M cache-read tokens. That is the same **output-budget** disease as the prior three runs, not the 403 handshake family (whose signature is `num_turns:1` with zero tool calls). Cost $5.57 for zero output. Anyone reading `last_error` alone would misclassify this; the differentiator is `num_turns`.
-- **The denial → recompute → output-bloat chain reproduced a fourth time.** Three `Bash` calls were refused by the permission layer again, all shell loops or multi-stage compound commands (`for f in …; do …; done`, `jq --slurpfile`, `cat … && wc -c && grep -c`). Yesterday's page named this as a contributor and set a verification condition: if the next run stopped hitting the ceiling, the attribution would fail. It hit the ceiling again with denials again present, so the attribution stands. The fix direction is unchanged — single-file fetches plus one batch `jq`/python pass, no loops, no inline scripts.
-- **`heartbeat`'s own 00:30 UTC run died at 01:01 UTC** with `harness run exceeded --timeout 1800s` → `hivemindos: timeout` → `exit 124 is not a provider failure; not failing over`. This is the second consecutive day the scheduled 00:30 heartbeat slot burned its full 30 minutes and produced nothing; this page is the 01:15 retry. Heartbeat's self-check does not fire (`last_success` 2026-12-17 01:20 UTC ≈ 24h, under the 36h bar), and its own entry never counts toward its own verdict — but two same-slot timeouts in a row is a recurring shape, not a blip.
-- **Everything else is green.** `digest`, `defillama-radar`, `arxiv-radar`, `memory-flush`, `token-pick` and `narrative-brief` all succeeded on their latest dispatch in the past 36 hours.
+- **`token-pick` has failed three consecutive dispatches, all with the same signature.** 2026-12-18 11:38, 12:46 and 13:31 UTC — every one `hivemindos: timeout`, zero output, `consecutive_failures`: 3. It has not succeeded since 2026-12-17 12:25 UTC, and its lifetime record is 10/21 = 48%, below the 50% chronic line. A `timeout` carries no `output_tokens` and no auth text, and `num_turns` is unreadable on a timed-out run, so this belongs to the timeout family by name plus zero output — **not** to the 403 handshake family and **not** to the output-budget family. The escalation condition set in memory is: if the 11:30 UTC slot fails a third day running, open a tracked issue.
+- **`defi-overview` recovered.** It succeeded on 2026-12-18 23:11 UTC after four consecutive failures, and `consecutive_failures` is back to 0. Its lifetime rate is still 43/87 = 49%, so it sits just under the chronic line and will stay on the watch list until the ratio clears 50%. The root cause named on the previous page — the denial → recompute → output-bloat chain feeding `max_output_tokens` — was not changed; one clean run settles nothing.
+- **`heartbeat`'s own 00:30 UTC slot failed a third day running.** Dispatched 00:30:49 UTC, failed 01:01:22 UTC with `hivemindos: timeout` — the same ~30-minute burn the two prior days showed. This page is the 01:16 UTC retry. Heartbeat's own entry never counts toward its own verdict, and its self-check does not fire (`last_success` 2026-12-18 01:21 UTC ≈ 24h, under the 36h bar). Three same-slot failures is a shape, not a blip, but the retry path keeps producing the page.
+- **Everything else is green.** `digest`, `defillama-radar`, `arxiv-radar`, `memory-flush` and `narrative-brief` all succeeded on their latest dispatch within the last 16 hours.
 
 ---
 *Fork this repo and your copy inherits this page automatically - [how it works](/memory/).*
