@@ -1,32 +1,32 @@
-ℹ️ digest · 2026-12-18
+ℹ️ rss digest
 
-*rss - 2026-12-18*
+*rss - 2026-12-19*
 
-_TL;DR: 抗量子从「时间表竞赛」进入「选哪个密码学方案」的分歧期 -- 比特币开发者撤回强制机制，以太坊这边 Circle 与核心开发者在 NIST 与非 NIST 之间公开对立。_
+_TL;DR: 抗量子从「时间表」下沉到「谁先上线」-- 今天 Bittensor 已上 ML-DSA 主网、以太坊把整个 Hegotá 砍成单一 PQ 升级，交易所侧则把 TradFi 永续推到 100 倍杠杆。_
 
-1. *比特币开发者撤回 Waystone 的「Tripwire」强制关停机制*
-   Pieter Wuille 12-17 在 Delving Bitcoin 发布修订版，去掉一旦 P-521 被破就自动冻结该路径的紧急开关，改为自愿迁移；新增 P2MR 输出类型（draft BIP-360，尚未激活），支持 P-521 Schnorr + 哈希基 SHRINCS 及两者组合，单独用 secp256k1 不再允许。
-   Why it matters: 强制条款一撤，抗量子迁移就只剩「劝用户换地址」，没有共识层兜底；无激活高度、无日期。
-   https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers
+1. *Bittensor 验证者与治理密钥已切 ML-DSA，留 5 分钟「断熔开关」*
+   采用 NIST 标准的 ML-DSA 签名，先覆盖验证者与治理密钥而非用户钱包；TAO 持有者、交易所、托管方地址/余额/质押不变，迁移自愿。若触发，治理可在决策后 5 分钟内停用旧椭圆曲线签名的转账，持币人可用零知识证明凭原助记词迁移。
+   Why it matters: 这是主流网络里第一个把 PQ 签名放到共识层且真上线的，以太坊的账户层 PQ 迁移还停在 devnet。
+   https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121
 
-2. *Circle 要求以太坊采用 NIST 标准 ML-DSA-65，与核心开发者的 leanSPHINCS 正面冲突*
-   在 ACDE 第 251 次会议上，Circle 首席软件工程师 Mira Belenkiy 称每天签署 7 万笔，gas 与性能成本使非 NIST 方案不可行；RedStone 已在 Sepolia 为 4 只代币化基金（含 BUIDL）测试 ML-DSA，验证成本约 30 倍。EIP-8557 提案为 ML-DSA-44 原生验证。
-   Why it matters: 监管合规正在成为选型的第一约束；若监管方只认 NIST，以太坊的技术偏好将让位。
-   https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade
+2. *以太坊砍掉 20 项 Hegotá 提案，升级被缩成纯抗量子迁移*
+   12-17 ACDE 通过 EIP-7851（既有账户迁出易受量子攻击的签名密钥）与 EIP-8151（改变这些账户的签名验证方式），并确定 leanSPHINCS 为哈希基方案；另两个 NIST 方案待 12-21/22 决定。Hegotá devnet 12-21 启动，规格 12-29 定稿，主网时间未定；Glamsterdam 仍钉 2027-01-26。
+   Why it matters: 用功能广度换密码学就绪，等于把整个升级周期押在 PQ 上 -- Hegotá 的主网窗口被挤到 Glamsterdam 之后。
+   https://www.theblock.co/news/ecosystems/2026-12-18-ethereum-developers-dump-20-hegota-proposals-prioritize-post-quantum-security-456159
 
-3. *Aave 提议从国库出至多 39,639 ETH（约 $5,300 万）填补 Kelp 坏账*
-   TokenLogic 以 Direct-to-AIP 提交，与 DeFi United 其他参与方共同结清以太坊核心 52,964 WETH 缺口；Arbitrum 另 29,835 WETH（约 $4,000 万）不在本次范围，等纽约法院解冻约 30,766 ETH 后再处理。
-   Why it matters: 这是 4-18 Kelp 桥被盗（约 $2.93 亿）八个月后，损失首次由协议国库而非储户承担；仍待投票，未通过。
-   https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt
+3. *SEC 不行动函：Bullish/Equiniti 可把传统股票 1:1 转成链上股份*
+   12-18 由公司财务部出具，允许发行人在券商簿记与链上形式间双向转换合规股票，前提是持有人权利不变（投票、分红、公司行动全保留、不增发）。产品名 Digital Share Bridge，目标 2027 年初上线。Equiniti 服务约 3,000 家发行人、逾 2,000 万股东；Bullish 对 Equiniti 的 42 亿美元收购预计 1-06 交割。
+   Why it matters: 与 12-16 WisdomTree 那条合起来，SEC 一周给了两份同型函 -- 「代币即股份本身」这条口径正在被反复确认，而非一次性特例。
+   https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares
 
-4. *FBI 披露 TraderTraitor 用虚构公司 CITA Lab 招聘钓加密企业*
-   至少自 2026 年 7 月下旬起，朝鲜关联团伙在 LinkedIn、Job3.co、X 与脉脉发布 devops 岗位，诱使应聘者运行伪装成技术测试的恶意代码；四个域名 citalab.com/.net 及 git 子域于 10 月下线。Chainalysis 计年内逾 40 起、近 $80 亿被盗。
-   Why it matters: 攻击入口从协议漏洞前移到人事流程，工程团队招人即暴露面。
-   https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080
+4. *SEC 撤销 Reg NMS 规则 611 与 610(e)，2005 年至今的撮合约束退场*
+   12-18 通过，规则 611 禁止劣于其他交易所报价成交、610(e) 限制锁定/交叉报价，同时删改 Rule 600 相关定义与 NBBO 口径。生效日为《联邦公报》刊登后 180 天。主席 Atkins 称其「抑制投资者选择、鼓励寻租」。官方预计散户成交质量基本不变，机构大单受益。
+   Why it matters: 全文未提代币化证券或链上交易场所 -- 对链上撮合无直接豁免，别把它读成链上交易所的松绑。
+   https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e
 
-5. *日本执政联盟拟取消信托型稳定币的受益人逐笔申报*
-   LDP 与维新会定稿 FY2027 税改大纲，取消信托受益权转让时的受益人个别报告义务；适用 2027-01-01 起发生的事项，但仍须 2027 年通常国会立法通过。受影响包括 SBI 的 JPYSC、三大行在研产品、JBF 的 EJPY。
-   Why it matters: 现行规则下受托人无从知晓钱包间转账，链上可转让性被卡在税务申报上；放开后日元稳定币才谈得上自由流通。
-   https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092
+5. *币安上 4 张 USDC 结算 TradFi 永续，黄金白银最高 100 倍*
+   标的为黄金、白银、SanDisk（SNDK）与三倍做多半导体 ETF（SOXL），12-21 上线，7×24 交易；杠杆上限分别 100/100/75/50 倍。CEO Richard Teng 称 TradFi 已占币安永续成交量的 35%，按其 11 月约 2.25 万亿美元的量推算为 7000-8000 亿美元/月。
+   Why it matters: SOXL 自带 3 倍日重置叠加 50 倍，名义敞口可达 150 倍；股票类永续第一次进了单一股票与杠杆 ETF。
+   https://www.theblock.co/news/markets/2026-12-18-binance-adding-usdc-settled-perpetuals-chip-stocks-precious-metals-456186
 
-*Also worth a glance:* 越南财政部新规 12-18 生效，服务商须实时披露交易数据、每日向国家证券委员会报送、记录留存 10 年 · Curve TwocryptoMath v2.1.0 整数溢出（banteg 11-05 报告，涉 7 链 75 池、当时约 $67 万，12-17 发 v3.1.0 修复，无链上利用证据） · 四组休眠地址 12-17/18 合计移动 2,037.79 BTC（约 $9,180 万），最早一组自 2011-05 未动
+*Also worth a glance:* Coinbase 因 KYC 供应商 AU10TIX 11-25 遭入侵于 12-18 终止合作，受影响客户数未披露，资金与证件号未涉 · 法国 2027 预算经 49.3 条通过，稳定币兑换税与自托管申报（10 万欧门槛）双双被删，仅留拒交信息每次 1 万欧元罚款 · 德州 PUCT 把大型负载输电费从「夏季 4 个峰值」改为「全年 12 个月峰值」，新增 ≥75MW 接入须按合同峰值 85% 付 15 年

@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-18T12:20:47Z",
+  "last_analyzed": "2026-12-19T01:05:52Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured multi-item digest with dated sourcing, specific figures, and genuinely analytical 'why it matters' lines; correctly notes pending/unconfirmed status (votes, activation) rather than overclaiming.",
+  "assessment": "Substantive, well-structured RSS digest with dated items, per-item 'why it matters' analysis, and plausible source URLs; specifics are internally consistent and plausibly sourced, though not independently verifiable here.",
   "flags": [],
-  "avg_score": 3.82,
+  "avg_score": 3.83,
   "history": [
     {
       "date": "2026-12-07",
@@ -136,6 +136,12 @@
       "date": "2026-12-18",
       "score": 4,
       "ts": "2026-12-18T12:20:47Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 4,
+      "ts": "2026-12-19T01:05:52Z",
       "harness": "claude"
     }
   ]
