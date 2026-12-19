@@ -550,3 +550,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-19,defillama-radar,claude-opus-5-5,88832,61931,5225344,0
 2026-12-19,digest,claude-opus-5-5,89485,50535,2346880,0
 2026-12-19,heartbeat,claude-opus-5-5,75031,35892,1380096,0
+2026-12-19,narrative-brief,claude-opus-5-5,7823,689,88320,0

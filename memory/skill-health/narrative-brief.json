@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-18T10:01:27Z",
+  "last_analyzed": "2026-12-19T10:01:26Z",
   "quality_score": 3,
-  "assessment": "Legitimate no-op: check.py ran cleanly (http=200, 13505 bytes), applied per-section sha256 and 14-day tag TTL dedupe, and correctly suppressed notification as UNCHANGED; counts and status are plausible and self-consistent, though as a no-change run it offers no substantive content beyond the status report.",
+  "assessment": "Legitimate completed no-op: remote fetch verified (http=200, 13505 bytes), 0 new sections, 26 tags deduped within TTL, notify correctly skipped — task executed adequately but delivered no substantive content.",
   "flags": [],
-  "avg_score": 3.47,
+  "avg_score": 3.43,
   "history": [
-    {
-      "date": "2026-11-19",
-      "score": 4,
-      "ts": "2026-11-19T10:02:00Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-20",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-18",
       "score": 3,
       "ts": "2026-12-18T10:01:27Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 3,
+      "ts": "2026-12-19T10:01:26Z",
       "harness": "claude"
     }
   ]
