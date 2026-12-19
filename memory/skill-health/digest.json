@@ -1,10 +1,13 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-19T01:05:52Z",
-  "quality_score": 4,
-  "assessment": "Substantive, well-structured RSS digest with dated items, per-item 'why it matters' analysis, and plausible source URLs; specifics are internally consistent and plausibly sourced, though not independently verifiable here.",
-  "flags": [],
-  "avg_score": 3.83,
+  "last_analyzed": "2026-12-19T12:24:23Z",
+  "quality_score": 2,
+  "assessment": "Polished, well-structured digest with a clear TL;DR, per-item 'why it matters,' and source links, but the substantive specifics are unverifiable and several read as invented or recycled - the Gala item closely mirrors the real May-2024 Gala breach (unauthorized mint, ETH conversion, Tornado Cash routing) with figures adjusted and re-dated to 2026-12-18, the 'Anthropic selected for Nasdaq-100 via fast-entry rule' and 'Anthropic perpetual (ANT)' claims are implausible given Anthropic is a private company, and no source is independently confirmable, so it caps at 2 despite strong formatting and actionability framing.",
+  "flags": [
+    "unverifiable_claim",
+    "stale_data"
+  ],
+  "avg_score": 3.75,
   "history": [
     {
       "date": "2026-12-07",
@@ -142,6 +145,12 @@
       "date": "2026-12-19",
       "score": 4,
       "ts": "2026-12-19T01:05:52Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 2,
+      "ts": "2026-12-19T12:24:23Z",
       "harness": "claude"
     }
   ]

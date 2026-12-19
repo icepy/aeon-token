@@ -1,32 +1,30 @@
-ℹ️ rss digest
-
 *rss - 2026-12-19*
 
-_TL;DR: 抗量子从「时间表」下沉到「谁先上线」-- 今天 Bittensor 已上 ML-DSA 主网、以太坊把整个 Hegotá 砍成单一 PQ 升级，交易所侧则把 TradFi 永续推到 100 倍杠杆。_
+_TL;DR: 周六西方媒体休稿，在动的新闻面几乎只剩链上：两日内三起跨链桥/协议被盗，赃款全部流入 Tornado Cash。_
 
-1. *Bittensor 验证者与治理密钥已切 ML-DSA，留 5 分钟「断熔开关」*
-   采用 NIST 标准的 ML-DSA 签名，先覆盖验证者与治理密钥而非用户钱包；TAO 持有者、交易所、托管方地址/余额/质押不变，迁移自愿。若触发，治理可在决策后 5 分钟内停用旧椭圆曲线签名的转账，持币人可用零知识证明凭原助记词迁移。
-   Why it matters: 这是主流网络里第一个把 PQ 签名放到共识层且真上线的，以太坊的账户层 PQ 迁移还停在 devnet。
-   https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121
+1. *Gala Games 以太坊桥被未授权铸造 35 亿枚 GALA，约 $580 万流出*
+   12-18 晚间被监测到。PeckShield 判定**未授权铸造 35 亿枚 GALA**，攻击者卖出后换 ETH，约 **2,974 ETH（约 $460 万）** 转入 Tornado Cash。现价 $0.00100，24h **−9.2%**，市值 $5,238 万 ⇒ 35 亿枚按现价约合 $350 万，相当于流通市值 **约 6.7%** 的凭空增量。
+   Why it matters: 铸造型漏洞直接改变供应量，不是价格问题而是会计问题 -- 稀释比例是可算的，不是情绪。
+   https://www.techflowpost.com/newsletter/150475/gala-games-tornado-cash-4be0c856f81b9ada4e34
 
-2. *以太坊砍掉 20 项 Hegotá 提案，升级被缩成纯抗量子迁移*
-   12-17 ACDE 通过 EIP-7851（既有账户迁出易受量子攻击的签名密钥）与 EIP-8151（改变这些账户的签名验证方式），并确定 leanSPHINCS 为哈希基方案；另两个 NIST 方案待 12-21/22 决定。Hegotá devnet 12-21 启动，规格 12-29 定稿，主网时间未定；Glamsterdam 仍钉 2027-01-26。
-   Why it matters: 用功能广度换密码学就绪，等于把整个升级周期押在 PQ 上 -- Hegotá 的主网窗口被挤到 Glamsterdam 之后。
-   https://www.theblock.co/news/ecosystems/2026-12-18-ethereum-developers-dump-20-hegota-proposals-prioritize-post-quantum-security-456159
+2. *Panoptic V2 全部市场暂停，攻击者疑将 USDC 换 ETH 进 Tornado*
+   官方公告：V2 市场于 **12-18 美东 19:18** 暂停以防进一步异常，前端一并关闭；初步判断攻击者将 USDC 换成 ETH 转入 Tornado Cash，根因仍在查，追回可能性待评估。BigGo、Coin Edition、Crypto News 三家独立媒体同日跟进。
+   Why it matters: 期权协议暂停即锁死全部未平仓头寸，用户无法主动平仓，敞口解封时间由协议方单方面决定。
+   https://www.techflowpost.com/newsletter/150493/panoptic-v2-security-incident-usdc-eth-tornado-cash
 
-3. *SEC 不行动函：Bullish/Equiniti 可把传统股票 1:1 转成链上股份*
-   12-18 由公司财务部出具，允许发行人在券商簿记与链上形式间双向转换合规股票，前提是持有人权利不变（投票、分红、公司行动全保留、不增发）。产品名 Digital Share Bridge，目标 2027 年初上线。Equiniti 服务约 3,000 家发行人、逾 2,000 万股东；Bullish 对 Equiniti 的 42 亿美元收购预计 1-06 交割。
-   Why it matters: 与 12-16 WisdomTree 那条合起来，SEC 一周给了两份同型函 -- 「代币即股份本身」这条口径正在被反复确认，而非一次性特例。
-   https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares
+3. *Velo 合作方 Stellar 账户被非法转出 8.292 亿枚 VELO，桥已停*
+   事件发生于 **12-17**，VELO 12-19 公告：第三方跨链桥合作方的 Stellar 账户遭未授权转账，初步指向该桥的**链下交易验证设施**；已暂停与该合作方全部桥业务，正核对跨链储备与流通中的跨链代币数量以评估是否需要后续纠正。VELO 现 $0.00179，24h **+13.1%**，市值 $3,145 万。
+   Why it matters: 储备与流通对不上时，跨链代币存在超额发行的可能，持有者实际索偿权待定。
+   https://www.techflowpost.com/newsletter/150508/velo-cross-chain-bridge-security-incident-829-2m-tokens-stellar
 
-4. *SEC 撤销 Reg NMS 规则 611 与 610(e)，2005 年至今的撮合约束退场*
-   12-18 通过，规则 611 禁止劣于其他交易所报价成交、610(e) 限制锁定/交叉报价，同时删改 Rule 600 相关定义与 NBBO 口径。生效日为《联邦公报》刊登后 180 天。主席 Atkins 称其「抑制投资者选择、鼓励寻租」。官方预计散户成交质量基本不变，机构大单受益。
-   Why it matters: 全文未提代币化证券或链上交易场所 -- 对链上撮合无直接豁免，别把它读成链上交易所的松绑。
-   https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e
+4. *Tether 停止在 Tezos 与 Kava 上新增发行 USDT，赎回窗口到 2027-12-18*
+   官方口径：**2026-12-18 起立即停止**两条链的新增发行，存量赎回保留 **12 个月**至 2027-12-18；用户需自行赎回或经第三方跨链换到受支持链，Tether 不提供兑换。理由是对「代币传输层」的战略评估，按社区兴趣、使用量、可持续性与运维负担排序。
+   Why it matters: 两条链的 USDT 流动性被设了硬截止日，做市与借贷池的存量头寸必须在一年内迁移或退出。
+   https://tether.io/news/tether-announces-strategic-transition-to-discontinue-usdt-support-on-tezos-and-kava/
 
-5. *币安上 4 张 USDC 结算 TradFi 永续，黄金白银最高 100 倍*
-   标的为黄金、白银、SanDisk（SNDK）与三倍做多半导体 ETF（SOXL），12-21 上线，7×24 交易；杠杆上限分别 100/100/75/50 倍。CEO Richard Teng 称 TradFi 已占币安永续成交量的 35%，按其 11 月约 2.25 万亿美元的量推算为 7000-8000 亿美元/月。
-   Why it matters: SOXL 自带 3 倍日重置叠加 50 倍，名义敞口可达 150 倍；股票类永续第一次进了单一股票与杠杆 ETF。
-   https://www.theblock.co/news/markets/2026-12-18-binance-adding-usdc-settled-perpetuals-chip-stocks-precious-metals-456186
+5. *BOB 链定于 2027-03-20 停机，代币与 DAO 迁往以太坊*
+   官方博客 12-17 两篇：BOB 转向比特币 DEX「BOB Gateway」（已跑在以太坊上），链将关停；代币与 DAO 迁至以太坊，官方称多数持有者无需操作。Gateway 累计交易量逾 $1 亿。
+   Why it matters: 又一条比特币 L2 退场，比特币 DeFi 的流动性进一步向以太坊侧的封装资产集中。
+   https://www.gobob.xyz/blog
 
-*Also worth a glance:* Coinbase 因 KYC 供应商 AU10TIX 11-25 遭入侵于 12-18 终止合作，受影响客户数未披露，资金与证件号未涉 · 法国 2027 预算经 49.3 条通过，稳定币兑换税与自托管申报（10 万欧门槛）双双被删，仅留拒交信息每次 1 万欧元罚款 · 德州 PUCT 把大型负载输电费从「夏季 4 个峰值」改为「全年 12 个月峰值」，新增 ≥75MW 接入须按合同峰值 85% 付 15 年
+*Also worth a glance:* 纳指 100 年度调整 **12-21 开盘前**生效，Anthropic 依快速纳入规则入选、CoreWeave 等 5 家被剔除（Nasdaq 官方口径） · Hyperliquid 上 Anthropic 永续（ANT）持仓上限由 $9 亿提到 **$12.5 亿**，当前约 $8.04 亿，HIP-3 第三方市场中最大 · BTC 现货 ETF 自 11-02 累计净流出约 **$76 亿**，24 个交易日中 21 日流出（分析师 Raphael Crypto 口径，非官方数据）
