@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-18T23:11:03Z",
+  "last_analyzed": "2026-12-19T23:08:52Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured one-pass read covering TVL, movers, fees, DEX vol, stables, two-tier yields, macro, breadth, F&G and prediction markets with an explicit rotation take, conviction and evidence; data-quality transparency (per-source ok/fail, empty-mover artifact verification, real-yield skepticism) is strong, but the skill's tracked-protocol positions/health section is absent and a couple of items are shaky (Kalshi listed as a DEX; Lido +330% fee spike unexplained beyond 'staking volume'), with price levels internally consistent but not independently verifiable.",
+  "assessment": "Complete one-pass read covering every required element (regime take, TVL/chains, movers, fees, DEX volume, stables, real vs incentive yields, F&G, breadth, prediction market) with coherent internal logic and a notable self-correction of the prior day's T+1 bucket revision; figures are plausibly API-sourced and mutually consistent (e.g. sub-$50k BTC pricing the 'BTC hits $50k' market at 57.5%), though a few line items (Robinhood Chain at ~$1B TVL, 38% base APY on a vanilla V3 pool, stables shrinkage arithmetic) would need source-level confirmation.",
   "flags": [],
-  "avg_score": 4.07,
+  "avg_score": 4.1,
   "history": [
-    {
-      "date": "2026-11-04",
-      "score": 3,
-      "ts": "2026-11-04T23:09:34Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-05",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-18",
       "score": 4,
       "ts": "2026-12-18T23:11:03Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 4,
+      "ts": "2026-12-19T23:08:52Z",
       "harness": "claude"
     }
   ]
