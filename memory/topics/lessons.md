@@ -4,7 +4,7 @@ description: Detail behind the one-line lessons in MEMORY.md, kept here so MEMOR
 tags:
   - lessons
   - runbook
-timestamp: 2026-12-18T18:20:00Z
+timestamp: 2026-12-19T00:20:00Z
 ---
 
 # Lessons learned — archive
@@ -22,6 +22,18 @@ MEMORY.md carries the one-line form of each lesson. This file holds the detail.
 - **监控盲区：Path C 只读 ERC-20 logs，看不到 native ETH。** Robinhood 无 key 时 `onchain-monitor` 走 Path C，因此"staging 钱包被充 gas"这类触发器永远不会响，需要额外跑 `eth_getBalance` 轮询。
 
 ## 假零与断层
+
+### 「合计」类数字一律回脚本求和，禁心算 —— 报告已发出才发现基数混用（2026-12-19 新增）
+
+**defillama-radar R54 过程事故。** 报告初稿写「链命中贡献 +13 / 净变 **+20** / 剩余 **+7**」。逐链数字全对（九条逐条核对无误），错在把两个不同分母并排相减：**全量链槽 15913→15926 = +13** 与 **白名单 11 链命中 6671→6685 = +14** 是两列，混用后心算「净变 +20、剩余 +7」。真实剩余是 **+1**。
+
+**为什么难发现：** 逐链读数全对，错误只在于「合计」这一层的算术；报告里它只占一行，且 notify 已在 send 阶段发出，不再有二次核对窗口。
+
+**纪律：**
+- 任何「合计 / 净变 / 剩余」先 `sum()` 打印，把返回值直接抄进报告，不经过心算。
+- 剩余 = 净变 − 贡献，必须由脚本一次算完并同时打印三个数（贡献 / 净变 / 剩余），不许分行手搓。
+- 「全量链槽」与「白名单命中」是两个不同分母，`chains` 全量计数（15926）永远不能拿去和白名单命中（6685）相减。
+- 已发出的通知按 12-09 纪律不重发，但 `report.md` / topic / log 三处必须改到对，并在日志里写明「已发出的通知带的是旧数」—— 否则下一轮读日志会把错数当基线。
 
 ### 「流出」不等于「卖出」：归因到终点之前不要称它为压力
 

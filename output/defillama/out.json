@@ -1,32 +1,16 @@
 [
  {
-  "id": "9677",
-  "name": "Obex",
-  "slug": "obex",
+  "id": "9695",
+  "name": "SaabFi",
+  "slug": "saabfi",
   "chains": [
-   "Ethereum"
+   "Base"
   ],
-  "tvl": 229112582.10693067,
-  "category": "Onchain Capital Allocator",
-  "listedAt": 1797477154,
+  "tvl": 523.2269556226955,
+  "category": "Lending",
+  "listedAt": 1797626638,
   "url": "",
-  "description": "Obex has a $2.5B mandate to incubate institutional grade stablecoin projects that bring innovative and diversi",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- },
- {
-  "id": "9678",
-  "name": "The Prospectors Reserve",
-  "slug": "the-prospectors-reserve",
-  "chains": [
-   "Robinhood Chain"
-  ],
-  "tvl": 658.7395557245352,
-  "category": "Reserve Currency",
-  "listedAt": 1797477404,
-  "url": "",
-  "description": "A reserve currency backed by a vault of USDG. Every Prospector Coin ($PROSPECT) can be cashed in at the vault ",
+  "description": "SaabFi is a lending protocol on Base that lets borrowers use cbBTC as collateral for fixed-rate, 60-day USDC l",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false

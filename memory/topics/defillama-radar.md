@@ -6,7 +6,7 @@ tags:
   - discovery
   - defillama
 resource: https://api.llama.fi/protocols
-timestamp: 2026-12-18T00:10:00Z
+timestamp: 2026-12-19T00:15:00Z
 ---
 
 # DefiLlama Radar
@@ -286,6 +286,44 @@ DefiLlama 的 `listedAt` 覆盖不全且**缺失不随机** —— 缺的是头�
 - **链命中数不是新增数的函数（第三次记）**：`Hyperliquid L1` 217 → **218** 而本轮无该链新增；`Robinhood Chain` 330 → **333** 而新增里只有 `Own` 一条真挂该链 ⇒ 均为老条目补 `chains`。
 - 两个方向差集：`only_raw=[]` · **`only_seen=['4818','5496']`**。
 - **CF 双取通过**：常规 `HIT`（etag `W/"6b08c2e9-945c90"`、`last-modified Thu, 26 Nov 2026 23:38:17 GMT`、age 58），`?_cb=20261127a` + `no-cache` 源站 `MISS`，**etag 与 last-modified 逐字符相同、9123 个 id 两向差集均空、逐条字段差异 0 条** ⇒ 本轮 8 条新增不是缓存假零。
+
+## 本轮漏斗口径（12-19 第 54 轮）
+
+全量 **9297**（上轮 9281，**+16**）· 新增 id **16**（可报 **1** / 过滤 **15**）· `seen` 命中 9281 · `parent` 13 · `category` 2 · 链白名单 0 · 重报 0 · `STATUS: DEFILLAMA_RADAR_OK`，非基线轮、无 ⚠️。**报告级 1 ⇒ 已发、`9695` 标 `notified=2026-12-19`**；seen 写入 9300 条、`notified is None` 计数 0。
+
+### 唯一可报 `9695 SaabFi`
+
+`Base` · `Lending` · `tvl=$523.23`（含 `borrowed=$399.91`）· `address=base:0x2968E74dbafF075EC2E478E51A2bbb9974eD916E` · `domain=https://saabfi.com/` · `twitter=SaabFi` · `github=['SaabFi']` · `audits=0` · `listedAt=2026-12-18T20:43:58Z` · `parentProtocol=null` · `url=''` · 不在关注清单内。
+机制：cbBTC 抵押借**固定利率 60 天期 USDC**，**价格变动不触发清算**，只在还款截止 + 宽限期过后没收抵押品。口径原文：TVL 只计抵押金库里的 cbBTC，剔除公司自有 USDC；`borrowed` 计未偿本金。
+
+### 被挡 15 条：`parent` 11 + `Interface` 2，桥的两条最大
+
+`parent#gte`（`9680 GTE Perps` / `9692` / `9693`）· `parent#globe`（`9688`/`9689`）· `parent#perptools`（`9690`/`9691`）· `parent#layerzero`（`9694`）· `parent#kcalb-ltd`（`9681 INOLAH`/`9684`）· `parent#lean-client`（`9682 Lean AMM V2`，R52 已挡同 parent 的 `9669 Lean Launch`）· `parent#gum`（`9686 GUM Bridge` $1.99M）· `parent#native`（`9687 Native Core Bridge` **$13.00M**）。`category=Interface` 且无 parent：`9683 Kurai` · `9685 Banos Tools`（都挂在 Hyperliquid）。
+
+★ **桥是 new-TVL 的主要来源，而 `parent` 规则对桥最不友好**：被挡侧 TVL 前三里两条是桥（`9687` $13.00M 6 链、`9686` $1.99M 7 链），都只因 `parent` 出局。记结构事实，不改规则。
+
+### ★ 新形态：单次挂载、跨多 parent、围绕一个底层协议的接口矩阵
+
+`9688–9694` 里 6 条 `listedAt` **全部 `2026-12-18T21:06:51Z` 同秒**：Globe ×2、PERPTools ×2、GTE ×2 + LayerZero 自营 `ATLAS Spot`，底层同是 **LayerZero ATLAS 订单簿**（Zero 链上的 zone），只是各填各的 builder code。**既不是版本铺开**（parent 各异：`#globe`/`#perptools`/`#gte`/`#layerzero`）**也不是巧合**（同秒 + 同一底层）。⇒ 批量判据「须同 parent 或同赛道」里的「同赛道」应按**底层协议**而非 `category` 读：这 6 条 `category` 是 `Interface`/`Dexs` 混装，按 category 判会漏掉。同秒 ≥3 簇 34→**35**，最大仍 22。
+
+### 链命中「贡献 +13 / 净变 +14 / 剩余 +1」
+
+`Ethereum` 1925→**1926**（净 +1 / 贡献 2 / 剩余 **−1**）· `Base` 964→**968**（+4 / 3 / **+1**）· `Solana` 504→**504**（0 / 1 / **−1**）· `Binance` 1184→**1186**（+2 / 2 / 0）· `Optimism` 402→**402**（0 / 0 / 0）· `Robinhood Chain` 357→**359**（+2 / 2 / 0）· `Arbitrum` 1068→**1071**（+3 / 2 / **+1**）· `Ink` 35→**36**（+1 / 0 / **+1**）· `Hyperliquid L1` 232→**233**（+1 / 1 / 0）。11 链合计 6671→**6685**。
+贡献 13 集中在三条：`9686` 独占 7 槽、`9687` 独占 5 槽、`9695` 1 槽。负剩余（Ethereum −1 / Solana −1）**只能由老条目改写 `chains` 解释**，无新增可归因。四轮剩余 **+3 / 0 / +3 / +1** ⇒ 仍不可单读。★ **本轮过程事故**：初稿把净变写成 +20、剩余 +7（凭印象把 11 链"总槽"与"白名单命中"两列混用），实为 6671→6685 = **+14** / 剩余 **+1**；通知已发出、按 12-09 纪律不重发，只修 report/topic/log 三处。新纪律：**净变必须显式求和打印，不许心算。**
+
+### 三窗配平第十五次闭合 + 晚挂载第四次零残差
+
+以 R53 真锚点 `12-18T00:01Z` 的 **58/208/977** 为基线 → 本轮 **60/220/981**。滑出 14/4/12，分别**单日落在 12-11 / 11-18 / 09-19**，无跨日模糊段；滑入 16 = 本轮全部新增。`58−14+16=60` ✓ · `208−4+16=220` ✓ · `977−12+16=981` ✓。
+晚挂载复核：用当轮 payload 在 R53 锚点重算，**剔除本轮 16 条新 id** 后得 **58/208/977**，与 R53 记录值逐格一致 —— R50/R51/R52/R53 **四连零残差**。
+
+### 结构读数
+
+空链 1747→**1761(+14)** · `tvl=null` 2619→**2633(+14)** · **空链 ⊂ `tvl=null` 第二十七轮成立**（1761 条空链中 tvl 非空 0）· `listedAt` 缺失 **1679(+0)** · 空链∩缺失 **974(0)** · 未来 `listedAt` **0（连续第二十八轮）** · `max_id=9695` · 数字 id 9297 · 非数字 id **0（连续第十轮）** · 链标签 **528(+0)** · 链槽 15913→**15926(+13)** · 分布 0/1/2+ = **1761/5578/1958** · `url` 空 4089→**4093(+4) = 44.0%**。
+★ **`url` 方向与 R52/R53 相反**：新增 16 条里 `url` 非空 **12** 条、空 **4** 条（`9681`/`9682`/`9684`/`9695`）。R52 是 4/5 只有 `domain`、R53 是 5/6 —— 本轮配了前端 URL 的正是 Interface 子条目，`SaabFi` 属旧那类。**「新条目多数只有 `domain`」不能当常量。**
+
+### 缓存校验
+
+常规 `HIT`（etag `W/"6b25c3ee-97aafc"`、`last-modified Fri, 18 Dec 2026 23:38:22 GMT`）；`?_cb=1` + `no-cache` 取 **`MISS`**，etag 与 last-modified 与 HIT 份**逐字符相同**、两份各 9297 id、`only_a=[] only_b=[]`、逐条字段差异 **0 条**、全量 TVL 两份同为 **$367,188,429,183.31** ⇒ +16 非假差集，1 可报非缓存假零。链名白名单 11 条全 ≥3 命中，两组孪生各自非 0。
 
 ## 本轮漏斗口径（12-17 第 52 轮）
 
