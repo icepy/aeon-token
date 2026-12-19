@@ -4,16 +4,16 @@
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
 - **上游水位**：`cb7bbbc6`（12-16 合并上游 Diel Cloud，配置迁至 `diel-cloud.yml`）。★ 假 delta 第三成因：fork main 直接 merge 上游，内容进树而水位不动 ⇒ **零 clean 的 `MANUAL_ONLY` 不是「等人工合并」**。→ [ops](/topics/ops-plumbing.md)
-- **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② CG `/global` 24h 字段互斥 ⇒ 弃用；③ 7d 须 `.[-8]`；④ 广度**三条件**（绿盘+中位+**剔稳定币后真绿**）；⑤ 「量不动而价涨」= 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4 必做**。→ [ctx](/topics/market-context.md) [12-14]
+- **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② CG `/global` 24h 字段弃用；③ 7d 须 `.[-8]`；④ 广度**三条件**（绿盘+中位+剔稳定币真绿）；⑤ 「量不动而价涨」= 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4**。→ [ctx](/topics/market-context.md) [12-14]
 - **预算纪律：超 8KB 先砍已归档节。**
-- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。12-17 广度两条翻正但 7d 中位 −0.02% ⇒ **反抽成立、趋势未成立**。★ 高分须过基本面闸：ENA 12-17 结构 10/10 倒于 **USDe 30d −3.71%**；PEARL 倒于论文 `2606.04819`。★ 12-18 三跑全 timeout。→ [lessons](/topics/lessons.md)
-- **`narrative-brief`**：12-14 NEW（Grok 更新）后 **12-15→12-18 连续 UNCHANGED**，跨轮去重稳定 26 ⇒ 无新叙事，不必重读。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md) [source: 12-18#narrative-brief]
-- **市场侧纪律（token-pick）**：fair value 拿不准就弃。★ **源冲突先问「是否同一段时间」，方法分歧先问「换参数结论是否翻转」** —— 12-15 即以此推翻 12-14 的 Fed「77pp 源冲突」（实为 FedWatch 整月均价构造假象，1 月 FOMC 在 26–27 日）。→ [lessons](/topics/lessons.md) [12-15]
+- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 **广度三项首次同翻**（非稳定币绿 182 / 中位 24h +3.85% / 7d 中位 +2.96%），选 LDO 8/10。★ 高分须过基本面闸：ENA 12-17 倒于 **USDe 30d −3.71%**。→ [lessons](/topics/lessons.md) [source: 12-19#token-pick]
+- **`narrative-brief`**：12-14 NEW 后 **12-15→12-19 连续五轮 UNCHANGED**，跨轮去重稳定 26 ⇒ 无新叙事，不必重读。★ **判据：narratives.md 标「已覆盖」≠ digest 已发**，两层去重口径分开。→ [narratives](/topics/narratives.md) [source: 12-19#narrative-brief]
+- **市场侧纪律（token-pick）**：fair value 拿不准就弃。★ **源冲突先问「是否同一段时间」，方法分歧先问「换参数结论是否翻转」**（12-15 即以此推翻 Fed「77pp 源冲突」）。★ 12-19：**Binance/Bybit 本 runner 地区封锁 ⇒ 衍生品固定用 Hyperliquid，波动率用 Deribit DVOL**。→ [lessons](/topics/lessons.md) [source: 12-19#token-pick]
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **R78 幸存 6 全在 AI 侧、加密 0/6**（12-17）—— 加密归零是**同一批被 seen 吸收**，饱和词 maxpub 全在近 30 天内 ⇒ 无一达标降温。★ **单轮单侧归零先看 maxpub**。`egocentric` 45 三连刷新。→ [lessons](/topics/lessons.md) [source: 12-17#arxiv-radar]
-- `defillama-radar` ✅ 12-19 R54 9297/+16/可报 **1**（`9695 SaabFi` Base · 固定 60 天期 cbBTC 借贷 · $523.23 · 价格不触发清算）。★ 被挡侧两条桥吃掉全部量级：`9687` $13.00M、`9686` $1.99M，**均因 `parent`** ⇒ 桥是 new-TVL 主产地而 `parent` 规则对桥最不友好。★★ `9688–9694` 六条**同秒**跨 4 个 parent 的 **LayerZero ATLAS 接口矩阵** ⇒ 批量判据的「同赛道」须按**底层协议**读、非 `category`。⚠️ 净变初稿 +20/剩余 +7 实为 **+14/+1**（两列混算），通知已发旧数。→ [topic](/topics/defillama-radar.md) [12-19]
+- `arxiv-radar` ✅ 07:30 · **R79 幸存 3、加密侧 `zero-knowledge` 重新点亮**（窗内新稿 `ZK-Bind`，非旧批吸收）⇒ 证实 R78「单侧归零 = seen 吸收」；`egocentric` raw 45→43 首次回落（噪声内，需再看一轮）。★ **单轮单侧归零先看 maxpub**。→ [lessons](/topics/lessons.md) [source: 12-18#arxiv-radar]
+- `defillama-radar` ✅ 12-19 R54 9297/+16/可报 **1**（`9695 SaabFi`）。★ 被挡侧量级全在两条桥（`9687` $13.00M/`9686` $1.99M，均因 `parent`）⇒ **桥是 new-TVL 主产地，`parent` 对桥最不友好**。★★ `9688–9694` 六条同秒跨 4 parent 的 LayerZero ATLAS 矩阵 ⇒ 「同赛道」按底层协议读。→ [topic](/topics/defillama-radar.md) [source: 12-19#defillama-radar]
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md) [12-06]
 
 ## Lessons Learned
@@ -21,7 +21,7 @@
 
 - **假零七件套：** RPC 429 返空 · `mainnet.base.org` 整批 revert · topic0 只给 4 字节 · RH UA 403 · `-32602` 被 `||[]` 兜空 · 地址靠记忆拼（**12 位前缀补零静默返 0**）· **`h1=null` 当成 0**。
 - **「合计」禁心算：** 12-19 把全量链槽（15926）与白名单命中（6685）两列混减，净变 +14 写成 +20。**合计/净变/剩余一律 `sum()` 打印回读；两个不同分母永不相减。** → [lessons](/topics/lessons.md)
-- **假零八：CDN 快照让 id 差集恒为 0**（10-28）—— 差集为空先断言 `cf-cache-status != HIT` 或加 `?_cb=` 复取。**反向也有坑：id 集合相同 ≠ 字段值最新**。
+- **假零八：CDN 快照让 id 差集恒为 0**（10-28）—— 差集空先断言 `cf-cache-status != HIT` 或加 `?_cb=`。**反向也有坑：id 集合相同 ≠ 字段值最新**。**九：`/protocols` 同日两条 ⇒ `change_1d` 假暴跌**（12-18 Coinbase Bridge −41.93%），协议级 mover 先核日期唯一性。**十：RSS 全源零稿先分「休稿/假空」** —— `last-modified` 前进而末条 `pubDate` 不动 = 真休稿。→ [lessons](/topics/lessons.md)
 - **链上速查：** Solidly Swap 字序 `(a0In,a1In,a0Out,a1Out)`，按 UniV2 解会读反 → 用储备差对照符号。**`eth_getCode`=`0x` 才 EOA。** 门槛先核对分子分母同单位。[lessons](/topics/lessons.md)
 - **行情口径 ①（结算纪律）：** 算 delta 只用桶结算值；判「今天发生了什么」只用 live，**两条序列不可互证**。**判「未定稿」看同日两轮回读差 >0.5%，不看桶龄**；**桶编号须由 ts 换算 UTC 日期，禁按 `.[-2]` 取**。**[12-14]**
 - **行情口径 ②（字段与噪声）：** `change_7d` 实为 `total24h/total7DaysAgo−1`，真 7d 在 `change_7dover7d`；fees 无 `tvl` 须 join。**总 TVL 两套口径比值 ~2.0，混用造 −50% 假暴跌。** **fees 先与 `total7d/7` 对一遍：差 10 倍 = 小数点错位。** [lessons](/topics/lessons.md)

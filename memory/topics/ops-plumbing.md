@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-18T18:20:00Z
+timestamp: 2026-12-19T19:10:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -880,6 +880,17 @@ A new failure signature showed up, and it behaves differently from every gateway
 **★★ 第三族：超时，与上面两族都不同。** 12-18 `token-pick` 三跑全败（11:38Z / 12:46Z / 13:31Z），`last_error` 全为 `hivemindos: timeout`、零输出捕获、c.f.=3。同一时段 `heartbeat` 00:30Z 槽连续第二日烧满 `1800s`（`harness run exceeded --timeout 1800s` → `provider failed: hivemindos: timeout` → `exit 124 is not a provider failure; not failing over`）。⇒ **`timeout` 既不是 SDK 输出预算（无 `output_tokens` 读数可查），也不是 403 网关拒绝（无鉴权文字），`num_turns` 在超时轮里也读不到 —— 只能按 `last_error` 字面 + "零输出" 两特征归族。** 而**同槽连续两日超时是形态不是瞬态**，须观察第三日。
 
 [source: logs/2026-12-18#heartbeat] · [source: logs/2026-12-18#token-pick]
+
+## Update (12-19, heartbeat): 三族归族规则首次用于推送；同一 `token-pick` 会同时踩「超时」与「P3 超期」两条判据
+
+**`token-pick` 12-18 三连超时在 12-19 首次推送**（`eff0e766`，severity warn）：三跑 11:38/12:46/13:31Z 全 `hivemindos: timeout`、零输出、c.f.=3，`last_success` 停 12-17T12:25Z，生涯 **10/21 = 48%** ⇒ 超时族与 chronic 线两条 🔴 判据并列成立。去重理由：三跑发生在 12-18 午后**晚于**当日 heartbeat 落笔（01:16Z），前一日的日志只由 memory-flush 以「未处理（延续）」点名、**未走 notify** ⇒ 不在 48h 推送窗内，可推。
+
+- **★ `defi-overview` 自愈但判 🟡 不判 🟢**：12-18 23:11Z 成功、c.f. 4→0，但生涯 **43/87 = 49%** 差 1pp 未过 chronic 线，且上一页归因的「拒绝 → 重算 → 输出膨胀」链条**未做任何修改** ⇒ **一跑清白不构成修复证据**（12-02 已确立的「恢复 ≠ 修复」读法）。
+- **★ 同一技能可同时接近两条独立判据**：`token-pick` 的 `last_success` 年龄 **36.8h / 48h = 77%**，若 12-19 11:30Z 槽再挂，会在超时的同一天首次触发 **P3 超期** ⇒ 届时状态页不能再只写「三连超时」，两条判据会合流。**判据：P3 预算占用比例要与 c.f. 一起看，别只盯失败计数。**
+- **本技能自身 00:30Z 槽第三日失败**，但终止方式变了：前两日烧满 1800s 记 `exit 124`，本轮 00:30:49 派发 → 01:01:22 `hivemindos: timeout`（30 分钟即记失败）⇒ **同槽同族但终止路径不同，仍判形态而非瞬态**。自身条目不计入自身判定；自检 24h < 36h 不触发。
+- **P3 已改为脚本核算**（10 条有 cron 的 enabled 技能逐条比 `last_success` 年龄 vs 2× 间隔），不再目测 —— 与「合计禁心算」同族。
+
+[source: logs/2026-12-19#heartbeat]
 
 # Citations
 

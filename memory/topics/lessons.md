@@ -4,7 +4,7 @@ description: Detail behind the one-line lessons in MEMORY.md, kept here so MEMOR
 tags:
   - lessons
   - runbook
-timestamp: 2026-12-19T00:20:00Z
+timestamp: 2026-12-19T19:10:00Z
 ---
 
 # Lessons learned — archive
@@ -428,6 +428,12 @@ BTC 12 月阶梯反解隐含 σ 有明显**微笑**：47,500 → 69%、50,000 �
 - **🔴 「链命中连续上升 = 集中补链」这条读法被判据反证（2026-12-11）。** 12-10 把 `Base` 三连升（+3/+3/+2、三轮零新登记）结案为 backfill；12-11 `Base` 再 **+3**，但其中 **2 条是真新增**（`9612`/`9617`）⇒ **同一读数两轮含义相反**。**新判据：链命中增量必须先减掉本轮新增贡献，剩余才是 backfill；剩余=0 不能说「没补链」，剩余=3 也不能说「有补链潮」。** [source: logs/2026-12-11#defillama-radar]
 - **🟡 `url` 空是「先登记后补字段」的滞后，不是「项目没官网」（2026-12-11 首次定量，12-12/12-13 修正形状）。** 12-11 读 0.5–1 天 100% → … → 120–365 天 21.4% 后判「随登记龄单调」；**补 365d+ 桶后作废**：365 天以上 **52%**（2935/5634）⇒ 真实形状是**两段**（近期录入滞后 + 2022–2024 老条目从未录）。12-13 再进一步：`url` 空 **4101/9241=44.4%**，其中 `domain` 非空仅 **456（11.1%）**，3645 条两者皆空；近 7d 空 url 39 条中 **38 条有 `domain`** ⇒ 新条目是**先 `domain` 后 `url` 的录入次序滞后**，不是字段搬家。**判据：任何「字段为空 ⇒ 实体缺失」的推断，先按登记龄分桶看空率形状；分桶必须覆盖到最老一段，否则会把两段读成单调。** 与「空链是录入缺口」同族（12-11 `9613 Zaexa` 又一次：`chains=[]` 但 description 写 "on Base and Robinhood Chain"）。 [source: logs/2026-12-13#defillama-radar]
 - **🟡 跨轮复用的是「上一轮记录值」，不是任意一轮的数字（2026-12-11 第九次验证）。** 三窗配平要拿 12-10 记录的 **40/228/984** 当 prev（得 47/223/981 全对）；拿 12-09 的 57/237/994 会算出三格全错。**脚本无解，只能靠记录链 —— 日志里必须逐轮写死上一轮的三窗值。**
+
+- **🔴 `/protocols` 的 `change_1d` 会在「同一天两条记录」时算出假暴跌 —— 假零的第五种形态，发生在 `/protocol` 而非 `/v2/chains`（2026-12-18 实测）。** `defi-overview` 里 `Coinbase Bridge` 报 1d **−41.93%**，拉 `/protocol/coinbase-bridge` 看到 `2026-12-18` 有**两行**（$3,059,639,320 → $1,802,370,866），delta 实际是对同日修订值求导；`cap` 同形（$128.9M→$104.0M，报 −13.47%）。**与 `.[-2]` 摸未定稿桶同族，只是换到协议级。判据：协议级 mover 入选前必须核 `/protocol/{slug}` 的日期唯一性，否则把修订当抽离。两个候选因此全剔、protocol movers 一节留空不凑数。** [source: logs/2026-12-18#defi-overview]
+
+- **🟡 「西方四源合计只有 1 条新稿」必须先排除 CDN 假空再判休稿（2026-12-19 实测）。** 周六窗口（12-19T01:05Z→12:16Z）The Block 1 / Cointelegraph 0 / Decrypt 0 / CoinDesk 0，**看起来像四家同时挂掉**。两边各证一次：Cointelegraph `cf-cache-status: HIT` 但 `last-modified` 已从 12-18T12:12Z 重生成 12-19T12:12Z、`age` 仅 238–259s；Decrypt 加 `?_cb=` + `no-cache` 拿到 **`MISS`**、`last-modified 12-19T12:17Z`，两次 30/37 条 `pubDate` 逐条相同 ⇒ **真·周末休稿，非 CDN 假空**。**判据：`last-modified` 前进而末条 `pubDate` 不动 = 上游真没新稿；两者都不动才是抓取/CDN 故障。** [source: logs/2026-12-19#digest]
+
+- **🟡 同一批链上地址会被不同媒体按不同子集切片，三个数字都不是新事件（2026-12-19 实测）。** 同一批休眠地址在三天内被报成 **2,037.79 BTC / $9,180 万（四组）** → **4,341 BTC / $1.982 亿（两组）** → **$23M（单组）**。**判据：看到「休眠地址转移」先对齐是几组地址、哪个时间窗，别把口径切片当新事件重报。** 同类：RSS 轮里 Waystone、EIP-7851、SEC 订单保护规则的重发稿一律按「无新字段」剔。 [source: logs/2026-12-19#digest]
 
 - **DeFiLlama `/v2/chains` 已不再返回 `change_1d` / `change_7d`。** 2026-10-23 实测 421 条记录里 0 条带这两个字段。任何"直接取字段"的代码都会给每条链算出 `0.00%` 并显示成"全部持平"——一个静默的假阴性。链级涨跌要走 `/v2/historicalChainTvl/{chain}` 自己按日快照算。**2026-11-20 复核：字段表只剩 `chainId/cmcId/gasTokenGeckoId/gecko_id/name/tokenSymbol/tvl`，SKILL.md B1 那句「`/v2/chains` 已含 `change_1d`/`change_7d`，直接用」彻底失效。判据：任何「直接用现成 delta」的步骤，先断言字段非 null —— 字段名存在 ≠ 字段有值。** [source: logs/2026-11-20#defi-overview]
 - **CoinGecko `/global` 的 `market_cap_change_percentage_24h_usd` 不可信。** 2026-10-23 该字段报 −3.83%，而用同一批 `/coins/markets` 前 20 名反推只有 −0.07%，且 BTC/ETH/SOL 24h 全在 ±0.15% 内（Coinbase 现货交叉验证 $81,582 vs CoinGecko $81,634）。要用总市值变动就用 top-N 加权重算，别引用这个聚合字段。
