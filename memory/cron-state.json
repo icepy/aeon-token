@@ -112,10 +112,10 @@
     "last_quality_score": 4
   },
   "narrative-brief": {
-    "last_status": "dispatched",
-    "last_success": "2026-12-18T10:01:31Z",
-    "total_runs": 57,
-    "total_successes": 56,
+    "last_status": "success",
+    "last_success": "2026-12-19T10:01:29Z",
+    "total_runs": 58,
+    "total_successes": 57,
     "total_failures": 1,
     "consecutive_failures": 0,
     "success_rate": 0.98,
