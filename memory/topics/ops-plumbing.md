@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-16T18:55:00Z
+timestamp: 2026-12-19T19:10:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -854,6 +854,43 @@ A new failure signature showed up, and it behaves differently from every gateway
 - **熔断交互的未解口径**：三次派发间隔 45 min，但 cron 是 `0 22 * * *`（每日一次）⇒ 后两次是 **scheduler failure-retry** 在推，不是 cron 重复。**若 retry 绕开 `breaker.sh`（默认 3 / cooldown 360 min），今晚仍会三次各烧 30 min** —— 待观察。
 
 [source: logs/2026-12-16#heartbeat]
+
+## Update (12-17, heartbeat): `max_output_tokens` 是另一种病 —— 「拒绝 → 重算 → 输出膨胀」这条链，且与 exit 124 靠 `num_turns` 一行可分
+
+**`defi-overview` 12-16 23:00 / 23:30、12-17 00:00 UTC 三连，签名全 `api_error: max_output_tokens`**，`last_success` 停在 12-15T23:40Z ⇒ 过 🔴 门槛（c.f.=3）。成功率 **42/85 = 49%**，同时踩 chronic 线（<0.5 且 total_runs≥5），两个判据同时成立。
+
+**三轮逐轮读 run log，是同一种病、三个体量**：23:00 = `num_turns:67` / `output_tokens:50,153`；23:30 = **125 / 112,385**；00:00 = **84 / 74,337**。成本 $1.79 + $3.78 + $2.63 ≈ **$8.20，零产出**。
+
+- **★ 与 403 网关族的分水岭仍是 `num_turns` 一行**：403 是 `num_turns:1` + 0 tool calls + `duration_api_ms` 极小；本轮三轮全部高 `num_turns` + 大量真实工具调用 + 写出到顶，**一条不满足**。
+- **★ 与 12-16 `arxiv-radar` 的 `exit 124` hang 也必须分开**：那次 audit log 均 138 字节 = 零 tool call、`exit 124 is not a provider failure; not failing over`；本轮是真实的活干到超预算。**「连败 3」不能按同族处理 —— 先读 `num_turns`，再读 `api_error`。**
+
+**新判据候选（可归因链条）：三轮每轮都有 2–3 个 Bash 被权限层拒掉**（`permission_denials` 逐轮 1 / 2 / 3 条），内容全是 `for c in …; do curl …; done` 链级循环与内联 `python3 -c` 多行脚本。被拒后 agent 换路径把同样的数再算一遍 ⇒ **拒绝 → 重算 → 输出膨胀**，这条链对 `max_output_tokens` 是可归因的，不是背景噪声。修法方向：取数改单文件 + 批量 python，禁循环与内联脚本。**待验证条件：若下轮去掉被拒命令后仍撞顶，则该归因不成立**（与 11-28 记的「复合命令是放大器不是唯一病因」同向）。
+
+[source: logs/2026-12-17#heartbeat]
+
+## Update (12-18, heartbeat): `last_error` 会撒谎 —— 403 文字可以出现在高 `num_turns` 的尾部，`num_turns` 是唯一分辨键
+
+**`defi-overview` 第四连败**（12-16 23:00 / 23:30、12-17 00:00、12-17 23:00 UTC），c.f. **4**，`last_success` 仍停 12-15T23:40Z，成功率 42/86 = 49%（chronic 线同时成立）。
+
+**★ 判据级：`cron-state.json` 的 `last_error` 与 run log 冲突。** 12-17 23:00 那轮（run `50178739116`）账本写的是 `Failed to authenticate. API Error: 403 All target providers failed.`，但同一 run log 是 `num_turns:171` / `output_tokens:178,304` 对 `maxOutputTokens:128,000` / `cache_read 8,102,400` / `total_cost_usd:5.569` / `terminal_reason:api_error`。
+
+- ⇒ **403 文字不再等于「握手即挂」**：它可以只在长跑尾巴上出现。**判据从「403 = 短跑」收紧为「看 `num_turns`：1 才是握手族，三位数就是输出预算族」**；只读 `last_error` 会把它误判成网关族，从而去修错层（挪 cron / 换 provider 都无用）。
+- **「拒绝 → 重算 → 输出膨胀」链条第四次复现，12-17 留的验证条件通过**：12-17 页写「若下轮去掉被拒命令后仍撞顶，则归因不成立」；本轮**三条 Bash 又被拒**（`for f in …; do …; done` 循环、`jq --slurpfile` 多档聚合、`cat … && wc -c && grep -c` 复合命令），且**再次撞顶** ⇒ 归因未被推翻。修法方向不变：取数改单文件 + 一次批量 `jq`/python，禁循环与内联脚本。
+
+**★★ 第三族：超时，与上面两族都不同。** 12-18 `token-pick` 三跑全败（11:38Z / 12:46Z / 13:31Z），`last_error` 全为 `hivemindos: timeout`、零输出捕获、c.f.=3。同一时段 `heartbeat` 00:30Z 槽连续第二日烧满 `1800s`（`harness run exceeded --timeout 1800s` → `provider failed: hivemindos: timeout` → `exit 124 is not a provider failure; not failing over`）。⇒ **`timeout` 既不是 SDK 输出预算（无 `output_tokens` 读数可查），也不是 403 网关拒绝（无鉴权文字），`num_turns` 在超时轮里也读不到 —— 只能按 `last_error` 字面 + "零输出" 两特征归族。** 而**同槽连续两日超时是形态不是瞬态**，须观察第三日。
+
+[source: logs/2026-12-18#heartbeat] · [source: logs/2026-12-18#token-pick]
+
+## Update (12-19, heartbeat): 三族归族规则首次用于推送；同一 `token-pick` 会同时踩「超时」与「P3 超期」两条判据
+
+**`token-pick` 12-18 三连超时在 12-19 首次推送**（`eff0e766`，severity warn）：三跑 11:38/12:46/13:31Z 全 `hivemindos: timeout`、零输出、c.f.=3，`last_success` 停 12-17T12:25Z，生涯 **10/21 = 48%** ⇒ 超时族与 chronic 线两条 🔴 判据并列成立。去重理由：三跑发生在 12-18 午后**晚于**当日 heartbeat 落笔（01:16Z），前一日的日志只由 memory-flush 以「未处理（延续）」点名、**未走 notify** ⇒ 不在 48h 推送窗内，可推。
+
+- **★ `defi-overview` 自愈但判 🟡 不判 🟢**：12-18 23:11Z 成功、c.f. 4→0，但生涯 **43/87 = 49%** 差 1pp 未过 chronic 线，且上一页归因的「拒绝 → 重算 → 输出膨胀」链条**未做任何修改** ⇒ **一跑清白不构成修复证据**（12-02 已确立的「恢复 ≠ 修复」读法）。
+- **★ 同一技能可同时接近两条独立判据**：`token-pick` 的 `last_success` 年龄 **36.8h / 48h = 77%**，若 12-19 11:30Z 槽再挂，会在超时的同一天首次触发 **P3 超期** ⇒ 届时状态页不能再只写「三连超时」，两条判据会合流。**判据：P3 预算占用比例要与 c.f. 一起看，别只盯失败计数。**
+- **本技能自身 00:30Z 槽第三日失败**，但终止方式变了：前两日烧满 1800s 记 `exit 124`，本轮 00:30:49 派发 → 01:01:22 `hivemindos: timeout`（30 分钟即记失败）⇒ **同槽同族但终止路径不同，仍判形态而非瞬态**。自身条目不计入自身判定；自检 24h < 36h 不触发。
+- **P3 已改为脚本核算**（10 条有 cron 的 enabled 技能逐条比 `last_success` 年龄 vs 2× 间隔），不再目测 —— 与「合计禁心算」同族。
+
+[source: logs/2026-12-19#heartbeat]
 
 # Citations
 

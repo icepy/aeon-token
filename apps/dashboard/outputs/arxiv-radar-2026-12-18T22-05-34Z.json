@@ -1,0 +1,137 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar · 第 79 轮",
+        "description": "窗口 30 天 · 词 27 · 幸存 3"
+      },
+      "children": [
+        "hdr",
+        "meta",
+        "sep1",
+        "zk-head",
+        "zk-story",
+        "sep2",
+        "emb-head",
+        "emb-story",
+        "sep3",
+        "ego-head",
+        "ego-story"
+      ]
+    },
+    "hdr": {
+      "type": "Heading",
+      "props": {
+        "text": "arxiv-radar · 幸存 3",
+        "level": "h2"
+      }
+    },
+    "meta": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-round",
+        "badge-window",
+        "badge-terms",
+        "badge-survive"
+      ]
+    },
+    "badge-round": {
+      "type": "Badge",
+      "props": {
+        "text": "第 79 轮",
+        "variant": "secondary"
+      }
+    },
+    "badge-window": {
+      "type": "Badge",
+      "props": {
+        "text": "窗口 30 天",
+        "variant": "outline"
+      }
+    },
+    "badge-terms": {
+      "type": "Badge",
+      "props": {
+        "text": "词 27",
+        "variant": "outline"
+      }
+    },
+    "badge-survive": {
+      "type": "Badge",
+      "props": {
+        "text": "幸存 3",
+        "variant": "default"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "zk-head": {
+      "type": "Heading",
+      "props": {
+        "text": "零知识",
+        "level": "h3"
+      }
+    },
+    "zk-story": {
+      "type": "StoryLink",
+      "props": {
+        "title": "ZK-Bind",
+        "href": "https://arxiv.org/abs/2612.28856",
+        "source": "LLM 文本出处的抗窃取零知识水印：反仿射子空间 + Poseidon2 承诺，零乘法门约束，Groth16 128 字节证明"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "emb-head": {
+      "type": "Heading",
+      "props": {
+        "text": "具身数据",
+        "level": "h3"
+      }
+    },
+    "emb-story": {
+      "type": "StoryLink",
+      "props": {
+        "title": "What Your Policy Cannot See",
+        "href": "https://arxiv.org/abs/2612.29411",
+        "source": "用可观测性估计做机器人数据策展，筛掉策略「看不见」的状态"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "ego-head": {
+      "type": "Heading",
+      "props": {
+        "text": "具身数据 / 第一视角感知",
+        "level": "h3"
+      }
+    },
+    "ego-story": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Ego2Robot",
+        "href": "https://arxiv.org/abs/2612.28251",
+        "source": "从第一视角视频生成以物体为中心的机器人示范（Astra）"
+      }
+    }
+  }
+}

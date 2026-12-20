@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T02:47:17.676597Z",
+  "generatedAt": "2026-12-20T02:51:18.703979Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -231,7 +231,7 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "e661fbf624de4377dc559893a32ad97c33eca7e75bacc9edc8f799bdd0b59087"
+          "hash": "f4a8984f052b1f522996027d4bd0fa1a1014eb9405c2033bbcdcc517f5672d77"
         },
         {
           "path": "__pycache__/scan.cpython-315.pyc",
@@ -262,7 +262,7 @@
           "explanation": "uses a process-execution primitive"
         }
       ],
-      "contentHash": "sha256-582294749ac185e7244480237ce4b74a0a8b140c78da9627749125ebe5e9e304",
+      "contentHash": "sha256-2fbcb8ee20650264daba73c155b7c6db2699d80de60f13558c18250bee8922b7",
       "discoveredFrom": "skills/arxiv-radar/SKILL.md"
     },
     {

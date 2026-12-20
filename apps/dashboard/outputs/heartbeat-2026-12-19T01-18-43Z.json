@@ -1,0 +1,340 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "心跳 · token-pick 三连超时",
+        "description": "心跳 · 2026-12-19 01:16 UTC · 状态页 DEGRADED"
+      },
+      "children": [
+        "statusAlert",
+        "headerHeading",
+        "sep1",
+        "tokenHeading",
+        "tokenStack",
+        "tokenStats",
+        "sep2",
+        "defiHeading",
+        "defiStack",
+        "defiStats",
+        "sep3",
+        "hbHeading",
+        "hbStack",
+        "hbStats",
+        "sep4",
+        "otherHeading",
+        "otherStack"
+      ]
+    },
+    "statusAlert": {
+      "type": "Alert",
+      "props": {
+        "title": "状态页 DEGRADED",
+        "message": "心跳 · 2026-12-19 01:16 UTC · 状态页 DEGRADED",
+        "type": "warning"
+      }
+    },
+    "headerHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "心跳 · 2026-12-19 01:16 UTC · 状态页 DEGRADED",
+        "level": "h2"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "tokenHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "🔴 token-pick 三连超时（首次上报）",
+        "level": "h3"
+      }
+    },
+    "tokenStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tokenLine1",
+        "tokenLine2",
+        "tokenLine3",
+        "tokenLine4"
+      ]
+    },
+    "tokenLine1": {
+      "type": "Text",
+      "props": {
+        "text": "12-18 三跑 11:38 / 12:46 / 13:31Z 全部 hivemindos: timeout，零输出，consecutive_failures 3",
+        "variant": "body"
+      }
+    },
+    "tokenLine2": {
+      "type": "Text",
+      "props": {
+        "text": "last_success 停在 12-17 12:25Z；生涯 10/21 = 48%，已跌破 chronic 线（<0.5 且 total_runs≥5）",
+        "variant": "body"
+      }
+    },
+    "tokenLine3": {
+      "type": "Text",
+      "props": {
+        "text": "归族：timeout 无 output_tokens、无鉴权文字、超时轮读不到 num_turns ⇒ 既非 403 握手族、也非输出预算族",
+        "variant": "body"
+      }
+    },
+    "tokenLine4": {
+      "type": "Text",
+      "props": {
+        "text": "该条昨晚 heartbeat 跑完后才发生，此前未推送过；11:30Z 槽今日若再挂，按既定条件立项",
+        "variant": "body"
+      }
+    },
+    "tokenStats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "tokenStatFailures",
+        "tokenStatRate",
+        "tokenStatLastSuccess"
+      ]
+    },
+    "tokenStatFailures": {
+      "type": "Stat",
+      "props": {
+        "label": "consecutive_failures",
+        "value": "3",
+        "trend": "down"
+      }
+    },
+    "tokenStatRate": {
+      "type": "Stat",
+      "props": {
+        "label": "生涯成功率",
+        "value": "48%",
+        "delta": "10/21",
+        "trend": "down"
+      }
+    },
+    "tokenStatLastSuccess": {
+      "type": "Stat",
+      "props": {
+        "label": "last_success",
+        "value": "12-17 12:25Z",
+        "trend": "neutral"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "defiHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 defi-overview 已自愈，但未脱线",
+        "level": "h3"
+      }
+    },
+    "defiStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "defiLine1",
+        "defiLine2"
+      ]
+    },
+    "defiLine1": {
+      "type": "Text",
+      "props": {
+        "text": "12-18 23:11Z 成功，consecutive_failures 4 → 0",
+        "variant": "body"
+      }
+    },
+    "defiLine2": {
+      "type": "Text",
+      "props": {
+        "text": "生涯 43/87 = 49%，仍差 1pp 未过 chronic 线；上一页归因的「拒绝 → 重算 → 输出膨胀」链条未动，一跑清白不证明修复",
+        "variant": "body"
+      }
+    },
+    "defiStats": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "defiStatFailures",
+        "defiStatRate"
+      ]
+    },
+    "defiStatFailures": {
+      "type": "Stat",
+      "props": {
+        "label": "consecutive_failures",
+        "value": "0",
+        "trend": "up"
+      }
+    },
+    "defiStatRate": {
+      "type": "Stat",
+      "props": {
+        "label": "生涯成功率",
+        "value": "49%",
+        "delta": "43/87",
+        "trend": "neutral"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hbHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 heartbeat 自身 00:30Z 槽第三日失败",
+        "level": "h3"
+      }
+    },
+    "hbStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "hbLine1",
+        "hbLine2"
+      ]
+    },
+    "hbLine1": {
+      "type": "Text",
+      "props": {
+        "text": "00:30:49 派发 → 01:01:22 失败 hivemindos: timeout，同槽三连；本页为 01:16 重试产物",
+        "variant": "body"
+      }
+    },
+    "hbLine2": {
+      "type": "Text",
+      "props": {
+        "text": "自身条目不计入自身判定，自检不触发（last_success 12-18 01:21Z ≈ 24h < 36h）",
+        "variant": "body"
+      }
+    },
+    "hbStats": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "hbStatLastSuccess",
+        "hbStatFailures"
+      ]
+    },
+    "hbStatLastSuccess": {
+      "type": "Stat",
+      "props": {
+        "label": "last_success",
+        "value": "12-18 01:21Z",
+        "delta": "≈ 24h < 36h",
+        "trend": "neutral"
+      }
+    },
+    "hbStatFailures": {
+      "type": "Stat",
+      "props": {
+        "label": "同槽失败",
+        "value": "3",
+        "trend": "down"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "otherHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "其余",
+        "level": "h3"
+      }
+    },
+    "otherStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "otherLine1",
+        "otherLine2",
+        "otherLine3",
+        "otherLine4",
+        "otherLine5",
+        "otherLine6"
+      ]
+    },
+    "otherLine1": {
+      "type": "Text",
+      "props": {
+        "text": "digest 01:06Z ✅",
+        "variant": "body"
+      }
+    },
+    "otherLine2": {
+      "type": "Text",
+      "props": {
+        "text": "defillama-radar R54 00:07Z ✅",
+        "variant": "body"
+      }
+    },
+    "otherLine3": {
+      "type": "Text",
+      "props": {
+        "text": "arxiv-radar 22:05Z ✅",
+        "variant": "body"
+      }
+    },
+    "otherLine4": {
+      "type": "Text",
+      "props": {
+        "text": "memory-flush 18:07Z ✅",
+        "variant": "body"
+      }
+    },
+    "otherLine5": {
+      "type": "Text",
+      "props": {
+        "text": "narrative-brief 10:01Z ✅",
+        "variant": "body"
+      }
+    },
+    "otherLine6": {
+      "type": "Text",
+      "props": {
+        "text": "无 open PR，无 urgent issue，memory/issues/INDEX.md 0 条。",
+        "variant": "muted"
+      }
+    }
+  }
+}

@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-17T12:23:36Z",
+  "last_analyzed": "2026-12-20T00:21:38Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured crypto digest with 5 sourced items, TL;DR, per-item 'Why it matters' analysis and realistic article URLs; minor body garbling (e.g. 'OG.com' for Crypto.com) but overall verifiable-looking and useful.",
+  "assessment": "Substantive multi-source digest with clear TL;DR, per-item 'why it matters' analysis, actionable ops guidance, and source links; minor numeric ambiguity in the Tether item (excess-reserve math doesn't fully reconcile).",
   "flags": [],
-  "avg_score": 3.95,
+  "avg_score": 3.76,
   "history": [
     {
       "date": "2026-12-07",
@@ -124,6 +124,36 @@
       "date": "2026-12-17",
       "score": 4,
       "ts": "2026-12-17T12:23:36Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 1,
+      "ts": "2026-12-18T00:21:02Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 4,
+      "ts": "2026-12-18T12:20:47Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 4,
+      "ts": "2026-12-19T01:05:52Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 2,
+      "ts": "2026-12-19T12:24:23Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-20",
+      "score": 4,
+      "ts": "2026-12-20T00:21:38Z",
       "harness": "claude"
     }
   ]

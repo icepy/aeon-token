@@ -1,29 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-17T00:07:36Z",
-  "quality_score": 5,
-  "assessment": "Substantive, self-verifying discovery run: names the one reportable protocol with all floor fields (chain, TVL, category, listedAt, parentProtocol, url), accounts for the 4 filtered entries, and backs the diff with a byte-identical cache cross-check plus a reconciled three-window balance; the late-mounting correction of prior logs is genuinely insightful and actionable.",
+  "last_analyzed": "2026-12-20T00:50:58Z",
+  "quality_score": 4,
+  "assessment": "Delivers the discovery job with one reportable protocol (Skycore, Base) and full floor fields plus a disciplined filtered list; details are internally cross-checked (id counts, sums, cache HIT/MISS etag parity) and plausible from DefiLlama's real schema, though most specifics are unverifiable externally and the report far exceeds the bare names-and-fields scope.",
   "flags": [],
   "avg_score": 3.9,
   "history": [
-    {
-      "date": "2026-11-17",
-      "score": 4,
-      "ts": "2026-11-17T00:09:01Z",
-      "harness": "claude"
-    },
-    {
-      "date": "2026-11-18",
-      "score": 4,
-      "ts": "2026-11-18T00:03:59Z",
-      "harness": "claude"
-    },
-    {
-      "date": "2026-11-19",
-      "score": 4,
-      "ts": "2026-11-19T00:05:21Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-20",
       "score": 4,
@@ -184,6 +166,24 @@
       "date": "2026-12-17",
       "score": 5,
       "ts": "2026-12-17T00:07:36Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 4,
+      "ts": "2026-12-18T00:08:01Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 4,
+      "ts": "2026-12-19T00:06:50Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-20",
+      "score": 4,
+      "ts": "2026-12-20T00:50:58Z",
       "harness": "claude"
     }
   ]

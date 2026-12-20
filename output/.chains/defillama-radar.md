@@ -1,23 +1,38 @@
-**defillama-radar · 第 52 轮** · 可报 **1** / 新增 5
+**defillama-radar** · 第 55 轮 · 可报 **1**（全量 9307 / 新增 10 / 过滤 9）
 
-**Quadra** · Base · TVL **$50,945** · Launchpad · `listedAt` 2026-12-15T23:38:17Z · `parentProtocol=null` · `url=''`（`domain=https://quadra.xyz`）
-Base 上的代币发射台。每个币开在 Uniswap v4 池里，对手方要么是 ETH、要么是 Coinbase 的代币化股票；全部供应量一次性铺成流动性且工厂不能撤池，创作者拿 80% 交易费。★ 与 R51 的 `BELL Pools` 同一条线：**代币化股票正在成为 Base 侧发射台的默认配对资产**。
+**可报 ① `9701` Skycore** · Base · `ve-Incentive Automator` · TVL **$205,487.60**
+Skyvault 把 Base 上的 Aero `sAERO` 投票 NFT 收进金库，按 Blocktronics 给的权重代投，每周用 USDC 把收益发回给存款人。
+- 口径原文：TVL = 金库里那些 `sAERO` 投票 NFT 对应的已质押 AERO 市值；DefiLlama 标 **double-counted**，因为这份 AERO 本身已质押在 Aero 的 vote escrow 里 -- 与 Aero 侧存在重复计算，读数不可当独立 TVL。
+- `listedAt` 2026-12-19T03:59:55Z · `parent=null` · `address=null` · `domain=https://www.skycore.finance/` · `twitter=blocktronicsxyz` · `audits=2` · `in_names=false`
+- 审计链接两条：`skycore.finance/security` 与 `aeon.fun/audits/skycore-audit-v1.0.pdf`（后者托管在本仓库所属组织的域名下 -- 记字段原文，不作推断）
+- 时序位置：30d 内非 parent 新条目按 TVL 排第 **11**（$0.21M）；榜首仍是 `9677 Obex` $229.20M、次席 `9628 Allez Labs` $13.02M ⇒ 本轮可报项量级继续在下沿。
 
-**被过滤 4**（首次出现即钉死 `filtered`，永不补报）
-- `parentProtocol` 挡 2：`9671 DashsWallet Aggregator`（`parent#dashswallet`·**空链**·`tvl=null`·DEX Aggregator）· `9669 Lean Launch`（`parent#lean-client`·Solana·$9,461·Launchpad，SOL/USDC 公平发射、未认购退款）
-- 链白名单挡 2：`9672 AiLGNS OTC`（Anubis/Polygon·**$178,386**·OTC Marketplace）· `9673 ONTRENCH`（Elysium Kinetiq·$4.42·Launchpad）
+**被挡 9 条**（铁律钉死 `filtered`，永不补报）
+- `parent` 挡 6：`9705` Gala Bridge **$41,464**（Ethereum · `parent#gala-games`）· `9698` Xtrahype Vaults（$270.50 · Elysium Kinetiq + Hyperliquid L1）· `9699` Xtrahype DEX（$73.00）· `9700` Xtrahype liquidHYPE（$3.33）· `9703` DI Check-in · `9704` DI Engine V3（均 `parent#di`，`tvl=null`）
+- 链白名单挡 3：`9696` Qwoop（Algorand · Launchpad · $4,739.53）· `9697` J Tools（`chains=[]` · Launchpad）· `9702` Moose Trade（`chains=[]` · DEX Aggregator，描述称 Monad）
 
-★ **`9672` 是本轮最干净的一条被挡项**：`parent=null`、有完整描述、TVL $178K 高于唯一可报的 Quadra（$50.9K）3.5 倍，唯一挡它的理由是 `Anubis` / `Polygon` 不在白名单。`9673` 同型--它描述里的「instant HYPE creator royalties」说明 Elysium 是 Hyperliquid 生态链，而 Hyperliquid L1 在白名单内、Elysium 不在。按铁律两条都钉死。
+**链命中：贡献 +3 / 净变 +3 / 剩余 0** -- 三轮里第二个「贡献 = 净变、全格零补链」样本
+Ethereum 1926→**1927**(+1，Gala Bridge) · Base 968→**969**(+1，Skycore) · Hyperliquid L1 233→**234**(+1，Xtrahype Vaults) · 其余 8 链全 +0。11 链命中合计 **6685→6688**（`sum()` 回读）。
 
-**读数** · 全量 **9275**（上轮 9270，**+5**）· 新增 5（可报 1 / 过滤 4）· seen 写入 9278 · 重报 0 · 非基线轮 · `STATUS: DEFILLAMA_RADAR_OK`，无 ⚠️、无 degraded。
+**结构读数**
+空链 1761→**1765(+4)** · `tvl=null` 2633→**2638(+5)** · 空链 ⊂ `tvl=null` **第二十八轮成立**（1765 条里非空 0）
+⇒ **两者本轮不再同步**：+4 vs +5，差值 +1 只能由老条目新丢失 `tvl` 解释 -- 与 R53 的同步形态成对照。
+`listedAt` 缺失 **1679(+0)** · 空链∩缺失 **974(0)** · 未来 `listedAt` **0（连续第二十九轮）**
+链槽 15926→**15933(+7)**，全部来自新增（老条目补链 0）· 链标签 **528(+0)** · 分布 0/1/2+ = **1765/5583/1959**
+`url` 空 4093→**4101(+8) = 44.1%** -- 新增里空 9 条、非空仅 `9705` **1 条（1/10，四轮最低，R54 是 12/16）**，净 +8 说明同时有 **1 条老条目补上了 url**。⇒ 「新条目多数只有 `domain`」第三次被推翻，该比值不是常量。
+同秒 ≥3 簇 **35→36**，最大仍 22（`2026-10-07T13:38:45Z`）· `max_id=9705` · 数字 id 9307 · 非数字 id **0（连续第十一轮）**
 
-- **链命中**：`Base` 962→**963(+1)** · `Solana` 502→**503(+1)** · 其余 9 链逐格不动（`Ethereum` 1922 · `Arbitrum` 1068 · `Binance` 1182 · `Optimism` 401 · `Hyperliquid L1` 232 · `Robinhood Chain` 356 · `Ink` 35）。新增 5 条贡献白名单槽 **+2**（Quadra→Base、Lean Launch→Solana），净变 **+2** ⇒ **剩余 0，本轮首次出现「贡献 = 净变」的零残差**。R50 剩余 −8、R51 剩余 +3，本轮 0。
-- **三窗配平第十三次连续闭合，且首次逐格可复现**。以 R51 真锚点 12-16T00:01Z 重算基线 **65 / 215 / 999**，本轮 **64 / 213 / 989**，滑出 4 / 5 / 13、滑入 3 / 3 / 3，逐格 `65−4+3=64` ✓ · `215−5+3=213` ✓ · `999−13+3=989` ✓。滑入 3 条 `9671`（12-16T00:06:14Z）/`9672`（01:12:19Z）/`9673`（10:13:14Z）逐条对上；90d 滑出的 13 条全部落在 `09-17T08:37Z-18:19Z` 单日窗口。
-- ★★ **判据级：R50 与 R51 记录值的偏差不是「参考时刻错配」，是「晚挂载」。** R51 日志把 R50 的 50/197/985 归因为「按 `last-modified` 取窗」，本轮用同一份 payload 穷举 5 分钟粒度的 ref（0-180 分钟）**无任何时刻能复现该三格**；改按 id 排除法，剔除「当轮 payload 里还不存在、但 `listedAt` 早于锚点」的条目后，R50 得 **50 / 197 / 985**（剔除 `9648 Taco V3` / `9649 MintTerminal` / `9651 SUBFROSTAMM`）、R51 得 **63 / 213 / 997**（剔除 `9669 Lean Launch` / `9670 Quadra`）-- **两次逐格精确命中记录值**。⇒ 偏差机制是 DefiLlama 在 `listedAt` 之后数小时才把条目挂进 `/protocols`，三窗计数因此**不可由同一份 payload 反推历史**。R50/R51 日志里「按 last-modified 取窗」的归因是**错的**，应更正。
-- **结构**：空链 1744→**1745(+1)** · `tvl=null` 2616→**2617(+1)** · **空链 ⊂ `tvl=null` 第二十五轮成立（1745 条空链中 tvl 非空 0）** · `listedAt` 缺失 **1679(+0)** · 空链∩缺失 974→**974(0)** · 未来 `listedAt` **0（连续第二十六轮）** · `max_id=9673` · 数字 id 9275 · 非数字 id **0（连续第八轮）** · 链标签 **528(+0)** · 单条只因链 **145(+0)** · 同秒 ≥3 簇 **34(+0)**、最大仍 22 · 链数组长度合计 15885→**15891(+6)** · `url` 空 4080→**4083(+3) / 9275 = 44.0%**。新增 5 条里 `url` 仅 `9671` 非空。
-- **新增 5 条 `listedAt` 跨 12-15T23:27Z→12-16T10:13Z = 10.8h**，无同秒对、无同 parent 批量 ⇒ 不计版本铺开。
-- **缓存校验**：常规 `HIT`（etag `W/"6b231873-9758e6"`、`last-modified Wed, 16 Dec 2026 23:02:11 GMT`）；`?_cb` + `no-cache` 取 **`MISS`**，etag 与 last-modified 与 HIT 份逐字符相同、两份各 9275 id、`only_a=[] only_b=[]`、7 字段差异 **0 条**、**全量 payload JSON 排序后逐字节相同**、全量 TVL 两份同为 **$354,863,608,613.55** ⇒ +5 非假差集，1 可报非缓存假零。
-- **seen 残留 3 条**：`<5471>` / `4818` / `5496`（均 baseline）。`4818`、`5496` **连续第四轮不在 payload**（下架未回流）。`notified is None` 计数 **1**（仅 `9670 Quadra`，本轮待报）。
-- **白名单盲区（本轮首次量化）**：近 30d 新协议 213 条里，**仅因链白名单被挡 53 条**，合计 TVL **$3.20M**，是被挡侧主体。按链：`Elysium Kinetiq` 6 · `Cronos` 2 · `MegaETH`/`Starknet`/`Anubis`/`Polygon`/`Bitcoincash`/`Canton`/`Tezos`/`Coti`/`Kaspa`/`Maya L2` 各 1。其中 TVL 破百万 2 条：`9657 MNX`（MegaETH·$1.60M）、`9654 STRK20`（Starknet·$1.52M）。★ **`Elysium Kinetiq` 是近 30d 被挡次数最多的链（6 次），且不在白名单**；它与 Hyperliquid 生态的关系（`ONTRENCH` 描述称「instant HYPE creator royalties」）值得下一轮判一次是否该并入 `Hyperliquid L1`。
+**判据级 ①：三窗配平第十六次连续闭合，晚挂载第五次零残差**
+以 R54 锚点 `12-19T00:01Z` 重算并剔除本轮 10 条新增 ⇒ **60 / 220 / 981**，与 R54 记录值逐格一致（R50→R54 五连零残差）。本轮实测 **66 / 225 / 989**：
+滑出 4/5/2、滑入 10/10/10 · `60−4+10=66` ✓ · `220−5+10=225` ✓ · `981−2+10=989` ✓
+滑出全为单日落点：7d 四条 `9636`-`9639`（12-12）· 30d 五条 `9475`-`9479`（11-19）· 90d 两条 `8704`/`8705`（09-20），无跨日模糊段。
 
-**方向**：加密侧 **1** / AI 侧 0（源偏差，每轮必记 -- 第三层 join 时的高命中率不代表词表变准）。
+**判据级 ②：`parent` 挡掉的第一条「事件当事桥」**
+`9705` Gala Bridge 挂 Ethereum、TVL **$41,464**、`listedAt` **12-19T16:27:15Z** -- 与 12-19/12-20 新闻侧报的 Gala 桥被盗属同一标的；同族 `6673` Gala Swap 早在基线里且 TVL 0。
+⇒ R54 记的「桥是 new-TVL 主产地、`parent` 对桥最不友好」再得一条实例，但这次形态不同：不是「上线初期 TVL 高被挡」，而是**事件后残值**。结构事实，规则不改。
+
+**缓存校验**：常规 `HIT`（etag `W/"6b271b10-97d3c8"`、`last-modified Sun, 20 Dec 2026 00:02:24 GMT`、`age 267`）；`?_cb=55` + `no-cache` 取到 **`MISS`**，etag 与 `last-modified` 与 HIT 份逐字符相同、两份各 **9307** id、`only_a=[] only_b=[]`、逐条字段差异 **0** 条、全量 TVL 两份同为 **$373,865,824,654.82** ⇒ **+10 非假差集，1 可报非缓存假零**。
+
+**白名单启动校验全过**：11 条全部 ≥3 命中（`BSC`/`OP Mainnet` 为孪生不单判），两组孪生各自非 0（`Binance=1186` vs `BSC=0`、`Optimism=402` vs `OP Mainnet=0`）⇒ 无拼错、无改名。
+
+**单侧读数**：加密侧 **1** / AI 侧 0。本通道只覆盖加密，命中率高不代表词表变准 -- 是源偏差。

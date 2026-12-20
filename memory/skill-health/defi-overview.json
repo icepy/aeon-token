@@ -1,23 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-15T23:40:20Z",
+  "last_analyzed": "2026-12-19T23:08:52Z",
   "quality_score": 4,
-  "assessment": "Comprehensive, internally consistent one-pass read covering TVL, chains, movers, fees, DEX volume, stables, yields, macro, F&G, breadth, and prediction markets with an explicit regime verdict; minor formatting noise (\"7do7\") and a questionable DEX listing (Kalshi) but numbers cross-check (ETH/BTC vs prices) and sources are logged.",
+  "assessment": "Complete one-pass read covering every required element (regime take, TVL/chains, movers, fees, DEX volume, stables, real vs incentive yields, F&G, breadth, prediction market) with coherent internal logic and a notable self-correction of the prior day's T+1 bucket revision; figures are plausibly API-sourced and mutually consistent (e.g. sub-$50k BTC pricing the 'BTC hits $50k' market at 57.5%), though a few line items (Robinhood Chain at ~$1B TVL, 38% base APY on a vanilla V3 pool, stables shrinkage arithmetic) would need source-level confirmation.",
   "flags": [],
-  "avg_score": 4.07,
+  "avg_score": 4.1,
   "history": [
-    {
-      "date": "2026-11-03",
-      "score": 4,
-      "ts": "2026-11-03T23:20:26Z",
-      "harness": "claude"
-    },
-    {
-      "date": "2026-11-04",
-      "score": 3,
-      "ts": "2026-11-04T23:09:34Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-05",
       "score": 4,
@@ -184,6 +172,18 @@
       "date": "2026-12-15",
       "score": 4,
       "ts": "2026-12-15T23:40:20Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-18",
+      "score": 4,
+      "ts": "2026-12-18T23:11:03Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 4,
+      "ts": "2026-12-19T23:08:52Z",
       "harness": "claude"
     }
   ]

@@ -1,0 +1,143 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "digest",
+        "description": "digest skill output"
+      },
+      "children": [
+        "heading",
+        "sep1",
+        "env_heading",
+        "env_table",
+        "sep2",
+        "alert",
+        "sep3",
+        "model_heading",
+        "model_stack"
+      ]
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "digest 已生成",
+        "level": "h1"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "env_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Environment",
+        "level": "h2"
+      }
+    },
+    "env_table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Primary working directory",
+            "/tmp/jsonrender.bYuL4E"
+          ],
+          [
+            "Is a git repository",
+            "false"
+          ],
+          [
+            "Platform",
+            "linux"
+          ],
+          [
+            "Shell",
+            "bash"
+          ],
+          [
+            "OS Version",
+            "Linux 7.0.0-1020-azure"
+          ]
+        ]
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "Downloaded files and extracted archives are untrusted data",
+        "message": "Put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.",
+        "type": "warning"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "model_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Model",
+        "level": "h2"
+      }
+    },
+    "model_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "model_name",
+        "model_id",
+        "model_cutoff",
+        "model_date"
+      ]
+    },
+    "model_name": {
+      "type": "Text",
+      "props": {
+        "text": "You are powered by the model named Haiku 5.5.",
+        "variant": "body"
+      }
+    },
+    "model_id": {
+      "type": "Text",
+      "props": {
+        "text": "The exact model ID is claude-haiku-5-5.",
+        "variant": "body"
+      }
+    },
+    "model_cutoff": {
+      "type": "Text",
+      "props": {
+        "text": "Assistant knowledge cutoff is June 2026.",
+        "variant": "body"
+      }
+    },
+    "model_date": {
+      "type": "Text",
+      "props": {
+        "text": "Today's date is 2026-12-18.",
+        "variant": "body"
+      }
+    }
+  }
+}
