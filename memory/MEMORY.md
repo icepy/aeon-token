@@ -2,20 +2,20 @@
 *Last consolidated: 2026-12-20*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
-- `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-11-02#heartbeat]
+- `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md)
 - **上游水位**：`cb7bbbc6`（12-16 合并上游 Diel Cloud，配置迁至 `diel-cloud.yml`）。★ 假 delta 第三成因：fork main 直接 merge 上游，内容进树而水位不动 ⇒ **零 clean 的 `MANUAL_ONLY` 不是「等人工合并」**。→ [ops](/topics/ops-plumbing.md)
-- **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② CG `/global` 24h 字段弃用；③ 7d 须 `.[-8]`；④ 广度三条件（绿盘+中位+剔稳定币）；⑤「量不动而价涨」= 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4**。→ [ctx](/topics/market-context.md) [12-14]
+- **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② CG `/global` 24h 字段弃用；③ 7d 须 `.[-8]`；④ 广度三条件（绿盘+中位+剔稳定币）；⑤「量不动而价涨」= 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4**。→ [ctx](/topics/market-context.md)
 - **预算纪律：超 8KB 先砍已归档节。**
-- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 广度三项首次同翻（绿 182 / 中位 24h +3.85% / 7d +2.96%）**次日即抹平**（67/233、−0.54%）⇒ 单日广度不成门槛。★ 12-20 **空仓**：SKYAI/STRK 11、AERO 10、EIGEN 9 全倒基本面闸。→ [lessons](/topics/lessons.md) [source: logs/2026-12-20#token-pick]
-- **`narrative-brief`**：12-14 NEW 后 **12-15→12-20 连续六轮 UNCHANGED**，去重稳定 26 ⇒ 无新叙事。★ **narratives.md 标「已覆盖」≠ digest 已发**，两层口径分开。→ [narratives](/topics/narratives.md) [source: logs/2026-12-20#narrative-brief]
-- **市场侧纪律（token-pick）**：fair value 拿不准就弃；源冲突先问「是否同一段时间」，方法分歧先问「换参数是否翻转」。★ Binance/Bybit 本 runner 封锁 ⇒ 衍生品用 **Hyperliquid**、波动率用 **Deribit DVOL**；DVOL 反解 σ 是隐含非已实现，到期 <48h「已接近未触及」是负面。→ [lessons](/topics/lessons.md) [source: logs/2026-12-20#picks-tracker]
+- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 广度三项首次同翻（绿 182 / 中位 24h +3.85% / 7d +2.96%）**次日即抹平**（67/233、−0.54%）⇒ 单日广度不成门槛。★ 12-20 **空仓**：SKYAI/STRK 11、AERO 10、EIGEN 9 全倒基本面闸。→ [lessons](/topics/lessons.md)
+- **`narrative-brief`**：12-14 NEW 后 **12-15→12-20 连续六轮 UNCHANGED**，去重稳定 26 ⇒ 无新叙事。★ **narratives.md 标「已覆盖」≠ digest 已发**，两层口径分开。→ [narratives](/topics/narratives.md) [12-20]
+- **市场侧纪律（token-pick）**：fair value 拿不准就弃；源冲突先问「是否同一段时间」，方法分歧先问「换参数是否翻转」。★ Binance/Bybit 本 runner 封锁 ⇒ 衍生品用 **Hyperliquid**、波动率用 **Deribit DVOL**；DVOL 反解 σ 是隐含非已实现，到期 <48h「已接近未触及」是负面。→ [lessons](/topics/lessons.md) [12-20]
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **R80 幸存 0、raw 122 全落 seen**（饱和 21）。★ **零幸存先证索引没动**：独立宽探针上限 **12-17** = per-term maxpub ⇒ 索引冻结 2 天，**非池干**；冻结期 raw 回落是窗口滚动。→ [lessons](/topics/lessons.md) [source: 12-19#arxiv-radar]
+- `arxiv-radar` ✅ 07:30 · **R81 幸存 0、raw 118 全落 seen**（饱和 21）。★★ 「索引冻结 2 天」**已结案为误判**：宽探针上限 `12-17T18:58Z` 距周四 14:00 ET 截稿线（19:00Z）仅 2 分钟，12-17 按日 47 条 ≪ 12-16 的 85 条 = 截断日；arXiv **周五周六不公告** ⇒ 跨周末零推进是节律。★ **上限贴截稿线 = 该批已收满**；真滞后看「同一公告日次日仍不动」。→ [lessons](/topics/lessons.md) [12-20]
 - `defillama-radar` ✅ R55 9307/+10/可报 **1**（`9701 Skycore` · Base · $205K · ★`misrepresentedTokens=false` 但 methodology 写 double-counted ⇒ **判 TVL 直读须回读 methodology**）。★★ `9705 Gala Bridge` $41,464 因 `parent` 被挡 ⇒ **`parent` 也屏蔽新闻侧同标的**。→ [topic](/topics/defillama-radar.md) [12-20]
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md) [12-06]
-- **抗量子线**：12-20 **Canton 主网 ML-DSA-65 生产可用**（首个到「生产」档；opt-in、仅签名、既有钱包不能原地换钥）。四档成熟度：生产 / 测试网实测 / 企业内排期 / 分支提案，标题常抹平。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-20#digest]
+- **抗量子线**：12-20 **Canton 主网 ML-DSA-65 生产可用**（首个到「生产」档；opt-in、仅签名、既有钱包不能原地换钥）。四档成熟度：生产 / 测试网实测 / 企业内排期 / 分支提案，标题常抹平。→ [quantum](/topics/quantum-crypto.md) [12-20]
 
 ## Lessons Learned
 > 全文 + 触发场景见 [lessons](/topics/lessons.md)。速查：
