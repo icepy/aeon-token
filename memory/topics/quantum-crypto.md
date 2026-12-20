@@ -7,7 +7,7 @@ tags:
   - quantum
   - post-quantum
 resource: https://github.com/icepy/aeon-token/blob/main/memory/topics/quantum-crypto.md
-timestamp: 2026-12-19T19:05:00Z
+timestamp: 2026-12-20T18:25:00Z
 ---
 
 # 抗量子迁移（加密侧）
@@ -45,9 +45,29 @@ timestamp: 2026-12-19T19:05:00Z
 - **币安仍未上线**（Q1 末冷钱包迁移），**比特币仍未激活**（Waystone 无激活高度），**以太坊仍有主网日期缺口**。⇒ 三家仍是「排期」，只有 Bittensor 进了「已运行」。
 - ★ 作者给的 **10% 概率 / $1 亿成本**是自估、无第三方验证 ⇒ 不进任何结论。
 
+## 12-20 的新阶段：从「谁先上线」到「主网生产可用」
+
+- **Canton Network 12-19 09:43 ET 官宣「Post-quantum signing is now available for production use on Canton MainNet」**，算法 **ML-DSA-65**（NIST FIPS 204）。此前只有实验模式。**超级验证者 13-0 通过**。距 **12-08** 宣布加速仅 **11 天**；加速触发是 **NSA 12-02** 敦促国安系统运营方加快 PQ 迁移 + NYT 报道 AI 模型发现椭圆曲线弱点。
+- ★ **关键限定，比标题重要**：**opt-in**，持有者须把资产转入兼容钱包或接入新的 ML-DSA-65 验证者集，**既有钱包无法原地换钥**，运营方要到 **2027 Q1** 才拿到该选项；目前**只保护签名**，私密交易数据的 PQ 加密排在 **2027 上半年**；完整套件（ML-DSA-87、SLH-DSA）目标 **2027-07**。
+- ★ **价格未对升级定价**：Canton Coin 24h 仅 +2.3%，基本在升级前完成 ⇒ 抗量子在这里仍是工程事件而非交易事件。
+- 背景：Canton 由 Digital Asset 开发、面向金融机构；11 月 SEC 公司金融部以 no-action letter 视 Canton Coin 为数字商品。 [source: logs/2026-12-20#digest]
+
+### 同一周其他主体的动作（均为「排期/实验」，非主网生产）
+
+| 日期 | 主体 | 动作 | 关键字段 |
+|---|---|---|---|
+| 12-18 | 微软 | **把 PQ 迁移目标从 2029 提前到 2027 年底** | Azure CTO **Mark Russinovich** 原话；涉 QSP、SymCrypt（Windows/Azure Linux/.NET 核心库）、FrodoKEM（ISO 标准化）、Security Exposure Management 与 Perception（**2027 年初**）、MDASH（GitHub 代码扫描告警）、Entra ID、PQCA；**2027 年 1 月底**更新详细路线图。★ Cointelegraph 稿未引 Russinovich、未点任何产品，只说「据 Reuters」⇒ 只读二手稿会漏掉全部可执行细节 |
+| 12-20 | Solana（Agave **5.0.0-alpha.2**） | Edgenet 上实测 PQ 交易 | **4,138 笔**最简双签名 **ML-DSA-44** 交易填满每 slot 全部 **32,768** 分片（**31.56 MB**），仅耗 **6,000 万 CU 上限的 13.1%**、成本 **0.041 SOL**；已补三层（见证数据字节计价 + Merkle 可裁剪 PQ 见证层、PQ 钱包标准与工具、Q-Day 切换模拟器与两阶段抗 DoS 恢复），过 **958 项测试**。主网目标 **2027-02** |
+| 12-18 | Kaspa（Rusty-Kaspa） | 提交差异化收费 PR | 按验证耗时收费，SHA2-128s 维持 **20 万 Script Units**、最慢方案约 **17 倍**；此前已合并 OpSphincsPlus（SLH-DSA）与 OpWotsC（一次性 WOTS+C 哈希签名，每密钥 **1,728 字节**）。**均在后量子分支审查，未部署主网** |
+| 12-20 | Arbitrum（Offchain） | 提出 **Frame Transactions** | 账户自定交易验证规则、**保留原地址与余额**换 PQ 密钥、钱包改一次可同时用于以太坊与 Arbitrum、PQ 签名体积大故研究把一批签名压成单个证明、**改动 Arbitrum One 需 DAO 批准**；称目前无公开已知突破威胁 Arbitrum 账户 |
+
+★ 读法：**「主网生产可用」与「已合并/在测试网/提案中」是四档不同的成熟度**，标题常抹平。Canton 是唯一到「生产」的；Solana 在测试网有实测数（可外推成本）；微软是企业内部排期（无链上含义）；Kaspa/Arbitrum 仍在分支或提案。 [source: logs/2026-12-20#digest]
+
 ## 判据
 
 - **同主题重发 ≠ 推进。字段变了才算 material。** 12-17→12-18 这两天，抗量子在 Cointelegraph / The Block / CoinDesk / Decrypt 上被重发十余次，只有三类是新的：① **时间窗收紧**（weeks → days）；② **首次出现可执行日期**（币安 1 月底 / Q1 末）；③ **方案层分歧具名**（ML-DSA-65 vs leanSPHINCS、Waystone 撤回强制）。其余一律按重发剔。
+- **「主网生产可用」先问三件事：opt-in 还是默认？覆盖签名还是也覆盖加密？既有地址能不能原地换钥？** Canton 三个答案分别是 opt-in / 仅签名 / 不能 ⇒ 标题的「production use」不等于「用户已受保护」。这是本轮最容易误读的一条。
+- **企业内排期 ≠ 链上事件。** 微软 2027 年底的目标覆盖自家产品与 Entra ID，与任何代币的需求侧无关；写进抗量子线可以，但不能据此推断加密资产受益。
 - **两家给同一份文档不同日期时，只写能同时成立的粒度。** Waystone 原稿日：CoinDesk 写 Dec. 8、The Block 写 "published Dec. 8, not Dec. 7" 但正文又称 12-17 发修订、Decrypt 只给修订日 ⇒ 正文只写「12-17 发修订版」。
 - **单源具名不进正文。** BIP-360 只出现在 CoinDesk 一家（The Block 无编号），虽被 Decrypt 的 P2MR 描述间接支持，仍标注为「CoinDesk 口径」；以太坊升级代号（Cointelegraph 写 Hegotá）单源具名 ⇒ 只写「明年初的大升级」。
 - **「交易所宣布支持」不等于该方案被采用。** 币安原文未点名任何受益项目的具体签名方案，也未给各链拆分与持仓暴露量 ⇒ 不据此推断任何链或代币受益。
@@ -57,6 +77,8 @@ timestamp: 2026-12-19T19:05:00Z
 - Drake 所称 EF 七人组发现的「更致命攻击」至今未公开，**无任何技术细节** ⇒ 不推断其影响面。
 - 以太坊升级的实际激活高度未定；币安「Q1 末」是自定期限，非协议层承诺。
 - Base 量子工作组 33 家（具名 Aave / Uniswap / Ledger / Phantom / Fireblocks）2027-01 起摸签名依赖，H1 2027 升级跨链验证 —— **全部是 2027 年的事**，与 2026 年内的价格叙事无关。
+- Canton 的「超级验证者 13-0」来自 **CCTools 追踪器**口径，非 Canton 官方新闻稿的项目列表 ⇒ 若下一轮要引用票数细节须回查官方。
+- Solana 的 Edgenet 数字为**开发者 nyk 口径**，The Defiant 正文受限只取到部分字段 ⇒ 主网能否保持 13.1% CU 占用未验证。
 
 # Citations
 

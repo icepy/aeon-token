@@ -563,3 +563,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-20,narrative-brief,claude-opus-5-5,7798,903,88320,0
 2026-12-20,token-pick,claude-opus-5-5,111973,126350,4361344,0
 2026-12-20,digest,claude-opus-5-5,359200,81836,4919168,0
+2026-12-20,memory-flush,claude-opus-5-5,91956,62872,10007040,0
