@@ -1,0 +1,82 @@
+{
+  "pm3_body": {
+    "type": "Text",
+    "props": {
+      "text": "12-19 算的 fair 73% 是错的 -- 当时把「今日最高已到 47,468」当成有利证据，实际是从那以后再没回去；12-19 至今最高 $47,397，从未触及 48,000。接近到期时零漂移首达概率对 σ 极敏感、且不建模均值回归。",
+      "variant": "body"
+    }
+  },
+  "sep4": {
+    "type": "Separator",
+    "props": {
+      "orientation": "horizontal"
+    }
+  },
+  "h3_src": {
+    "type": "Heading",
+    "props": {
+      "text": "数据源状态",
+      "level": "h3"
+    }
+  },
+  "src_badges": {
+    "type": "Stack",
+    "props": {
+      "direction": "horizontal",
+      "gap": "sm"
+    },
+    "children": [
+      "badge_cg",
+      "badge_poly",
+      "badge_binance"
+    ]
+  },
+  "badge_cg": {
+    "type": "Badge",
+    "props": {
+      "text": "cg=ok",
+      "variant": "secondary"
+    }
+  },
+  "badge_poly": {
+    "type": "Badge",
+    "props": {
+      "text": "poly=ok（4 次 200）",
+      "variant": "secondary"
+    }
+  },
+  "badge_binance": {
+    "type": "Badge",
+    "props": {
+      "text": "binance=fail",
+      "variant": "destructive"
+    }
+  },
+  "src_note": {
+    "type": "Text",
+    "props": {
+      "text": "地区封锁，BTC 日内高低改用 CoinGecko OHLC，与 Polymarket 的 Binance 1m 结算源有细微基差",
+      "variant": "caption"
+    }
+  },
+  "sep5": {
+    "type": "Separator",
+    "props": {
+      "orientation": "horizontal"
+    }
+  },
+  "text_disclaimer": {
+    "type": "Text",
+    "props": {
+      "text": "非投资建议。只是在记账。",
+      "variant": "muted"
+    }
+  },
+  "link_report": {
+    "type": "Link",
+    "props": {
+      "label": "picks-scorecard-2026-12-20.md",
+      "href": "https://github.com/aeonfun/diel-cloud/blob/main/output/articles/picks-scorecard-2026-12-20.md"
+    }
+  }
+}
