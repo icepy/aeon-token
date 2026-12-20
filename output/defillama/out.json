@@ -1,16 +1,16 @@
 [
  {
-  "id": "9695",
-  "name": "SaabFi",
-  "slug": "saabfi",
+  "id": "9701",
+  "name": "Skycore",
+  "slug": "skycore",
   "chains": [
    "Base"
   ],
-  "tvl": 523.2269556226955,
-  "category": "Lending",
-  "listedAt": 1797626638,
+  "tvl": 205487.60387043454,
+  "category": "ve-Incentive Automator",
+  "listedAt": 1797652795,
   "url": "",
-  "description": "SaabFi is a lending protocol on Base that lets borrowers use cbBTC as collateral for fixed-rate, 60-day USDC l",
+  "description": "Skyvault pools Aero sAERO vote NFTs on Base, votes them with Blocktronics' data and pays the rewards out weekl",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false

@@ -13,7 +13,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **R80 幸存 0、raw 122 全落 seen**（饱和 21）。★ **零幸存先证索引没动**：独立宽探针上限 **12-17** = per-term maxpub ⇒ 索引冻结 2 天，**非池干**。★ **冻结期 raw 回落 = 窗口滚动非降温**（`egocentric` 45→41）。→ [lessons](/topics/lessons.md) [source: 12-19#arxiv-radar]
-- `defillama-radar` ✅ 12-19 R54 9297/+16/可报 **1**（`9695 SaabFi`）。★ 被挡侧量级全在两条桥（`9687` $13.00M/`9686` $1.99M，均因 `parent`）⇒ **桥是 new-TVL 主产地，`parent` 对桥最不友好**。★★ `9688–9694` 六条同秒跨 4 parent 的 LayerZero ATLAS 矩阵 ⇒ 「同赛道」按底层协议读。→ [topic](/topics/defillama-radar.md) [source: 12-19#defillama-radar]
+- `defillama-radar` ✅ R55 9307/+10/可报 **1**（`9701 Skycore` · Base · $205K · ★`misrepresentedTokens=false` 但 methodology 写 double-counted ⇒ **判 TVL 直读须回读 methodology**）。★★ `9705 Gala Bridge` $41,464 因 `parent` 被挡 ⇒ **`parent` 也屏蔽新闻侧事件标的**。→ [topic](/topics/defillama-radar.md) [12-20]
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md) [12-06]
 
 ## Lessons Learned

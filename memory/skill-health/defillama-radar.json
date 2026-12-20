@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-19T00:06:50Z",
+  "last_analyzed": "2026-12-20T00:50:58Z",
   "quality_score": 4,
-  "assessment": "Delivered the core job (new protocol name + floor fields: SaabFi id=9695, contract, domain, TVL, listedAt) with plausible, internally consistent DefiLlama-sourced detail and verification traces; goes well beyond '发现不做判断' with heavy meta-analysis, but the required output is complete and verifiable-looking.",
+  "assessment": "Delivers the discovery job with one reportable protocol (Skycore, Base) and full floor fields plus a disciplined filtered list; details are internally cross-checked (id counts, sums, cache HIT/MISS etag parity) and plausible from DefiLlama's real schema, though most specifics are unverifiable externally and the report far exceeds the bare names-and-fields scope.",
   "flags": [],
   "avg_score": 3.9,
   "history": [
-    {
-      "date": "2026-11-19",
-      "score": 4,
-      "ts": "2026-11-19T00:05:21Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-20",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-19",
       "score": 4,
       "ts": "2026-12-19T00:06:50Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-20",
+      "score": 4,
+      "ts": "2026-12-20T00:50:58Z",
       "harness": "claude"
     }
   ]

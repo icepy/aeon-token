@@ -1,7 +1,7 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9281 · parent=13 · category=2 · 链白名单=0 · 拉取失败=0
-全量 9297 · 新增 id 16（可报 1 / 过滤标记 15）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9297 · parent=6 · category=0 · 链白名单=3 · 拉取失败=0
+全量 9307 · 新增 id 10（可报 1 / 过滤标记 9）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1926 · Base=968 · Solana=504 · Arbitrum=1071 · Ink=36 · Binance=1186 · BSC=0 · Optimism=402 · OP Mainnet=0 · Hyperliquid L1=233 · Robinhood Chain=359
+链命中: Ethereum=1927 · Base=969 · Solana=504 · Arbitrum=1071 · Ink=36 · Binance=1186 · BSC=0 · Optimism=402 · OP Mainnet=0 · Hyperliquid L1=234 · Robinhood Chain=359
 单侧读数: 加密侧 1 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-  SaabFi · Base · tvl=523.2269556226955 · Lending · 1797626638
+  Skycore · Base · tvl=205487.60387043454 · ve-Incentive Automator · 1797652795
