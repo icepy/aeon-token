@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-19T10:01:26Z",
+  "last_analyzed": "2026-12-20T10:01:25Z",
   "quality_score": 3,
-  "assessment": "Legitimate completed no-op: remote fetch verified (http=200, 13505 bytes), 0 new sections, 26 tags deduped within TTL, notify correctly skipped — task executed adequately but delivered no substantive content.",
+  "assessment": "Legitimate no-op: remote fetch succeeded (http=200, 13505 bytes), 26 cross-round dedupe hits, zero new sections, notification correctly skipped; response is concise and matches the skill's UNCHANGED contract, though it offers no independent verification beyond the script's own counters.",
   "flags": [],
-  "avg_score": 3.43,
+  "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-11-20",
-      "score": 4,
-      "ts": "2026-11-20T10:01:38Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-21",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-19",
       "score": 3,
       "ts": "2026-12-19T10:01:26Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-20",
+      "score": 3,
+      "ts": "2026-12-20T10:01:25Z",
       "harness": "claude"
     }
   ]

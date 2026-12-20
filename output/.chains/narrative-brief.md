@@ -8,12 +8,14 @@ narratives http=200 bytes=13505 source=remote reason=ok
 notify: 跳过（标签全见过）
 ```
 
-- **下一步** — 没有。不要改 `check.py`。
-- **你要处理的** — 这轮不用你处理。
+`narratives.md` 远程读取正常（http=200，13505 字节，无需 fallback）。文件内容全部落在已见标签窗口内，跨轮次去重命中 26 条 —— 与近日轮次一致，没有新叙事节，本轮静默，不发通知、不写 seen。
+
+**下一步** — 没有。不要改 `check.py`。
+
+**你要处理的** — 这轮不用你处理。
 
 ## Summary
-
-- 执行 `skills/narrative-brief`（转发层）：单次 `check.py` 调用，远程 raw 抓取成功（`narratives http=200`，13505 bytes，`source=remote reason=ok`），无需本地 fallback。
-- 结果 `UNCHANGED`：解析到 0 个新日期节，跨轮次标签去重丢弃 26 条（全在 14 天 TTL 内），未发送 notify、未写 seen、无 pending。
-- 无文件创建或修改；日志由脚本按 `### narrative-brief` 自行写入，未重复追加。
-- 后续：无。Grok 侧 `memory/topics/narratives.md` 若更新，下一轮 18:00 BJT 会自动推送。
+- 执行 `skills/narrative-brief/SKILL.md`：单次调用 `python3 skills/narrative-brief/check.py ""`，未额外读取文件、未自行发通知。
+- 结果 `UNCHANGED`：远程 `memory/topics/narratives.md` 抓取成功（http=200），无新日期节（`节: 0` / `新: 0`），跨轮次标签去重 26 条，全部在 14 天 TTL 内。
+- 未创建/修改任何文件；`memory/narrative-brief-seen.json` 与日志未变动（脚本按 UNCHANGED 路径只落一行日志）。
+- 后续无需人工介入；Grok 自动化 `crypto-narrative-brief-7day` 下次写入后，次日 18:00 BJT 那轮会自动推送。
