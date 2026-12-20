@@ -1,10 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-20T00:21:38Z",
+  "last_analyzed": "2026-12-20T13:58:20Z",
   "quality_score": 4,
-  "assessment": "Substantive multi-source digest with clear TL;DR, per-item 'why it matters' analysis, actionable ops guidance, and source links; minor numeric ambiguity in the Tether item (excess-reserve math doesn't fully reconcile).",
+  "assessment": "Substantive, well-structured digest with specific figures, per-item 'why it matters' analysis, and source links consistent with an RSS feed pull; coherent and dated to the run day, though downstream verifiability rests on the linked articles.",
   "flags": [],
-  "avg_score": 3.76,
+  "avg_score": 3.77,
   "history": [
     {
       "date": "2026-12-07",
@@ -154,6 +154,12 @@
       "date": "2026-12-20",
       "score": 4,
       "ts": "2026-12-20T00:21:38Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-20",
+      "score": 4,
+      "ts": "2026-12-20T13:58:20Z",
       "harness": "claude"
     }
   ]
