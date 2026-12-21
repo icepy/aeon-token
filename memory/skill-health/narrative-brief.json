@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-20T10:01:25Z",
+  "last_analyzed": "2026-12-21T10:01:39Z",
   "quality_score": 3,
-  "assessment": "Legitimate no-op: remote fetch succeeded (http=200, 13505 bytes), 26 cross-round dedupe hits, zero new sections, notification correctly skipped; response is concise and matches the skill's UNCHANGED contract, though it offers no independent verification beyond the script's own counters.",
+  "assessment": "Well-structured, source-linked brief with counter-theses, scoring, a change log and portfolio mapping, but the skill's own per-section sha256/repeat-tag dedupe is never demonstrated and one tweet URL is duplicated across 美股 items 1 and 3, while the tweet-level claims remain unverified.",
   "flags": [],
-  "avg_score": 3.4,
+  "avg_score": 3.37,
   "history": [
-    {
-      "date": "2026-11-21",
-      "score": 4,
-      "ts": "2026-11-21T10:01:33Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-22",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-20",
       "score": 3,
       "ts": "2026-12-20T10:01:25Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 3,
+      "ts": "2026-12-21T10:01:39Z",
       "harness": "claude"
     }
   ]

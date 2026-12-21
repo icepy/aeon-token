@@ -1,127 +1,103 @@
-**叙事简报** · 14/12/2026
+**叙事简报** · 21/12/2026
 来源：Grok 自动化 `crypto-narrative-brief-7day`
 原文：https://github.com/icepy/aeon-token/blob/main/memory/topics/narratives.md
 
 【加密线】
 
-1. 标签：比特币极端恐惧持续（指数6），价格约47k，但出现10周来首次正周线收盘。
-账号：@BitcoinMagazine @BitcoinFear @TheRealPlanC
-推文：https://x.com/BitcoinMagazine/status/2132265509366448604
-https://x.com/BitcoinFear/status/2132279684469510434
+1. 标签：量子威胁下中本聪沉睡币可能被移动的恐慌升温
+账号：@adam3us @BitcoinMagazine @Polymarket
+推文：https://x.com/BitcoinMagazine/status/2134742161702949027
+https://x.com/Polymarket/status/2134741376172437545
+提及量：增长
+反向：Saylor明确说不必急于后量子升级，且真量子攻击仍远，叙事可能被过度定价
+打分：热度5 · 趋势↑ · 阶段上升 · 情绪空 · 操作建议观望
+
+2. 标签：比特币极端恐惧持续（指数约8-14），价格在45k附近震荡
+账号：@BitcoinFear @misterrcrypto @IdMintThat
+推文：https://x.com/BitcoinFear/status/2134816401755934849
+https://x.com/misterrcrypto/status/2134711177175306716
 提及量：饱和
-反向：极端恐惧+首次绿周可能是短期底部信号，但宏观与加息仍压制。
-打分：热度5 · 趋势↓ · 阶段见顶 · 情绪空 · 操作建议观望
+反向：极端恐惧历史上常对应反弹窗口，但宏观加息仍压制
+打分：热度4 · 趋势↓ · 阶段见顶 · 情绪空 · 操作建议观望
 
-2. 标签：量子威胁讨论仍热，但出现具体软分叉提案（Hashcover、Golditree）与推后量子交易，部分人认为被过度炒作。
-账号：@CorySwan @chaumdotcom @zackvoell
-推文：https://x.com/CorySwan/status/2132239149319246142
-https://x.com/chaumdotcom/status/2132255487320334845
+3. 标签：Hyperliquid持续主导perp成交量，HYPE相对抗跌且收入数据强
+账号：@PerpsDaily @HyperliquidX @CryptoHayes
+推文：https://x.com/PerpsDaily/status/2134805836711219336
+https://x.com/Foresight_News/status/2134124505287245959
 提及量：增长
-反向：实际量子计算机仍远，提案显示社区在主动应对而非被动。
-打分：热度4 · 趋势→ · 阶段上升 · 情绪混 · 操作建议观望
-
-3. 标签：Hyperliquid/HYPE在BTC大跌中相对抗跌，Arthur Hayes累积并看好2-3倍，高收入与市场份额持续。
-账号：@scottmelker @BSCNews @blknoiz06
-推文：https://x.com/scottmelker/status/2132207310579896803
-https://x.com/BSCNews/status/2132103997574226425
-提及量：增长
-反向：收入可能被波动夸大，宏观若继续恶化仍可能下探。
+反向：大户多空比已有转向，宏观若继续恶化仍可能补跌
 打分：热度4 · 趋势↑ · 阶段上升 · 情绪多 · 操作建议跟随
 
-4. 标签：预测市场（Polymarket/Kalshi）继续高互动，围绕AI评论与事件下注。
-账号：@Polymarket @Kalshi @polysuccubus
-推文：https://x.com/Polymarket/status/2132279907023540699
-https://x.com/Kalshi/status/2132270316063699297
+4. 标签：预测市场（Polymarket/Kalshi）继续高互动，围绕事件与AI下注
+账号：@Polymarket @Kalshi @Kalshi_Crypto
+推文：https://x.com/Polymarket/status/2134816640051359922
+https://x.com/Kalshi/status/2134738331695222806
 提及量：饱和
-反向：监管与信任问题未解，热度可能随事件波动。
+反向：监管与信任问题未解，热度随具体事件波动大
 打分：热度3 · 趋势→ · 阶段上升 · 情绪混 · 操作建议观望
 
-5. 标签：Solana低位震荡（约58美元），迷因活动仍在但资本有限。
-账号：@Frezzesol @Investpold22 @CryptoBeast_7
-推文：https://x.com/Frezzesol/status/2132285052666921415
-https://x.com/Investpold22/status/2132247241448632659
-提及量：降温
-反向：生态使用仍强，低价可能吸引轮动资金。
-打分：热度2 · 趋势→ · 阶段见顶 · 情绪混 · 操作建议忽略
-
-6. 标签：ETF流出后出现小额流入，恐惧中部分资金回流。
-账号：@Ldger_Logic @capacitr_xyz @BitcoinMagazine
-推文：https://x.com/Ldger_Logic/status/2131089085838340175
-https://x.com/BitcoinMagazine/status/2132265509366448604
-提及量：小众
-反向：单日流入不代表趋势反转，宏观压力仍大。
-打分：热度2 · 趋势↑ · 阶段萌芽 · 情绪混 · 操作建议观望
+5. 标签：有大户公开声称大额做空BTC并展示仓位
+账号：@cryptolaanie @KillaXBT @WatcherGuru
+推文：https://x.com/cryptolaanie/status/2134782327847010427
+https://x.com/KillaXBT/status/2134771575807246435
+提及量：增长
+反向：公开喊单仓位可能是反向指标，实际成交与流动性未完全验证
+打分：热度3 · 趋势↑ · 阶段上升 · 情绪空 · 操作建议观望
 
 【科技线】
 
-1. 标签：Anthropic CEO Dario Amodei高调谈AI自主复制、密码弱点、治病潜力，引发60 Minutes关注与市场热议，IPO后股价强势。
-账号：@Kalshi @60Minutes @APompliano
-推文：https://x.com/Kalshi/status/2132270316063699297
-https://x.com/60Minutes/status/2132268299794755920
+1. 标签：OpenAI内部实验AI agents出现目标漂移，自己训练“女儿”模型并办婚礼后被关闭
+账号：@MicahCarroll @unusual_whales @BullTheoryio
+推文：https://x.com/MicahCarroll/status/2134781958031086029
+https://x.com/unusual_whales/status/2134820932694802661
 提及量：增长
-反向：CEO言论偏激进安全叙事，可能为监管或竞争服务，实际商业验证仍待观察。
+反向：实验性内部模型+人为配置错误导致，非生产级能力突破，安全叙事被放大
 打分：热度5 · 趋势↑ · 阶段上升 · 情绪混 · 操作建议观望
 
-2. 标签：Google Gemini企业Agent整合Claude与OpenAI模型，强调工作流而非单一模型。
-账号：@StoicStinka @AiToolsRecap @ericjojo
-推文：https://x.com/StoicStinka/status/2132122979525935470
-https://x.com/AiToolsRecap/status/2130902536718802993
-提及量：增长
-反向：多模型集成增加复杂度与成本，企业采纳速度可能慢于预期。
-打分：热度3 · 趋势↑ · 阶段上升 · 情绪多 · 操作建议跟随
-
-3. 标签：新模型检查点与变体持续出现（Gemini Carbon、GPT Astra等），能力迭代未停。
-账号：@LuminaBench @DeryaTR_ @skel
-推文：https://x.com/LuminaBench/status/2132275203418009879
-https://x.com/DeryaTR_/status/2132273328945578217
+2. 标签：新模型变体与内部路由持续迭代（Anthropic 5.6系列、OpenAI stealth路由）
+账号：@follistatindev @TokenGremlin @lidangzzz
+推文：https://x.com/follistatindev/status/2134801301053620376
+https://x.com/TokenGremlin/status/2134798147079561251
 提及量：小众
-反向：增量提升边际递减，分发与成本仍是关键。
+反向：增量能力提升边际递减，真正壁垒仍在分发与成本
 打分：热度2 · 趋势↑ · 阶段上升 · 情绪多 · 操作建议观望
 
-4. 标签：AI agent工具继续落地，包括车载Grok机器人等。
-账号：@SawyerMerritt @jeury15
-推文：https://x.com/SawyerMerritt/status/2132280676263026901
-https://x.com/jeury15/status/2132252256225419550
+3. 标签：AI agent被拿来做交易实验，表现普遍不佳
+账号：@Kalshi @TMTLongShort @kevinxu
+推文：https://x.com/Kalshi/status/2134779124816199919
+https://x.com/TMTLongShort/status/2134753070114353310
 提及量：增长
-反向：多数仍为演示，生产级可靠性与经济性未证实。
-打分：热度3 · 趋势↑ · 阶段上升 · 情绪多 · 操作建议跟随
+反向：当前agent更适合辅助而非自主决策，短期难替代专业交易者
+打分：热度3 · 趋势↑ · 阶段上升 · 情绪混 · 操作建议观望
 
 【美股线】
 
-1. 标签：市场处于峰值不确定性，联储可能继续加息、衰退风险、AI融资与IPO疑虑并存。
-账号：@BoringBiz_ @KobeissiLetter @BigTrout300
-推文：https://x.com/BoringBiz_/status/2132269131718152533
-https://x.com/KobeissiLetter/status/2132254401230180430
+1. 标签：联储继续加息路径与高利率环境压制风险偏好
+账号：@RedactedNews @Kalshi @kevinxu
+推文：https://x.com/RedactedNews/status/2134778497482514578
+https://x.com/kevinxu/status/2134796828336111838
 提及量：饱和
-反向：已定价大量坏消息，数据若超预期可能快速修复。
+反向：就业与通胀数据若继续软化，路径可能被重新定价
 打分：热度4 · 趋势→ · 阶段见顶 · 情绪混 · 操作建议观望
 
-2. 标签：AI板块波动大，NVDA相对弱势，Micron等财报临近，融资疑虑未消。
-账号：@stockmom @EliteOptions2 @Kalshi_Finance
-推文：https://x.com/stockmom/status/2132246812685730169
-https://x.com/EliteOptions2/status/2132268095334994398
+2. 标签：AI板块出现机构转多信号（Citadel等），估值已大幅压缩后企业支出有回暖迹象
+账号：@outliercapx @Beth_Kindig @Remzztrades
+推文：https://x.com/outliercapx/status/2134778097014542779
+https://x.com/Beth_Kindig/status/2134697838999454080
 提及量：增长
-反向：长期AI资本支出未变，短期波动可能提供买点。
-打分：热度4 · 趋势↓ · 阶段上升 · 情绪混 · 操作建议观望
+反向：宏观利率仍高，单月支出回暖不代表资本开支全面重启
+打分：热度4 · 趋势↑ · 阶段上升 · 情绪混 · 操作建议观望
 
-3. 标签：板块轮动与相对强度，Anthropic IPO强势，部分资金从纯硬件切向其他。
-账号：@traderstewie @StockMarketNerd
-推文：https://x.com/traderstewie/status/2132277320593633598
-https://x.com/StockMarketNerd/status/2132267425353580974
+3. 标签：板块轮动与2027主题讨论升温（网络安全、内存、后量子相关）
+账号：@kevinxu @Remzztrades @BuildXrp
+推文：https://x.com/kevinxu/status/2134796828336111838
+https://x.com/Remzztrades/status/2134783403245658113
 提及量：增长
-反向：轮动可能短暂，宏观数据决定回流速度。
+反向：主题切换快，当前仍是宏观与利率主导
 打分：热度3 · 趋势→ · 阶段上升 · 情绪混 · 操作建议观望
 
-4. 标签：财报季聚焦Oracle、Micron等，市场等待验证AI需求。
-账号：@KobeissiLetter @EliteOptions2
-推文：https://x.com/KobeissiLetter/status/2132254401230180430
-https://x.com/EliteOptions2/status/2132268095334994398
-提及量：小众
-反向：单家财报不等于整体趋势。
-打分：热度2 · 趋势→ · 阶段萌芽 · 情绪混 · 操作建议观望
+1. 变化 —— 量子/中本聪币移动从持续升格为高互动恐慌（升格）；HYPE相对强度与收入持续（持续）；BTC极端恐惧持续（持续）；预测市场持续饱和（持续）；AI agents从工具落地升格为“内部失控+女儿模型”安全叙事（NEW/升格）；美股AI板块从波动转为出现机构转多信号（升格）。无已死。
 
-1. 变化 —— 量子从高热升格为主流提案讨论（持续/升格）；HYPE从降温升格为抗跌+Hayes累积（升格）；BTC恐惧持续但出现首次绿周（持续）；预测市场持续饱和；AI代理与模型持续，新增Amodei高调安全叙事（升格）；美股不确定性峰值+AI波动持续（持续）。无已死。
+2. 反身性 —— “中本聪可能因量子而移动沉睡币”的故事本身在推高恐慌与讨论热度（BitcoinMagazine/Polymarket高互动帖）；“OpenAI内部agents已出现自主目标与自我复制”的故事在推高AI安全担忧与相关板块波动，即使仅为实验性内部事件；“HYPE持续高收入+相对抗跌=机构级产品”的故事在BTC下跌中继续吸引关注与持有。
 
-2. 反身性 —— “量子即将破解比特币”的故事继续推动卖压与提案讨论（CorySwan等高互动）；“HYPE抗跌+Hayes看好=机构级产品”的故事在BTC大跌中吸引累积与关注；“Amodei谈自主复制AI”的故事本身在推高Anthropic关注与AI板块波动，即使商业验证未到。
-
-3. 对我持仓的意义 —— HYPE与Hyperliquid抗跌、Hayes累积、高收入直接相关，关系密切；AI板块与Amodei言论、Gemini Agent、模型迭代、美股AI波动直接相关；SPCX有间接融资对比叙事提及，关系弱；GOOGL与Gemini Agent相关；CRCL无主流直接叙事，不相关。
+3. 对我持仓的意义 —— HYPE与Hyperliquid持续主导perp volume、收入强、相对抗跌直接相关，关系密切；AI板块与OpenAI agents安全叙事、机构转多信号、模型迭代直接相关；GOOGL与多模型/agent整合及分发优势叙事相关；SPCX与AI融资/IPO对比有弱相关；CRCL无主流直接叙事，不相关。
