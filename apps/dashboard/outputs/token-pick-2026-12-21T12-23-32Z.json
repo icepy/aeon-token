@@ -1,0 +1,372 @@
+{
+  "root": "root",
+  "state": {},
+  "elements": {
+    "root": {
+      "type": "Card",
+      "props": {
+        "title": "每日一选 · 2026-12-21 · 空仓",
+        "description": "token-pick 技能输出 · 每日一选（skip day）"
+      },
+      "children": [
+        "hd",
+        "badges",
+        "sep1",
+        "sec-bg",
+        "sep2",
+        "sec-tok",
+        "sep3",
+        "sec-mkt",
+        "sep4",
+        "sec-excl",
+        "sep5",
+        "sec-data",
+        "sep6",
+        "sec-dd"
+      ]
+    },
+    "hd": {
+      "type": "Heading",
+      "props": {
+        "text": "每日一选 · 2026-12-21 - 空仓（skip day）",
+        "level": "h1"
+      }
+    },
+    "badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "b-skip",
+        "b-date",
+        "b-fng"
+      ]
+    },
+    "b-skip": {
+      "type": "Badge",
+      "props": {
+        "text": "空仓（skip day）",
+        "variant": "destructive"
+      }
+    },
+    "b-date": {
+      "type": "Badge",
+      "props": {
+        "text": "2026-12-21",
+        "variant": "outline"
+      }
+    },
+    "b-fng": {
+      "type": "Badge",
+      "props": {
+        "text": "F&G 14 · Extreme Fear",
+        "variant": "secondary"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-bg": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h-bg",
+        "stats",
+        "tbl1",
+        "gate"
+      ]
+    },
+    "h-bg": {
+      "type": "Heading",
+      "props": {
+        "text": "背景：风险偏好在连续第二天恶化",
+        "level": "h2"
+      }
+    },
+    "stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "st-btc",
+        "st-eth",
+        "st-fng",
+        "st-strk"
+      ]
+    },
+    "st-btc": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$44,982",
+        "delta": "−3.11% / −3.66%",
+        "trend": "down"
+      }
+    },
+    "st-eth": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,490",
+        "delta": "−3.90% / +2.85%",
+        "trend": "down"
+      }
+    },
+    "st-fng": {
+      "type": "Stat",
+      "props": {
+        "label": "F&G",
+        "value": "14",
+        "delta": "Extreme Fear · 连续三日 12-14",
+        "trend": "down"
+      }
+    },
+    "st-strk": {
+      "type": "Stat",
+      "props": {
+        "label": "最高分代币",
+        "value": "9/10",
+        "delta": "STRK · 倒在基本面闸",
+        "trend": "neutral"
+      }
+    },
+    "tbl1": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "指标",
+          "12-19",
+          "12-20",
+          "12-21"
+        ],
+        "rows": [
+          [
+            "非稳定币绿盘",
+            "182 / 222",
+            "67 / 233",
+            "43 / 228"
+          ],
+          [
+            "中位 24h",
+            "+3.85%",
+            "−0.54%",
+            "−2.28%"
+          ],
+          [
+            "中位 7d",
+            "+2.96%",
+            "+0.08%",
+            "−0.01%"
+          ],
+          [
+            "BTC",
+            "$47,243",
+            "$46,502",
+            "$44,982（−3.11% / −3.66%）"
+          ],
+          [
+            "ETH",
+            "$1,569",
+            "$1,555",
+            "$1,490（−3.90% / +2.85%）"
+          ],
+          [
+            "ETH/BTC",
+            "0.0332",
+            "0.033452",
+            "0.033120"
+          ],
+          [
+            "F&G",
+            "-",
+            "13",
+            "14（Extreme Fear）"
+          ]
+        ]
+      }
+    },
+    "gate": {
+      "type": "Alert",
+      "props": {
+        "title": "12-12 立的门槛三条",
+        "message": "BTC 止跌 ❌（−3.11%）· 广度回非稳定币多数 ❌（43/228）· ETH/BTC 企稳 ✅（7d ETH +2.85% vs BTC −3.66%）。只过第三条，且是最弱的一条。F&G 连续三日 12-14，是这轮的最低带。",
+        "type": "warning"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-tok": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h-tok",
+        "tbl2",
+        "alert-strk"
+      ]
+    },
+    "h-tok": {
+      "type": "Heading",
+      "props": {
+        "text": "代币侧：最高分 9/10，倒在基本面闸",
+        "level": "h2"
+      }
+    },
+    "tbl2": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "代币",
+          "分数",
+          "24h / 7d",
+          "vol/mcap",
+          "弃因"
+        ],
+        "rows": [
+          [
+            "STRK",
+            "9/10",
+            "+1.9% / +26.7%",
+            "0.512",
+            "24h 费用 $5,718、7d $28,959；mcap $410M、FDV $518M（mcap/FDV 0.79，1-15 还有 1.27 亿枚解锁）；OI $16.5M 仅占市值 4% -- 量能是真的，收入不是"
+          ],
+          [
+            "VVV",
+            "6/10",
+            "+0.6% / +30.5%",
+            "0.049",
+            "费用真实（24h $36.5K / 7d $250K / 30d $1.52M，逐日平坦无扩张），但 mcap $1.496B / FDV $2.451B（比值仅 0.61），vol/mcap 0.049 量能不支持 30% 涨幅"
+          ],
+          [
+            "RLB",
+            "6/10",
+            "+9.0% / +8.9%",
+            "0.005",
+            "vol/mcap 0.005，$115M 市值几乎无成交支撑；Llama 无 fees 记录（400）"
+          ],
+          [
+            "PONS",
+            "6/10",
+            "−6.4% / +3.7%",
+            "0.290",
+            "续 12-19 判定：费用自 9 月峰值 −98.6%，高分来自一次性拉升"
+          ]
+        ]
+      }
+    },
+    "alert-strk": {
+      "type": "Alert",
+      "props": {
+        "title": "STRK：9/10 但收入侧不成立",
+        "message": "STRK 是本轮唯一的 9/10，但它的高分全部来自「7d 涨 + 量能」，收入侧 $5,718/日对 $410M 市值。这与 12-20 弃 STRK 的理由同源（当日 $3,258/日），费用没有实质性改善，只是从 3.2K 回到 5.7K -- 仍在 12 月区间内震荡（12-10 低点 $3,068、12-11 $2,235、12-12 $1,460）。",
+        "type": "warning"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-mkt": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h-mkt",
+        "mkt-note",
+        "tbl3",
+        "mkt-alert"
+      ]
+    },
+    "h-mkt": {
+      "type": "Heading",
+      "props": {
+        "text": "市场侧：能算的都算过，没有 ≥5pp 的稳健边际",
+        "level": "h2"
+      }
+    },
+    "mkt-note": {
+      "type": "Text",
+      "props": {
+        "text": "我用 DVOL 69.21 反解 σ（日 σ 3.62%）、并做 5 组波动参数敏感带（DVOL / 7d 已实现 61.8 / 24h 已实现 70.0 / ±10%），对 BTC 十二月阶梯逐档算首达概率，且用 20 万次蒙特卡洛校验（解析值 32.7% vs MC 32.7%，模型可信）：",
+        "variant": "body"
+      }
+    },
+    "tbl3": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "市场",
+          "盘口 YES",
+          "公允带",
+          "稳健边际"
+        ],
+        "rows": [
+          [
+            "dip $42,500",
+            "59.0¢",
+            "60.3-67.7%",
+            "1.4pp"
+          ],
+          [
+            "dip $40,000",
+            "32.4¢",
+            "28.0-38.6%",
+            "4.4pp"
+          ],
+          [
+            "reach $47,500",
+            "61.5¢",
+            "59.5-66.2%",
+            "1.9pp"
+          ],
+          [
+            "reach $50,000",
+            "32.5¢",
+            "30.4-39.9%",
+            "2.1pp"
+          ],
+          [
+            "dip $35,000（2026）",
+            "9.4¢",
+            "2.0-6.0%",
+            "3.4pp"
+          ]
+        ]
+      }
+    },
+    "mkt-alert": {
+      "type": "Alert",
+      "props": {
+        "title": "全部低于 5pp 闸门，且方向随参数翻转",
+        "message": "按 12-15 立的纪律丢弃。最有诱惑的一档是 dip $42,500：12-16 最低 42,507，距触发仅 $7。但该盘创建于 12-05 17:17Z，而 12 月最低 40,833 出现在 12-05 13:00Z，在创建之前 -- 规则写明「Price action before this market's creation will not be considered」。创建后最低 42,540，也只差 $40。所以 59¢ 里已含「近失」溢价，公允 60-68% 并不低。",
+        "type": "info"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    }
+  }
+}

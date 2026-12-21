@@ -1,10 +1,10 @@
 {
   "skill": "token-pick",
-  "last_analyzed": "2026-12-20T13:12:42Z",
-  "quality_score": 4,
-  "assessment": "Exercises the skip branch on both sides with disciplined, quantified rejection reasons (OI/mcap, perp/spot ratios, fee deltas, duplicate CoinGecko contracts) and a fair-value band with edge≈0 on the Fed market; substantive and internally consistent, though the twin '11/10' scores and the unverifiable price/Fed specifics keep it short of a 5.",
+  "last_analyzed": "2026-12-21T12:23:30Z",
+  "quality_score": 5,
+  "assessment": "Legitimate skip-day: the skill's skip branch was correctly invoked with every threshold quantified, token scores justified by fee/mcap/FDV forensics, and market edges computed via DVOL-implied vol plus Monte Carlo, all falling under the 5pp gate; thorough, internally consistent, and transparent about data-source health and the websearch fallback, so it is substantive and verifiable rather than empty.",
   "flags": [],
-  "avg_score": 1.25,
+  "avg_score": 1.54,
   "history": [
     {
       "date": "2026-12-07",
@@ -76,6 +76,12 @@
       "date": "2026-12-20",
       "score": 4,
       "ts": "2026-12-20T13:12:42Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 5,
+      "ts": "2026-12-21T12:23:30Z",
       "harness": "claude"
     }
   ]
