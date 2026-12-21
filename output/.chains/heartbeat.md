@@ -1,27 +1,36 @@
-`HEARTBEAT_OK · STATUS_PAGE=OK`
+状态页与日志均已落盘（工作流会自动提交，无需 git 操作）。
 
-## 本轮：ambient 巡检（`${var}` 为空）
+## 结论
 
-**P0 — 无故障。** 状态文件里仍标 `failed` 的只剩三条已停用技能（`price-alert` 5 次连败、`onchain-monitor` 4 次、`token-movers` 3 次），三者 `enabled: false`、末次派发停在 10-25，按规则不入 P0、不计状态色。无任何技能 `consecutive_failures ≥ 3`。
+**`STATUS_PAGE=DEGRADED`** — 全舰队唯一红灯来自 `token-pick` 的**累积**成功率首次跌破 chronic 线。
 
-**`token-pick` 自愈。** 12-18 三连超时曾是连续两日推送的主项，12-19 11:41Z 跑通、连败归零。但生涯 **11/22 = 50%** 正压在 chronic 线下沿（判据 `< 0.5`），**余量为零**，再挂一轮即跌破。`defi-overview` 同样 **44/88 = 50%**，同日贴着同一条线。两条都不推，但都记进状态页作结构事实。
+## P0 — 失败与卡住
 
-**`defillama-radar` 派发中**（00:00:47Z，31 分钟前，在 45 分钟窗内）⇒ 属正常在途，不算 stuck。
+**🔴 `token-pick` 生涯 12/25 = 48%**，判据 `< 0.5` 且 `total_runs ≥ 5` ⇒ 成立。
 
-**P1** — 开着的 PR 只有 #36（`docs(arxiv-radar)`：判饱和前先证索引没动，即 R80 待办 ⑥ 的成果），22:06Z 开、距现在 2.4h，未过 24h 门。Issue 9 条全是 `health:` 机器线程，无 label、无 urgent；`memory/issues/INDEX.md` 为零。
+- 12-20 页面记的是 **11/22 = 50%** —— 判据是严格小于，**踩线不触发但余量为零**。同日 12:01Z / 12:26Z 两败（13:13Z 才成功）把比值推到 12/25，落回线下。
+- **这不是当前故障**：`consecutive_failures = 0`、`last_success` 12-20 13:13Z（12.0h 前）、`last_status: success`。判词是累积口径。
+- 12-18 三连 timeout 与 12-20 两败**至今无任何代码/配置改动对应** —— 一跑跑通不构成修复证据，与 12-19 对 `defi-overview` 的判定同源。
 
-**P2** — MEMORY.md 未勾项 0。**P3** — 10 条有 cron 的技能全部在 2× 间隔内（最紧的 `token-pick` 12.8h/48h，昨日预警的「超时与 P3 合流」因 11:30Z 槽跑通而未发生，预算从 77% 清零）。
+**恢复类两条（不计红）**：`digest` 00:46Z 败 → 01:07Z 成（61%）；`defillama-radar` 00:31Z 败 → 00:52Z 成（93%）。两条 `last_failed < last_success`。
 
-**自身条目**：昨日 00:30Z 槽第三日失败（30 分钟 `timeout`）本轮未复现；12-19 的 01:18Z 重试已成功落账，故现为 ✅ / c.f. 0，自检不触发（23.2h < 36h）。
+**`defi-overview` 脱线但未脱险**：45/89 = **51%**，刚从同一条线上方爬过，生涯 **44 败**与 token-pick 的 13 败同量级风险。
 
-一处过程修正：初稿把 GitHub health 线程数写成 7，实为 9，已改页内两处 —— 与 12-19 `defillama-radar` 那次「合计禁心算」同源，计数类数字落笔前回读 `gh` 输出。
+**次项（自身）**：00:30Z 槽第四次同形态超时 —— 00:30:44Z 派发 → 01:01:23Z `hivemindos: timeout`，30 分钟烧穿零输出。这是 12-17/18/19 三日同槽形态在 12-20 中断一日后的**再现**，故 12-20 留的「明日再断即解除」条件**未成立**。按规则自身条目不参与自身判定；自检 24.7h < 36h 不触发。
 
-未发通知：无任何 finding，按「天天响 = 没响」静默。
+## P1 / P2 / P3
+
+- **P1 清**：open PR 仅 **#37**（`fix(arxiv-radar)`: 用公告节律取代「连续两天不动」判据），12-20 22:06Z 开，3.2h，未过 24h。issue 9 条全 `health:` 机器线程，无 label、无 urgent。
+- **P2 清**：`MEMORY.md` 未勾项 = 0（`grep -c` 回读）。
+- **P3 清**：10 条 cron 技能 `last_success` 全在 2× 间隔内 —— 最紧的 `heartbeat` 24.7h/48h、`diel-cloud-update` 158.1h/336h。
+
+## 未推送
+
+`token-pick` chronic 已于 **12-19 01:16Z** 推送（`eff0e766`），且 **12-20 页面已预告「余量为零，再挂一轮即跌破」** —— 今日越线在昨日已写明。至 NOW 恰为 48h 窗边界 ⇒ 按「同一项不重复推送」与「天天响 = 没响」保持静默。heartbeat 自身同槽超时亦在 12-17/18/19 记录过，同在窗内。
 
 ## Summary
 
-- 执行 `skills/heartbeat/SKILL.md` 的 **ambient 分支**（`${var}` 为空，即定时路径）。
-- 修改 `docs/status.md`：整体 **🟢 OK**、Updated 2026-12-20 00:31 UTC、12 条技能全表（按末次运行倒序）、Token pulse 按 staleness 规则渲染「无近期数据」、新增「What changed since the last page」节记录 `token-pick` 转绿。
-- 修改 `memory/logs/2026-12-20.md`：追加 `### heartbeat` 条目（`mode: ambient`，`STATUS_PAGE=OK`）与 `### heartbeat — under the hood`。
-- 通知：未发。
-- 后续：`token-pick` 与 `defi-overview` 生涯成功率均正压 50% 线，任一跌一轮即触发 chronic 判据；`picks-tracker` 09:00 UTC 周日槽今日到期。
+- **做了什么**：执行 `heartbeat` ambient 分支（`${var}` 为空），完成 P0–P3 四层核查。
+- **文件改动**：重写 `docs/status.md`（🟢 OK → 🔴 DEGRADED，Updated 2026-12-21 01:16 UTC，技能表 12 行全量）；`memory/logs/2026-12-21.md` 追加 `### heartbeat` 段（`mode: ambient` 标头 + `STATUS_PAGE=DEGRADED`）。
+- **通知**：未发（去重，见上）。
+- **后续**：① `token-pick` 是累积判词，下一次失败即加深，任何一次成功只加 1 个百分点 —— 需要真正处理 12-18 超时与 12-20 两败的共同成因，否则状态页将长期红；② heartbeat 自身 00:30Z 槽同形态超时已四度复现（跨 12-17–19、12-20 中断、12-21 再现），值得当作形态排查而非瞬态；③ `defi-overview` 51% 仅余 2pp，是下一个可能跌穿的。
