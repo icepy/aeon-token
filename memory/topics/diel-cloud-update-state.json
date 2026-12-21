@@ -1,13 +1,13 @@
 {
-  "baseline_sha": "cb7bbbc688e3f5deca3ffac963d2787fe33a2d1b",
-  "upstream": "aeonfun/aeon",
-  "last_run": "2026-12-16",
-  "last_pr": null,
+  "baseline_sha": "8597ffa56dffa2b10af0da401fd2f0d9cb95f60e",
+  "upstream": "aeonfun/diel-cloud",
+  "last_run": "2026-12-21",
+  "last_pr": "https://github.com/icepy/aeon-token/pull/38",
   "pending_conflicts": [],
   "applied": {
     "added": 0,
     "updated": 0,
-    "merged": 0,
+    "merged": 3,
     "deleted": 0
   }
 }
