@@ -6,14 +6,14 @@
 - **上游水位**：`cb7bbbc6`（12-16 合并上游 Diel Cloud，配置迁至 `diel-cloud.yml`）。★ 假 delta 第三成因：fork main 直接 merge 上游，内容进树而水位不动 ⇒ **零 clean 的 `MANUAL_ONLY` 不是「等人工合并」**。→ [ops](/topics/ops-plumbing.md)
 - **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② CG `/global` 24h 字段弃用；③ 7d 须 `.[-8]`；④ 广度三条件（绿盘+中位+剔稳定币）；⑤「量不动而价涨」= 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4**。→ [ctx](/topics/market-context.md)
 - **预算纪律：超 8KB 先砍已归档节。**
-- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 广度三项首次同翻（绿 182 / 中位 24h +3.85% / 7d +2.96%）**次日即抹平**（67/233、−0.54%）⇒ 单日广度不成门槛。★ 12-20 **空仓**：SKYAI/STRK 11、AERO 10、EIGEN 9 全倒基本面闸。→ [lessons](/topics/lessons.md)
-- **`narrative-brief`**：12-14 NEW 后 **12-15→12-20 连续六轮 UNCHANGED**，去重稳定 26 ⇒ 无新叙事。★ **narratives.md 标「已覆盖」≠ digest 已发**，两层口径分开。→ [narratives](/topics/narratives.md) [12-20]
-- **市场侧纪律（token-pick）**：fair value 拿不准就弃；源冲突先问「是否同一段时间」，方法分歧先问「换参数是否翻转」。★ Binance/Bybit 本 runner 封锁 ⇒ 衍生品用 **Hyperliquid**、波动率用 **Deribit DVOL**；DVOL 反解 σ 是隐含非已实现，到期 <48h「已接近未触及」是负面。→ [lessons](/topics/lessons.md) [12-20]
+- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 广度三项首次同翻（绿 182 / 中位 24h +3.85% / 7d +2.96%）**次日即抹平**（67/233、−0.54%）⇒ 单日广度不成门槛。★ 12-20 **空仓**：SKYAI/STRK 11、AERO 10、EIGEN 9 全倒基本面闸。→ [lessons](/topics/lessons.md) [source: logs/2026-12-20#token-pick]
+- **`narrative-brief`**：12-14 NEW 后 **12-15→12-20 连续六轮 UNCHANGED**，去重稳定 26 ⇒ 无新叙事。★ **narratives.md 标「已覆盖」≠ digest 已发**。→ [narratives](/topics/narratives.md)
+- **市场侧纪律（token-pick）**：fair value 拿不准就弃；源冲突先问「是否同一段时间」，方法分歧先问「换参数是否翻转」。★ Binance/Bybit 本 runner 封锁 ⇒ 衍生品用 **Hyperliquid**、波动率用 **Deribit DVOL**；DVOL 反解 σ 是隐含非已实现，到期 <48h「已接近未触及」是负面。→ [lessons](/topics/lessons.md)
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **R81 幸存 0、raw 118 全落 seen**（饱和 21）。★★ 「索引冻结 2 天」**已结案为误判**：宽探针上限 `12-17T18:58Z` 距周四 14:00 ET 截稿线（19:00Z）仅 2 分钟，12-17 按日 47 条 ≪ 12-16 的 85 条 = 截断日；arXiv **周五周六不公告** ⇒ 跨周末零推进是节律。★ **上限贴截稿线 = 该批已收满**；真滞后看「同一公告日次日仍不动」。→ [lessons](/topics/lessons.md) [12-20]
-- `defillama-radar` ✅ R55 9307/+10/可报 **1**（`9701 Skycore` · Base · $205K · ★`misrepresentedTokens=false` 但 methodology 写 double-counted ⇒ **判 TVL 直读须回读 methodology**）。★★ `9705 Gala Bridge` $41,464 因 `parent` 被挡 ⇒ **`parent` 也屏蔽新闻侧同标的**。→ [topic](/topics/defillama-radar.md) [12-20]
+- `arxiv-radar` ✅ 07:30 · **R80 幸存 0、raw 122 全落 seen**（饱和 21）。★ **零幸存先证索引没动**：独立宽探针上限 **12-17** = per-term maxpub ⇒ 索引冻结 2 天，**非池干**；冻结期 raw 回落是窗口滚动。→ [lessons](/topics/lessons.md) [source: 12-19#arxiv-radar]
+- `defillama-radar` ✅ R56 9307/**±0**/可报 **0**（**首个成熟表真零新增**，CF 三取证真；四桶全 0 = 输入侧缺口）。★ **`chains` 顺序不稳** ⇒ 主链字段须脚本内排序。★ R55 `9701 Skycore` methodology 写 double-counted 而字段 false ⇒ **TVL 直读须回读 methodology**；`9705 Gala Bridge` 因 `parent` 被挡 ⇒ **`parent` 也屏蔽新闻侧同标的**。→ [topic](/topics/defillama-radar.md)
 - `github-radar` 22:30 · **当前关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md) [12-06]
 - **抗量子线**：12-20 **Canton 主网 ML-DSA-65 生产可用**（首个到「生产」档；opt-in、仅签名、既有钱包不能原地换钥）。四档成熟度：生产 / 测试网实测 / 企业内排期 / 分支提案，标题常抹平。→ [quantum](/topics/quantum-crypto.md) [12-20]
 
@@ -31,7 +31,7 @@
 - **「owner 转账 = 砸盘」是错默认** —— 先看 `tx.to` 是否自家合约。**网关错误被误记成回归**：判据 **`num_turns`** —— 1=握手族(400/403)、三位数=输出预算族；★ 403 可在长跑尾部才现，禁单读 `last_error`。★ timeout 是第三族。→ [ops](/topics/ops-plumbing.md)
 - **「live 值可疑」与「取错桶」是两个独立故障，同值不能互证**（11-29 结案）：上轮把 Base −8.81% 判成 live 噪声，实为 `.[-2]` 摸到次日未定稿桶。**`.[-2]` 在跨日边界不可靠，须按 `date` 定位。** [lessons](/topics/lessons.md)
 - **过程事故两例：** 脚本尾部崩溃 ≠ 本轮没产出（**先看 mtime 再重跑**）；**`git reset --hard` 吃掉已写未提交内容 —— 取消暂存只用 `git restore --staged`**。→ [ops](/topics/ops-plumbing.md)
-- **查询失败伪装成「零命中」** —— 有 `failed_t` 先补扫；缺口轮不计入「连续 N 轮」。**源「空」三形态**：真无新稿 / 时间戳错位 / 反爬 429–403。★ 同主题「表态→字段/名单/日期」才算 material。→ [lessons](/topics/lessons.md)
+- **查询失败伪装成「零命中」** —— 有 `failed_t` 先补扫。**源「空」三形态**：真无新稿 / 时间戳错位 / 反爬 429–403。★ 只有「表态→字段/名单/日期」才算 material。→ [lessons](/topics/lessons.md)
 - **核验先于 notify。** 12-20 digest 把「LND 旧版停安全补丁」当既成事实而重发一次 ⇒ 每份简报收两份。**引用官方文档的条目先读完正文再落标题**；媒体转述与 release notes 分开标。→ [lessons](/topics/lessons.md) [source: logs/2026-12-20#digest]
 - ★ **RSS 轮窗口起点 = 上轮窗口终点，不按 26h 回推**：12-17 因 26h 松量跨过同日上轮切点，5 条主项里 2 条重复，被迫发更正版。**去重须带时间轴：落在上轮窗内且上轮发过 = 重复，与主题表述无关。** → [lessons](/topics/lessons.md)
 

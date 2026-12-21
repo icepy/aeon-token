@@ -1,18 +1,1 @@
-[
- {
-  "id": "9701",
-  "name": "Skycore",
-  "slug": "skycore",
-  "chains": [
-   "Base"
-  ],
-  "tvl": 205487.60387043454,
-  "category": "ve-Incentive Automator",
-  "listedAt": 1797652795,
-  "url": "",
-  "description": "Skyvault pools Aero sAERO vote NFTs on Base, votes them with Blocktronics' data and pays the rewards out weekl",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- }
-]
+[]
