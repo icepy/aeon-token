@@ -7,7 +7,7 @@ tags:
   - quantum
   - post-quantum
 resource: https://github.com/icepy/aeon-token/blob/main/memory/topics/quantum-crypto.md
-timestamp: 2026-12-20T18:25:00Z
+timestamp: 2026-12-21T01:20:00Z
 ---
 
 # 抗量子迁移（加密侧）
@@ -32,11 +32,14 @@ timestamp: 2026-12-20T18:25:00Z
 | 12-17 | 以太坊 ACDE 第 251 次电话会 | ML-DSA 选型分歧公开 | Circle 要 **ML-DSA-65**（合规驱动，日签 7 万笔）；核心开发者偏好 **leanSPHINCS**（哈希基，未获 NIST 标准化）；**EIP-8557** = 原生验证 ML-DSA-44；RedStone 在 Sepolia 为 4 只代币化基金测 ML-DSA，验证成本约 **30 倍** |
 | 12-18/19 | 以太坊 ACDE | **选型定案，进入规格排期** | 通过 **EIP-7851**（既有账户迁出量子易损签名密钥）+ **EIP-8151**（改这些账户的签名验证方式）；方案定 **leanSPHINCS**，另两个 NIST 方案 **12-21/22** 决定；Hegotá devnet **12-21**、规格 **12-29** 定稿、**主网未公布**；Glamsterdam 仍 **2027-01-26**。★ 同轮砍掉 **20 项非 PQ 提案**（原文未列编号） |
 | 12-19 | Bittensor | **首个真正上线的 ML-DSA 迁移** | 验证者与治理密钥切 **ML-DSA**；用户 PQ 钱包早于 **11-11** 独立上线；迁移**自愿**、地址/余额/质押不变；**断熔开关 = 治理决策后 5 分钟内停用旧 EC 签名**（不含评估与决策耗时）；触发门槛 = 「有人能以合理成本在合理时间内破 EC」；持币人可凭零知识证明用原助记词换受保护密钥；**无治理投票细节（无提案号/票数/日期）** |
+| 12-19 | James O'Beirne | **Hashstone 提案**（Waystone 的竞争方案） | 同样 **bc1z** 地址、**P-521 + SHRINCS** 两种签名；**唯一实质差异 = 允许新地址格式下只靠裸 secp256k1 签名**（P2MR 双花费路径），Waystone 要求新地址必须带抗量子路径；可选、不强制迁币；**无激活高度/日期**；draft BIP 定稿中（**原文未给编号**），将放出 Bitcoin Core 与另两个实现的测试软件 |
+| 12-20 | Pieter Wuille / Matt Corallo（Waystone 共同作者） | 公开反驳 Hashstone | Wuille：即便大量币迁新址，仍会有大量用户用更便宜的旧签名，叠加地址复用暴露公钥 ⇒「对个人可以接受，但大规模发生就构成**系统性风险**」；对地址复用习惯「no hope that this practice changes」；Corallo：硬件钱包与多签共签方本就外传公钥，Hashstone「doubles down on the popular fallacy」，点名「the apparent willingness to sell snake oil」。Waystone 作者称 **1 月**完成定稿。Greg Maxwell 主张保留廉价签名用于支付通道/零钱 |
+| 12-21 | Hyperliquid（Jeff Yan，Discord） | **HyperCore 测试网**启用抗量子签名 | **SLH-DSA-SHA2-128s**（NIST 哈希基标准），测试网收集反馈；后续升级覆盖 **HyperEVM、代理账户（Agents）及其他签名方**；强调迁移后钱包须以**人类可读格式**展示待签名数据 ⇒ 签名换算法会造出新的「看不看得懂」攻击面。**仅测试网，主网未公布** |
 
 ## 三家时间表并列（这是本线的核心读数）
 
 - **交易所走得最快、但自认不够**：币安 Q1 末完成冷钱包迁移，且**自己写明**一次性地址「不消除交易时风险、不改变签名规则、不保护共识」「原生协议升级仍然必要」。这是交易所侧首次明确承认地址卫生不够。
-- **比特币侧最慢且方向在后退**：Waystone 修订把强制降为自愿、删掉自动响应机制，**无激活高度**，原文「For now, Waystone is only an early proposal」。
+- **比特币侧最慢且方向在后退**：Waystone 修订把强制降为自愿、删掉自动响应机制，**无激活高度**，原文「For now, Waystone is only an early proposal」。★ **12-19 Hashstone 出现后，比特币侧从「一个方案后退」变成「两个方案互斥」**：分歧点已不是「何时激活」，而是「**能否让用户自己选择不升级**」。Waystone 阵营（Wuille/Corallo）的论点落在**聚合风险**——个体理性选择会造出系统性暴露；Hashstone 阵营（O'Beirne/Maxwell）落在**个体自主与费用**。这是抗量子线上第一次出现「方案之争有明确的投票人分层」，而不只是参数分歧。
 - **以太坊侧从「卡在选型」变成「选型定案、进入规格」**：12-18/19 ACDE 通过 EIP-7851/8151 并定 leanSPHINCS，12-21 devnet、12-29 规格定稿，但**主网未公布** —— 排期有了，激活高度仍无。触发人仍是合规（Circle 的 ML-DSA-65）与工程的拉扯，Vitalik 警告 enshrine 单一方案 = 长期支持、回报很短。
 
 ## 12-19 的新阶段：从「谁给时间表」到「谁先真上线」
