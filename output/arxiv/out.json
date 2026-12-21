@@ -1,1 +1,28 @@
-[]
+[
+ {
+  "id": "2612.30737",
+  "term": "ti:\"staking\" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)",
+  "terms": [
+   "ti:\"staking\" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)"
+  ],
+  "window": 30,
+  "name": "BFT",
+  "title": "Towards Achieving Incentive Guarantees for Proof-of-Stake BFT Consensus",
+  "published": "2026-12-18",
+  "link": "https://arxiv.org/abs/2612.30737",
+  "carrier": "protocol"
+ },
+ {
+  "id": "2612.30622",
+  "term": "ti:\"hand-object\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"hand-object\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "TacMimic",
+  "title": "TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control",
+  "published": "2026-12-18",
+  "link": "https://arxiv.org/abs/2612.30622",
+  "carrier": "robot"
+ }
+]

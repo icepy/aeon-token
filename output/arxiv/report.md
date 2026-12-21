@@ -1,10 +1,9 @@
-**arxiv-radar** · 第 79 轮 · 窗口 30 天 · 词 27 · 幸存 3
+**arxiv-radar** · 窗口 30 天 · 原始 120 · 幸存 2
 
-**零知识**
-- `ZK-Bind` — LLM 文本出处的抗窃取零知识水印：反仿射子空间 + Poseidon2 承诺，零乘法门约束，Groth16 128 字节证明 · https://arxiv.org/abs/2612.28856
+**共识**
+- `BFT` — 权益证明 BFT 共识的激励保证 · https://arxiv.org/abs/2612.30737
 
-**具身数据**
-- `What Your Policy Cannot See` — 用可观测性估计做机器人数据策展，筛掉策略「看不见」的状态 · https://arxiv.org/abs/2612.29411
+**灵巧操作 / 世界模型**
+- `TacMimic` — 触觉感知的世界模型做灵巧手-物跟踪控制 · https://arxiv.org/abs/2612.30622
 
-**具身数据 / 第一视角感知**
-- `Ego2Robot` — 从第一视角视频生成以物体为中心的机器人示范（Astra） · https://arxiv.org/abs/2612.28251
+两条均为 12-18 收录。加密侧 1 条（共识）、机器人侧 1 条（灵巧操作/世界模型）。

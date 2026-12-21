@@ -1,17 +1,11 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-20T22:06:27Z",
-  "quality_score": 4,
-  "assessment": "Clean zero-hit scan (raw 118, 0 survivors) correctly reported as a legitimate no-op with a substantive, internally consistent diagnostic — funnel and six-class table both sum to 27, calendar math checks out (12-20 = Sunday, 12-18/19 weekend), and the specific per-day counts and submittedDate read as genuine API measurements rather than invention; slight over-reach into judgment and SKILL.md self-edits beyond the skill's 'discovery only, no judgment' mandate, but the core task is completed and verifiable.",
+  "last_analyzed": "2026-12-21T22:10:12Z",
+  "quality_score": 3,
+  "assessment": "Delivered the discovery digest the skill asks for: 30-day window, 120 raw, 2 surviving hits with titles, one-line mechanism descriptions, and arXiv links; terse but on-job. Minor weakness: only title/ID/one-liner per paper, no abstract snippet or publish date, so a human can't judge fit without opening both links, and the specific IDs can't be independently confirmed here.",
   "flags": [],
   "avg_score": 3.57,
   "history": [
-    {
-      "date": "2026-11-04",
-      "score": 3,
-      "ts": "2026-11-04T22:06:48Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-05",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-20",
       "score": 4,
       "ts": "2026-12-20T22:06:27Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 3,
+      "ts": "2026-12-21T22:10:12Z",
       "harness": "claude"
     }
   ]
