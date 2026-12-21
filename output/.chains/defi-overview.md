@@ -1,51 +1,48 @@
-⚠️ Crypto - 2026-12-20 - risk-off
+ℹ️ Crypto 2026-12-21 · risk-off
 
-*Crypto - 2026-12-20* - risk-off (conviction high) | DeFi Mixed: TVL 微增未跟价跌，成交塌方
+## Crypto · 2026-12-21 - risk-off（conviction high）| DeFi Mixed：存款撤、成交增 = 换手出货
 
-*TVL:* $59.68B (+0.7% 24h, +0.4% 7d) ★ 桶口径整体重定基，见下
+昨日唯一的反向读数本轮被抹平。上轮记「价格 −2.5% 而 TVL +0.65%，隐含存量净流入 3.2%」并列为分歧项 -- 12-21 桶 **$58.13B，1d −3.10%**，那个 +3.2% 是桶噪声，不是真流入。价格、广度、TVL、DEX 量四项首次全部同向转负。
 
-*Top chains*
-1. Ethereum - $32.74B (+0.7%)
-2. Solana - $4.05B (+0.5%)
-3. Tron - $3.98B (+0.8%)
-九链八条 1d 为正，价格却 −2.5% ⇒ TVL 未跟价跌
+**TVL:** $58.13B（1d **−3.10%** / 7d −0.74%）· 串行 12-20 $59.99B → 12-19 $59.20B
 
-*Movers*
-↓ 协议级连续第三轮为空 -- 唯一候选 Lorenzo −16.8% 是同日 22:48 盘中行对 00:00 求导，非日环比（不凑数）
-↑ 链级无 ≥5% 上涨；最强 Arbitrum 1d +2.75%、Base +1.90%
-↔ BSC 连续第三轮唯一双弱（7d −1.98%）
+**Top chains**
+1. Ethereum - $31.80B（**−3.57%**）
+2. Solana - $3.95B（**−2.77%**）
+3. Tron - $3.93B（−1.67%）
 
-*Fees leaders (24h)*
-1. Tether - $16.75M (−0.9% / c7o7 +0.2%)
-2. Circle USDC - $6.90M (+0.1%)
-3. Polymarket US - $4.37M (+14.8%)
-★ 结算端占比 36.3% → 42.9%，历史最高 -- 但分母跌 16.6%、结算端没动，占比是被交易费用塌方抬上去的
+**Movers - 全链无一为正，与上轮「九链八正」完全反转**
+↓ Bitcoin 链 $517M（−5.52%）- 跌幅最深的合规链，无单一可指认催化剂
+↓ BSC $3.46B（−3.65% / 7d −4.04%）- **连续第四轮双弱，且由「1d 正 7d 弱」恶化为双负**
+（无上涨链达 ≥5% 门槛；协议级 mover 唯一候选 PancakeSwap V3 为盘中派生值，按判据不列入）
 
-*Fees beating TVL*
-• Aave V3 - fees +55.7% / TVL 7d −0.6%，$0.84M/日 → 年化 2.4%
-• Lido - fees +33.1% / TVL 7d +3.9%，$1.03M/日 → 年化 2.5%
-前十六轮该口径全是除零噪声，本轮首次出现 ≥$0.8M 的条目；但 P/F 极高，不构成基本面反转
+**Fees leaders（24h）**
+1. Tether - $16.75M（1d −0.00% / c7o7 +0.31%，第十九轮同水位）
+2. Circle USDC - $6.90M（+0.03%）
+3. Polymarket US - $5.27M（**+6.57%**）- 连续两轮 c7o7 双位数正增
 
-*DEX vol (24h):* $5.27B (−11.3%, 对 7d 日均 −12.4%)  前三 Uniswap V4 $0.73B(−11.7%) / Kalshi $0.71B(flat) / Aero Slipstream $0.61B(−20.3%)
+**Fees beating TVL（7d）**
+• Aave V3 - fees **+130.8%** / TVL **−2.20%** - 本轮唯一「费用暴增+TVL 收缩」，但年化仅 2.5% of TVL
+• Lido - fees +47.7% / TVL +3.28% - 12-18 回购消息残值，非新增事件
 
-*Stables:* $281.10B (+0.4% 1d / −0.4% 7d) - USDT 与 USDC 双双零变化，增量全来自 USDe +1.6% / USDS +1.6% / U +0.9%
+**DEX vol（24h）:** $5.32B（1d **+0.79%**，但对 7d 日均 **−13.60%**）· top: Kalshi $825M（+16.4%）、Aero Slipstream $746M（+19.5%）、Uniswap V4 $708M（+24.7%）
+★ 单日转正 ≠ 趋势转正，绝对量仍在 $5.3B 低位段
 
-*Real yield (sustainable, ≥$10M, filtered)*
-• STUSDS (sky-lending, ETH) - 28.0% apyBase ($116M, m30 37.6)
-• USDC (midas-rwa, ETH) - 26.1% apyBase ($20M)
-• USDC-WETH (uniswap-v3, ETH) - 21.1% apyBase ($72M, m30 79.8 -- m30 近四倍于即时)
-★ STUSDS/SKY 比值 5.87 → 4.07 → 3.46，本轮首次由两端共同收敛（SKY 反升 7.74→8.09%）
+**Stables:** $280.86B（1d +0.25% / 7d −0.47%）- 增量几乎全压在 **USDe +3.65%**；USDC 重回失血 −0.34%、PYUSD −2.05%。唯一真正走阔的折价仍是 **USDD（同口径 −21→−43bp）且供应 +0.69%**
 
-*Incentive yield (points / emissions, ≥$25M)*
-• PYUSD-CRVUSD (curve-dex) - 10.6% via $PYUSD ($45M)
-• SKY (sky-lending) - 8.1%, apyBase 仍为 null，100% 靠排放 ($497M)
+**Real yield（可持续，≥$10M，已过滤）**
+• WETH-CBBTC（Uniswap V3, Base）- 30.86% apyBase（$22M TVL）
+• USDC（Midas RWA, ETH）- 26.10% apyBase（$20M TVL）
+• USDC-WETH（Uniswap V3, ETH）- 22.84% apyBase（$69M TVL）
 
-*Macro:* BTC $45,941 (−2.5%) / ETH $1,523.89 (−2.4%) · F&G 13 (Extreme Fear) · 非稳定币广度 0/14（中位 −2.2%）
+**Incentive yield（排放，≥$25M）**
+• PYUSD-CRVUSD（Curve, ETH）- 10.59% 全部来自 $CRV 奖励（$46M TVL）
+• SKY（Sky Lending, ETH）- 8.27% apyBase **= 0**，100% 靠排放（$486M TVL）
 
-*★ 广度一日归零:* 上轮非稳定币 13/14 绿、中位 +2.75%，本轮 0/14、中位 −2.20%。12-19「三项同翻」从出现到抹平只隔一天，与当日 token-pick 记录同形。7d 广度仍 13/19 为正 ⇒ 短期崩、周线未崩。
+**Macro:** BTC $45,072（−1.96% / 7d −2.79%）· ETH $1,483.64（−2.76% / 7d +4.23%）· F&G **14**（Extreme Fear，昨 13）· 广度 **0/19**（剔稳定币 0/14，中位 −1.60%）· 7d 广度 10/19 **中位归零**
 
-*★ TVL 桶口径是基座平移，不是未定稿:* 12-15~12-19 五桶与上轮比逐桶下修 −0.96% ~ −1.00%（唯 12-19 桶 −2.18%）。四桶幅度几乎相同 ⇒ 未定稿噪声不会如此一致，是统一改口径或下架造成的水平位移。上轮「跳回越大、复验下修风险越大」须加限定：先扣掉全序列共位移量，剩下的才是桶噪声。缓存已排除（?_cb 重取逐桶字节相同）。
+**已定价：**「BTC 12 月跌破 $42.5k」**53.9%**（昨 49.6%）·「↑$47.5k」**59.0%**（昨 77.0%）·「↑$50k」**26.5%**（昨 44.5%）- 中枢由 $45-47.5k 再降至 **$42.5-45k**；「↓$40k」仅微降 0.7pp ⇒ 定价的是横盘下移，不是崩盘
 
-*Prediction markets:* BTC 月盘 ↑$50k 57.5%→44.5%、↓$42.5k 36.6%→49.6%，中枢从 $47.5-50k 退回 $45-47.5k；↑$47.5k 已由 94.7% 降到 77.0%。ETH ↑$1,600 85.0%→69.5%，↓$1,500 报 90.0%（现价仅高 1.55%）。
+**两处逆向值得盯：** ①F&G 连续两日「跌而指数升」，恐慌读数钝化；②BTC 7d 缺口 −4.04%→−2.79%、广度中位 −2.20%→−1.60%，恶化速度在放缓 -- 但广度仍为零，两项都还不够两日判据。
 
-_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail(400，第十六轮) | var: none_
+_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail | var: none_

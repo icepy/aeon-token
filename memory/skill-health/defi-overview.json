@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-20T23:08:09Z",
+  "last_analyzed": "2026-12-21T23:27:02Z",
   "quality_score": 4,
-  "assessment": "Comprehensive, internally consistent one-pass DeFi/macro read covering every required section (TVL, chains, movers, fees, DEX vol, stables, real/incentive yields, breadth, F&G, prediction markets) with honest methodology caveats and genuine insight into the fee-mix shift and TVL bucket re-basing; held back from 5 only by reliance on unverifiable-in-isolation market figures, an empty protocol-movers set (honestly disclosed), and a questionable Kalshi entry under DEX volume.",
+  "assessment": "Complete, well-structured one-pass crypto read covering every required block (regime, TVL/chains, movers, fees, DEX vol, stables, real vs incentive yield, macro/breadth/F&G, prediction markets) with explicit methodology and self-correction of the prior round's false inflow signal; held back from 5 by suspicious labels — Kalshi topping DEX volume, 26-31% 'sustainable' base APY pools, and a 130.8% fee spike annualizing to 2.5% of TVL — that look like source artifacts rather than validated readings.",
   "flags": [],
   "avg_score": 4.1,
   "history": [
-    {
-      "date": "2026-11-07",
-      "score": 4,
-      "ts": "2026-11-07T00:35:23Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-07",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-20",
       "score": 4,
       "ts": "2026-12-20T23:08:09Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 4,
+      "ts": "2026-12-21T23:27:02Z",
       "harness": "claude"
     }
   ]
