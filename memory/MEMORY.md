@@ -3,7 +3,7 @@
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md)
-- **上游水位**：`cb7bbbc6`（12-16 合并上游 Diel Cloud，配置迁至 `diel-cloud.yml`）。★ 假 delta 第三成因：fork main 直接 merge 上游，内容进树而水位不动 ⇒ **零 clean 的 `MANUAL_ONLY` 不是「等人工合并」**。→ [ops](/topics/ops-plumbing.md)
+- **上游水位**：`cb7bbbc6` → **`8597ffa`（PR #38 待合并）**。★ 假 delta 第三成因：fork main 直接 merge 上游，内容进树而水位不动 ⇒ **零 clean 的 `MANUAL_ONLY` 不是「等人工合并」**。★ **`applied` 计数是动作数不是效果** —— 判真同步看 `git diff --stat`。→ [ops](/topics/ops-plumbing.md)
 - **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② CG `/global` 24h 字段弃用；③ 7d 须 `.[-8]`；④ 广度三条件（绿盘+中位+剔稳定币）；⑤「量不动而价涨」= 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4**。→ [ctx](/topics/market-context.md)
 - **预算纪律：超 8KB 先砍已归档节。**
 - **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 广度三项首次同翻（绿 182 / 中位 24h +3.85% / 7d +2.96%）**次日即抹平**（67/233、−0.54%）⇒ 单日广度不成门槛。★ 12-20 **空仓**：SKYAI/STRK 11、AERO 10、EIGEN 9 全倒基本面闸。→ [lessons](/topics/lessons.md) [source: logs/2026-12-20#token-pick]

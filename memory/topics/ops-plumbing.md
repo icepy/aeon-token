@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-19T19:10:00Z
+timestamp: 2026-12-21T11:10:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -830,6 +830,19 @@ A new failure signature showed up, and it behaves differently from every gateway
 - **水位仍停在 `5ff405b`，下次周跑会重演同一段。** 推进杠杆只有两个：`reset=837751bbd6c5f7776b38d7aa218841d38546f367` 重跑，或手工改 `memory/topics/diel-cloud-update-state.json` 的 `baseline_sha`。`compute_pending` 会把仍分歧的 `pending_conflicts` 带过去，推进水位不会静默丢冲突。
 
 [source: logs/2026-12-14#aeon-update]
+
+## Update (12-21, diel-cloud-update): 假 delta 的第二形态 —— `applied` 计数是动作数，不是效果；`CLEAN-MERGE` 可以零变化
+
+12-14 那次假 delta 的表现是**零 clean 条目 / `MANUAL_ONLY`**，于是很容易形成「有 clean 条目 ⇒ 真同步了」的默认。12-21 跑 `cb7bbbc..8597ffa`（7 commits、**33 条路径**）**推翻了这个默认**：
+
+- plan 给出 **3 CLEAN-MERGE + 4 OPERATOR**，`apply` 返回 `DIELCLOUD_UPDATE_APPLIED`，state 写 `applied.merged: 3` —— 但 **`git diff HEAD --stat` 只剩 state 文件一行**，三条合并的 `git hash-object` 合并前后完全相同。
+- 原因是同一成因（fork main 直接 merge 上游）：内容早已在树里，watermark 停在旧值。3-way merge 对「本地已含上游改动」正确地 no-op，于是**动作发生了、计数也记了、内容没变**。
+- **判据：`applied` 的四个计数是动作数，不是效果数。** 判「本轮有没有真同步」必须看 `git diff --stat`（排除 state 文件后是否还有 OWNED 路径），或对代表文件做 `git hash-object` 与上游 HEAD tree 对照。**只看 `applied.merged > 0` 会把假 delta 记成真同步。**
+- 与 12-07 记的「不能只看 `ahead` 数，要看 apply 后 `git status`」同源，但更狠一层：那时零 clean 还能自证假 delta，**现在有 clean 反而会骗人**。
+- 这一轮的 PR 因此只携带水位（`baseline_sha` → `8597ffa`），payload 为空 —— 合并它仍是对的：不合并，下轮会重算同一段。
+- ★ 纪录纠错：MEMORY.md 的「假 delta 第三成因」是**成因编号**（第三种成因 = 直接 merge 上游），不是第几次发生。有日志的发生次数是 **3**（12-07、12-14、12-21）；12-16 那次只有水位推进与配置迁移、无 diel-cloud-update 日志条目，成因未留痕，不并入计数。
+
+[source: logs/2026-12-21#diel-cloud-update]
 
 ## Update (12-15, heartbeat): 同一 gateway 的第三副面孔 —— 403 握手即挂，且"未赶上恢复槽位"会伪装成持续故障
 

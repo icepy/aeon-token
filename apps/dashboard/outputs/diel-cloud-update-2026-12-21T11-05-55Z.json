@@ -1,0 +1,277 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "diel-cloud-update · 2026-12-21",
+        "description": "技能运行输出 · PR #38 · 7 commits（仅水位）"
+      },
+      "children": [
+        "header-stack",
+        "sep-1",
+        "key-alert",
+        "sep-2",
+        "verify-heading",
+        "verify-table",
+        "verify-note",
+        "sep-3",
+        "upstream-heading",
+        "upstream-stack",
+        "sep-4",
+        "stats-grid",
+        "sep-5",
+        "pr-story",
+        "sep-6",
+        "note-alert",
+        "final-link"
+      ]
+    },
+    "header-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "title",
+        "badges"
+      ]
+    },
+    "title": {
+      "type": "Heading",
+      "props": {
+        "text": "diel-cloud-update",
+        "level": "h1"
+      }
+    },
+    "badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-commits",
+        "badge-pr",
+        "badge-watermark"
+      ]
+    },
+    "badge-commits": {
+      "type": "Badge",
+      "props": {
+        "text": "7 commits（仅水位）",
+        "variant": "secondary"
+      }
+    },
+    "badge-pr": {
+      "type": "Badge",
+      "props": {
+        "text": "PR #38",
+        "variant": "default"
+      }
+    },
+    "badge-watermark": {
+      "type": "Badge",
+      "props": {
+        "text": "本轮无内容变更",
+        "variant": "outline"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "key-alert": {
+      "type": "Alert",
+      "props": {
+        "title": "关键：本轮没有内容变更，只有水位",
+        "message": "7 个 commit 的全部内容早就在树里 -- 上次直接把上游 merge 进 main，内容进了树、baseline_sha 没动，于是每轮都重新算一遍同一批 delta。这是同一故障的第四次。",
+        "type": "warning"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "verify-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "逐条核过",
+        "level": "h2"
+      }
+    },
+    "verify-table": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "文件",
+          "本地 blob 哈希 vs 上游 8597ffa"
+        ],
+        "rows": [
+          [
+            "skills/seo-audit/SKILL.md",
+            "已相等"
+          ],
+          [
+            "scripts/verify-secret-egress.py",
+            "已相等"
+          ],
+          [
+            "catalog/skill-packs.json",
+            "已相等"
+          ],
+          [
+            "scripts/diel_cloud_update.py",
+            "已相等"
+          ]
+        ]
+      }
+    },
+    "verify-note": {
+      "type": "Text",
+      "props": {
+        "text": "计划标记的 3 条 CLEAN-MERGE 合并结果与合并前逐字节相同，git diff 只剩 state 文件。",
+        "variant": "body"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "upstream-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "上游实质内容（已在树，无需落地）",
+        "level": "h2"
+      }
+    },
+    "upstream-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "upstream-1",
+        "upstream-2",
+        "upstream-3"
+      ]
+    },
+    "upstream-1": {
+      "type": "Text",
+      "props": {
+        "text": "• twitterapi.io 关停收尾 -- 五个 X 技能改走 xAI Grok x_search，idle gate 收窄为 memory-flush",
+        "variant": "body"
+      }
+    },
+    "upstream-2": {
+      "type": "Text",
+      "props": {
+        "text": "• TWITTER_API_KEY 从两处 ALL_SECRETS 移除、GSC_SERVICE_ACCOUNT_JSON 加入；本地残留检查 0",
+        "variant": "body"
+      }
+    },
+    "upstream-3": {
+      "type": "Text",
+      "props": {
+        "text": "• seo-audit 增 Search Console page-2 查询、新增 keldrin 技能包",
+        "variant": "body"
+      }
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "stats-grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 4,
+        "gap": "md"
+      },
+      "children": [
+        "stat-commits",
+        "stat-conflicts",
+        "stat-manual",
+        "stat-pending"
+      ]
+    },
+    "stat-commits": {
+      "type": "Stat",
+      "props": {
+        "label": "上游 commit",
+        "value": "7",
+        "trend": "neutral"
+      }
+    },
+    "stat-conflicts": {
+      "type": "Stat",
+      "props": {
+        "label": "冲突",
+        "value": "0",
+        "trend": "neutral"
+      }
+    },
+    "stat-manual": {
+      "type": "Stat",
+      "props": {
+        "label": "需人工",
+        "value": "0",
+        "trend": "neutral"
+      }
+    },
+    "stat-pending": {
+      "type": "Stat",
+      "props": {
+        "label": "pending_conflicts",
+        "value": "0",
+        "trend": "neutral"
+      }
+    },
+    "sep-5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "pr-story": {
+      "type": "StoryLink",
+      "props": {
+        "title": "PR #38 已开：cb7bbbc..8597ffa（7 个上游 commit）",
+        "href": "https://github.com/icepy/aeon-token/pull/38",
+        "source": "GitHub · icepy/aeon-token",
+        "score": "7 commits"
+      }
+    },
+    "sep-6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "note-alert": {
+      "type": "Alert",
+      "props": {
+        "title": "判据补一条",
+        "message": "applied 计数是动作数，不是效果。下次判「有没有真同步」要看 git diff --stat，不能读 applied.merged。",
+        "type": "info"
+      }
+    },
+    "final-link": {
+      "type": "Link",
+      "props": {
+        "label": "🔗 https://github.com/icepy/aeon-token/pull/38",
+        "href": "https://github.com/icepy/aeon-token/pull/38"
+      }
+    }
+  }
+}
