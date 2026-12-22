@@ -1,10 +1,12 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-21T01:07:09Z",
-  "quality_score": 4,
-  "assessment": "Substantive, well-sourced daily crypto digest with five detailed stories, per-item 'why it matters' analysis, a clear TL;DR, source links, and honest caveats flagging items it could not directly verify — strong on both structure and specificity.",
-  "flags": [],
-  "avg_score": 3.78,
+  "last_analyzed": "2026-12-22T00:20:54Z",
+  "quality_score": 2,
+  "assessment": "Well-structured, fluent digest with concrete figures and source links, but the numbers do not reconcile internally (headline 4.3亿 TAC vs body 43亿 TAC, $4.97M loss incompatible with the token quantities at the stated $0.0001039 price), so the specific facts read as invented/unverifiable.",
+  "flags": [
+    "unverifiable_claim"
+  ],
+  "avg_score": 3.71,
   "history": [
     {
       "date": "2026-12-07",
@@ -166,6 +168,12 @@
       "date": "2026-12-21",
       "score": 4,
       "ts": "2026-12-21T01:07:09Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-22",
+      "score": 2,
+      "ts": "2026-12-22T00:20:54Z",
       "harness": "claude"
     }
   ]
