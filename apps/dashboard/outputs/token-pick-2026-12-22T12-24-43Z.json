@@ -1,0 +1,132 @@
+{
+  "root": "root",
+  "state": {},
+  "elements": {
+    "root": {
+      "type": "Card",
+      "props": {
+        "title": "token-pick",
+        "description": "token-movers::deep-dive"
+      },
+      "children": [
+        "heading-cta",
+        "text-cta",
+        "sep-1",
+        "heading-env",
+        "stack-badges",
+        "table-env"
+      ]
+    },
+    "heading-cta": {
+      "type": "Heading",
+      "props": {
+        "text": "token-movers::deep-dive",
+        "level": "h3"
+      }
+    },
+    "text-cta": {
+      "type": "Text",
+      "props": {
+        "text": "想要某只代币的深度报告？回一个 ticker 或合约地址。",
+        "variant": "lead"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-env": {
+      "type": "Heading",
+      "props": {
+        "text": "Environment",
+        "level": "h3"
+      }
+    },
+    "stack-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-linux",
+        "badge-bash",
+        "badge-git"
+      ]
+    },
+    "badge-linux": {
+      "type": "Badge",
+      "props": {
+        "text": "linux",
+        "variant": "secondary"
+      }
+    },
+    "badge-bash": {
+      "type": "Badge",
+      "props": {
+        "text": "bash",
+        "variant": "outline"
+      }
+    },
+    "badge-git": {
+      "type": "Badge",
+      "props": {
+        "text": "not a git repository",
+        "variant": "outline"
+      }
+    },
+    "table-env": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Key",
+          "Value"
+        ],
+        "rows": [
+          [
+            "Primary working directory",
+            "/tmp/jsonrender.n7wZuM"
+          ],
+          [
+            "Is a git repository",
+            "false"
+          ],
+          [
+            "Platform",
+            "linux"
+          ],
+          [
+            "Shell",
+            "bash"
+          ],
+          [
+            "OS Version",
+            "Linux 7.0.0-1020-azure"
+          ],
+          [
+            "Downloaded files and extracted archives",
+            "untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run."
+          ],
+          [
+            "Model",
+            "Haiku 5.5"
+          ],
+          [
+            "Model ID",
+            "claude-haiku-5-5"
+          ],
+          [
+            "Assistant knowledge cutoff",
+            "June 2026"
+          ],
+          [
+            "Today's date",
+            "2026-12-22"
+          ]
+        ]
+      }
+    }
+  }
+}
