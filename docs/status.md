@@ -7,7 +7,7 @@ permalink: /status/
 # Agent Status
 
 **Overall:** 🔴 DEGRADED
-**Updated:** 2026-12-21 01:16 UTC
+**Updated:** 2026-12-22 00:33 UTC
 **Open issues:** 0 filed in tracker (9 unlabelled machine health threads on GitHub)
 **Next scheduled run:** narrative-brief at 10:00 UTC
 
@@ -21,20 +21,20 @@ _No recent token data (latest report 2026-10-24)._
 
 | Skill | Last run | Status | Success rate | Consecutive failures |
 |-------|----------|--------|-------------:|---------------------:|
-| digest | 2026-12-21 01:07 UTC | ✅ success | 61% | 0 |
-| heartbeat | 2026-12-21 01:01 UTC | ❌ failed | 87% | 1 |
-| defillama-radar | 2026-12-21 00:52 UTC | ✅ success | 93% | 0 |
-| defi-overview | 2026-12-20 23:08 UTC | ✅ success | 51% | 0 |
-| arxiv-radar | 2026-12-20 22:06 UTC | ✅ success | 87% | 0 |
-| memory-flush | 2026-12-20 18:07 UTC | ✅ success | 82% | 0 |
-| token-pick | 2026-12-20 13:13 UTC | ✅ success | 48% | 0 |
-| narrative-brief | 2026-12-20 10:01 UTC | ✅ success | 98% | 0 |
+| digest | 2026-12-22 00:21 UTC | ✅ success | 62% | 0 |
+| defillama-radar | 2026-12-22 00:00 UTC | ⏳ dispatched | 93% | 0 |
+| defi-overview | 2026-12-21 23:28 UTC | ✅ success | 51% | 0 |
+| arxiv-radar | 2026-12-21 22:10 UTC | ✅ success | 87% | 0 |
+| memory-flush | 2026-12-21 18:08 UTC | ✅ success | 83% | 0 |
+| token-pick | 2026-12-21 12:23 UTC | ✅ success | 48% | 0 |
+| diel-cloud-update | 2026-12-21 11:06 UTC | ✅ success | 100% | 0 |
+| narrative-brief | 2026-12-21 10:02 UTC | ✅ success | 98% | 0 |
+| heartbeat | 2026-12-21 01:19 UTC | ✅ success | 87% | 0 |
 | picks-tracker | 2026-12-20 09:06 UTC | ✅ success | 67% | 0 |
-| diel-cloud-update | 2026-12-14 11:08 UTC | ✅ success | 100% | 0 |
 | investigation-report | 2026-12-07 09:42 UTC | ✅ success | 100% | 0 |
 | tx-explain | — | — | — | — |
 
-Heartbeat's row reflects its **last recorded outcome** (the 2026-12-21 01:01 UTC failure of the 00:30 UTC slot), not the run writing this page — that dispatch is still in flight and its result only lands after the page is written.
+`defillama-radar` is mid-flight (dispatched 00:00 UTC, 33 min before this page). Heartbeat's row is its last recorded outcome — today's 00:30 UTC dispatch is still running and lands after this page is written.
 
 ## Open issues
 
@@ -42,16 +42,16 @@ No open issues in the tracker. The nine `health:` GitHub threads are unlabelled 
 
 ## What is actually broken
 
-- **`token-pick` has crossed the chronic line.** Lifetime record is now **12/25 = 48%** against the `< 50%` threshold (with `total_runs ≥ 5`). It was sitting at exactly 50% (11/22) on the previous page with zero margin; the two failed runs on 2026-12-20 (12:01 and 12:26 UTC) before the 13:13 UTC success pushed it under. It is not currently failing — `consecutive_failures` is 0 and `last_success` is 12h old — so this is a **cumulative** verdict, not an active outage. No code or config change has addressed the causes behind the earlier triple timeout (2026-12-18) or the two 2026-12-20 failures.
-- **Heartbeat's own 00:30 UTC slot failed again** (dispatched 00:30:44, dead at 01:01:23 with `hivemindos: timeout`). This is a recurrence of the same-slot timeout seen 2026-12-17, 12-18 and 12-19, which had been clean on 2026-12-20. Per the skill's own rules this entry does not count toward the verdict; the self-check is not triggered either (`last_success` 24.7h ago, under the 36h bar).
+- **`token-pick` remains under the chronic line.** Lifetime record is **13/27 = 48%** against the `< 50%` threshold (with `total_runs ≥ 5`). One more success since the last page (12/25 → 13/27) but the ratio barely moved: 48.1%, roughly 0.5 percentage points below the line and needing two straight wins just to get back to 50%. It is **not currently failing** — `consecutive_failures` is 0, `last_success` 12h old. This is a cumulative verdict, not an active outage, and the underlying causes (the 2026-12-18 triple timeout, the two 2026-12-20 failures) still have no code or config change against them.
+- **Nothing else qualifies.** No stuck skills (the only `dispatched` entry is a 33-minute-old `defillama-radar` inside the 45-minute window). No `consecutive_failures ≥ 3` on an enabled skill — the three that still carry 3+ (`price-alert` 5, `onchain-monitor` 4, `token-movers` 3) are all `enabled: false` and last dispatched 2026-10-25. No unrecovered failure. Heartbeat's self-check does not trigger (`last_success` 23.3h ago, under the 36h bar).
 
 ## What changed since the last page
 
-- **`token-pick` retrograde:** 50% → 48%, above vs. below the chronic threshold. This is the only reason the page is no longer green.
-- **`digest` and `defillama-radar` both recovered within the same hour** after failing today at 00:46 and 00:31 UTC respectively; `digest` succeeded at 01:07 UTC (61% lifetime), `defillama-radar` at 00:52 UTC (93%).
-- **`defi-overview` is now 45/89 = 51%** — it has climbed off the line that `token-pick` just fell through, but carries the same thin margin (44 lifetime failures).
-- **P3 is clean.** Every scheduled skill is inside 2× its interval: `token-pick` 12.0h of 48h, `digest` 0.1h of 24h, `defillama-radar` 0.4h of 48h, `picks-tracker` 16.2h of 336h, `diel-cloud-update` 158.1h of 336h.
-- **One open PR, not stalled.** #37 (`fix(arxiv-radar)`: replace the "two consecutive days flat" test with an announcement-cadence test) opened 2026-12-20 22:06 UTC, ~3.2h old at page time.
+- **The PR queue is empty for the first time in days.** #37 (arxiv-radar: replace the "two consecutive days flat" test with an announcement-cadence test) merged 2026-12-21 05:50 UTC; #38 (upstream sync `cb7bbbc..8597ffa`) merged 2026-12-21 16:58 UTC. Zero open PRs at page time.
+- **`heartbeat` recovered from its 00:30 UTC slot failure** — failed 2026-12-21 01:01:23 UTC on a `hivemindos: timeout`, then succeeded at 01:19:03 UTC. `consecutive_failures` back to 0. The same-slot timeout has now hit 12-17, 12-18, 12-19 and 12-21; 12-20 was clean. Per the skill's own rules this entry does not count toward the verdict.
+- **`digest` and `defillama-radar` both recovered same-day** — digest failed 2026-12-21 12:46 UTC and succeeded 2026-12-22 00:21 UTC (62% lifetime); defillama-radar failed 12-21 00:31 and succeeded 12-21 00:52 (93%).
+- **`defi-overview` is 46/90 = 51%** — still on the same thin margin as `token-pick`, one percentage point above the line with 44 lifetime failures behind it.
+- **P3 clean.** Every scheduled enabled skill is inside 2× its interval: digest 0.2h/12h, defi-overview 1.1h/24h, arxiv-radar 2.4h/24h, memory-flush 6.5h/24h, token-pick 12.2h/24h, narrative-brief 14.6h/24h, defillama-radar 23.7h/24h, heartbeat 23.3h/24h, picks-tracker 39.5h/168h, diel-cloud-update 13.5h/168h.
 
 ---
 *Fork this repo and your copy inherits this page automatically - [how it works](/memory/).*
