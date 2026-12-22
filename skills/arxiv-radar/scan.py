@@ -166,6 +166,12 @@ LOW_FREQ = {
     # 有货但极稀疏，且 60d=2 低于换写法采用门槛（60d total 5–60）→ 不进主力词表。
     # 不删：`可验证计算` 方向仍有 verifiable computation / proof of training 等词扛召回。
     "verifiable inference",
+    # 第 83 轮降级：`robot manipulation data` 连续两轮（R82/R83）win/60d/90d 全 0。
+    # 梯子第二级：换写法已试 —— `ti:"manipulation dataset"` 实测 7d=0 / 30d=2 / 60d=2 /
+    # 90d=4，**精度 3/3 全在域内**（HuGEM / DexHLM / GazeAct）但 60d=2 低于换写法采用带
+    # （5–60）⇒ 不采用、不下放为主力词。仍留在 TERMS 每轮扫，只是单独归类。
+    # **下轮可再量**：`robot manipulation` / `manipulation data collection` / `loco-manipulation`。
+    "robot manipulation data",
     # 第 46 轮结清：四种写法全期零命中 —— ti:（90d=0）· all:"restaking"（90d=0）·
     # all:restaking（90d=0）· abs:restaking（90d=0）。同场次 crypto 词有判别力
     # （zero-knowledge raw=9、consensus raw=12、MEV 60d=3），故不是限流吞零。

@@ -12,7 +12,7 @@
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **R82 幸存 2、raw 120 全落 seen**（饱和 19）。★ **索引未越过 12-18 但归节律非滞后**：`all:electron` 上限距周五 19:00Z 截稿线仅 **4 秒**。★ **按日 `totalResults` 量的是「已公告」，12-19/20/21 的 0 = 还没放榜** ⇒「还没看到」≠「没有」，不得据此判降温。→ [lessons](/topics/lessons.md) [source: logs/2026-12-21#arxiv-radar]
+- `arxiv-radar` ✅ 07:30 · **R83 幸存 6、raw 124**（饱和 15）。★ **R82「节律非滞后」证实**：上限 `12-21T18:59Z`，索引正常推进。★ **429 快速拒绝 = 本机出口限流**，非 arXiv 故障 ⇒ 降级时不动词表。★ **`verifiable` 第三次撞学科**（Lean 形式化 ≠ 可验证计算）⇒ 摘要先读再落标签。→ [lessons](/topics/lessons.md) [src: 12-22]
 - `defillama-radar` ✅ R57 9320/+13/可报 2（Ink Launchpad）；R56 ±0 = 首个稳态真零新增。★ 批量指纹按 parent/赛道分组，非看秒差。★ `len(seen) > 全量` 常态，判损坏只看 `⚠️`+`_DEGRADED`。★ **`BSC=0` 静默通过**（`TWIN_PAIRS` 仅两侧皆 0 才响）⇒ 链命中须按孪生对肉眼核。★ 剩余 +7 不可读。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-22#defillama-radar]
 - `github-radar` 22:30 · **关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md)
 - **抗量子线**：Canton 到「生产」档（opt-in、仅签名、不能原地换钥）。12-21 转「改惩罚经济学」：ETH EIP-8560 拟暂停冲突罚没（单次 BLS 聚合签名可罚 **131,072** 个验证者、强制退出 ≥36 天，随 1-26 Glamsterdam）、Aptos AIP-137 启 SLH-DSA（正文全 403/404，参数集不可得）。★ **治理通过是最空的一档**。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-21#digest]
