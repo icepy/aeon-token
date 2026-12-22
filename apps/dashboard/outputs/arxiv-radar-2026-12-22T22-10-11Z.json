@@ -1,0 +1,423 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "arxiv-radar R83 · 幸存 6"
+      },
+      "children": [
+        "hdr-heading",
+        "hdr-window",
+        "hdr-index",
+        "hdr-note",
+        "sep-1",
+        "sec-robot",
+        "sep-2",
+        "sec-crypto",
+        "sep-3",
+        "sec-question",
+        "sep-4",
+        "sec-readout"
+      ]
+    },
+    "hdr-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "arxiv-radar R83",
+        "level": "h2"
+      }
+    },
+    "hdr-window": {
+      "type": "Badge",
+      "props": {
+        "text": "窗口 30 天",
+        "variant": "outline"
+      }
+    },
+    "hdr-index": {
+      "type": "Text",
+      "props": {
+        "text": "索引已越过 12-18：本轮最新收录 12-21（周一）。R82 判的「节律、非滞后」成立 -- 周五周六本就不公告，不是索引被冻结。",
+        "variant": "body"
+      }
+    },
+    "hdr-note": {
+      "type": "Text",
+      "props": {
+        "text": "幸存 6",
+        "variant": "muted"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-robot": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "robot-heading",
+        "robot-count",
+        "robot-item-1",
+        "robot-item-2",
+        "robot-item-3",
+        "robot-item-4"
+      ]
+    },
+    "robot-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "机器人 / 具身（4）",
+        "level": "h3"
+      }
+    },
+    "robot-count": {
+      "type": "Badge",
+      "props": {
+        "text": "4 条",
+        "variant": "secondary"
+      }
+    },
+    "robot-item-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "robot-1-link",
+        "robot-1-desc",
+        "robot-1-tag"
+      ]
+    },
+    "robot-1-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "CodeMotion",
+        "href": "https://arxiv.org/abs/2612.32134",
+        "source": "arXiv"
+      }
+    },
+    "robot-1-desc": {
+      "type": "Text",
+      "props": {
+        "text": "无遥操作的人形 loco-manipulation 数据生成，借人类运动先验",
+        "variant": "body"
+      }
+    },
+    "robot-1-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "方向：具身数据",
+        "variant": "default"
+      }
+    },
+    "robot-item-2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "robot-2-link",
+        "robot-2-desc",
+        "robot-2-tag"
+      ]
+    },
+    "robot-2-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Ego-LAM",
+        "href": "https://arxiv.org/abs/2612.32128",
+        "source": "arXiv"
+      }
+    },
+    "robot-2-desc": {
+      "type": "Text",
+      "props": {
+        "text": "从第一视角人类视频学潜在动作，并把它落到可执行动作词表上，补 VLA 的动作标签缺口",
+        "variant": "body"
+      }
+    },
+    "robot-2-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "方向：具身数据/VLA",
+        "variant": "default"
+      }
+    },
+    "robot-item-3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "robot-3-link",
+        "robot-3-desc",
+        "robot-3-tag"
+      ]
+    },
+    "robot-3-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "TreeHarness",
+        "href": "https://arxiv.org/abs/2612.34417",
+        "source": "arXiv"
+      }
+    },
+    "robot-3-desc": {
+      "type": "Text",
+      "props": {
+        "text": "把长程操作当搜索问题，按 Task/Subtask/Manipulation/Step 四层归因失败，WAM 做候选生成",
+        "variant": "body"
+      }
+    },
+    "robot-3-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "方向：世界模型/具身数据",
+        "variant": "default"
+      }
+    },
+    "robot-item-4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "robot-4-link",
+        "robot-4-desc",
+        "robot-4-tag"
+      ]
+    },
+    "robot-4-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "LabAtlas",
+        "href": "https://arxiv.org/abs/2612.35038",
+        "source": "arXiv"
+      }
+    },
+    "robot-4-desc": {
+      "type": "Text",
+      "props": {
+        "text": "8 个学科、45 个可复现模拟实验的自驱动实验室基准，带独立验证",
+        "variant": "body"
+      }
+    },
+    "robot-4-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "方向：?",
+        "variant": "outline"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-crypto": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "crypto-heading",
+        "crypto-count",
+        "crypto-item-1"
+      ]
+    },
+    "crypto-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "加密（1）",
+        "level": "h3"
+      }
+    },
+    "crypto-count": {
+      "type": "Badge",
+      "props": {
+        "text": "1 条",
+        "variant": "secondary"
+      }
+    },
+    "crypto-item-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "crypto-1-link",
+        "crypto-1-desc",
+        "crypto-1-tag"
+      ]
+    },
+    "crypto-1-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Search or Sequence?",
+        "href": "https://arxiv.org/abs/2612.34329",
+        "source": "arXiv"
+      }
+    },
+    "crypto-1-desc": {
+      "type": "Text",
+      "props": {
+        "text": "把算力共识分成「搜索」（PoW）与「序列」（VDF）两类，定义硬件优势比并推演权力集中",
+        "variant": "body"
+      }
+    },
+    "crypto-1-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "方向：共识",
+        "variant": "default"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-question": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "question-heading",
+        "question-item-1",
+        "question-alert"
+      ]
+    },
+    "question-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "落 `?` 的一条（词污染，非标签缺口）",
+        "level": "h3"
+      }
+    },
+    "question-item-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "question-1-link",
+        "question-1-desc",
+        "question-1-tag"
+      ]
+    },
+    "question-1-link": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Riemann-8K",
+        "href": "https://arxiv.org/abs/2612.32252",
+        "source": "arXiv"
+      }
+    },
+    "question-1-desc": {
+      "type": "Text",
+      "props": {
+        "text": "从 17M 行 Lean 库里挖出 8058 条带 Lean 验证答案的训练题",
+        "variant": "body"
+      }
+    },
+    "question-1-tag": {
+      "type": "Badge",
+      "props": {
+        "text": "方向：?",
+        "variant": "outline"
+      }
+    },
+    "question-alert": {
+      "type": "Alert",
+      "props": {
+        "title": "词污染说明",
+        "message": "命中词 `verifiable training`，但这是形式化验证（Lean kernel 判对错），不是密码学可验证计算。`verifiable` 这个词干捞的是数学形式化，不是证明系统。",
+        "type": "warning"
+      }
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec-readout": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "readout-heading",
+        "readout-stats",
+        "readout-note"
+      ]
+    },
+    "readout-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "单侧读数",
+        "level": "h3"
+      }
+    },
+    "readout-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat-crypto",
+        "stat-robot",
+        "stat-saturated"
+      ]
+    },
+    "stat-crypto": {
+      "type": "Stat",
+      "props": {
+        "label": "加密",
+        "value": "1"
+      }
+    },
+    "stat-robot": {
+      "type": "Stat",
+      "props": {
+        "label": "机器人",
+        "value": "5"
+      }
+    },
+    "stat-saturated": {
+      "type": "Stat",
+      "props": {
+        "label": "饱和词",
+        "value": "15"
+      }
+    },
+    "readout-note": {
+      "type": "Text",
+      "props": {
+        "text": "最新 `maxpub` 全在近 30 天内 -- 话题活着，别删词。",
+        "variant": "muted"
+      }
+    }
+  }
+}

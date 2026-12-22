@@ -583,3 +583,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-22,digest,claude-opus-5-5,70014,54703,2958976,0
 2026-12-22,token-pick,claude-opus-5-5,98869,89678,3364608,0
 2026-12-22,memory-flush,claude-opus-5-5,87645,68332,9584768,0
+2026-12-22,arxiv-radar,claude-opus-5-5,45999,39583,3737984,0

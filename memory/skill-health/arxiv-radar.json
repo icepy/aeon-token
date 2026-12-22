@@ -1,17 +1,11 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-21T22:10:12Z",
+  "last_analyzed": "2026-12-22T22:10:10Z",
   "quality_score": 3,
-  "assessment": "Delivered the discovery digest the skill asks for: 30-day window, 120 raw, 2 surviving hits with titles, one-line mechanism descriptions, and arXiv links; terse but on-job. Minor weakness: only title/ID/one-liner per paper, no abstract snippet or publish date, so a human can't judge fit without opening both links, and the specific IDs can't be independently confirmed here.",
+  "assessment": "Delivers the skill's core job — 6 mechanism-tagged arXiv hits with IDs and links, plus honest disclosure of a word-pollution false positive — but is weakened by an internal count contradiction (robotics section lists 4 items while the readout says 机器人 5) and two of six entries left with an unresolved '?' mechanism tag, including one filed under a category it doesn't belong to; the paper IDs themselves cannot be confirmed from anything in the output.",
   "flags": [],
   "avg_score": 3.57,
   "history": [
-    {
-      "date": "2026-11-05",
-      "score": 3,
-      "ts": "2026-11-05T22:09:53Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-07",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-21",
       "score": 3,
       "ts": "2026-12-21T22:10:12Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-22",
+      "score": 3,
+      "ts": "2026-12-22T22:10:10Z",
       "harness": "claude"
     }
   ]
