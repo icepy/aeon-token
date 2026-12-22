@@ -1,0 +1,366 @@
+{
+  "root": "root",
+  "state": {},
+  "elements": {
+    "root": {
+      "type": "Card",
+      "props": {
+        "title": "defillama-radar",
+        "description": "2026-12-22 · 可报 2"
+      },
+      "children": [
+        "summary-stack",
+        "sep-1",
+        "heading-fingerprint",
+        "text-fingerprint",
+        "stack-inkcoming",
+        "stack-octopad",
+        "sep-2",
+        "heading-readings",
+        "table-readings",
+        "text-chain-deltas",
+        "text-single-side",
+        "sep-3",
+        "heading-source",
+        "link-api",
+        "text-source-ids",
+        "text-source-filters"
+      ]
+    },
+    "summary-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "text-summary",
+        "stack-badges"
+      ]
+    },
+    "text-summary": {
+      "type": "Text",
+      "props": {
+        "text": "两条都在 Ink，类目都是 Launchpad，登记时间相隔 6 分钟（同日 18:21 / 18:28 UTC），描述几乎同构。按 12-18 的批量判据（约束在 parent / category，不在时间间隔），这一簇同时满足「同链 + 同类目」⇒ 记一次批量指纹。",
+        "variant": "body"
+      }
+    },
+    "stack-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-chain-ink",
+        "badge-cat-launchpad",
+        "badge-count-2",
+        "badge-status"
+      ]
+    },
+    "badge-chain-ink": {
+      "type": "Badge",
+      "props": {
+        "text": "Ink",
+        "variant": "secondary"
+      }
+    },
+    "badge-cat-launchpad": {
+      "type": "Badge",
+      "props": {
+        "text": "Launchpad",
+        "variant": "outline"
+      }
+    },
+    "badge-count-2": {
+      "type": "Badge",
+      "props": {
+        "text": "可报 2",
+        "variant": "default"
+      }
+    },
+    "badge-status": {
+      "type": "Badge",
+      "props": {
+        "text": "DEFILLAMA_RADAR_OK",
+        "variant": "secondary"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-fingerprint": {
+      "type": "Heading",
+      "props": {
+        "text": "批量指纹",
+        "level": "h2"
+      }
+    },
+    "text-fingerprint": {
+      "type": "Text",
+      "props": {
+        "text": "同链（Ink）+ 同类目（Launchpad）成簇，登记时间相隔 6 分钟，描述同构 ⇒ 记一次批量指纹。",
+        "variant": "muted"
+      }
+    },
+    "stack-inkcoming": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "heading-inkcoming",
+        "text-inkcoming-meta",
+        "grid-inkcoming-stats",
+        "text-inkcoming-desc",
+        "stack-inkcoming-badges"
+      ]
+    },
+    "heading-inkcoming": {
+      "type": "Heading",
+      "props": {
+        "text": "inkcoming",
+        "level": "h3"
+      }
+    },
+    "text-inkcoming-meta": {
+      "type": "Text",
+      "props": {
+        "text": "id 9716 · Ink · 类目 Launchpad · 登记 2026-12-21 18:28:07 UTC",
+        "variant": "caption"
+      }
+    },
+    "grid-inkcoming-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 1,
+        "gap": "sm"
+      },
+      "children": [
+        "stat-inkcoming-tvl"
+      ]
+    },
+    "stat-inkcoming-tvl": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL",
+        "value": "$1,033.24",
+        "trend": "neutral"
+      }
+    },
+    "text-inkcoming-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Ink 上的 meme 币发射台，每枚币打进 Uniswap 池，与 ETH、USDG 或代币化股票（xStock）配对。",
+        "variant": "body"
+      }
+    },
+    "stack-inkcoming-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-inkcoming-misrep",
+        "badge-inkcoming-wrongliq"
+      ]
+    },
+    "badge-inkcoming-misrep": {
+      "type": "Badge",
+      "props": {
+        "text": "misrepresentedTokens=false",
+        "variant": "outline"
+      }
+    },
+    "badge-inkcoming-wrongliq": {
+      "type": "Badge",
+      "props": {
+        "text": "wrongLiquidity=null",
+        "variant": "outline"
+      }
+    },
+    "stack-octopad": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "heading-octopad",
+        "text-octopad-meta",
+        "grid-octopad-stats",
+        "text-octopad-desc",
+        "stack-octopad-badges"
+      ]
+    },
+    "heading-octopad": {
+      "type": "Heading",
+      "props": {
+        "text": "Octopad",
+        "level": "h3"
+      }
+    },
+    "text-octopad-meta": {
+      "type": "Text",
+      "props": {
+        "text": "id 9711 · Ink · 类目 Launchpad · 登记 2026-12-21 18:21:43 UTC",
+        "variant": "caption"
+      }
+    },
+    "grid-octopad-stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 1,
+        "gap": "sm"
+      },
+      "children": [
+        "stat-octopad-tvl"
+      ]
+    },
+    "stat-octopad-tvl": {
+      "type": "Stat",
+      "props": {
+        "label": "TVL",
+        "value": "$8.17",
+        "trend": "neutral"
+      }
+    },
+    "text-octopad-desc": {
+      "type": "Text",
+      "props": {
+        "text": "Ink 上的 meme 币发射台，每枚代币与 ETH 或代币化股票（xStock）配对。",
+        "variant": "body"
+      }
+    },
+    "stack-octopad-badges": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge-octopad-misrep",
+        "badge-octopad-wrongliq"
+      ]
+    },
+    "badge-octopad-misrep": {
+      "type": "Badge",
+      "props": {
+        "text": "misrepresentedTokens=false",
+        "variant": "outline"
+      }
+    },
+    "badge-octopad-wrongliq": {
+      "type": "Badge",
+      "props": {
+        "text": "wrongLiquidity=null",
+        "variant": "outline"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-readings": {
+      "type": "Heading",
+      "props": {
+        "text": "本轮读数",
+        "level": "h2"
+      }
+    },
+    "table-readings": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "项",
+          "值"
+        ],
+        "rows": [
+          [
+            "全量",
+            "9320（上轮 9307）"
+          ],
+          [
+            "新增 id",
+            "13（可报 2 / 过滤标记 11）"
+          ],
+          [
+            "丢弃",
+            "无id 0 · seen 9307 · parent 4 · category 1 · 链白名单 6 · 拉取失败 0"
+          ],
+          [
+            "重报（上轮未通知）",
+            "0"
+          ],
+          [
+            "基线轮",
+            "False"
+          ],
+          [
+            "seen 写入",
+            "9323 条（含 3 条本轮未出现在 payload 的下架残留）"
+          ],
+          [
+            "STATUS",
+            "DEFILLAMA_RADAR_OK"
+          ]
+        ]
+      }
+    },
+    "text-chain-deltas": {
+      "type": "Text",
+      "props": {
+        "text": "链命中逐格净变：Ethereum 1927→1928（+1）· Base 969→971（+2）· Solana 504→505（+1）· Arbitrum 1071→1071（0）· Ink 36→38（+2）· Binance 1186（0）· Optimism 402（0）· Hyperliquid L1 234（0）· Robinhood Chain 359→362（+3）。合计 +9，本轮新增体只贡献 +2（都在 Ink）⇒ 剩余 +7 不可读：既可能是被 parent/类目挡掉的当轮新增挂在白名单链上，也可能是老条目补 chains，无 payload 快照分不开。与 12-16（剩余 +3）、12-18（剩余 +3）同形。",
+        "variant": "body"
+      }
+    },
+    "text-single-side": {
+      "type": "Text",
+      "props": {
+        "text": "单侧读数：加密侧 2 / AI 侧 0 -- 本源只有加密侧，命中率高是源偏差，不是词表变准。",
+        "variant": "muted"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading-source": {
+      "type": "Heading",
+      "props": {
+        "text": "来源",
+        "level": "h2"
+      }
+    },
+    "link-api": {
+      "type": "Link",
+      "props": {
+        "label": "https://api.llama.fi/protocols（本轮 1 次请求，无重试）",
+        "href": "https://api.llama.fi/protocols"
+      }
+    },
+    "text-source-ids": {
+      "type": "Text",
+      "props": {
+        "text": "协议 id 9716 / 9711；listedAt 原值 1797877687 / 1797877303",
+        "variant": "body"
+      }
+    },
+    "text-source-filters": {
+      "type": "Text",
+      "props": {
+        "text": "过滤明细：13 条新增里 4 条 parentProtocol 非空、1 条类目命中 EXCL_CATEGORY、6 条无白名单链命中；逐条 notified 已在 memory/defillama-seen.json 定死",
+        "variant": "muted"
+      }
+    }
+  }
+}

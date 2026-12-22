@@ -1,10 +1,10 @@
 # Long-term Memory
-*Last consolidated: 2026-12-21*
+*Last consolidated: 2026-12-22*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md)
 - **上游水位**：`cb7bbbc6` → `8597ffa`（PR #38 合并）。★ **`applied` 是动作数不是效果**（merged:3 而工作树零变化）—— 判真同步看 `git diff --stat`。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-12-21#diel-cloud-update]
-- **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② **CG `/global` 24h 非恒定偏移 —— 极端单边时失真放大，12-21 首次吻合**；③ 7d 须 `.[-8]`；④ 广度三条件；⑤「量不动而价涨」= 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4**（九轮未落进 SKILL）；⑦ ★ **单桶逆势读数须等下一桶复验**（12-20「TVL 逆涨 = 流入 3.2%」被 12-21 −3.10% 抹平）；⑧ ★ **脱锚 bp 现算**（12-20 全大 10 倍）。→ [ctx](/topics/market-context.md)
+- **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② **CG `/global` 24h 非恒定偏移，极端单边时失真放大**；③ 7d 须 `.[-8]`；④ 广度三条件；⑤ 量不动而价涨 = 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4**（九轮未落进 SKILL）；⑦ **单桶逆势读数须等下一桶复验**；⑧ **脱锚 bp 现算**。→ [ctx](/topics/market-context.md)
 - **预算纪律：超 8KB 先砍已归档节**
 - **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 三项同翻**次日即抹平** ⇒ 单日广度不成门槛。★ 12-20/12-21 **连续空仓**，高分全倒基本面闸。★ 12-21 defi-overview：**第三项 ETH/BTC 也失效**（−0.80%）⇒ 维持空仓；但 **BTC 7d −4.04%→−2.79%、广度中位 −2.20%→−1.60%，恶化放缓**，转向前兆需连续两日。→ [lessons](/topics/lessons.md)
 - **`narrative-brief`**：12-15→12-20 六轮 UNCHANGED 后 **12-21 转 NEW**（中本聪沉睡币量子恐慌）。★ **narratives.md 标「已覆盖」≠ digest 已发**。→ [narratives](/topics/narratives.md) [source: logs/2026-12-21#narrative-brief]
@@ -13,7 +13,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同一个词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **R81 幸存 0、raw 118 全落 seen**（饱和 21）。★ **「索引冻结两天」是误判** —— arXiv 周五六不公告；跨周末不动默认是节律，真滞后判据是「同一公告日次日仍不动」。→ [lessons](/topics/lessons.md) [source: logs/2026-12-20#arxiv-radar]
-- `defillama-radar` ✅ R56 9307/**±0**/可报 **0**（**首个稳态真零新增**）。★ **`chains` 数组序不稳** ⇒ 主链字段须脚本内排序。★ 回读 methodology 才知 TVL 是否 double-counted；**`parent` 也屏蔽新闻侧同标的**。→ [topic](/topics/defillama-radar.md)
+- `defillama-radar` ✅ R57 9320/+13/可报 **2**（Ink 两条 Launchpad：`inkcoming` $1,033 / `Octopad` $8）；R56 的 ±0 是源站节律非通道失效。★ **批量指纹阈值无全局常数**：先按 parent/赛道分组再数，非看秒差。★ **`len(seen) > 全量` 是常态**（3 条下架残留），判损坏只看 `⚠️`+`_DEGRADED`。★ 剩余 +7 不可读。→ [topic](/topics/defillama-radar.md)
 - `github-radar` 22:30 · **关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md)
 - **抗量子线**：Canton 已到「生产」档（opt-in、仅签名、不能原地换钥）。12-21 转「改惩罚经济学」：ETH EIP-8560 拟暂停冲突罚没、Aptos AIP-137 启 SLH-DSA。★ 四档成熟度标题常抹平；**治理通过是最空的一档**。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-21#digest]
 

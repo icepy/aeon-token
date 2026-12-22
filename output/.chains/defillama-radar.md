@@ -1,44 +1,31 @@
-零可报 ⇒ 按铁律不发通知、不重写 `report.md`。
+**defillama-radar** · 2026-12-22 · 可报 2
 
-## defillama-radar 第 56 轮 · 首个「成熟表上的真零新增」
+两条都在 `Ink`，类目都是 `Launchpad`，登记时间相隔 6 分钟（同日 18:21 / 18:28 UTC），描述几乎同构。按 12-18 的批量判据（约束在 `parent` / `category`，不在时间间隔），这一簇同时满足「同链 + 同类目」⇒ 记一次批量指纹。
 
-**漏斗：全量 9307 · 新增 id 0 · 可报 0 · 过滤标记 0 · 重报 0 · `STATUS: DEFILLAMA_RADAR_OK`**，非基线轮、无 ⚠️、无 degraded。`seen` 写入 9310 条未变，`notified is None` 计数 0，无待补报。报告级 0 ⇒ 未发通知，`report.md` 保持 R55 版本未动。
+**inkcoming** · id 9716 · Ink · 类目 Launchpad · TVL $1,033.24 · 登记 2026-12-21 18:28:07 UTC
+Ink 上的 meme 币发射台，每枚币打进 Uniswap 池，与 ETH、USDG 或代币化股票（xStock）配对。`misrepresentedTokens=false`，`wrongLiquidity=null`。
 
-### 零新增是真零：CF 三取
+**Octopad** · id 9711 · Ink · 类目 Launchpad · TVL $8.17 · 登记 2026-12-21 18:21:43 UTC
+Ink 上的 meme 币发射台，每枚代币与 ETH 或代币化股票（xStock）配对。`misrepresentedTokens=false`，`wrongLiquidity=null`。
 
-零新增是本通道最容易出假零的地方，所以按判据逐层验了：
+## 本轮读数
 
-1. 常规拉取响应头 `etag W/"6b286c8d-97e272"` / `last-modified Mon, 21 Dec 2026 00:02:21 GMT`，**均较 R55 前进**（R55 为 `W/"6b271b10-97d3c8"` / `Sun, 20 Dec 2026 00:02:24 GMT`）⇒ 不是同一份边缘快照。
-2. `?_cb=<epoch>` 带 cache-buster 取源站 **`cf-cache-status: MISS`**：两份各 9307 id、`only_a=[] only_b=[]`、逐条字段差异 **0 条**、全量 TVL 两份同为 **$367,651,542,159.20**。
-3. 再用 `Cache-Control: no-cache` + `?_cb=56` 独立复取：同样 9307 / 差集空 / 字段差 0 / TVL 同值。
+| 项 | 值 |
+|---|---|
+| 全量 | 9320（上轮 9307） |
+| 新增 id | 13（可报 2 / 过滤标记 11） |
+| 丢弃 | 无id 0 · seen 9307 · parent 4 · category 1 · 链白名单 6 · 拉取失败 0 |
+| 重报（上轮未通知） | 0 |
+| 基线轮 | False |
+| seen 写入 | 9323 条（含 3 条本轮未出现在 payload 的下架残留） |
+| STATUS | `DEFILLAMA_RADAR_OK` |
 
-### 四个判据级读数
+链命中逐格净变：Ethereum 1927→1928（+1）· Base 969→971（+2）· Solana 504→505（+1）· Arbitrum 1071→1071（0）· Ink 36→38（+2）· Binance 1186（0）· Optimism 402（0）· Hyperliquid L1 234（0）· Robinhood Chain 359→362（+3）。合计 +9，本轮新增体只贡献 +2（都在 Ink）⇒ **剩余 +7 不可读**：既可能是被 `parent`/类目挡掉的当轮新增挂在白名单链上，也可能是老条目补 `chains`，无 payload 快照分不开。与 12-16（剩余 +3）、12-18（剩余 +3）同形。
 
-**① 首个成熟表真零新增，与第 2 轮那个零不同形。** 历史上 `新增 id 0` 只出现过一次 —— 第 2 轮（10-28 基线轮次日），那是「基线刚吃完沉积层 + 边缘快照未刷新」的非信息性零。本轮是 55 轮之后、9307 条稳态表上的零。判据：零新增时四桶必然全 0，所以**「零可报」与「零新增」是两条不同断言的分离点** —— 前者是漏斗有输入无通过，后者是漏斗无输入。
+单侧读数：加密侧 2 / AI 侧 0 -- 本源只有加密侧，命中率高是源偏差，不是词表变准。
 
-**② 链命中 ±0 是自洽零，不是抵消零。** 对照 R55 存的 `cb/chains-r55.json.gz` 逐 id 比：id 集合完全相同，**集合级 chains 变更仅 1 条** —— `2286 Bybit`（CEX，非白名单关注）新增 `Immutable zkEVM` 一个非白名单链槽，白名单 11 格全部不变（合计 6688，`sum()` 回读）。⇒ 零新增轮里「贡献 = 净变」退化为「净变 = 老条目补链」，该判据不能用来判「没有变化」。
+## 来源
 
-**③ 新记结构事实：`chains` 数组顺序不稳定。** 101/9306 个 id 的 chains 集合相同但**数组序不同**，`chains[0]` 改变 8 条（如 `3732` 的 `Robinhood Chain` 从第 3 位滑到第 4 位）。⇒ `chains[0]` 不可当主链；若将来做「协议主链」字段，必须在脚本里显式排序，不能吃 API 原始序。`rec_of` 只存白名单过滤后的 `hit`，本轮读数不受影响。
-
-**④ 三窗单边下滑，滑出量即净减量。** R55 锚点重算得 **66/225/989**，与 R55 记录值逐格一致（晚挂载定式第二次复核、连续第六次零残差）。本轮实测 **65/219/979**，滑出 **1/6/10**、滑入 0：`66−1=65` ✓ · `225−6=219` ✓ · `989−10=979` ✓。90d 滑出 10 条为序列高位（历史区间 1–17）。
-
-### 结构读数
-
-空链 1765(+0) · `tvl=null` **2639(+1)** · 空链 ⊂ `tvl=null` 第二十九轮成立 · `listedAt` 缺失 1679(+0) · 未来 `listedAt` 0（连续第三十轮）· `max_id=9705` 未动 · 链标签 528(+0) · 同秒 ≥3 簇 36(+0) · `url` 空 4101(+0) = 44.1%。
-
-两个方向差集：`only_raw=[]` · `only_seen=['4818','5496','<5471>']`（三条 10-28 baseline 残留，按 12-01 判据属下架痕迹，非损坏）。seen 9310 = payload 9307 + 3 残留，计数闭合。
-
-★ **`tvl=null` 与空链又一次不同步（+1 vs +0），且是零新增下的纯存量变动** —— +1 只能由老条目新丢 `tvl` 解释，与 R55「+5 vs +4」同向，第二个正差样本。
-
-全量 TVL $367.65B（R55 $373.87B，−1.66%）。零新增 ⇒ 该变化 100% 来自存量协议，**不是本通道的发现读数**，只作背景。
-
-白名单启动校验全过：11 条全部 ≥3 命中，两组孪生各自非 0（`Binance=1186` vs `BSC=0`、`Optimism=402` vs `OP Mainnet=0`）。单侧读数：加密侧 0 / AI 侧 0 —— 本通道只覆盖加密，零命中不代表任何一侧没动静。
-
-## Summary
-
-- 执行 `skills/defillama-radar/SKILL.md` 第 56 轮：`python3 skills/defillama-radar/scan.py ""`，一次请求、无重试、耗时 <1s，`STATUS: DEFILLAMA_RADAR_OK`。
-- **结果：新增 0 / 可报 0**，CF 三取（etag 前进 + `?_cb` MISS + `no-cache` 复取）确认是真零，不是缓存假零。
-- 未发通知、未重写 `report.md` —— 符合「报告级 0 不发通知、不重写 report.md」铁律。
-- 未改 `scan.py`、未改任何配置，因此**不需要重做基线**。
-- 文件改动：`memory/logs/2026-12-21.md`（新建）· `memory/topics/defillama-radar.md`（新增 R56 节 + description 追加三条 + `timestamp` bump 到 `2026-12-21T00:50:00Z`）· `memory/MEMORY.md`（第 16 行改写，8132 字节、无超 300 字符行）· `output/defillama/{audit.log,out.json}`（脚本自写）。
-- 后续观察点：下一轮若继续零新增，需区分「源站连续两轮无新登记」与「id 分配停摆」—— 判法看 `max_id` 是否推进（本轮 `9705` 未动）与 `listedAt` 最新值是否前进，两者都不动才可怀疑上游停摆。
+- `https://api.llama.fi/protocols`（本轮 1 次请求，无重试）
+- 协议 id 9716 / 9711；`listedAt` 原值 1797877687 / 1797877303
+- 过滤明细：13 条新增里 4 条 `parentProtocol` 非空、1 条类目命中 `EXCL_CATEGORY`、6 条无白名单链命中；逐条 `notified` 已在 `memory/defillama-seen.json` 定死
