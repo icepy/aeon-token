@@ -1,19 +1,11 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-23T00:20:52Z",
-  "quality_score": 2,
-  "assessment": "Well-structured, on-topic post-quantum crypto digest with good formatting and 'why it matters' framing, but it is saturated with hyper-specific figures (222 notes, 5,777-byte backup signatures, BTC $48k, $112.6M volume, 13 states, exact URLs/dates) that read as confabulated and cannot be verified — fluent but unverifiable.",
-  "flags": [
-    "unverifiable_claim"
-  ],
+  "last_analyzed": "2026-12-23T12:20:20Z",
+  "quality_score": 4,
+  "assessment": "Substantive, well-structured digest with a clear TL;DR, per-item significance, and source links; specific figures and sourcing support verifiability, though it remains aggregation rather than deep original analysis.",
+  "flags": [],
   "avg_score": 3.67,
   "history": [
-    {
-      "date": "2026-12-07",
-      "score": 4,
-      "ts": "2026-12-07T08:35:04Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-12-07",
       "score": 4,
@@ -186,6 +178,12 @@
       "date": "2026-12-23",
       "score": 2,
       "ts": "2026-12-23T00:20:52Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-23",
+      "score": 4,
+      "ts": "2026-12-23T12:20:20Z",
       "harness": "claude"
     }
   ]

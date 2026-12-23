@@ -1,30 +1,30 @@
+ℹ️ RSS 简报 · 2026-12-23
+
 *rss - 2026-12-23*
 
-_TL;DR: Anthropic 把 Claude 写的 222 篇密码学研究笔记公开到 GitHub，其中一篇逐条拆 Antoine Poinsot 的比特币抗量子输出设计；市场把它读成利好，BTC 两小时拉到 48,000，ZEC 涨超 20%。_
+_TL;DR: 抗量子从「表态」走到「动参数」--以太坊核心开发者选定 PQ Orbit，把终局权收进 6,144 个大验证者；同日 X Layer 主网开始验证 ML-DSA-65 与 SLH-DSA 签名。_
 
-1. *Anthropic 公开 222 篇 Claude 撰写的密码学笔记，含比特币抗量子输出设计逐条推演*
-   仓库 `anthropics/crypto-notes` 已上线，`notes/` 下 222 个研究目录，README 写明是 "rough notes and working ideas"，不接受 PR/issue，CC0/MIT 双许可。`000011-bitcoin-upgrade` 逐条拆 Poinsot 与九位合作者的新输出设计：ECC leaf 用 P-521 小签名，PQC leaf 用 SHA-256 构造的 SHRINCS 做备份，日后软分叉可「无没收」地停用 ECC leaf；`000012-pq-zcash` 用 Tachyon 作试验场，拼出十二个实验账本。
-   Why it matters: 笔记明确不是升级提案，但「备份签名 5,777 字节」这类具体成本第一次被写在可引用的公开文档里，后续 BIP 讨论绕不开这个数。
-   https://github.com/anthropics/crypto-notes
+1. *以太坊选定 PQ Orbit：终局权集中到最多 6,144 个大验证者*
+   12-22 核心开发者会议通过 EIP-8558，把出块终局权从约 61.3 万验证者收拢到按质押量从大到小填充的 6,144 人「核心圈」，另 2,048 席每轮随机抽签、有报酬但不计终局。配套把单验证者上限从 2,048 ETH 提到 8,192 ETH--不提上限，6,144 席合计仅约 1,260 万 ETH，不到质押总量 4,460 万的 1/3。
+   Why it matters: 持 5% 全网 ETH 的 Bitmine 可把 520 万枚质押 ETH 折成约 640 个满额验证者，即核心圈约十分之一席位；32 ETH 的独立质押者只在被抽进外圈时投票。
+   https://www.coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers
 
-2. *土耳其最大交易所之一 Paribu 停掉全部充提，创始人称热钱包「小规模安全事件」*
-   币价与里拉两侧充提同时暂停，状态页只写 security reasons。创始人 Yasin Oral 称已定位并控制，「用户资金安全，绝大部分资产在 Paribu Custody 冷钱包」。CoinGecko 口径 700 万用户、24h 成交 1.126 亿美元。金额、攻击向量、恢复时间三项均未披露，无第三方安全机构或链上分析确认。
-   Why it matters: 这是「冷钱包托底」说法的又一次单方声明 -- 损失是否为零，只有交易所自己的话可以依。
-   https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident
+2. *Claude 复核的缺口清单落地：最坏块验证 3 秒变 33 秒，单块容量 4,700 笔降至约 300 笔*
+   昨夜那批笔记的具体审读结果今天才有独立成稿。四条硬伤：钱包可只满足规则而不给真备份（走捷径成本约正解的六分之一）· 某类实现签名能过验证却泄露私钥，且常规「签名再验签」测试抓不到 · 备份签名超出比特币单笔数据上限，放宽后单核实测最坏块由约 3 秒升至 33 秒 · 容量由约 4,700 笔降至约 300 笔。底层密码学判为「数学上可靠」。
+   Why it matters: 前三条是工程与激励问题而非密码学问题--「能过验证」与「真被保护」在这一版设计里不等价。
+   https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers
 
-3. *Circle 以 3 亿美元绑定衍生品平台 Variational，Omni 迁到 Arc*
-   结构是 1 亿美元 Series B 股权投资 + 2 亿美元商业与生态承诺，估值未披露。Omni 累计成交逾 5,500 亿美元、双边未平仓 12-19 超 10 亿美元、14 万账户，过半成交来自股票/商品/外汇，全部以 USDC 结算；逾 2 亿美元 USDC 存款与流动性迁至 Arc，新账户数周内直接在 Arc 结算。
-   Why it matters: USDC 从「结算币」变成某条 L1 的入场券 -- Circle 用自己的股权买自己链上的需求。
-   https://www.theblock.co/news/business/2026-12-22-circle-backs-variational-with-300-million-as-omni-moves-to-arc-456579
+3. *X Layer 主网上线后量子签名验证，原生支持 ML-DSA-65 与 SLH-DSA*
+   OKX 的 L2 在主网开启 NIST 两种标准算法的签名验证（12-12 测试网先行），区块浏览器同步上线后量子验证标签，用户可公开核验主网交易。本次上线无需用户对现有钱包或资产做任何操作，OKX Wallet 抗量子功能「近期推出」。
+   Why it matters: 这条线第一次落到「可被浏览者独立核验」的层面--验证标签比公告更硬，但仍未说明是验证侧还是签名侧完整支持。
+   https://www.techflowpost.com/newsletter/150967/x-layer-mainnet-post-quantum-signature-verification-okx-wallet-support
 
-4. *CFTC 起诉加州，称 Kalshi 禁令「可能引发流动性危机」*
-   12-21 在加州东区法院提告州政府、总检察长 Rob Bonta 与加州博彩管制委员会四名委员，求禁止州方诉讼推进，并要求把保护扩到其他联邦监管交易所。加州 12-02 起诉 Kalshi 非法体育博彩，按每次违规 2,500 美元计罚，CFTC 称总额可达数亿美元。加州是 CFTC 起诉的第 13 个州。
-   Why it matters: 争点被摊到「事件合约是不是《商品交易法》下的互换」，这一个判词同时决定 13 个州的执法空间。
-   https://www.theblock.co/news/regulation/2026-12-22-cftc-sues-california-rob-bonta-warns-kalshi-crackdown-could-spark-liquidity-crisis-456593
+4. *Paribu 定损 1,360 万美元，39 笔交易跨 12 分钟，平台全额承担*
+   CEO Yasin Oral 披露热钱包被盗约 1,360 万美元，12 分钟内 39 笔，托管安全系统随后拦截；其中约 990 万美元仍在 17 个以太坊钱包未动。里拉与加密充值在约 5 小时后恢复，提现按 BTC/APT/SUI 分批恢复。攻击向量未披露，无 PeckShield/Cyvers 等第三方核数。
+   Why it matters: 1,360 万与「小比例客户资金」全部出自平台自述，目前无可独立验证的账目。
+   https://cointelegraph.com/news/paribu-13-6-million-hot-wallet-theft-withdrawals
 
-5. *Kraken 母公司 Payward 公布 xPO 首批发行方：Virgo 1-04 开募，Abra 同月跟进*
-   目标三笔合计融资逾 10 亿美元。代币先在 Solana 铸造再扩到 Ethereum、Ink、X Layer，一比一由百慕大 SPV 持股背书，持有人无股权无投票权、发行人未上市前不可赎回，美国投资者排除在外。Virgo 代币 VRGOxpo 预计 1-12 开始交易。
-   Why it matters: 「私募股权代币化」第一次给出可核的排期与法律结构，而不是概念稿。
-   https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform
-
-*Also worth a glance:* 美众院两党领袖致信金融机构要求立即启动 PQC 迁移，抄送 48 家行业组织（含 Blockchain Association、Crypto Council、GBBC、Digital Chamber），未设完成期限、未要求进度报告 · BitMine 联合 Anchorage、BitGo、BNY、Coinbase、Fireblocks、Kraken 成立后量子机构联盟 · Stacks 抗量子保险库已上测试网，主网目标 2027-02，路线图把主网激活提前到 2027-03-31
+*Also worth a glance:*
+- 中国 NDRC 拟把矿机「进口、转让、销售、使用、存储、维修、改装」一并纳入挖矿定义，并把矿池运营与运行挖矿软件列为挖矿活动，公众意见征集至 2027-01-21；无生效日、无罚则 https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban
+- 法国国库、法央行、AMF 联合工作组提 17 条建议，目标 2030 年把巴黎做成代币化股票枢纽；属建议非政府立场，引高采纳情形 2035 年代币化股票存量美国 21.9 万亿 / 欧洲 2.3 万亿美元 https://cointelegraph.com/news/paris-tokenized-stock-hub-2030-working-group
+- 以太坊基金会发布 EthBench：17 个模型 × 195 个自定义协议规范任务，覆盖 Geth/Reth/Nethermind/Prysm/Lighthouse，51,612 项隐藏检查不公开 https://www.techflowpost.com/newsletter/150979/ethereum-foundation-releases-ethbench-ai-benchmark
