@@ -1,34 +1,38 @@
-Status page regenerated and accurate. Done — here's the run.
+## 心跳巡检 · 2026-12-23 00:31 UTC（ambient 分支）
 
-## 心跳 · 2026-12-22 00:33 UTC — 环境检查
+**判定：`STATUS_PAGE=DEGRADED` · 未发通知（去重）**
 
-**总体：🔴 DEGRADED**（唯一依据是一条累积判据，不是正在发生的故障）
+### P0 — 唯一 🔴：`token-pick` 仍在 chronic 线下
 
-### P0 — 失败与卡死技能
+`14/29 = 48.3%`，判据 `< 50%` 且 `total_runs ≥ 5` ⇒ 成立。12-22 页记 `13/27 = 48.1%`，本轮多一胜只把比值挪了 **0.2pp**，距线仍差约 **0.4pp**。
 
-- **`token-pick` 仍在 chronic 线下**：生涯 **13/27 = 48.1%**，判据 `< 0.5` 且 `total_runs ≥ 5` ⇒ 成立。较上一页（12/25 = 48%）多一胜，比值只挪 0.1pp，距线约 0.5pp，需连续两胜才回 50%。
-  - **不是当前故障**：`consecutive_failures = 0`、`last_status: success`、`last_success` 2026-12-21T12:23:56Z（12.2h 前）。
-  - 12-18 三连 timeout 与 12-20 两败至今**无任何代码/配置改动对应** —— 「一跑跑通 ≠ 修复」。
-- **`heartbeat` 自身已恢复**：12-21T01:01:23Z 同槽 `hivemindos: timeout` → 01:19:03Z 成功，c.f. 归 0。同槽超时形态现计 12-17 / 12-18 / 12-19 / 12-21 四日、12-20 中断一日；12-20 日志设的「明日再断即解除」条件**未成立**，仍作形态看。自检 23.3h < 36h ⇒ 不触发。
-- **无 stuck**：唯一 `dispatched` 条目 `defillama-radar` 00:00:44Z 派发、距 NOW 33 分钟，在 45 分钟窗内。
-- **无 `consecutive_failures ≥ 3`（enabled 内）**：`price-alert`(5) / `onchain-monitor`(4) / `token-movers`(3) 均 `enabled: false`、末次 dispatch 停在 10-25，不入 P0。
+★ **这是累积口径，不是当前故障**：`consecutive_failures = 0`、`last_status: success`、`last_success` 12-22T12:24:55Z（12.1h 前）。12-18 三连 timeout 与 12-20/21 两败至今**无任何代码/配置改动对应**，「一跑跑通 ≠ 修复」沿用 12-19 对 `defi-overview` 的同源处理。
 
-### P1 / P2 / P3
+### 其余各层均清
 
-- **P1 清**：`gh pr list --state open` = **0** —— **数日来首次空队列**。#37（arxiv-radar 公告节律判据）12-21T05:50:47Z 合并，#38（上游 `cb7bbbc..8597ffa`）12-21T16:58:51Z 合并。9 个 open issue 全为 `health:` 机器线程，`labels` 全空、无 urgent；`memory/issues/INDEX.md` 表为空。
-- **P2 清**：`MEMORY.md` 未勾项 = 0（`grep -c` 回读，非目测）。
-- **P3 清**：10 条有 cron 的 enabled 技能逐条比经 2× 间隔预算，**无一超期**（最紧的是 `defillama-radar` 23.7h/48h 与 `picks-tracker` 39.5h/336h）。
-  - ★ 过程教训：首版脚本把「无 dow/dom 限制」误算成 `iv=null`，导致全表齐刷刷标 `OVER 2x`。**`OVER` 全表同时出现时先怀疑间隔算法，不是先怀疑十天内全线停摆。**
+- **无 stuck**：本轮 `dispatched` 条目为 **0**。与昨日形态不同 —— 12-22 页时 `defillama-radar` 派发 33 分钟未回、页上显 `⏳ dispatched`；本轮它 00:00:47Z 派发、**00:09:32Z 已回报**（8.8 分钟），故整表无在飞条目。这是判据不必动用的原因，不是口径变化。
+- **无 `consecutive_failures ≥ 3`（enabled 内）**：`price-alert`(5)/`onchain-monitor`(4)/`token-movers`(3) 三条仍 `failed`，但 `enabled: false`、末次 dispatch 停在 2026-10-25，不入 P0、不计状态色。
+- **自检不触发**：`heartbeat` 距上次成功 **23.9h** < 36h。同槽超时 12-22 未复发（12-17/18/19/21 四日，12-20 与 12-22 干净）。
+- **P1**：PR **1** 条 —— #39（arxiv-radar R83 降级 `robot manipulation data`），created 12-22T22:09:48Z，**2.4h**，未过 24h 不算 stalled。Issue **9** 条全为 `health:` 机器线程、labels 全空、无 urgent。`INDEX.md` 0 open。
+- **P2**：`MEMORY.md` 未勾项 **0**（`grep -c` 回读）。
+- **P3 清（脚本核算）**：10 条有 cron 的技能逐条比年龄 vs 2× 间隔 —— `digest` 0.2h/24h · `defillama-radar` 0.4h/48h · `defi-overview` 1.3h/48h · `arxiv-radar` 2.3h/48h · `memory-flush` 5.6h/48h · `token-pick` 12.1h/48h · `narrative-brief` 14.5h/48h · `heartbeat` 23.9h/48h · `picks-tracker` 63.4h/336h · `diel-cloud-update` 37.4h/336h。**无一超期。**
 
-### 其它
+### 一处页内自查纠正（写后即改，未推送）
 
-- `defi-overview` 51%（46/90，生涯 44 败）—— 与 `token-pick` 同一条细线之上，不报但记作结构事实。
-- Token pulse 保持空：最新 `token-report-2026-10-24.md` 距 NOW 逾 24h，按 staleness 规则不抬旧数字。
-- **通知：未发。** `token-pick` chronic 已于 12-19T01:16Z 推送过，12-20 页预告过、12-21 页整条记过，48h 窗内反复出现且状态无实质变化 ⇒ 按「同一项不重复推送」+「天天响 = 没响」保持静默。
+初稿写 `defi-overview`「已连续七次成功」—— `cron-state.json` **不存逐轮历史**，只给 `last_failed` 与 `consecutive_failures`，七连无从推出。已改为可证表述「`consecutive_failures` = 0、末次失败 2026-12-17」。同类的「digest 处于近期最佳」亦删（无基线可依）。
+
+### 去重与通知
+
+`token-pick` chronic 已于 **12-19T01:16Z** 推送（`eff0e766`），12-20/21/22 三页均整条记过，状态**无实质变化**（同一技能、同一累积判据、无新失败，比值仅 48.1% → 48.3%）。落在 48h 窗内 ⇒ 按「同一项不重复推送」+「天天响 = 没响」**保持静默**。本轮无任何新增 finding，**notify 未发**。
+
+Token pulse 保持空（最新 `token-report-2026-10-24.md` 逾 24h，按 staleness 规则不抬旧数字）。
+Next scheduled run：`narrative-brief` 12-23 10:00 UTC。
 
 ## Summary
 
-- 执行 `skills/heartbeat/SKILL.md` 的 **Ambient check** 分支（`${var}` 为空，即 cron 槽路径）。
-- **修改** `docs/status.md` —— 整体 🔴 DEGRADED，Updated 用本轮 `date -u` 实值，技能表按 last-run 降序、含全部 12 条 enabled 技能，P3 与「What changed」按本轮数据重写。
-- **修改** `memory/logs/2026-12-22.md` —— 在既有 `### digest (rss)` 之前插入 `### heartbeat` 条目（`mode: ambient` 判别行 + `STATUS_PAGE=DEGRADED`）。
-- **未发通知**（去重判定见上）。无需人工跟进：无 stuck、无超期、无未恢复失败、PR 队列为空；`token-pick` 的累积判据需要在它下一次失败时才会再产生新信号。
+- 按空 `${var}` 执行 **ambient 分支**，两个分支互斥，未跑 brief。
+- 数据源全部实读：`memory/cron-state.json`、`diel-cloud.yml`、`memory/issues/INDEX.md`、`memory/logs/2026-12-22.md` 与 `2026-12-23.md`、`memory/MEMORY.md`、`gh pr/issue list`。
+- **修改 `docs/status.md`**（整体重写，非追加）：Overall `🔴 DEGRADED`、Updated 取 `date -u` 实拍值 `2026-12-23 00:31 UTC`、技能表 12 行按 last-run 倒序、Token pulse 按 staleness 渲染为空。写后自查删掉两处不可证的措辞。
+- **追加 `memory/logs/2026-12-23.md`** 的 `### heartbeat` 节，含 `mode: ambient` 判别行与 `STATUS_PAGE=DEGRADED` 行。
+- 无 PR、无代码改动、未触碰框架层（`scripts/` `bin/` `.github/` `apps/`）。
+- **后续待办**：`token-pick` 需连续多胜才能回 50%，且其 12-18/12-20 失败根因仍无修复对应 —— 若下一轮仍在线下且已有新失败，应重新评估是否值得再推一次（当前去重窗内应继续静默）。
