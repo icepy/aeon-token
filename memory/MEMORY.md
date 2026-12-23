@@ -3,19 +3,19 @@
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md)
-- **上游水位**：`cb7bbbc6` → `8597ffa`（PR #38 已合并）。★ **`applied` 是动作数不是效果**（merged:3 而工作树零变化）—— 判真同步看 `git diff --stat` + `git hash-object`。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-12-21#diel-cloud-update]
-- **`defi-overview` 判据**：① 桶可上修（T+2 才可用）；② **CG `/global` 24h 只随「极端单边」失真**（12-21 首次吻合）；③ 7d 须 `.[-8]`；④ 广度三条件；⑤ 量不动而价涨 = 卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 并 B4**（九轮未落进 SKILL）；⑦ 单桶逆势等下一桶；⑧ 脱锚 bp 现算；⑨ 基座平移会闭合。→ [ctx](/topics/market-context.md) [source: logs/2026-12-21#defi-overview]
+- **上游水位**：`cb7bbbc6` → `8597ffa`（PR #38 已合并）。★ **`applied` 是动作数不是效果**（merged:3 而工作树零变化）—— 判真同步看 `git diff --stat`。→ [ops](/topics/ops-plumbing.md) [source: logs/2026-12-21#diel-cloud-update]
+- **`defi-overview` 判据**：① 桶可上修（只取 `.[-2]`+；12-22 实测 −3.10%→**−0.87%**，远桶 ±0.01%）；② CG `/global` 24h 只随「极端单边」失真；③ 7d 须 `.[-8]`；④ 广度三条件；⑤ 量不动价涨=卖压枯竭；⑥ **B3 缺价格/广度 ⇒ 十轮分歧**；⑦ 单桶逆势等下一桶；⑧ 脱锚 bp 现算；⑨ 基座平移会闭合；⑩ 涨而 F&G 跌=存量重估。→ [ctx](/topics/market-context.md) [source: logs/2026-12-22#defi-overview]
 - **预算纪律：超 8KB 先砍归档节**
-- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 三项同翻次日即抹平 ⇒ 单日广度不成门槛。★ 12-20/12-21 连续空仓，高分全倒基本面闸。★ **12-22 首次完整跑通**（广度 74/232），单日读数不落库。★ 生涯 **14/29 = 48.3%** 仍差 chronic 线 0.4pp，单次跑通不构成修复。→ [lessons](/topics/lessons.md) [source: logs/2026-12-22#token-pick]
-- **`narrative-brief`**：12-15→12-20 六轮 UNCHANGED 后 **12-21 转 NEW**（中本聪沉睡币量子恐慌）。★ **narratives.md 标「已覆盖」≠ digest 已发**。→ [narratives](/topics/narratives.md) [source: logs/2026-12-21#narrative-brief]
+- **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 12-19 三项同翻次日即抹平 ⇒ 单日广度不成门槛；★ 12-20/21 空仓、12-22 首次跑通、12-23 连续第二日门槛全过仍空仓（9 候选全倒基本面闸，drift 主导期权盘）⇒ **空仓 ≠ 故障**。★ 生涯 **15/31 = 48.4%** 仍差 chronic 线，单次跑通不构成修复。→ [lessons](/topics/lessons.md) [source: logs/2026-12-23#token-pick]
+- **`narrative-brief`**：12-15→12-20 六轮 UNCHANGED → **12-21 转 NEW**（中本聪沉睡币量子恐慌）→ 12-22/12-23 复归 UNCHANGED（同 sha）。★ **narratives.md 标「已覆盖」≠ digest 已发**。→ [narratives](/topics/narratives.md) [source: logs/2026-12-23#narrative-brief]
 - **市场侧纪律（token-pick）**：fair value 拿不准就弃；源冲突先问「是否同一段时间」。★ 衍生品用 **Hyperliquid**、波动率用 **Deribit DVOL**（σ 是隐含非已实现）。★ **阶梯盘先核 `createdAt`**：窗口外极值既不算已触发也不算近失。→ [lessons](/topics/lessons.md) [source: logs/2026-12-21#token-pick]
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **R82 幸存 2、raw 120 全落 seen**（饱和 19）。★ 索引未越 12-18 归节律：`all:electron` 距周五 19:00Z 截稿线仅 **4 秒**。★ `totalResults` 量的是「已公告」⇒「还没看到」≠「没有」。→ [lessons](/topics/lessons.md) [source: logs/2026-12-21#arxiv-radar]
-- `defillama-radar` ✅ R58 9333/+13/可报 3（$1.29M，被挡侧 8.65 倍）。★ 批量指纹按 parent/赛道分组，非看秒差。★ `len(seen) > 全量` 常态，判损坏只看 `⚠️`+`_DEGRADED`。★ **`BSC=0` 静默通过**⇒链命中须按孪生对肉眼核。★ **正剩余主因=老条目补 chains**（R55→R58 零残差，单条 `7730` 占 6 槽）；单轮拆不开⇒**每轮落 `cb/chains-rNN.json.gz`**。★ 跨窗轮滑出不与单日极值比。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-23#defillama-radar]
+- `arxiv-radar` ✅ 07:30 · **R82 幸存 2、raw 120**（饱和 19）。★ 索引未越 12-18 归节律：`all:electron` 距周五 19:00Z 截稿线 **4 秒**。★ `totalResults` 量的是「已公告」⇒「还没看到」≠「没有」。→ [lessons](/topics/lessons.md) [source: logs/2026-12-21#arxiv-radar]
+- `defillama-radar` ✅ R58 9333/+13/可报 3（被挡侧 8.65 倍）。★ 批量指纹按 parent/赛道分组。★ `len(seen)>全量` 常态；损坏只看 `⚠️`/`_DEGRADED`。★ **`BSC=0` 静默**⇒按孪生对肉眼核。★ **正剩余=老条目补 chains**（零残差）⇒**每轮落 `cb/chains-rNN.json.gz`**。★ 跨窗滑出不比单日极值。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-23#defillama-radar]
 - `github-radar` 22:30 · **关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md)
-- **抗量子线**：Canton 到「生产」档（opt-in、仅签名、不能原地换钥）。12-21 转「改惩罚经济学」：ETH EIP-8560 拟暂停冲突罚没（单次 BLS 聚合签名可罚 **131,072** 个验证者、强制退出 ≥36 天，随 1-26 Glamsterdam）、Aptos AIP-137 启 SLH-DSA（正文全 403/404，参数集不可得）。★ **治理通过是最空的一档**。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-21#digest]
+- **抗量子线（五档：表态<治理<上线<生产<动参数）**：Canton 到「生产」（opt-in/仅签名/不能原地换钥）；12-21 EIP-8560、Aptos AIP-137 = 治理档；**12-23 首次动参数**：PQ Orbit 核心圈 **6,144 席**、单验证者上限 2,048→**8,192 ETH**、注册费 0（provisional）；X Layer 主网加后量子签名验证。★ 只有动参数有可被主网读出的数字。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-23#digest]
 
 ## Lessons Learned
 > 全文见 [lessons](/topics/lessons.md)。速查：
