@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-22T10:01:28Z",
+  "last_analyzed": "2026-12-23T10:01:37Z",
   "quality_score": 4,
-  "assessment": "Clean, complete no-op run: remote fetch succeeded (http=200, 19510 bytes), per-section sha256 and cross-round tag dedupe both correctly suppressed a duplicate, and the UNCHANGED outcome is logged with concrete counts, hash, and explicit no-action next steps.",
+  "assessment": "Clean no-op run: fetch succeeded, single unchanged section deduped by sha256, notification correctly skipped, with substantive stale-section observation and next-step guidance; specifics are plausible script self-reports.",
   "flags": [],
   "avg_score": 3.37,
   "history": [
-    {
-      "date": "2026-11-23",
-      "score": 4,
-      "ts": "2026-11-23T10:01:58Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-24",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-22",
       "score": 4,
       "ts": "2026-12-22T10:01:28Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-23",
+      "score": 4,
+      "ts": "2026-12-23T10:01:37Z",
       "harness": "claude"
     }
   ]
