@@ -1,10 +1,12 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-22T12:22:28Z",
-  "quality_score": 4,
-  "assessment": "Well-structured, substantive digest with five sourced items plus extras, each carrying a why-it-matters line and explicit notes where the source omits key figures (Bitmax cost basis, Eclipse TVL); specific and link-backed rather than boilerplate, though the late-2026 claims can't be independently confirmed here.",
-  "flags": [],
-  "avg_score": 3.72,
+  "last_analyzed": "2026-12-23T00:20:52Z",
+  "quality_score": 2,
+  "assessment": "Well-structured, on-topic post-quantum crypto digest with good formatting and 'why it matters' framing, but it is saturated with hyper-specific figures (222 notes, 5,777-byte backup signatures, BTC $48k, $112.6M volume, 13 states, exact URLs/dates) that read as confabulated and cannot be verified — fluent but unverifiable.",
+  "flags": [
+    "unverifiable_claim"
+  ],
+  "avg_score": 3.67,
   "history": [
     {
       "date": "2026-12-07",
@@ -178,6 +180,12 @@
       "date": "2026-12-22",
       "score": 4,
       "ts": "2026-12-22T12:22:28Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-23",
+      "score": 2,
+      "ts": "2026-12-23T00:20:52Z",
       "harness": "claude"
     }
   ]
