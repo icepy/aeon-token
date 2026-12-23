@@ -1,0 +1,277 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Daily Pick 2026-12-23 · 空仓",
+        "description": "token-pick · 无推荐"
+      },
+      "children": [
+        "sub",
+        "alert_gate",
+        "stats_stack",
+        "breadth_stat",
+        "breadth_text",
+        "sep1",
+        "h_tokens",
+        "strk_h",
+        "strk_t",
+        "zec_h",
+        "zec_t",
+        "wlfi_h",
+        "wlfi_t",
+        "aero_h",
+        "aero_t",
+        "sep2",
+        "h_market",
+        "btc_dec_h",
+        "btc_dec_t",
+        "btc_week_h",
+        "btc_week_t",
+        "fed_h",
+        "fed_t",
+        "sep3",
+        "h_notes",
+        "notes_t",
+        "sources_badge",
+        "sources_text",
+        "disclaimer"
+      ]
+    },
+    "sub": {
+      "type": "Text",
+      "props": {
+        "text": "Daily Pick · 2026-12-23 -- 无推荐",
+        "variant": "lead"
+      }
+    },
+    "alert_gate": {
+      "type": "Alert",
+      "props": {
+        "title": "三重门槛全过，标的全部否决",
+        "message": "三重门槛今天全过，但标的全部倒在基本面闸。",
+        "type": "warning"
+      }
+    },
+    "stats_stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat_btc",
+        "stat_eth",
+        "stat_ethbtc"
+      ]
+    },
+    "stat_btc": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$47,270",
+        "delta": "+4.23% 24h / +8.08% 7d",
+        "trend": "up"
+      }
+    },
+    "stat_eth": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "$1,520.98",
+        "delta": "+3.42% 24h / +11.16% 7d",
+        "trend": "up"
+      }
+    },
+    "stat_ethbtc": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH/BTC",
+        "value": "0.032176",
+        "trend": "neutral"
+      }
+    },
+    "breadth_stat": {
+      "type": "Stat",
+      "props": {
+        "label": "非稳定币上涨（7d）",
+        "value": "152/234",
+        "trend": "up"
+      }
+    },
+    "breadth_text": {
+      "type": "Text",
+      "props": {
+        "text": "广度：非稳定币 152/234 上涨（7d）。这是连续第二天三门槛同向 -- 但 12-19 那次「三项同翻」次日即被抹平，单日广度不构成建仓依据。",
+        "variant": "body"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_tokens": {
+      "type": "Heading",
+      "props": {
+        "text": "Token 侧：最高分 9/10，全部否决",
+        "level": "h2"
+      }
+    },
+    "strk_h": {
+      "type": "Heading",
+      "props": {
+        "text": "STRK 9/10",
+        "level": "h3"
+      }
+    },
+    "strk_t": {
+      "type": "Text",
+      "props": {
+        "text": "24h +17.8% / 7d +26.4%，vol/mcap 0.561，mcap $435M。否决：日费用仅 $7,840（年化 $2.86M ÷ $435M = 152 倍 P/F）；30d 已 +65.9%、14d +23.4% ⇒ 7d 涨幅是旧趋势残值不是新启动；127M STRK 于 2027-01-15 解锁（23 天后，投资人+团队）。Hyperliquid OI $19.6M = 市值 4.5%、费率 −0.0018%/8h（结构不拥挤，但解锁是硬伤）。",
+        "variant": "body"
+      }
+    },
+    "zec_h": {
+      "type": "Heading",
+      "props": {
+        "text": "ZEC 10/10",
+        "level": "h3"
+      }
+    },
+    "zec_t": {
+      "type": "Text",
+      "props": {
+        "text": "催化来自 Anthropic 用 Claude 生成的「初步研究笔记」，CoinDesk 原文明确「非正式发现、非官方背书」，无任何参数集/日期/EIP。价格 1 小时内 596→806（+22%）现已回落至 716；OI/市值 15%（CoinDesk：仅次于 HYPE）⇒ 强平链风险；链上日费用 $1,213 对 $12.2B 市值。",
+        "variant": "body"
+      }
+    },
+    "wlfi_h": {
+      "type": "Heading",
+      "props": {
+        "text": "WLFI 11/10（封顶 10）",
+        "level": "h3"
+      }
+    },
+    "wlfi_t": {
+      "type": "Text",
+      "props": {
+        "text": "24h +14.0% / 7d +18.0% 看着最好，但 30d −83.3%、1y −94.6%，费用 30d/30d −36.2%。这是崩塌后的反弹，不是趋势。且 USD1 脱锚正受 OCC 与议员审查、孙宇晨诉讼转入州法院。",
+        "variant": "body"
+      }
+    },
+    "aero_h": {
+      "type": "Heading",
+      "props": {
+        "text": "AERO 7/10",
+        "level": "h3"
+      }
+    },
+    "aero_t": {
+      "type": "Text",
+      "props": {
+        "text": "唯一真收入（24h $357k / 7d $2.17M / 30d $10.4M），但 CoinGecko 两条记录市值差 4.65 倍（$297M vs $64M），DEX 无法互证；且费用 30d/30d −24.6%。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_market": {
+      "type": "Heading",
+      "props": {
+        "text": "市场侧：无稳健边际",
+        "level": "h2"
+      }
+    },
+    "btc_dec_h": {
+      "type": "Heading",
+      "props": {
+        "text": "BTC 12 月阶梯",
+        "level": "h3"
+      }
+    },
+    "btc_dec_t": {
+      "type": "Text",
+      "props": {
+        "text": "把 drift 拟合到整条曲线（最优 μ ≈ −100%/年，SSE 0.0105→0.0037），最大边际仅 3.0pp，落在 5pp 闸下 ⇒ 曲线内部自洽，没有可交易点。",
+        "variant": "body"
+      }
+    },
+    "btc_week_h": {
+      "type": "Heading",
+      "props": {
+        "text": "BTC 12-21~27 阶梯",
+        "level": "h3"
+      }
+    },
+    "btc_week_t": {
+      "type": "Text",
+      "props": {
+        "text": "边际随 drift 假设翻号 -- ↓44000 在 μ=0 时 +4.8pp、μ=−200% 时 +16.0pp、μ=+100% 时 −0.2pp。4.7 天窗口里 drift 不可定，按 ±10% 纪律弃。窗口内真实最高 $49,588（Binance 1h），↑50k 未触发，所有档位仍有效 -- 也正因如此，全新档位定价未经验证。",
+        "variant": "body"
+      }
+    },
+    "fed_h": {
+      "type": "Heading",
+      "props": {
+        "text": "Fed 1 月盘",
+        "level": "h3"
+      }
+    },
+    "fed_t": {
+      "type": "Text",
+      "props": {
+        "text": "No change 14.5¢ / 25bps 加息 84.5¢，与 12-21 同读数，无新数据。",
+        "variant": "body"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h_notes": {
+      "type": "Heading",
+      "props": {
+        "text": "口径备注",
+        "level": "h2"
+      }
+    },
+    "notes_t": {
+      "type": "Text",
+      "props": {
+        "text": "DVOL 69.53（隐含）/ 已实现年化 67.0%，两者接近 ⇒ 波动率无错价。蒙特卡洛 20 万次 + 去均值 bootstrap 两法在零 drift 下差 1.4pp 以内。drift 是唯一主导项，而 drift 不可知 -- 这是本轮全部期权/阶梯类盘都不碰的核心原因。",
+        "variant": "body"
+      }
+    },
+    "sources_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "sources: cg=ok, dex=ok, poly=ok（websearch=400，核验走 Google News RSS + WebFetch）",
+        "variant": "secondary"
+      }
+    },
+    "sources_text": {
+      "type": "Text",
+      "props": {
+        "text": "sources: cg=ok, dex=ok, poly=ok（websearch=400，核验走 Google News RSS + WebFetch）",
+        "variant": "caption"
+      }
+    },
+    "disclaimer": {
+      "type": "Alert",
+      "props": {
+        "message": "not financial advice - 只做模式匹配，不做买卖建议",
+        "type": "info"
+      }
+    }
+  }
+}
