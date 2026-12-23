@@ -1,5 +1,5 @@
 # Long-term Memory
-*Last consolidated: 2026-12-22*
+*Last consolidated: 2026-12-23*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md)
@@ -12,8 +12,8 @@
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **R82 幸存 2、raw 120 全落 seen**（饱和 19）。★ **索引未越过 12-18 但归节律非滞后**：`all:electron` 上限距周五 19:00Z 截稿线仅 **4 秒**。★ **按日 `totalResults` 量的是「已公告」，12-19/20/21 的 0 = 还没放榜** ⇒「还没看到」≠「没有」，不得据此判降温。→ [lessons](/topics/lessons.md) [source: logs/2026-12-21#arxiv-radar]
-- `defillama-radar` ✅ R57 9320/+13/可报 2（Ink Launchpad）；R56 ±0 = 首个稳态真零新增。★ 批量指纹按 parent/赛道分组，非看秒差。★ `len(seen) > 全量` 常态，判损坏只看 `⚠️`+`_DEGRADED`。★ **`BSC=0` 静默通过**（`TWIN_PAIRS` 仅两侧皆 0 才响）⇒ 链命中须按孪生对肉眼核。★ 剩余 +7 不可读。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-22#defillama-radar]
+- `arxiv-radar` ✅ 07:30 · **R82 幸存 2、raw 120 全落 seen**（饱和 19）。★ 索引未越 12-18 归节律：`all:electron` 距周五 19:00Z 截稿线仅 **4 秒**。★ `totalResults` 量的是「已公告」⇒「还没看到」≠「没有」。→ [lessons](/topics/lessons.md) [source: logs/2026-12-21#arxiv-radar]
+- `defillama-radar` ✅ R58 9333/+13/可报 3（$1.29M，被挡侧 8.65 倍）。★ 批量指纹按 parent/赛道分组，非看秒差。★ `len(seen) > 全量` 常态，判损坏只看 `⚠️`+`_DEGRADED`。★ **`BSC=0` 静默通过**⇒链命中须按孪生对肉眼核。★ **正剩余主因=老条目补 chains**（R55→R58 零残差，单条 `7730` 占 6 槽）；单轮拆不开⇒**每轮落 `cb/chains-rNN.json.gz`**。★ 跨窗轮滑出不与单日极值比。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-23#defillama-radar]
 - `github-radar` 22:30 · **关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md)
 - **抗量子线**：Canton 到「生产」档（opt-in、仅签名、不能原地换钥）。12-21 转「改惩罚经济学」：ETH EIP-8560 拟暂停冲突罚没（单次 BLS 聚合签名可罚 **131,072** 个验证者、强制退出 ≥36 天，随 1-26 Glamsterdam）、Aptos AIP-137 启 SLH-DSA（正文全 403/404，参数集不可得）。★ **治理通过是最空的一档**。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-21#digest]
 

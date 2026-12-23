@@ -1,32 +1,48 @@
 [
  {
-  "id": "9716",
-  "name": "inkcoming",
-  "slug": "inkcoming",
+  "id": "9722",
+  "name": "AlphaGrowth Structures",
+  "slug": "alphagrowth-structures",
   "chains": [
-   "Ink"
+   "Ethereum"
   ],
-  "tvl": 1033.2398025614077,
-  "category": "Launchpad",
-  "listedAt": 1797877687,
-  "url": "",
-  "description": "Memecoin launchpad on Ink. Every coin launches into Uniswap pools paired with ETH, USDG or tokenized stocks (x",
+  "tvl": 1287368.0714131296,
+  "category": "Dexs",
+  "listedAt": 1797959805,
+  "url": "https://structures.alphagrowth.io",
+  "description": "AlphaGrowth Structures runs Uniswap v4 hook pools for RealFi's USDrf and sUSDrf. Between swaps, each pool's tr",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9711",
-  "name": "Octopad",
-  "slug": "octopad",
+  "id": "9730",
+  "name": "Gabox",
+  "slug": "gabox",
   "chains": [
-   "Ink"
+   "Solana"
   ],
-  "tvl": 8.168481952413469,
+  "tvl": 187.91449980470966,
   "category": "Launchpad",
-  "listedAt": 1797877303,
+  "listedAt": 1797964662,
   "url": "",
-  "description": "Meme token launchpad on Ink where every token is paired with ETH or a tokenized stock (xStock). Tokens trade o",
+  "description": "Gabox is a gacha launchpad on Solana where each coin has its own machine. Users open packs to win a machine's ",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9731",
+  "name": "SPDR",
+  "slug": "spdr",
+  "chains": [
+   "Solana"
+  ],
+  "tvl": 0,
+  "category": "Staking Pool",
+  "listedAt": 1797977232,
+  "url": "https://spdr.live",
+  "description": "SPDR is a single staking pool for the SPDR token on Solana. Stakers earn SPDR rewards, and locking for 6 or 12",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
