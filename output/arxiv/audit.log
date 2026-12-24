@@ -1,7 +1,7 @@
-arxiv-radar vN · 窗口 30 天 · 词 27 · 原始 124 · 幸存 6 · var=''
-丢弃 seen(记忆)=118 · seen(本轮重复)=0 · EXCL=0 · carrier=0 · 查询失败=0
-窗口内最新收录日期: 2026-12-21（周一，距今 1 天）— 正常
-六分类（单位=词）: 未测到(试过失败)=0 · 未尝试(熔断跳过)=0 · 窗口内零命中=6 · 低频探针=0 · 全已见(饱和)=15 · 有新增=6
+arxiv-radar vN · 窗口 30 天 · 词 27 · 原始 115 · 幸存 13 · var=''
+丢弃 seen(记忆)=102 · seen(本轮重复)=0 · EXCL=0 · carrier=0 · 查询失败=0
+窗口内最新收录日期: 2026-12-23（周三，距今 1 天）— 正常
+六分类（单位=词）: 未测到(试过失败)=0 · 未尝试(熔断跳过)=0 · 窗口内零命中=6 · 低频探针=1 · 全已见(饱和)=10 · 有新增=10
 未配 carrier 表的词 15 个（走默认 crypto 表，仅登记不报错）: verifiable inference · verifiable computation · verifiable training · auditable training · proof of training · proof-of-useful-work · light client · zero-knowledge · consensus · data availability sampling · restaking · staking · RWA · latent dynamics · EIP-1559
    auditable training: win=0 60d=0 90d=2
    proof of training: win=0 60d=0 90d=1
@@ -11,14 +11,22 @@ arxiv-radar vN · 窗口 30 天 · 词 27 · 原始 124 · 幸存 6 · var=''
    robot manipulation data: win=0 60d=0 90d=0
    └ 窗口太短（跨窗有命中）→ **非真零，别删** 5 个: auditable training · proof of training · proof-of-useful-work · automated market maker · ti:"EIP-1559"
    └ 跨窗皆 0 → **先换写法**（同义写法也 0 才判死词）1 个: robot manipulation data
-全已见（饱和，**别删**）: verifiable inference(raw=4) · verifiable computation(raw=2) · light client(raw=1) · zero-knowledge(raw=13) · data availability sampling(raw=1) · restaking(raw=1) · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)(raw=2) · cat:cs.CR AND ti:"MEV"(raw=1) · RWA(raw=1) · embodied data(raw=1) · robot data(raw=8) · ti:"human data" AND cat:cs.RO(raw=1) · ti:"human demonstration" AND cat:cs.RO(raw=10) · ti:"hand-object" AND cat:cs.RO(raw=12) · ti:"latent dynamics" AND cat:cs.RO(raw=2)
-   饱和词 raw 命中的最新发布日期: verifiable inference=12-13 · verifiable computation=12-12 · light client=12-14 · zero-knowledge=12-17 · data availability sampling=11-29 · restaking=11-23 · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)=12-18 · cat:cs.CR AND ti:"MEV"=12-13 · RWA=12-10 · embodied data=12-14 · robot data=12-17 · ti:"human data" AND cat:cs.RO=12-06 · ti:"human demonstration" AND cat:cs.RO=12-14 · ti:"hand-object" AND cat:cs.RO=12-18 · ti:"latent dynamics" AND cat:cs.RO=12-04
+低频探针（已降级，别删）: restaking
+全已见（饱和，**别删**）: verifiable inference(raw=4) · verifiable computation(raw=2) · light client(raw=1) · data availability sampling(raw=1) · cat:cs.CR AND ti:"MEV"(raw=1) · RWA(raw=1) · embodied data(raw=1) · ti:"human data" AND cat:cs.RO(raw=1) · ti:"hand-object" AND cat:cs.RO(raw=11) · ti:"latent dynamics" AND cat:cs.RO(raw=2)
+   饱和词 raw 命中的最新发布日期: verifiable inference=12-13 · verifiable computation=12-12 · light client=12-14 · data availability sampling=11-29 · cat:cs.CR AND ti:"MEV"=12-13 · RWA=12-10 · embodied data=12-14 · ti:"human data" AND cat:cs.RO=12-06 · ti:"hand-object" AND cat:cs.RO=12-18 · ti:"latent dynamics" AND cat:cs.RO=12-04
    读法: 最新发布日期在近 30 天内 → 话题活着，是 seen 饱和（**别删**）；停在 60 天前 → 才考虑降温，且需再一轮确认
-词表原始/新收: ti:"egocentric" AND cat:cs.RO=39/1 · zero-knowledge=13/0 · ti:"hand-object" AND cat:cs.RO=12/0 · embodied AI=10/1 · ti:"human demonstration" AND cat:cs.RO=10/0 · robot data=8/0 · ti:"consensus" AND cat:cs.DC=5/1 · ti:"data generation" AND cat:cs.RO=5/1 · verifiable inference=4/0 · ti:"data engine" AND cat:cs.RO=3/1 · verifiable computation=2/0 · verifiable training=2/1 · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)=2/0 · ti:"latent dynamics" AND cat:cs.RO=2/0 · light client=1/0 · data availability sampling=1/0 · restaking=1/0 · cat:cs.CR AND ti:"MEV"=1/0 · RWA=1/0 · embodied data=1/0 · ti:"human data" AND cat:cs.RO=1/0 · auditable training=0/0 · proof of training=0/0 · proof-of-useful-work=0/0 · automated market maker=0/0 · robot manipulation data=0/0 · ti:"EIP-1559"=0/0
+词表原始/新收: ti:"egocentric" AND cat:cs.RO=35/3 · zero-knowledge=13/1 · ti:"hand-object" AND cat:cs.RO=11/0 · ti:"human demonstration" AND cat:cs.RO=10/1 · robot data=9/1 · embodied AI=6/1 · ti:"consensus" AND cat:cs.DC=5/1 · ti:"data generation" AND cat:cs.RO=5/1 · verifiable inference=4/0 · ti:"data engine" AND cat:cs.RO=3/1 · verifiable computation=2/0 · verifiable training=2/2 · ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)=2/1 · ti:"latent dynamics" AND cat:cs.RO=2/0 · light client=1/0 · data availability sampling=1/0 · cat:cs.CR AND ti:"MEV"=1/0 · RWA=1/0 · embodied data=1/0 · ti:"human data" AND cat:cs.RO=1/0 · auditable training=0/0 · proof of training=0/0 · proof-of-useful-work=0/0 · restaking=0/0 · automated market maker=0/0 · robot manipulation data=0/0 · ti:"EIP-1559"=0/0
+  2026-12-22 [verifiable training] Provenance-Verified Training Signals for Executable Table Reasoning
   2026-12-19 [verifiable training] Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training · 名字=Riemann-8K
+  2026-12-23 [zero-knowledge] Verifiable Disclosure Necessity for Tool-Using Agents via Zero-Knowledge Proofs
   2026-12-21 [ti:"consensus" AND cat:cs.DC] Search or Sequence? Hardware Advantage of Proof of Work and Verifiable Delay Functions i
+  2026-12-23 [ti:"staking" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)] LaWMTS: Non-Interactive Lattice Stake Certificates with Verifier-Chosen Thresholds · 名字=LaWMTS
+  2026-12-23 [robot data] From Robot Data to a Lightweight Structure: Dimensioning and Optimizing a Quadruped Robo
   2026-12-21 [embodied AI] Measuring progress in embodied AI for autonomous scientific experimentation
   2026-12-21 [ti:"data engine" AND cat:cs.RO] TreeHarness: Verified Task-Decomposed Search Trees for Experience Retrieval and a Causal · 名字=TreeHarness
+  2026-12-22 [ti:"egocentric" AND cat:cs.RO] Ego4Wrist: What the Wrist Sees from Egocentric Videos · 名字=Ego4Wrist
+  2026-12-22 [ti:"egocentric" AND cat:cs.RO] Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation
   2026-12-19 [ti:"egocentric" AND cat:cs.RO] Ego-LAM: Learning Action-Grounded Latent Actions from Egocentric Human Videos for Robot 
   2026-12-19 [ti:"data generation" AND cat:cs.RO] CodeMotion: Agentic, Teleop-Free Humanoid Loco-Manipulation Data Generation with Human M · 名字=CodeMotion
-hits 流水: 追加 6 行（列序 日期/键/名字/窗口，窗口=30）
+  2026-12-23 [ti:"human demonstration" AND cat:cs.RO] Learning to Dynamically Ground Human Demonstrations for In-Context Robot Learning
+hits 流水: 追加 13 行（列序 日期/键/名字/窗口，窗口=30）

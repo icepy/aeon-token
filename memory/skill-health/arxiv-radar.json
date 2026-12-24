@@ -1,17 +1,11 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-22T22:10:10Z",
-  "quality_score": 3,
-  "assessment": "Delivers the skill's core job — 6 mechanism-tagged arXiv hits with IDs and links, plus honest disclosure of a word-pollution false positive — but is weakened by an internal count contradiction (robotics section lists 4 items while the readout says 机器人 5) and two of six entries left with an unresolved '?' mechanism tag, including one filed under a category it doesn't belong to; the paper IDs themselves cannot be confirmed from anything in the output.",
+  "last_analyzed": "2026-12-24T22:13:07Z",
+  "quality_score": 4,
+  "assessment": "Delivers the skill's exact job — 13 mechanism-word-matched preprints across three routes with arXiv IDs, one-line mechanism summaries, and a self-critical '?' bucket that explains three keyword false positives; counts reconcile (3+6+1+3=13) and the index-freshness probe (published 12-23T18:49:33Z vs 19:00Z cutoff) is a credible completeness check rather than decoration. IDs are well-formed for Dec 2026 and readable as arXiv-sourced, though not independently verifiable from the output alone.",
   "flags": [],
-  "avg_score": 3.57,
+  "avg_score": 3.6,
   "history": [
-    {
-      "date": "2026-11-07",
-      "score": 3,
-      "ts": "2026-11-07T22:04:35Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-08",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-22",
       "score": 3,
       "ts": "2026-12-22T22:10:10Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-24",
+      "score": 4,
+      "ts": "2026-12-24T22:13:07Z",
       "harness": "claude"
     }
   ]
