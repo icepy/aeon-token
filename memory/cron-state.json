@@ -163,15 +163,15 @@
   },
   "token-pick": {
     "last_dispatch": "2026-12-24T11:30:44Z",
-    "last_status": "dispatched",
-    "last_success": "2026-12-23T12:28:39Z",
-    "total_runs": 31,
-    "total_successes": 15,
+    "last_status": "success",
+    "last_success": "2026-12-24T11:43:08Z",
+    "total_runs": 32,
+    "total_successes": 16,
     "total_failures": 16,
     "consecutive_failures": 0,
-    "success_rate": 0.48,
+    "success_rate": 0.5,
     "last_error": null,
-    "last_quality_score": 4,
+    "last_quality_score": 1,
     "last_failed": "2026-12-23T11:43:25Z"
   },
   "picks-tracker": {
