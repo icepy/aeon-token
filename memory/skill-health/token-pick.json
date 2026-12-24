@@ -1,10 +1,12 @@
 {
   "skill": "token-pick",
-  "last_analyzed": "2026-12-23T12:28:26Z",
-  "quality_score": 4,
-  "assessment": "A legitimate skip-branch execution: no trade recommended, but every rejected token and market is scored and quantified with explicit thresholds and reasons; figures are internally consistent (ETH/BTC × ETH = BTC; $7,840×365/€ vs 152× P/F; $716 coin price vs $12.2B cap; $297M/$64M = 4.65×), methodology is disclosed, and the websearch 400 failure is transparently handled via RSS+WebFetch fallback, making this a substantive verifiable no-op rather than an empty run.",
-  "flags": [],
-  "avg_score": 1.67,
+  "last_analyzed": "2026-12-24T11:42:57Z",
+  "quality_score": 1,
+  "assessment": "Output contains no token recommendation, no prediction market pick, and no quantified analysis — just a boilerplate prompt soliciting a ticker, so the skill's core job was not performed.",
+  "flags": [
+    "empty_output"
+  ],
+  "avg_score": 1.63,
   "history": [
     {
       "date": "2026-12-07",
@@ -94,6 +96,12 @@
       "date": "2026-12-23",
       "score": 4,
       "ts": "2026-12-23T12:28:26Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-24",
+      "score": 1,
+      "ts": "2026-12-24T11:42:57Z",
       "harness": "claude"
     }
   ]

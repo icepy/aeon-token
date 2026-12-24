@@ -1,0 +1,40 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "token-pick"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "tag",
+        "intro"
+      ]
+    },
+    "tag": {
+      "type": "Badge",
+      "props": {
+        "text": "[token-movers::deep-dive]",
+        "variant": "secondary"
+      }
+    },
+    "intro": {
+      "type": "Text",
+      "props": {
+        "text": "想要某只代币的深度报告？直接回一个 ticker 或合约地址。",
+        "variant": "body"
+      }
+    }
+  }
+}
