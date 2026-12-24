@@ -13,11 +13,10 @@ notify: 跳过（已推过）
 - **你要处理的** — 这轮不用你处理。
 
 ## Summary
-
-- 执行 `skills/narrative-brief/check.py`（单次调用，脚本自行抓取、去重、判定）。
-- 远程抓取 `memory/topics/narratives.md` 成功：`http=200`，19510 字节，`reason=ok`，未走 `fallback=local`。
-- 文件当前 1 个日期节（未超 4，不触发告警行）；`07/12/2026` 一节 sha256 已在 seen 中，无新节 ⇒ `结果: UNCHANGED`，未发通知。
-- 跨轮次按标签去重命中 25 条（Grok 回头重写旧日期节属正常，非故障）。
-- 文件由脚本自行追加 `memory/logs/2026-12-23.md` 的 `### narrative-brief` 记录，本报告未额外自写日志；未改动 `check.py`、未写 seen。
-
-本轮读到的正文仍是 12-07 那一节 —— 距今天 16 天，Grok 侧大概率已停写（`check.py` 的「距上次推送: N 天」告警尚未实现，这点目前只能人工留意）。若下轮仍是同一节，值得去 Grok 自动化侧确认 `crypto-narrative-brief-7day` 是否还在跑。
+- 执行 `skills/narrative-brief/SKILL.md`:单次 `python3 skills/narrative-brief/check.py ""`(空 var,非 dry-run),未做额外文件读取或抓取。
+- 远程 `narratives.md` 抓取成功:`http=200`,`bytes=19510`,`reason=ok`,未触发 `fallback=local`,非 `FETCH_FAIL`。
+- 文件内只有 1 个日期节,该节 sha256 `32128573…50c4ba1` 已在 `memory/narrative-brief-seen.json` 中记录,判定 `UNCHANGED`。
+- 跨轮次标签去重丢弃 25 条重复标签 —— 属正常 TTL 内去重,不是故障。
+- 未发 notify、未写 seen、未写 `output/narrative-brief/report.md`(全部由脚本自行决定,本轮无写入)。
+- 文件/脚本改动:无。日志 `### narrative-brief` 由脚本自行写入,无需人工追加。
+- 后续动作:无。
