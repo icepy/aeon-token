@@ -1,48 +1,50 @@
 [
  {
-  "id": "9722",
-  "name": "AlphaGrowth Structures",
-  "slug": "alphagrowth-structures",
+  "id": "9738",
+  "name": "UserVault",
+  "slug": "uservault",
   "chains": [
-   "Ethereum"
+   "Robinhood Chain",
+   "Binance",
+   "Base"
   ],
-  "tvl": 1287368.0714131296,
-  "category": "Dexs",
-  "listedAt": 1797959805,
-  "url": "https://structures.alphagrowth.io",
-  "description": "AlphaGrowth Structures runs Uniswap v4 hook pools for RealFi's USDrf and sUSDrf. Between swaps, each pool's tr",
-  "misrepresentedTokens": false,
-  "wrongLiquidity": null,
-  "in_names": false
- },
- {
-  "id": "9730",
-  "name": "Gabox",
-  "slug": "gabox",
-  "chains": [
-   "Solana"
-  ],
-  "tvl": 187.91449980470966,
-  "category": "Launchpad",
-  "listedAt": 1797964662,
+  "tvl": 7093.904221093035,
+  "category": "Liquidity Manager",
+  "listedAt": 1798053152,
   "url": "",
-  "description": "Gabox is a gacha launchpad on Solana where each coin has its own machine. Users open packs to win a machine's ",
+  "description": "UserVault Liquidity Manager lets users automate Uniswap v4 positions with two strategies. Dynamic Curve distri",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9731",
-  "name": "SPDR",
-  "slug": "spdr",
+  "id": "9733",
+  "name": "toroSOL",
+  "slug": "torosol",
   "chains": [
    "Solana"
   ],
-  "tvl": 0,
-  "category": "Staking Pool",
-  "listedAt": 1797977232,
-  "url": "https://spdr.live",
-  "description": "SPDR is a single staking pool for the SPDR token on Solana. Stakers earn SPDR rewards, and locking for 6 or 12",
+  "tvl": 1191.0659633377675,
+  "category": "Liquid Staking",
+  "listedAt": 1798004474,
+  "url": "",
+  "description": "100% SOL-backed Token-2022 liquid staking token running on the unmodified Sanctum SPL Stake Pool program, comb",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ },
+ {
+  "id": "9736",
+  "name": "KrakinK",
+  "slug": "krakink",
+  "chains": [
+   "Ink"
+  ],
+  "tvl": 147.23193813932608,
+  "category": "Launchpad",
+  "listedAt": 1798048156,
+  "url": "",
+  "description": "Token launchpad on Ink offering Classic bonding curves and Instant launches into Uniswap v4.",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false

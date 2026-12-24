@@ -1,5 +1,5 @@
 # Long-term Memory
-*Last consolidated: 2026-12-23*
+*Last consolidated: 2026-12-24*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md)
@@ -13,7 +13,7 @@
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同词依次点亮，次序才是信号。**
 - `arxiv-radar` ✅ 07:30 · **R82 幸存 2、raw 120**（饱和 19）。★ 索引未越 12-18 归节律：`all:electron` 距周五 19:00Z 截稿线 **4 秒**。★ `totalResults` 量的是「已公告」⇒「还没看到」≠「没有」。→ [lessons](/topics/lessons.md) [source: logs/2026-12-21#arxiv-radar]
-- `defillama-radar` ✅ R58 9333/+13/可报 3（被挡侧 8.65 倍）。★ 批量指纹按 parent/赛道分组。★ `len(seen)>全量` 常态；损坏只看 `⚠️`/`_DEGRADED`。★ **`BSC=0` 静默**⇒按孪生对肉眼核。★ **正剩余=老条目补 chains**（零残差）⇒**每轮落 `cb/chains-rNN.json.gz`**。★ 跨窗滑出不比单日极值。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-23#defillama-radar]
+- `defillama-radar` ✅ R59 9340/+7/可报 3（被挡 $0）。★ **正剩余首次当场拆净 0 残差**（快照纪律首轮兑现）。★ 三窗配平第 15 次闭合、滑入全为当轮新增；单日轮不比跨窗滑出。★ 挡的分界是「有无白名单链」。★ `BSC=0` 静默⇒孪生对肉眼核。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-24#defillama-radar]
 - `github-radar` 22:30 · **关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md)
 - **抗量子线（五档：表态<治理<上线<生产<动参数）**：Canton 到「生产」（opt-in/仅签名/不能原地换钥）；12-21 EIP-8560、Aptos AIP-137 = 治理档；**12-23 首次动参数**：PQ Orbit 核心圈 **6,144 席**、单验证者上限 2,048→**8,192 ETH**、注册费 0（provisional）；X Layer 主网加后量子签名验证。★ 只有动参数有可被主网读出的数字。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-23#digest]
 
