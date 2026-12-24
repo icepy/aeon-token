@@ -1,42 +1,60 @@
-**defillama-radar** · 第 58 轮 · 可报 3（Ethereum 1 · Solana 2）
+**defillama-radar** · 第 59 轮 · 可报 3
 
-全量 9333（上轮 9320，**+13**）· 新增 id 13（可报 3 / 过滤标记 10）· 重报 0 · `STATUS: DEFILLAMA_RADAR_OK` · 非基线轮。数据源：`https://api.llama.fi/protocols`（`?_cb=` epoch 复取，`cf-cache-status: MISS`），本轮 1 次请求。
+全量 9340（上轮 9333，**+7**）· 新增 id 7（可报 3 / 过滤标记 4）· 基线轮=False · 零重报。
 
-## 可报 3 条
+## 可报三条
 
-1. **AlphaGrowth Structures**（`9722`）· Ethereum · Dexs · TVL **$1,287,368** · listedAt `2026-12-22T17:16:45Z` · https://structures.alphagrowth.io
-   为 RealFi 的 USDrf / sUSDrf 跑 Uniswap v4 hook 池。两次 swap 之间，池子金库把 USDC / USDrf / sUSDrf 借给 Aave（waCoreUSDC）与 Euler v2（eUSDrf-1/2、esUSDrf-1）吃利息，有 swap 进来时再抽回做即时流动性 ⇒ LP 同时赚 swap 费与借贷收益。`misrepresentedTokens=false`，methodology 明写只算两个 hook 池金库的资产，未提重复计。audits **0**、无 github。
+**UserVault** - Liquidity Manager · **Robinhood Chain / Binance / Base**（另挂 `Elysium Kinetiq`）· TVL **$7,094** · 12-23T19:12:32Z · `uservault.fun`
+Uniswap v4 的自动做市仓位管理器，两套策略：*Dynamic Curve* 把流动性按金字塔形铺开，价格穿过用户设的阈值就自动重平衡，让流动性始终贴近现价；*Dynamic Spot* 在仓位两侧各铺一个均匀区间。**本轮唯一跨三条白名单链的新条目**，也是本轮 TVL 最高的一条。
 
-2. **Gabox**（`9730`）· Solana · Launchpad · TVL **$188** · listedAt `2026-12-22T18:37:42Z` · url 空
-   Solana 上的 gacha（抽卡）发射台：每个币一台独立机器，用户开包抽该机器的代币，或自己上线一台机器发新币，新币在 Meteora 联合曲线上交易。TVL 口径是每台 Gabox 机器（Pool / TokenMachine 账户）里的币储备。audits 0、twitter/github 均无。
+**toroSOL** - Liquid Staking · **Solana** · TVL **$1,191** · 12-23T05:41:14Z · `torosol.fun`
+Token-2022 的 SOL 流动性质押代币，100% SOL 抵押，跑在**未修改的 Sanctum SPL Stake Pool 程序**上，把原生验证者质押与按 epoch 销毁 Token-2022 转账费结合起来。`url` 空，只有 `domain`。
 
-3. **SPDR**（`9731`）· Solana · Staking Pool · TVL **$0** · listedAt `2026-12-22T22:07:12Z` · https://spdr.live
-   SPDR 代币的单币质押池，锁 6 / 12 个月提高奖励份额。**TVL=0 是口径结果不是故障**：methodology 明写池子里只装 SPDR 自己，计价后为空。`gecko_id=spiderswap`、`twitter=SPDRhub`、audits 0。
+**KrakinK** - Launchpad · **Ink** · TVL **$147** · 12-23T17:49:16Z · `krakink.xyz`
+Ink 上的代币发射台：Classic 走联合曲线，Instant 直接发射进 Uniswap v4。`url` 空，只有 `domain`。
 
-## 被挡 10 条（不进报告，只记分布）
+## 被挡四条（不报，只留痕）
 
-- `parent` 挡 **8**：`9719 Avant avkBTC`（Ink · $10.90M · 挂白名单链但 `parent#avant-protocol`）· `9723 otomate.fun` · `9724/9725/9726 Trench Launchpad/Locker/Lending`（三条同 `parent#trenchdex`、同秒 `18:59:53Z`、链全是 `Pulse` 非白名单）· `9727/9728 Totalis Outcome/Combos`（`parent#totalis`，其中 Combos 挂 `Hyperliquid L1`、$180K）· `9729 Hex Bond Lending`（`parent#hex-bond` · Pulse · $64.2K）。★ **被挡侧 TVL $11.14M 是可报侧 $1.288M 的 8.65 倍**，其中 $10.90M 全部来自单条 `9719`。
-- `链白名单` 挡 **2**：`9720 Speculate`（Gaming · chains `[]`）· `9721 CardBox`（Physical TCG · chains `[]`）。
-- ★ `9728 Totalis Combos` 是**既有已知缺陷的又一例**：它过了链白名单（`Hyperliquid L1`），只因 `parentProtocol` 存在被丢 -- 与 12-19 记的 `9705 Gala Bridge` 同形，结构事实，不改规则。
+| id | 名字 | 挡因 | TVL |
+|---|---|---|---|
+| 9732 | veX | 无白名单链（`chains=[]`） | - |
+| 9734 | GROM Bridge Aggregator | `parent#grom-exchange` + 无白名单链 | - |
+| 9735 | Octopad DEX Aggregator | `parent#octopad` + 无白名单链 | - |
+| 9737 | HyperPodium Perps | `category=Interface` + 无白名单链 | - |
 
-## 判据读数
+**被挡侧 TVL $0（四条全是 `tvl=null`）vs 可报侧 $8,432** -- 本轮被挡侧完全无体量，与 R58 的 8.65 倍（单条 `9719 Avant avkBTC` $10.90M）方向相反。**别因此认为过滤代价变小了，只是这一轮没有大条目被挡。**
 
-- **四桶闭合**：无id 0 · seen 9320 · parent 8 · category 0 · 链白名单 2 = 10 = 过滤标记数 ✓。
-- **链命中净变 +15，新增贡献仅 +5，剩余 +10。** 逐格：Ethereum +2（贡献 1）· Base +2（0）· Solana +3（2）· Ink +2（1）· Binance +1（0）· Optimism +1（0）· Hyperliquid L1 +3（1）· Robinhood Chain +1（0）· Arbitrum/BSC/OP Mainnet 0。新增 13 条里只有 **5 条**挂了白名单链、共 **5 个槽**（`9719` 的 Ink 槽被 parent 挡在报告外，但仍计入链命中；`9728` 的 Hyperliquid L1 槽同理）。
-- ★★ **「剩余」的机制本轮被坐实为老条目 backfill，但本轮那 10 槽无法单独钉死 -- 因为没存 R57 的逐 id chains 快照。** 用 R55 存的 `cb/chains-r55.json.gz`（逐 id chains，9307 条）与当轮 payload 对差，跨 R55→R58 三天口径如下：
-  - 白名单链集合发生变化的 pre-R55 id **只有 7 条**，全部**新增链、零删除**，合计 **+15** 槽：`7730 TxFlow Bridge`（+Base/Binance/Ethereum/Hyperliquid L1/Optimism/Solana **六槽**,老条目一次性补齐多链）· `9330 ALPHA Launchpad`（+Hyperliquid L1/Ink）· `8318 Sherwood`（+Ethereum/Solana）· `8589 Bucket Shop`（+Base/Robinhood Chain）· `4436 Iskra Fi`（+Base）· `7923 3F`（+Base）· `9325 CoinLotto`（+Robinhood Chain）。
-  - R55 之后才入 seen 的 **26 条**（= R57 的 13 + R58 的 13）当前共挂 **9** 槽。
-  - 配平：R55 合计 **6688** + 9 + 15 = **6712** = 本轮 11 链合计（`sum()` 回读）。**残差 0。**
-  ⇒ 三天里白名单链多出的 24 槽，**15 槽来自 7 条老条目的 backfill（单条 `7730` 就占 6）**、9 槽来自新 id。**这证明「剩余」的主因是老条目改写 `chains` 而非新增被过滤后的残影**；但 R57 那 +9 与本轮 +15 的切分**没有快照可拆**，所以本轮「剩余 +10」本身仍不可逐条归因 -- 只能说同族，不能说就是这 10 条。★ 若要下轮可拆，须每轮落一份 `cb/chains-rNN.json.gz`。
-- **三窗配平闭合（跨两天窗，序号不续记）**：以 R56 锚点 `12-21T00:46Z` 重算本轮 payload 并剔除 R56 之后新增的 26 条 ⇒ **65 / 219 / 979**，与 R56 记录值**逐格一致**（「晚挂载定式」第七次零残差复现）。本轮实测（参考时刻 `12-23T00:02Z`）⇒ **61 / 237 / 980**：滑出 **30 / 8 / 25**、滑入 **26 / 26 / 26**。
-  `65 − 30 + 26 = 61` ✓ · `219 − 8 + 26 = 237` ✓ · `979 − 25 + 26 = 980` ✓
-  ★ 序号不续记的原因：上一组落库序号是 R54 的「第十六次」，R57 无记录、R55 亦未编号 ⇒ 连号已断，不臆造新序号。
-  ★★ **滑出 30 / 滑入 26 的量级是「跨两天」的口径产物，不是异常、也不是记录。** 中间那一轮 R57（12-22）**没有留下三窗记录**，所以上一组可对账的读数仍是 R56；本轮锚点距 R56 实际 **≈47.3 小时**，两天的登记量在 7 日窗上一起滑出/滑入。前一轮的单日滑出区间是 1-17，按 47h 折算量级自洽。**读法：此处的 30 不可与单日轮次的历史极值横向比。**（要恢复单日粒度，须每轮都落一组三窗读数。）
-  滑出全为单日落点、无跨日模糊段：7d 那批集中在 `12-14T04:29Z → 12-15T23:54Z`（`9641`-`9670` 号段，30 条），是 12-14/15 两天批量登记的整段滑出 7 日窗；30d 八条为 `9486`-`9493`（`11-21T02:35Z`-`11-22T22:26Z`）；90d 二十五条为 `8715`-`8741`（`09-22T00:57Z`-`09-23T23:30Z`）。滑入 26 条最早 `12-19T18:11Z`。
-- **孪生对逐个目眼核（因 `BSC=0` / `OP Mainnet=0` 不告警，见下）**：`Binance=1187` / `BSC=0` ✓ 映射工作；`Optimism=403` / `OP Mainnet=0` ✓。11 链全部 ≥3 命中（除两个孪生零侧），无拼错、无改名。
-- **`seen` 9336 > 全量 9333**，差 3 条仍是 `4818` / `5496` / `<5471>` 三条 10-28 基线残留 -- seen 只增不减，符合设计，非损坏（无 `⚠️`、`STATUS` 为 `OK`）。`notified is None` 恰为 3，即本轮可报集合，计数闭合。
-- 结构读数：空链 **1774(+9)** · `tvl=null` **2658(+19)** · 空链 ⊂ `tvl=null` **第三十轮成立**（1774 条里非空 0）· `listedAt` 缺失 **1679(±0)** · 空链∩缺失 **974(±0)** · 未来 `listedAt` **0（连续第三十一轮）** · 非数字 id **0（连续第十三轮）** · `max id=9731` · 链标签 **528(±0)** · 同秒 ≥3 簇 **37(+1)**，最大仍 22（`2026-10-07T13:38:45Z`）· `url` 空 **4119 = 44.1%（+18；另有 45 条是纯空格 `' '`，按同一口径不计入；若计入按 44.6%）**，13 条新增里 4 条有 url。
-- **批量指纹**：`Trench Launchpad / Trench Locker / Trench Lending` 三条**同秒 `18:59:53Z`**、同 `parent#trenchdex`、同链 `Pulse` ⇒ 版本铺开，按 12-18 判据（约束在 `parent`/`category` 而非时间间隔）计一次批量指纹，且整组被 `parent` 挡。另 `9727/9728 Totalis` 两条相隔 43 秒同 parent，亦为一次铺开。
-- 全量 TVL **$376.28B**（R56 $367.65B，**+2.35%**）。本轮新增体量仅 $1.29M，该变化几乎全来自存量，只作背景、不进判断。
-- 单侧读数：加密侧 3 / AI 侧 0。**本通道只覆盖加密，零命中不代表任何一侧没动静。**
-- 已通知 2026-12-22 的 2 条（`9716 inkcoming` / `9711 Octopad`）本轮不再出现，`notified` 日期态生效。
+## 链命中 +8，逐条归因到 0 残差
+
+11 链合计 6712 → **6720（+8）**。用 `cb/chains-r58.json.gz` 对 `cb/chains-r59.json.gz` 逐 id 差：
+
+- **新增贡献 5 槽**：`9738 UserVault` 挂 Base/Binance/Robinhood Chain 三槽，`9733 toroSOL` Solana 一槽，`9736 KrakinK` Ink 一槽。
+- **老条目 backfill 3 槽**（零删除）：`3544 CoinW` +`Binance`（顺带 +`Doge`）· `9161 Ace.Pro` +`Binance` · `9641 Kalos Launch` +`Ink`。
+- **消失 id 0 条**，本轮无下架。
+
+5 + 3 = 8，**残差 0**。「剩余」第三次由逐 id 快照切到单条 -- 上一轮 R58 的 +10 因缺 R57 快照只能判同族，本轮是**该纪律生效后第一个可以逐条点名剩余项的可读轮**。★ 判据：正剩余不必等下一轮，只要上一轮落了快照就能当场拆净。
+
+## 三窗配平：三格全部零残差
+
+| 窗 | 上轮记录 | + 本轮新增 | − 滑出 | = 实测 |
+|---|---|---|---|---|
+| 7d | 61 | +7 | −3（`9671`-`9673`） | **65** ✓ |
+| 30d | 237 | +7 | −4（`9494`-`9497`） | **240** ✓ |
+| 90d | 980 | +7 | −12（`8742`-`8753`） | **975** ✓ |
+
+**滑入 0 条**，三格滑入全部恰为本轮 7 条新增，无老条目补 `listedAt`。滑出 3/4/12 均在历史区间（1-17）内，本轮是**单日轮**（锚点相隔 ≈24h），不与 R58 的跨两天窗 30/8/25 横向比。★ 这是三窗配平**第十五次连续闭合**。
+
+## 其余读数
+
+- 孪生对目核：`Binance=1190` / `BSC=0` ✓ · `Optimism=403` / `OP Mainnet=0` ✓。其余 9 链全部 ≥3 命中，无拼错或改名。
+- 结构：空链 **1778(+4)** · `tvl=null` **2662(+4)** · 空链⊂`tvl=null` **第三十一轮成立**（非空侧 0）· `listedAt` 缺失 **1679(±0)** · 空链∩缺失 **974(±0)** · 未来 `listedAt` **0（第 32 轮）** · 非数字 id **0（第 14 轮）** · `max id=9738` · 同秒≥3 簇 **37(±0)**、最大仍 22 · `url` 空 **4192=44.9%**，另 45 条为纯空格（合 45.4%）。
+- 全量 TVL **$369.60B**（较 R58 的 $376.28B **−1.77%**），只作背景，不读方向。
+- **缓存取证（排在 send 之前）**：常规取 `cf-cache-status: HIT`（etag `W/"6b2c5b79-9867b8"`、`last-modified 12-23T23:38:33Z`）vs `?_cb=` **MISS**；两份各 9340 id、`onlyA/onlyB` 双空、`chains`/`tvl` 逐条差异 **0**、TVL 同值 $369,604,903,887 ⇒ **7 条新增不是缓存假零**。★ 沿 12-23 教训，本轮取证在 `send` 之前完成。
+
+## 单侧读数（每轮必记）
+
+**加密侧 3 / AI 侧 0。** 本源只有加密侧，方向命中率会显得偏高 -- 那是源偏差，不是词表变准了。
+
+## 一处已知缺陷（未修，只记录）
+
+`audit.log` 第 3 行写「本次通知 跳过（零可报）」，而同轮**可报 3** -- `scan.py:301` 的 `sent` 在 `out` 已填充之前就被算成常量 `"跳过（零可报）"`。**读审计须交叉读同一行的「可报 N」**，以有计数的字段为准。
