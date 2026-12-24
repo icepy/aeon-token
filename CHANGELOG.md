@@ -21,6 +21,11 @@ from or pin to; the template keeps serving the latest `main` to new forks.
 
 - **X skills read X only through xAI Grok `x_search`.** twitterapi.io shut down on 2026-12-19 (every call returns HTTP 410 `service_discontinued`). `fetch-tweets`, `mention-radar`, `reply-maker`, `shiplog` and `write-tweet` drop their twitterapi.io path; their Grok `x_search` path is now the only X source and `requires:` lists `XAI_API_KEY` instead of `TWITTER_API_KEY`. The same rules stay: only posts Grok actually returned, real permalinks, and a skip with the true reason on failure (WebSearch/WebFetch remain the last resort).
 
+- **Chain steps are read as YAML.** `chain-runner.yml` now honors `when:`, `consume:` and `var:` on their own
+  lines and block `parallel:` lists, which were silently ignored before; the same keys on a `parallel` step now
+  apply too. An invalid step stops the chain before anything is dispatched. A custom `DIELCLOUD_RUNNER` image
+  needs yq (mikefarah v4).
+
 ### Removed
 
 - **`fetch-tweets` idle pre-check.** `scripts/fetch_tweets_idle.py` asked twitterapi.io whether tracked accounts posted, to skip quiet runs. With no free X source left it is removed, with its test and the `fetch-tweets` branch of the Idle gate step; `memory-flush` keeps its gate.
