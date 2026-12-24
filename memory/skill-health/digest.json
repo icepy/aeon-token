@@ -1,17 +1,11 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-23T12:20:20Z",
+  "last_analyzed": "2026-12-24T12:23:22Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured digest with a clear TL;DR, per-item significance, and source links; specific figures and sourcing support verifiability, though it remains aggregation rather than deep original analysis.",
+  "assessment": "Well-structured crypto news digest with TL;DR, 5 sourced items each carrying a 'why it matters' analysis line plus a brief extras roundup; specifics (dates, thresholds, figures) are internally consistent and attributed to plausible outlets, though none can be independently verified from the output alone.",
   "flags": [],
   "avg_score": 3.67,
   "history": [
-    {
-      "date": "2026-12-07",
-      "score": 4,
-      "ts": "2026-12-07T09:30:06Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-12-08",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-23",
       "score": 4,
       "ts": "2026-12-23T12:20:20Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-24",
+      "score": 4,
+      "ts": "2026-12-24T12:23:22Z",
       "harness": "claude"
     }
   ]
