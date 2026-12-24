@@ -63,8 +63,8 @@
     "last_error": "hivemindos: Failed to authenticate. API Error: 403 All target providers failed."
   },
   "defi-overview": {
-    "last_dispatch": "2026-12-23T23:30:45Z",
-    "last_status": "failed",
+    "last_dispatch": "2026-12-24T00:00:46Z",
+    "last_status": "dispatched",
     "last_success": "2026-12-22T23:13:23Z",
     "total_runs": 93,
     "total_successes": 47,
@@ -125,7 +125,7 @@
     "last_failed": "2026-12-14T10:31:09Z"
   },
   "defillama-radar": {
-    "last_status": "success",
+    "last_status": "dispatched",
     "last_success": "2026-12-23T00:09:32Z",
     "total_runs": 63,
     "total_successes": 58,
@@ -133,7 +133,7 @@
     "consecutive_failures": 0,
     "success_rate": 0.92,
     "last_quality_score": 4,
-    "last_dispatch": "2026-12-23T00:00:47Z",
+    "last_dispatch": "2026-12-24T00:00:46Z",
     "last_error": null,
     "last_failed": "2026-12-22T00:31:11Z"
   },
