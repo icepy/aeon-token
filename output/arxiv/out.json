@@ -1,171 +1,67 @@
 [
  {
-  "id": "2612.37298",
-  "term": "verifiable training",
-  "terms": [
-   "verifiable training"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "Provenance-Verified Training Signals for Executable Table Reasoning",
-  "published": "2026-12-22",
-  "link": "https://arxiv.org/abs/2612.37298",
-  "carrier": "round"
- },
- {
-  "id": "2612.32252",
-  "term": "verifiable training",
-  "terms": [
-   "verifiable training"
-  ],
-  "window": 30,
-  "name": "Riemann-8K",
-  "title": "Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data",
-  "published": "2026-12-19",
-  "link": "https://arxiv.org/abs/2612.32252",
-  "carrier": "released"
- },
- {
-  "id": "2612.38128",
-  "term": "zero-knowledge",
-  "terms": [
-   "zero-knowledge"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "Verifiable Disclosure Necessity for Tool-Using Agents via Zero-Knowledge Proofs",
-  "published": "2026-12-23",
-  "link": "https://arxiv.org/abs/2612.38128",
-  "carrier": "proof"
- },
- {
-  "id": "2612.34329",
-  "term": "ti:\"consensus\" AND cat:cs.DC",
-  "terms": [
-   "ti:\"consensus\" AND cat:cs.DC"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "Search or Sequence? Hardware Advantage of Proof of Work and Verifiable Delay Functions in Consensus",
-  "published": "2026-12-21",
-  "link": "https://arxiv.org/abs/2612.34329",
-  "carrier": "proof"
- },
- {
-  "id": "2612.38191",
-  "term": "ti:\"staking\" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)",
-  "terms": [
-   "ti:\"staking\" AND (cat:cs.CR OR cat:cs.DC OR cat:q-fin.GN)"
-  ],
-  "window": 30,
-  "name": "LaWMTS",
-  "title": "LaWMTS: Non-Interactive Lattice Stake Certificates with Verifier-Chosen Thresholds",
-  "published": "2026-12-23",
-  "link": "https://arxiv.org/abs/2612.38191",
-  "carrier": "validator"
- },
- {
-  "id": "2612.39072",
-  "term": "robot data",
-  "terms": [
-   "robot data"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "From Robot Data to a Lightweight Structure: Dimensioning and Optimizing a Quadruped Robot",
-  "published": "2026-12-23",
-  "link": "https://arxiv.org/abs/2612.39072",
-  "carrier": "robot"
- },
- {
-  "id": "2612.35038",
+  "id": "2612.40954",
   "term": "embodied AI",
   "terms": [
    "embodied AI"
   ],
   "window": 30,
-  "name": "",
-  "title": "Measuring progress in embodied AI for autonomous scientific experimentation",
-  "published": "2026-12-21",
-  "link": "https://arxiv.org/abs/2612.35038",
+  "name": "EmbodiedPerf",
+  "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+  "published": "2026-12-24",
+  "link": "https://arxiv.org/abs/2612.40954",
   "carrier": "robot"
  },
  {
-  "id": "2612.34417",
-  "term": "ti:\"data engine\" AND cat:cs.RO",
+  "id": "2612.40344",
+  "term": "embodied AI",
   "terms": [
-   "ti:\"data engine\" AND cat:cs.RO"
+   "embodied AI"
   ],
   "window": 30,
-  "name": "TreeHarness",
-  "title": "TreeHarness: Verified Task-Decomposed Search Trees for Experience Retrieval and a Causal Data Engine toward Recursive Self-Improvement",
-  "published": "2026-12-21",
-  "link": "https://arxiv.org/abs/2612.34417",
-  "carrier": "manipulation"
+  "name": "SC3",
+  "title": "Mission-Time-Constrained SC3 Co-Design for the Internet of Embodied AI Agents",
+  "published": "2026-12-24",
+  "link": "https://arxiv.org/abs/2612.40344",
+  "carrier": "simulation"
  },
  {
-  "id": "2612.37306",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "Ego4Wrist",
-  "title": "Ego4Wrist: What the Wrist Sees from Egocentric Videos",
-  "published": "2026-12-22",
-  "link": "https://arxiv.org/abs/2612.37306",
-  "carrier": "robot"
- },
- {
-  "id": "2612.37032",
+  "id": "2612.40092",
   "term": "ti:\"egocentric\" AND cat:cs.RO",
   "terms": [
    "ti:\"egocentric\" AND cat:cs.RO"
   ],
   "window": 30,
   "name": "",
-  "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
-  "published": "2026-12-22",
-  "link": "https://arxiv.org/abs/2612.37032",
+  "title": "Blink: Efficient Egocentric Video Labeling for Robot Foundation Models",
+  "published": "2026-12-23",
+  "link": "https://arxiv.org/abs/2612.40092",
   "carrier": "robot"
  },
  {
-  "id": "2612.32128",
-  "term": "ti:\"egocentric\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"egocentric\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "",
-  "title": "Ego-LAM: Learning Action-Grounded Latent Actions from Egocentric Human Videos for Robot Manipulation",
-  "published": "2026-12-19",
-  "link": "https://arxiv.org/abs/2612.32128",
-  "carrier": "robot"
- },
- {
-  "id": "2612.32134",
-  "term": "ti:\"data generation\" AND cat:cs.RO",
-  "terms": [
-   "ti:\"data generation\" AND cat:cs.RO"
-  ],
-  "window": 30,
-  "name": "CodeMotion",
-  "title": "CodeMotion: Agentic, Teleop-Free Humanoid Loco-Manipulation Data Generation with Human Motion Priors",
-  "published": "2026-12-19",
-  "link": "https://arxiv.org/abs/2612.32134",
-  "carrier": "robot"
- },
- {
-  "id": "2612.39232",
+  "id": "2612.41243",
   "term": "ti:\"human demonstration\" AND cat:cs.RO",
   "terms": [
    "ti:\"human demonstration\" AND cat:cs.RO"
   ],
   "window": 30,
-  "name": "",
-  "title": "Learning to Dynamically Ground Human Demonstrations for In-Context Robot Learning",
-  "published": "2026-12-23",
-  "link": "https://arxiv.org/abs/2612.39232",
-  "carrier": "robotic"
+  "name": "YanLing",
+  "title": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations",
+  "published": "2026-12-24",
+  "link": "https://arxiv.org/abs/2612.41243",
+  "carrier": "robot"
+ },
+ {
+  "id": "2612.40788",
+  "term": "ti:\"hand-object\" AND cat:cs.RO",
+  "terms": [
+   "ti:\"hand-object\" AND cat:cs.RO"
+  ],
+  "window": 30,
+  "name": "DexTrust",
+  "title": "DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos",
+  "published": "2026-12-24",
+  "link": "https://arxiv.org/abs/2612.40788",
+  "carrier": "robot"
  }
 ]
