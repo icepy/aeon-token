@@ -1,50 +1,48 @@
 [
  {
-  "id": "9738",
-  "name": "UserVault",
-  "slug": "uservault",
+  "id": "9742",
+  "name": "Numo",
+  "slug": "numo",
   "chains": [
-   "Robinhood Chain",
-   "Binance",
    "Base"
   ],
-  "tvl": 7093.904221093035,
-  "category": "Liquidity Manager",
-  "listedAt": 1798053152,
+  "tvl": 17233.95544266025,
+  "category": "Derivatives",
+  "listedAt": 1798112584,
   "url": "",
-  "description": "UserVault Liquidity Manager lets users automate Uniswap v4 positions with two strategies. Dynamic Curve distri",
+  "description": "Onchain futures exchange for FX, cash settled in dollar stablecoin and margin available in multiple local stab",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9733",
-  "name": "toroSOL",
-  "slug": "torosol",
+  "id": "9741",
+  "name": "reBase",
+  "slug": "rebase",
   "chains": [
    "Solana"
   ],
-  "tvl": 1191.0659633377675,
-  "category": "Liquid Staking",
-  "listedAt": 1798004474,
+  "tvl": 15668.290923637463,
+  "category": "Farm",
+  "listedAt": 1798079333,
   "url": "",
-  "description": "100% SOL-backed Token-2022 liquid staking token running on the unmodified Sanctum SPL Stake Pool program, comb",
+  "description": "reBase is a Solana farm where users deposit SOL to earn a share of daily reBase issuance. The protocol adjusts",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false
  },
  {
-  "id": "9736",
-  "name": "KrakinK",
-  "slug": "krakink",
+  "id": "9740",
+  "name": "yutori",
+  "slug": "yutori",
   "chains": [
-   "Ink"
+   "Hyperliquid L1"
   ],
-  "tvl": 147.23193813932608,
-  "category": "Launchpad",
-  "listedAt": 1798048156,
+  "tvl": 939.3359449461028,
+  "category": "Options",
+  "listedAt": 1798036047,
   "url": "",
-  "description": "Token launchpad on Ink offering Classic bonding curves and Instant launches into Uniswap v4.",
+  "description": "Synthetic options built from Hyperliquid perps. There is no option writer or order book: a contract holds a pe",
   "misrepresentedTokens": false,
   "wrongLiquidity": null,
   "in_names": false

@@ -598,3 +598,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-24,token-pick,claude-opus-5-5,87121,98216,3670144,0
 2026-12-24,digest,claude-opus-5-5,176307,72828,4327040,0
 2026-12-24,arxiv-radar,claude-opus-5-5,2084,254,67456,0
+2026-12-25,defillama-radar,claude-opus-5-5,111321,64446,8331904,0

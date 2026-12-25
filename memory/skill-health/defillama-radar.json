@@ -1,17 +1,11 @@
 {
   "skill": "defillama-radar",
-  "last_analyzed": "2026-12-24T00:05:04Z",
+  "last_analyzed": "2026-12-25T00:08:05Z",
   "quality_score": 4,
-  "assessment": "Delivers the discovery job cleanly (3 new protocols with name, chain, TVL, listedAt, domain) plus zero-residual reconciliation and cache forensics that make the numbers checkable; internal arithmetic all closes and it self-reports a logging defect, though the protocol write-ups and heavy diagnostics exceed the skill's narrow 'names and floor fields only' remit.",
+  "assessment": "A substantive, internally verifiable correction run: the 1778+3=1781 arithmetic balances, the chain-change finding (5101 Avalon CeDeFi dropping Sui) is specific and scoped, honest about the 2 unattributable tvl=null entries, and it names the 3 new empty-chain protocols; short of 5 because it is a QA/process amendment rather than the core names-plus-floor-fields deliverable, and the 3 reportable items are named but their floor fields are not shown.",
   "flags": [],
   "avg_score": 3.9,
   "history": [
-    {
-      "date": "2026-11-24",
-      "score": 4,
-      "ts": "2026-11-24T00:04:29Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-25",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-24",
       "score": 4,
       "ts": "2026-12-24T00:05:04Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-25",
+      "score": 4,
+      "ts": "2026-12-25T00:08:05Z",
       "harness": "claude"
     }
   ]

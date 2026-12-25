@@ -1,9 +1,9 @@
 defillama-radar dl-v1 · var=''
-丢弃 无id=0 · seen=9333 · parent=2 · category=1 · 链白名单=1 · 拉取失败=0
-全量 9340 · 新增 id 7（可报 3 / 过滤标记 4）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
+丢弃 无id=0 · seen=9340 · parent=3 · category=2 · 链白名单=4 · 拉取失败=0
+全量 9352 · 新增 id 12（可报 3 / 过滤标记 9）· 重报（上轮未通知）0 · 本次通知 跳过（零可报）
 基线轮=False
-链命中: Ethereum=1930 · Base=974 · Solana=509 · Arbitrum=1071 · Ink=42 · Binance=1190 · BSC=0 · Optimism=403 · OP Mainnet=0 · Hyperliquid L1=237 · Robinhood Chain=364
+链命中: Ethereum=1930 · Base=975 · Solana=511 · Arbitrum=1071 · Ink=42 · Binance=1190 · BSC=0 · Optimism=403 · OP Mainnet=0 · Hyperliquid L1=238 · Robinhood Chain=364
 单侧读数: 加密侧 3 / AI 侧 0（本源只有加密，别把高命中读成词表变准）
-  UserVault · Robinhood Chain/Binance/Base · tvl=7093.904221093035 · Liquidity Manager · 1798053152
-  toroSOL · Solana · tvl=1191.0659633377675 · Liquid Staking · 1798004474
-  KrakinK · Ink · tvl=147.23193813932608 · Launchpad · 1798048156
+  Numo · Base · tvl=17233.95544266025 · Derivatives · 1798112584
+  reBase · Solana · tvl=15668.290923637463 · Farm · 1798079333
+  yutori · Hyperliquid L1 · tvl=939.3359449461028 · Options · 1798036047
