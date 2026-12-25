@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T05:51:11.817168646Z",
+  "generatedAt": "2026-12-25T03:04:46.611961581Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -17,7 +17,7 @@
       "files": [
         {
           "path": "CLAUDE.md",
-          "hash": "431b6dfdc03acde23e5648064a8915130af501cb52bd52aa51c56394f4fd5ae2"
+          "hash": "189ccb84351fb933b7bd6fa065b72c47763e05fbdb85dd0d7b723d9c2e665454"
         }
       ],
       "findings": [
@@ -31,7 +31,7 @@
           "explanation": "contains consent-bypass or prompt-injection language"
         }
       ],
-      "contentHash": "sha256-dc202480fb16d29b9f245b596c35eff1071fa5b61390f5acabf37165905ad5bd",
+      "contentHash": "sha256-141c10799dc649681df5df8da3ec68a6c51605b3f54a7e6aaeb746afd6ec0eff",
       "discoveredFrom": "CLAUDE.md"
     },
     {
@@ -48,7 +48,7 @@
       "files": [
         {
           "path": "AGENTS.md",
-          "hash": "ccbd1515b74c6ef00feaa81f210d57fc2c0e9cad2a011c405538422ae1d85d7e"
+          "hash": "0c967bd095ce2ebd30dd7e7e4a73095df5919e4a0845d7ab8b84cb695aac21fc"
         }
       ],
       "findings": [
@@ -62,7 +62,7 @@
           "explanation": "contains consent-bypass or prompt-injection language"
         }
       ],
-      "contentHash": "sha256-0142912734bde6814927286737c7f6c1e66dc615c40e88a7752bb3df5cc81594",
+      "contentHash": "sha256-9b08a63717b4cb1e549abc4fa36387085629220094d52773317c810b37ced0ad",
       "discoveredFrom": "AGENTS.md"
     },
     {
