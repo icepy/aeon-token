@@ -9,14 +9,15 @@ narratives http=200 bytes=19510 source=remote reason=ok
 notify: 跳过（已推过）
 ```
 
-- **下一步** — 没有。不要改 `check.py`。
-- **你要处理的** — 这轮不用你处理。
+**下一步** — 没有。不要改 `check.py`。
+
+**你要处理的** — 这轮不用你处理。
 
 ## Summary
-- 执行 `skills/narrative-brief/SKILL.md`:单次 `python3 skills/narrative-brief/check.py ""`(空 var,非 dry-run),未做额外文件读取或抓取。
-- 远程 `narratives.md` 抓取成功:`http=200`,`bytes=19510`,`reason=ok`,未触发 `fallback=local`,非 `FETCH_FAIL`。
-- 文件内只有 1 个日期节,该节 sha256 `32128573…50c4ba1` 已在 `memory/narrative-brief-seen.json` 中记录,判定 `UNCHANGED`。
-- 跨轮次标签去重丢弃 25 条重复标签 —— 属正常 TTL 内去重,不是故障。
-- 未发 notify、未写 seen、未写 `output/narrative-brief/report.md`(全部由脚本自行决定,本轮无写入)。
-- 文件/脚本改动:无。日志 `### narrative-brief` 由脚本自行写入,无需人工追加。
-- 后续动作:无。
+
+- 执行 `skills/narrative-brief/check.py ""`，单次调用完成抓取、去重、判定。
+- 远程 `memory/topics/narratives.md` 拉取正常（`http=200`，19510 字节，`source=remote reason=ok`，未走本地回退）。
+- 文件共 1 节（07/12/2026），sha256 `3212857…0cba1` 与 seen 记录一致 ⇒ `UNCHANGED`。
+- 另有 25 条条目在 14 天 TTL 窗口内按「标签」跨轮次去重丢弃——正常行为，非故障。
+- 未发 notify（无新内容），未写 `report.md`，`narrative-brief-seen.json` 未变。日志条由脚本自动落 `memory/logs/2026-12-25.md`，未手工追加。
+- 无文件改动，无 PR。
