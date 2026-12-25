@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-21T11:10:00Z
+timestamp: 2026-12-25T18:25:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -904,6 +904,27 @@ A new failure signature showed up, and it behaves differently from every gateway
 - **P3 已改为脚本核算**（10 条有 cron 的 enabled 技能逐条比 `last_success` 年龄 vs 2× 间隔），不再目测 —— 与「合计禁心算」同族。
 
 [source: logs/2026-12-19#heartbeat]
+
+## Update (12-25, heartbeat): 网关故障从「技能自身同槽超时」扩散成「多技能并行故障波」
+
+12-23 夜起 `hivemindos` 上出现本仓第一波**跨技能**故障，此前该网关只在 `heartbeat` 自身同槽超时里出现过（12-17/18/19/21 四日）。
+
+**按族分开记（这是 `num_turns` 判据第一次用于同一波里的多个技能）：**
+
+| 技能 | 失败 run | `num_turns` | 族 |
+|---|---|---|---|
+| `arxiv-radar` | 22:00Z / 22:45Z / 23:15Z | — / 26 / 1 | timeout + 输出预算族 + 握手族（三族同波） |
+| `defi-overview` | 12-23 23:00Z / 23:30Z、12-24 00:00Z、12-24 23:00Z | 1 / 1 / — / — | 握手族 ×2 + 超时 ×2 |
+| `memory-flush` | 12-24 18:00Z / 18:45Z / 19:30Z | 52 / 26 / 51 | **三族皆不落** |
+| `token-pick` | 12-25 11:34Z / 12:16Z / 13:01Z | — | 零输出捕获 |
+
+**★ 判「共享依赖」的证据是「同签名 + 同期他技正常」，不是「一起挂」。** `defillama-radar`（每轮 00:0xZ）与 `digest`（12:1xZ）在同一窗口内全部 success ⇒ 不是账号级全断，而是「凡落到该 provider 的跑都会死」。同期 `arxiv-radar` 12-24T22:00Z 自行恢复（c.f. 3→0）。
+
+**★ 新增事实：`num_turns` 26–52 不落在已立两族里。** 已立判据是「1 = 握手族、三位数 = 输出预算族」；26/51/52 是两位数、处中段。**只描述可证事实（握手成功、死在运行中后段），不为归类拉伸定义。** 附带含义：`memory-flush` 这类长跑可能本身已贴近输出预算，值得看是否该缩任务，而不是等网关恢复。
+
+**★ 状态文件会滞后于 run 事实。** 读 `cron-state.json` 时 `defi-overview` 仍写 `last_status: dispatched` / `last_dispatch 00:00:46Z`，而 `gh run view 51468861533` 显示该 run 00:31:25Z 已 `failure`（exit 124）⇒ 页上按「已结束未回写」处理，**不能按 `dispatched` 渲染成 ⏳ 在飞，也不能记 stuck**。判在飞/卡死之前先 `gh run view` 对一次。
+
+**★ 网关侧无本仓可改项。** `gateway.provider: hivemindos` 属操作者配置，按 STRATEGY「不改框架层」⇒ 只报不改。[source: logs/2026-12-25#heartbeat]
 
 # Citations
 

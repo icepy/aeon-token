@@ -1,37 +1,29 @@
-记忆整合已完成并盖了戳。下面汇报这一轮的结果。
+本次 consolidation 完成。
 
-## memory-flush 结果
+## 扫描窗口与预算
 
-**扫描窗口** 2026-12-22 → 2026-12-23（watermark 取自 state-file，无 >14 天缺口、未 clamp；日志轮转 0 个月，23 个日文件未达 45 阈值）。
+窗口 **2026-12-23 → 2026-12-25**（watermark 来自 state-file），轮转 0 个月。MEMORY.md 起点 **8,172 字节 / 42 行**（余量 20），终点 **8,091 字节 / 41 行**（余量 101），无超 300 字符行。
 
-**MEMORY.md 字节** 起点 8,196（已超预算 4 字节，最长行 345 字符）→ 终点 **8,184 / 42 行 / 无超 300 字符行 / within budget（余量 8）**。
+## 提升的事实（六组）
 
-### 五组事实入库
+1. **`chain_hits` ≠ 可报分母** — R60 有 4 条新增贡献 4 个链槽，可报却只有 3 条（`9746` 被 parent 挡仍计入 chain_hits）。按槽数反推会多算一条。
+2. **晚挂载伪装成「三窗配平差 +N」** — 三格齐高且方向一致时，查「本轮新增里 `listedAt` < 上一锚点」的条数，那个数就是 N。R60 是 2 条，扣掉残差 0，第十六次连续闭合。
+3. **累计回购是存量，回购能力是流量** — PUMP 累计回购 $525M，但 `dailyRevenue` 从 60–120 日前的 $1,305k 单调滑到近 7 日 $745k。报累计数必须同报最近一段收入。
+4. **事件级成交量过闸 ≠ 每档过闸** — BTC 阶梯盘事件 vol24 $267k，仅 ↑50,000 单档 $61k 过半。另：`closed=true, px=1` 的档位是窗口极值的免费读数。
+5. **`len()` 是字符，`wc -c` 是字节** — 12-25 digest 把 3,453 字节当字符判超限，来回压四轮，实际 1,796 字符。
+6. **网关故障波 + 中段不落两族** — `hivemindos` 上首次跨技能故障波（`defi-overview` 4 连败 49.3h 首越 2× 日更线、`memory-flush`/`token-pick` 各 3 连败、`arxiv-radar` 自愈）。`num_turns` 26–52 不落在已立的「1=握手 / 三位数=输出预算」两族里 ⇒ 只描述事实，不为归类拉伸定义。
 
-1. **未结算桶被当成已结算桶，比「单桶逆势」更前置**（defi-overview 12-22）。12-21 桶被上修 **+2.30%**——$58.13B → $59.4696B，上轮报的 1d **−3.10%** 实为 **−0.87%**，修正量是所报跌幅的 74%。复验六个远桶逐桶差 ≤0.01% ⇒ 修订噪声集中在最新那一桶。硬约束落进 MEMORY 判据 ①：喂下游的 TVL delta 只取 `.[-2]` 或更早。
-2. **B3/B4 分歧的根因升级**（同轮）。前九轮归因「输入符号打架」，本轮是 **B3 的输入集本身缺价格维度**——一个 BTC +8.18%、广度 0/14→14/14 的日子被判「无说服力磨盘」。⇒ 只「并入 B4」不够，须显式加维度。
-3. **空仓不是故障**（token-pick 12-23）。三门槛连续第二日全过，但 9 只候选全倒基本面闸（STRK P/F 152 倍 + 127M 枚 2027-01-15 解锁、ZEC 催化是 Anthropic「初步研究笔记」、WLFI 30d −83.3%、AERO CG 两条记录市值差 4.65 倍），市场侧阶梯盘边际**随 drift 翻号**。生涯回读 `cron-state.json`：**15/31 = 48.4%**，仍差 chronic 线。
-4. **抗量子线首次「动参数」**（digest 12-23）。立了五档判据：表态 < 治理通过 < 宣布上线 < 主网生产可用 < **动参数**。以太坊 PQ Orbit 核心圈 6,144 席、单验证者上限 2,048→**8,192 ETH**、注册费 0（原文自标 provisional）；X Layer 主网加 ML-DSA-65 + SLH-DSA 签名验证——原文只说「签名验证」，故未写「已抗量子」。
-5. **审计行须交叉读计数**（defillama-radar R58）。`scan.py:301` 写「跳过（零可报）」而同轮可报 3。附带流程教训：CF 双取取证排在 `send` 之后 ⇒ 校验类动作必须前置于不可逆动作。
+另两条降级为 `lessons.md` 判据：**八源标题交叉成立 ≠ 事实成立**（Injective IIP-729 八家标题全中而正文全不可取）、**写影响链前先 grep 引用方**（`token-pick` 不读 `market-context.md`）。
 
-### 剪枝与冲突处理
+## 剪枝
 
-- `gh pr list --state open` = **1**（#39 arxiv-radar 低频词降级，12-22T22:09Z 开，未过 24h）⇒ 无「Open Improvement PRs」段需维护。
-- 比值冲突：12-22 页记 14/29 = 48.3%，本轮 state 文件回读 15/31 = 48.4% ⇒ 取可回读的硬源，保留原判据。
-- 压字节全程只删修饰词（`＝`→`=`、去掉「全落 seen」「主因」等），**未删任何一条事实**；回读确认第 7/9/15/16/18 行均在 300 字符内。
+`gh pr list --state open` = 0（#39 已 12-24 关闭未合并）⇒ 无 Open Improvement PRs 段可清。无 Next Priorities 段、无 Skills Built 表、`- [ ]` 未勾项 0。第 30 行合并时压掉了修饰词，事实未删。
 
-### 文件
-
-- `memory/MEMORY.md` — 就地改写 5 行（第 7、9、10、15、16、18 行），无新增/删除章节
-- `memory/topics/lessons.md` — +4 节，`timestamp` bump 到 `2026-12-23T19:15:00Z`
-- `memory/topics/quantum-crypto.md` — +1 节「12-23 的新阶段：动参数 + 上主网验证」，含五档判据，`timestamp` bump
-- `memory/logs/2026-12-23.md` — 追加 `### memory-flush` 记录
-- `memory/memory-flush-state.json` + MEMORY.md 镜像行 — 已 `stamp` 到 2026-12-23
-
-### 未处理（延续）
-
-`defi-overview` **B3 须显式加价格/广度维度**仍未落进 SKILL.md（连续第十一轮）；`scan.py:301` 四态缺陷、`chains[0]` 排序、`Maya L2` 孪生判定；`arxiv-radar` 公告日模型三版分歧（#39 只解决低频词）；health issue 线程 open 9 条未闭环；token-pick 两条接口修正仍欠。
+`token-pick` 生涯比值按 `cron-state.json` 回读改为 **16/35 = 45.7%**，并写明「因 12-25 三连败重回 chronic 线下」—— 12-24 页记的 16/32 = 50.0% 过线是真实发生过的，未被覆盖。
 
 ## Summary
 
-执行 `skills/memory-flush/SKILL.md`，扫描 12-22 至 12-23 两个日文件，把五组事实整合进长期记忆：未结算桶上修 2.30% 的新判据、B3 缺价格维度的根因纠正、token-pick 空仓非故障、抗量子五档与首次动参数、审计行须交叉读计数。MEMORY.md 就地改写 5 行并压回预算内（8,196 → 8,184，余量 8）；`lessons.md` 加 4 节、`quantum-crypto.md` 加 1 节并 bump 时间戳。watermark 已 `stamp` 到 2026-12-23。所有压缩均为删修饰词，未丢事实。
+- 修改文件：`memory/MEMORY.md`（6 行就地改写，未新增 bullet）、`memory/topics/lessons.md`（+5 节 + Citations 3 条）、`memory/topics/ops-plumbing.md`（+1 节，含故障波按族分的表）、`memory/topics/quantum-crypto.md`（待核区 +1 条）、`memory/logs/2026-12-25.md`（+`### memory-flush`）、`memory/memory-flush-state.json`（watermark → 2026-12-25）。
+- 未新建 topic 文件 ⇒ `topics/index.md` 无新增行；bump 了 lessons / ops-plumbing / quantum-crypto 三处 `timestamp`。
+- 主动报告一项延续缺口：`defi-overview` 连续 4 轮失败已缺两个日更周期，`memory/context.md` 恢复后需补 12-23/24/25 三段或按「基座平移会闭合」只补最新一段并注明断档。
+- 未提交 git —— 本 skill 未要求 commit，改动留在工作区待框架层处理。

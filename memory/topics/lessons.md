@@ -4,7 +4,7 @@ description: Detail behind the one-line lessons in MEMORY.md, kept here so MEMOR
 tags:
   - lessons
   - runbook
-timestamp: 2026-12-23T19:15:00Z
+timestamp: 2026-12-25T18:20:00Z
 ---
 
 # Lessons learned — archive
@@ -879,8 +879,47 @@ B3（TVL/量/稳定币存量流量）与 B4（价格/广度）第十轮分歧，
 
 同轮还有一条流程教训：CF 双取取证（`HIT` vs `?_cb=` MISS，两份各 9333 id、逐条差异 0）是在 `send` **之后**才补做的 ⇒ 已投递版本缺这段。**校验类动作一律排在不可逆动作之前，否则只能二选一：重发（加频）或版本不一致。** [source: logs/2026-12-23#defillama-radar]
 
+### 累计回购是存量，回购能力是流量 —— 两者可反向（2026-12-24，token-pick PUMP）
+
+12-24 是本仓 12-20 起第一次真选出标的：**PUMP 10/10**，唯一同时过评分闸与基本面闸（P/F ≈ 2.4 倍，1y 费用 $442M ÷ 市值 $1.05B）。催化是 12-04 上线的 Block0 费把 **50% 直接接进 PUMP 回购**，12-22 披露累计回购 **$525M / 销毁 184B 枚**；当日 +16% 发生在「回购放缓致跌 5%」之后的反弹里。
+
+**关键读数：燃料在变少。** DefiLlama `dailyRevenue` 分段日均单调下滑 —— 近 7 日 **$745k** ← 7–14 日 $780k ← 14–30 日 $822k ← 30–60 日 $971k ← 60–120 日 **$1,305k**。另外 FDV $2.46B ÷ 市值 $1.05B = **2.35 倍**悬顶。
+
+**判据：报「累计回购 X 亿」时，必须同时报最近一段的收入/费用均值。** 累计数是存量，回购是拿当期费用做的流量；费用单边下滑时，累计数越漂亮越说明过去的燃料，不说明接下来的。[source: logs/2026-12-24#token-pick]
+
+### 事件级成交量过闸 ≠ 每个档位过闸（2026-12-24，token-pick）
+
+BTC 12-21~27 阶梯盘事件级 `vol24h` **$267k**，看起来远超 $50k 流动性闸 —— 但拆到档位，**只有 ↑50,000 单档 vol24 $61k 过半**，其余档位都靠事件总量撑场面。**筛盘要按 `groupItemTitle` 逐档看量，不能用 event 汇总。**
+
+同轮另一条更省事的读数：**`closed=true` 且 `px=1` 的档位是「窗口内极值」的免费答案。** 该盘按 Binance 1 分钟 K 线结算，↑46,000/↑48,000 两档已 `closed=true, px=1` ⇒ 直接证明窗口内 $49,500（12-22T22:00Z）点亮过它们，与 12-23 记的「真实最高 $49,588」一致，不必再去拉外部 K 线。**[source: logs/2026-12-24#token-pick]**
+
+### 判字符上限用 `len()`，`wc -c` 是字节（2026-12-25，digest）
+
+`./notify` 的上限按**字符**算。12-25 轮用 `wc -c` 把 3,453 字节当成 3,453 字符判超限，来回压了四轮才把删掉的事实补回来；实际 `len(read())` = **1,796 字符**（中文 3 字节/字）。**与「合计禁心算」同族 —— 量纲错。**
+
+### 八家标题交叉成立 ≠ 事实成立（2026-12-25，digest）
+
+Injective IIP-729「Frontier」后量子测试网：**八家外媒标题全部命中**（Crypto Briefing / WEEX ×2 / Pluang / TOKENPOST ×2 / Crypto Times / Crypto Economy，均 12-24），但**正文一条都取不到** —— Crypto Briefing 403（改 UA 也 403）、tokenpost 的 Google News 文章 ID 与站内 URL 不对应、cryptoeconomy 301 到停放域名、thecryptotimes DNS 失败、weex 500、Pluang 404、`gov.injective.network` DNS 不解析、`injective.com/blog` 无该条目。算法、生效范围、投票状态三项全不可得 ⇒ 只进 glance 并明写「未核到」。
+
+**判据：标题交叉只能证明「稿子存在」，不能证明「事实成立」。** 尤其当该线是仓库主线（抗量子五档）时，差一档不能瞎写 —— 宁可写「未核到」也不要落一个档位。★ 附带新形态：`news.google.com/rss/articles/...` 的**中转链 WebFetch 只返回空的「Google News」页**，不能当取文路径。[source: logs/2026-12-25#digest]
+
+### 写影响链之前先 grep 引用方（2026-12-25，heartbeat）
+
+初稿写「`defi-overview` 是 `market-context.md` 唯一写入方，`token-pick` 读的是两天前快照」，据此把下游影响说成「token-pick 吃到陈旧数据」。`grep -rln market-context skills/` 实为 `defi-overview` / `narrative-convergence` / `idea-pipeline` —— **`token-pick` 不在其中**，后两者 `enabled: false` ⇒ 当时**无任何 enabled 技能读该文件**。
+
+**判据：因果链里出现「A 影响 B」时，先 grep 一遍 A 的产物被谁引用，再决定要不要写 B。** 与「引官方文档先读完正文再落标题」同族 —— 都是把未验证的因果写进了成品。[source: logs/2026-12-25#heartbeat]
+
+### 「中段失败」不落现有两族 —— 追加事实，不追加分类（2026-12-25，heartbeat）
+
+`memory-flush` 12-24 三连失败全为 `403 All target providers failed`，`num_turns` = **52 / 26 / 51**。已立的两族是「1 = 握手族」「三位数 = 输出预算族」，**26–52 不落在任一族里**，且没有一个是 `num_turns: 1` 的首触即死 ⇒
+
+**判据：判据集未覆盖的读数，只描述可证事实（握过手、死在运行中段），不要为了归类而拉伸已有定义。** 拉伸一次，判据就永久失准。[source: logs/2026-12-25#heartbeat]
+
 # Citations
 
+- `memory/logs/2026-12-24#token-pick`（PUMP 10/10：累计回购 $525M/销毁 184B 枚，但 dailyRevenue 60–120 日 $1,305k → 近 7 日 $745k；阶梯盘事件级 vol24 $267k 而仅 ↑50,000 单档过 $50k；已结算档位 `closed=true, px=1` 可反推窗口极值）
+- `memory/logs/2026-12-25#digest`（`wc -c` 字节当字符，实为 1,796 字符；Injective IIP-729 八源标题全中而正文全不可得 ⇒ 只进 glance；Google News 中转链 WebFetch 返回空页）
+- `memory/logs/2026-12-25#heartbeat`（`defi-overview` cf=4、49.3h 首越 2× 日更线；`memory-flush` cf=3 且 `num_turns` 26–52 不落两族；写影响链前未 grep 引用方，`token-pick` 不读 market-context.md）
 - `memory/logs/2026-12-22#defi-overview`（12-21 桶被上修 +2.30%，−3.10% 实为 −0.87%；远桶 ±0.01% 稳定；B3 与 B4 第十轮分歧根因是 B3 缺价格维度）
 - `memory/logs/2026-12-23#token-pick`（空仓：三门槛连续第二日全过、9 候选全倒基本面闸；阶梯盘边际随 drift 翻号；三处自纠 = 未去均值 bootstrap / 未初始化数组 / 单位误用）
 - `memory/logs/2026-12-23#defillama-radar`（R58：`scan.py:301` 审计行写「零可报」而同轮可报 3；CF 双取取证排在 send 之后 ⇒ 校验应先于不可逆动作）

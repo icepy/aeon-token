@@ -7,7 +7,7 @@ tags:
   - quantum
   - post-quantum
 resource: https://github.com/icepy/aeon-token/blob/main/memory/topics/quantum-crypto.md
-timestamp: 2026-12-23T19:10:00Z
+timestamp: 2026-12-25T18:30:00Z
 ---
 
 # 抗量子迁移（加密侧）
@@ -102,6 +102,7 @@ timestamp: 2026-12-23T19:10:00Z
 - Base 量子工作组 33 家（具名 Aave / Uniswap / Ledger / Phantom / Fireblocks）2027-01 起摸签名依赖，H1 2027 升级跨链验证 —— **全部是 2027 年的事**，与 2026 年内的价格叙事无关。
 - Canton 的「超级验证者 13-0」来自 **CCTools 追踪器**口径，非 Canton 官方新闻稿的项目列表 ⇒ 若下一轮要引用票数细节须回查官方。
 - Solana 的 Edgenet 数字为**开发者 nyk 口径**，The Defiant 正文受限只取到部分字段 ⇒ 主网能否保持 13.1% CU 占用未验证。
+- **Injective IIP-729「Frontier」后量子测试网（12-24 首见于外媒）—— 档位未定，不可引用。** 八家外媒标题交叉成立（Crypto Briefing、WEEX ×2、Pluang、TOKENPOST ×2、Crypto Times、Crypto Economy），但**正文一条都取不到**：Crypto Briefing 403（改 UA 亦 403）、tokenpost 的 Google News 文章 ID 与站内 URL 不对应、cryptoeconomy 301 到停放域名、thecryptotimes DNS 失败、weex 500、Pluang 404、`gov.injective.network` DNS 不解析、`injective.com/blog` 无该条目。**算法（用哪套 PQC 签名）、生效范围（测试网/主网、签名侧/验证侧）、投票状态三项全不可得** ⇒ 按五档判据无法落档。★ 注意「后量子测试网」若成立只到「宣布上线」档，**不是「生产可用」更不是「动参数」**。[source: logs/2026-12-25#digest]
 
 # Citations
 
