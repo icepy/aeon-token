@@ -1,30 +1,27 @@
-*rss - 2026-12-24*
+ℹ️ digest (rss) · 2026-12-25
 
-_TL;DR: GENIUS 法案 2027-01-18 生效前，美国财政部把「州监管」写成硬门槛--$100 亿以下市值只能在「实质相似」的州框架下运营，且安全港只给 12-01 前已发行的老玩家。_
+*rss - 2026-12-25*
 
-1. *财政部定稿 GENIUS 州监管规则：$100 亿以下可选州监管，安全港只开给 12-01 前已发行者*
-   12-23 发布最终规则（4 月提案），$100 亿以下支付稳定币发行人可在「实质相似」州框架下受州监管，须过由财政部/美联储/FDIC 组成的 Stablecoin Certification Review Committee 审批。过渡安全港最长 12 个月，但要求 12-01 前已获州批准且已发行，新增发行量不得超过 2025-12-01 至 2026-11-30 期间的两倍。
-   Why it matters: GENIUS 2027-01-18 生效，安全港等于给存量州级发行人一条窄走廊，新进入者没有--发行格局在生效前就被锁定了。
-   https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight
+_TL;DR: 21Shares 与 ProShares 定下 1 月 4/5 日关停 8 只美加密 ETF 的具体日期；同期 Onyx 查出漏洞源自继承的 Hedera 版税机制，60 亿枚 XCN 有 99.85% 被拦在桥上。_
 
-2. *SHRINCS 的账单：单笔 UTXO 花费约 $1.40，余额低于约 $140 的手续费占比超 1%*
-   开发者 Faycal 在 Delving Bitcoin 的分析：按特定费率假设，单独花费一笔 UTXO 约 $1.40；花 $20 的币等于被抽走约 7%；至少 75% 的 UTXO 低于 $140 这道线。精简版 SHRINCS 能降费，但要求钱包记录已用过的签名密钥，旧备份恢复会导致记录不同步。
-   Why it matters: 这是比特币后量子迁移第一次被算成「谁的币会被吃掉」的分布问题，而不是签名体积问题--小额 UTXO 的持有成本被重估。
-   https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees
+1. *8 只美加密 ETF 定于 1 月 4/5 日停牌，清算日 1 月 8 日*
+   21Shares 关停 6 只（TXXH/TXXS/TXXD/TXBC/TTOP/TCAN），1 月 4 日收盘停止交易，其中 TXBC 与 TTOP 在 NYSE Arca、其余四只在纳斯达克；ProShares 两只 BTC/ETH 期货权重 ETF 1 月 5 日停牌。最后交易日之后仍持有的份额按清算日 NAV 自动现金赎回，无需操作。彭博 Athanasios Psarofagis 口径：美国自 2021 年底累计发行近 200 只加密 ETF，在运行约 170 只、AUM 约 750 亿美元、年管理费约 3.47 亿美元，其中约三分之二管理费不到 30 万美元（单只 ETF 运营盈亏平衡线），合计资产占比不足 2%。TXXD 规模仅剩 125 万美元、TCAN 681 万美元。
+   Why it matters: 1 月 4 日前不卖就只能等 1 月 8 日按 NAV 强制赎回，杠杆份额的震荡损耗不可收回。
+   https://www.techflowpost.com/newsletter/151119/21shares-closure-liquidation-six-us-etfs
 
-3. *Sberbank 在手机银行里直接开加密钱包，今日起可买卖 BTC/ETH*
-   12-24 起俄罗斯最大银行在 Sberbank Online 内上线加密交易，客户无需另装 App 即可开户、过投资者测试、买卖 BTC 与 ETH；Android 与网页版先行，iOS 后续。2027 年初加 USDT 与外部钱包充提，累计已收超 4 万份开户申请。
-   Why it matters: 俄罗斯 12-01 才让加密交易合法化，三周内最大的国有银行把入口装进了主 App--非合格投资者年额度上限 30 万卢布是唯一的闸。
-   https://www.techflowpost.com/newsletter/151092/sberbank-opens-crypto-trading-btc-eth
+2. *Onyx 拦住 99.85% 的 XCN 外流，确认损失仅 2.92 万美元*
+   12-24 12:06Z 起攻击者利用 Onyx 验证者软件中一个此前未知的漏洞，未授权转移 11 个智能合约（含质押合约与 wXCN）资产，涉及逾 60 亿枚 XCN。桥支付 13:13Z 暂停、13:34Z 关闭全部提交路径后未再出现未授权转移：64.7 亿枚仍在桥托管、1.607 亿枚在攻击者地址被控，仅 997.5 万枚 XCN 加 4,987.50 USDC 抵以太坊。初步归因：继承自 Hedera Token Service 的 NFT 版税机制。Upbit 已暂停以太坊侧 XCN 充提，桥在修复与独立审查完成前不恢复。
+   Why it matters: 把「疑似 1,700 万美元」压到「确认 2.92 万美元」，根因是抄来的代码，同源分叉的链都该自查。
+   https://www.techflowpost.com/newsletter/151136/onyx-security-incident-update-xcn-exploit-contained
 
-4. *乌克兰加密法生效日定在 2027-07-01：净利 18% 所得税 + 5% 军事税，旧持仓可走 10% 销售额*
-   泽连斯基于 12-23 签署，议会 11-25 以 271 票通过。核心条款 2027-07-01 起施行；法前持仓者在 2028 年底前卖出换法币可按销售额 10% 计税；币币互换不征税、亏损可结转。监管拆分：国家银行管单一法币锚定稳定币与法币兑换，国家证券委员会管其余。
-   Why it matters: 这是乌克兰第一次把税率写死（此前 2022 年法律因税改未落地而从未生效），且承诺 2027-03 底前按 IMF 要求再修法。
-   https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law
+3. *DTCC 可代币化证券从 34 只扩到逾 100 只*
+   代币化服务 2026-10-28 正式上线，源于一年前 SEC 向子公司 DTC 发出的不行动函。合格 DTC 参与机构提交转换指令，即可把传统账户中的证券权益铸成 DTC 注册钱包里的代币，支持 7×24 钱包间转移；目前只接 Canton Network 与 Hyperledger Besu 两条链。
+   Why it matters: 托管层自己做代币化且只认两条许可链，公链在这条通道上的位置比 ETF 更窄。
+   https://www.techflowpost.com/newsletter/151133/dtcc-tokenization-service-securities-over-100
 
-5. *Ondo 与 Mizuho 旗下 Asset Management One 签 MOU，探索日本 ETF 代币化*
-   双方将探索把日本 ETF 及其他投资产品上链，只面向美日之外的合格投资者。AM One 是 Mizuho 与 Daiichi Life 的合资，2026-03 口径约 $5,000 亿 AUM、500+ 基金；Ondo 有 460+ 代币化股票与 ETF，2026 年内 TVL 破 $10 亿。无产品、无公链、无时间表。
-   Why it matters: 只是 MOU，但对象是日本最大的 ETF 管理方之一--Ondo 的 SBI（7 月）、Hanwha（12 月）已连成同一条亚洲机构路线。
-   https://www.theblock.co/news/business/2026-12-24-ondo-finance-mizuho-mou-456681
+4. *DeDust 恢复路由，3,099 个 r1 旧池仍被排除*
+   r1 合约的 3,099 个旧版池资金仍在池内、暂不参与路由；r2 的 7,376 个池合约层未受影响、已从界面下线、预计 48 小时内恢复；r3 正常。恢复旧池须与 TON Core 合作并经验证者投票，预计 2027-01 全面恢复。
+   Why it matters: 池没被盗但被隔离，做市方要按合约版本而非 TVL 判断自己是否在风险池里。
+   https://www.techflowpost.com/newsletter/151148/dedust-restores-routing-service-3099-cpmm-v2-pools-still-paused
 
-*Also worth a glance:* Blockaid 报 Butter Network Router V3 跨链授权盗取约 $280 万 / 179 个钱包、攻击仍在持续，Tron 侧另约 $37.2 万 · Coinbase 把 2028 年底稳定币市值中位数从约 $1.2 万亿下调到 $4,800 亿（2027 年底 $3,700 亿）· TRM Labs：2026 年流入受制裁实体的加密资金降 32% 至 $599 亿，但剔除俄罗斯 A7A5 后反升 3% 至 $427 亿；制裁指定 73 项、同比 +70% · SOL Strategies 自 9 月减持约 35% SOL（464,635 → 约 302,000 枚），年报亏 C$1.02 亿，仍欠 DeFi 贷方约 $740 万
+*Also worth a glance:* Injective 提交 IIP-729 拟建首个公开后量子测试网 Frontier（八家外媒交叉，具体算法与生效范围未核到，故未进主项）· Butter Network Router V3 损失升至约 320 万美元（前值 280 万 / 179 钱包，另有 Tron 侧 37.2 万），属 12-24 已报事件的数字更新
