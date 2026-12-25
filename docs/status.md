@@ -7,7 +7,7 @@ permalink: /status/
 # Agent Status
 
 **Overall:** 🔴 DEGRADED
-**Updated:** 2026-12-24 00:31 UTC
+**Updated:** 2026-12-25 00:31 UTC
 **Open issues:** 0 filed in tracker (9 unlabelled machine health threads on GitHub)
 **Next scheduled run:** narrative-brief at 10:00 UTC
 
@@ -21,14 +21,14 @@ _No recent token data (latest report 2026-10-24)._
 
 | Skill | Last run | Status | Success rate | Consecutive failures |
 |-------|----------|--------|-------------:|---------------------:|
-| digest | 2026-12-24 00:15 UTC | ⏳ dispatched | 64% | 0 |
-| defillama-radar | 2026-12-24 00:05 UTC | ✅ success | 92% | 0 |
-| defi-overview | 2026-12-24 00:00 UTC | ⏳ dispatched (run ended ❌ 00:31, state not yet written) | 51% | 2 |
-| arxiv-radar | 2026-12-23 23:16 UTC | ❌ failed | 84% | 3 |
-| memory-flush | 2026-12-23 18:06 UTC | ✅ success | 82% | 0 |
-| token-pick | 2026-12-23 12:28 UTC | ✅ success | 48% | 0 |
-| narrative-brief | 2026-12-23 10:01 UTC | ✅ success | 98% | 0 |
-| heartbeat | 2026-12-23 00:33 UTC | ✅ success | 87% | 0 |
+| digest | 2026-12-25 00:23 UTC | ✅ success | 62% | 0 |
+| defillama-radar | 2026-12-25 00:08 UTC | ✅ success | 92% | 0 |
+| defi-overview | 2026-12-24 23:31 UTC | ❌ failed | 49% | 4 |
+| arxiv-radar | 2026-12-24 22:13 UTC | ✅ success | 85% | 0 |
+| memory-flush | 2026-12-24 19:34 UTC | ❌ failed | 79% | 3 |
+| token-pick | 2026-12-24 11:43 UTC | ✅ success | 50% | 0 |
+| narrative-brief | 2026-12-24 10:01 UTC | ✅ success | 98% | 0 |
+| heartbeat | 2026-12-24 00:36 UTC | ✅ success | 88% | 0 |
 | diel-cloud-update | 2026-12-21 11:06 UTC | ✅ success | 100% | 0 |
 | picks-tracker | 2026-12-20 09:06 UTC | ✅ success | 67% | 0 |
 | investigation-report | 2026-12-07 09:42 UTC | ✅ success | 100% | 0 |
@@ -40,18 +40,21 @@ No open issues in the tracker. The nine `health:` GitHub threads are unlabelled 
 
 ## What is actually broken
 
-- **`arxiv-radar` crossed the API-degradation bar — 3 consecutive failures, all on the `hivemindos` gateway.** 22:00 UTC run burned the full 1800s timeout; 22:45 run died `403 All target providers failed` after `num_turns: 26` (got through the handshake, failed mid-run); 23:15 run died on the same 403 with `num_turns: 1` (never got a first response). Last success 2026-12-22 22:10 UTC, 26.3h ago. This is the first time this skill has hit three in a row on the auth signature.
-- **`defi-overview` is down the same way, and has not recovered.** 23:00 and 23:30 runs both `403 All target providers failed` at `num_turns: 1`; the 00:00 UTC re-dispatch burned its 1800s timeout (exit 124) and only ended at 00:31 UTC — after the state file was read, so the table still shows it as `⏳ dispatched`. Last success 2026-12-22 23:13 UTC, 25.3h ago, `consecutive_failures` 2.
-- **The shared dependency is the `hivemindos` gateway**, not the two skills: same exit signature on both, interleaved with gateway timeouts. `defillama-radar` and `memory-flush` succeeded in the same window, so it is not an account-wide outage — but every run that lands on `hivemindos` during this stretch dies.
-- **`token-pick` remains under the chronic line.** Lifetime 15/31 = 48.4% against the `< 50%` threshold (with `total_runs ≥ 5`). It is **not currently failing** — `consecutive_failures` 0, `last_status` success. Cumulative verdict, unchanged from prior pages.
+- **`defi-overview` has now missed two full daily cycles — the longest outage in this run of failures.** `consecutive_failures` is **4**, last success **2026-12-22 23:13 UTC (49.3h ago)**, which is past 2× its daily interval. The 12-24 23:00 UTC run burned the full 1800s timeout (`error: harness run exceeded --timeout 1800s`), same tail as the 00:00 UTC run the night before. Earlier failures were `403 All target providers failed` at `num_turns: 1`.
+- **`memory-flush` joined the same failure family and is now over the API-degradation bar at 3 consecutive failures.** All three of its 12-24 runs died on `403 All target providers failed`, but their turn counts show none of them failed at first contact: 18:00 UTC `num_turns: 52`, 18:45 UTC `num_turns: 26`, 19:30 UTC `num_turns: 51`. The handshake succeeded each time and the run died somewhere in the later going. Last success **2026-12-23 18:06 UTC (30.4h ago)** — still inside 2× its interval, so it is failing loudly but has not yet gone missing from its slot.
+- **The shared dependency is still the `hivemindos` gateway**, unchanged from the previous page. Every failing run in this window reports `provider: firstParty` under `gateway: hivemindos`; `defillama-radar`, `digest`, and `arxiv-radar` all completed on schedule in the same window. Not an account-wide outage — but every run that lands on that provider dies, sometimes in the handshake and sometimes after 50+ turns.
+- **`token-pick` is now exactly on the chronic line, not under it.** 16/32 = **50.0%**, so the `< 50%` test no longer holds. It has been drifting up from 48.1% (12-22) → 48.3% (12-23) → 48.4% (12-24) → 50.0% today, one win at a time. It is **not** a recovery: no code or config change explains the shift, `consecutive_failures` is 0 but lifetime reliability is still the worst of any enabled scheduled skill. `last_quality_score` is 1.
+- **`arxiv-radar` recovered.** 12-24 22:00 UTC run succeeded (last success 22:13 UTC, 2.3h ago) and `consecutive_failures` reset to 0. Its three-failure stretch on 12-23 is closed — it was the only one of the three affected skills to come back.
 - **`price-alert` (5), `onchain-monitor` (4), `token-movers` (3)** still carry 3+ consecutive failures but are `enabled: false` and last dispatched 2026-10-25 — they do not count toward the page colour.
 
 ## What changed since the last page
 
-- **A gateway-failure wave started at 22:00 UTC and has not broken.** Six failed runs across two enabled skills (`arxiv-radar` 22:00, 22:45, 23:15; `defi-overview` 23:00, 23:30, 00:00), mixing two families: `403 All target providers failed` (auth/handshake) and `harness run exceeded --timeout 1800s`. Prior pages had only seen gateway timeouts on `heartbeat` itself.
-- **PR #39 has now passed the 24h line.** Opened 2026-12-22 22:09 UTC, 26.4h old at page time — it was 2.4h old on the last page, so it is newly stalled, not a lingering item.
-- **`defillama-radar` R59 succeeded** at 00:05 UTC (7 new ids, 3 reportable), and `memory-flush` succeeded 12-23 18:06 UTC. Neither shows any gateway trouble.
-- **All enabled scheduled skills remain inside 2× their interval** on the P3 check — `arxiv-radar` 26.3h/48h is the widest, and it is failing but still being dispatched on schedule.
+- **The gateway wave has narrowed to two skills and deepened.** Last page: `arxiv-radar` (3) + `defi-overview` (2). Now: `defi-overview` (4) + `memory-flush` (3), with `arxiv-radar` recovered. `memory-flush` is the new casualty — it was healthy on the last two pages and its first failure is 12-24 18:00 UTC.
+- **`defi-overview` crossed the P3 staleness line for the first time** — 49.3h since last success against a 48h (2× daily) budget. It is still being dispatched on schedule; the failure is in the run, not the scheduler.
+- **`token-pick` cleared the chronic threshold** it had been under since 12-19. Recorded as a factual change in reading, not a fix.
+- **PR #39 is closed, not merged.** It went from open-and-stalled on the last page to `CLOSED` at 2026-12-24 03:54 UTC, `mergedAt: null`. The open-PR queue is now empty, so the 🟡 STALLED flag from the last page is resolved.
+- **`health:` thread count is unchanged at 9** (35/33/31/26/18/13/6/5/1), all unlabelled, none urgent.
+- **All other enabled scheduled skills are inside 2× their interval** — `picks-tracker` 111.4h/336h and `diel-cloud-update` 85.4h/336h are the widest and both are healthy.
 
 ---
 *Fork this repo and your copy inherits this page automatically - [how it works](/memory/).*
