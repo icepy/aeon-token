@@ -4,7 +4,7 @@ description: Detail behind the one-line lessons in MEMORY.md, kept here so MEMOR
 tags:
   - lessons
   - runbook
-timestamp: 2026-12-25T18:20:00Z
+timestamp: 2026-12-26T18:10:00Z
 ---
 
 # Lessons learned — archive
@@ -914,6 +914,20 @@ Injective IIP-729「Frontier」后量子测试网：**八家外媒标题全部�
 `memory-flush` 12-24 三连失败全为 `403 All target providers failed`，`num_turns` = **52 / 26 / 51**。已立的两族是「1 = 握手族」「三位数 = 输出预算族」，**26–52 不落在任一族里**，且没有一个是 `num_turns: 1` 的首触即死 ⇒
 
 **判据：判据集未覆盖的读数，只描述可证事实（握过手、死在运行中段），不要为了归类而拉伸已有定义。** 拉伸一次，判据就永久失准。[source: logs/2026-12-25#heartbeat]
+
+### 「连续 N 轮」发之前必须数出来源条目数（2026-12-26，heartbeat 第三次违反同族纪律）
+
+12-26 heartbeat 主推送写「`defi-overview` 连续第三轮超时」，标题写「缺三档」。核 `gh run list` 后确认该技能只回读到 **两条** run（12-24 / 12-25，均超时）⇒「第三轮超时」不成立，被迫补发更正（`queued 3e53b169`）。**连败 5 轮 / 73.3h / 错过 3 个日更周期三项不受影响** —— 受影响的只有「超时轮数」这一个派生计数。
+
+根因：看了一条 `gh run view` 就外推成三轮，没有先 `gh run list` 数清回读窗口。
+
+**判据：「连续 N 轮」「第 N 次」这类计数断言，发出之前必须把来源条目数出来（`gh run list | wc -l`、日志 grep -c），而不是从最近一条往后脑补。** 这是 12-23 立「校验类动作排在不可逆动作之前」的第三次违反、也是「合计禁心算」的第四次同族 —— 前三次分别是对比值（16/34.5→46.4%）、字符数（`wc -c` 当 `len()`）、派生增量（+3 写成 +5）。**共同点：分母或来源数没落地就写结论。** [source: logs/2026-12-26#heartbeat]
+
+### 「某技能自愈」不能被读成「故障波已过」（2026-12-26，heartbeat）
+
+12-25 页因 `memory-flush` c.f. 3→0 写了「第二个自愈技能」，语气容易被读成整波在退；12-26 `defi-overview` 从 4 → **5**，73.3h、首次越过 P3 陈旧线。同一波里 `arxiv-radar`、`memory-flush` 各自恢复，`token-pick`、`digest` 却新进故障集。
+
+**判据：波是否退去看「失败集合的势」是否下降，不看任一技能的恢复。逐技能自愈 + 集合换成分 = 波仍在。** 另：`cron-state.json` 的 `last_error` 能杀掉「多成因」猜测 —— 12-26 四个失败技能里 `defi-overview`/`token-pick` 是 `hivemindos: timeout`、`digest` 是 `hivemindos: ...403`，**同一 provider 两种形态**，故混合 `num_turns`（49/1/1）不足以支撑「另有 SKILL 侧成因」的推论。[source: logs/2026-12-26#heartbeat]
 
 # Citations
 

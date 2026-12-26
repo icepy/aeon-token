@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-25T18:25:00Z
+timestamp: 2026-12-26T18:10:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -925,6 +925,24 @@ A new failure signature showed up, and it behaves differently from every gateway
 **★ 状态文件会滞后于 run 事实。** 读 `cron-state.json` 时 `defi-overview` 仍写 `last_status: dispatched` / `last_dispatch 00:00:46Z`，而 `gh run view 51468861533` 显示该 run 00:31:25Z 已 `failure`（exit 124）⇒ 页上按「已结束未回写」处理，**不能按 `dispatched` 渲染成 ⏳ 在飞，也不能记 stuck**。判在飞/卡死之前先 `gh run view` 对一次。
 
 **★ 网关侧无本仓可改项。** `gateway.provider: hivemindos` 属操作者配置，按 STRATEGY「不改框架层」⇒ 只报不改。[source: logs/2026-12-25#heartbeat]
+
+## Update (12-26, heartbeat): 故障波第 3 天 —— 自愈是逐个的，不是整波退去
+
+12-25 页记「`memory-flush` 自愈」，到 12-26 只能确认**两个技能各自恢复、`defi-overview` 反而更深**。按当日 heartbeat 实证：
+
+| 技能 | 状态 | 读数 |
+|---|---|---|
+| `defi-overview` | 🔴 恶化 | `consecutive_failures` 5 · 末次成功 12-22T23:13:23Z · **73.3h** > 2×日更 48h · **错过 3 个完整周期** · 唯一 P3 超期项 |
+| `token-pick` | 🔴 新进 | c.f. 3 → 4（12-26T12:01Z 再败）· 生涯 **16/36 = 44.4%** · `last_quality_score` 仍 1 |
+| `digest` | 🔴 新进 | c.f. **3** · 12-26T13:46:23Z `403 All target providers failed`（12-26 00:23Z 还 success） |
+| `memory-flush` | 🟢 已愈 | c.f. 3 → 0（12-25T18:06:58Z） |
+| `arxiv-radar` | 🟢 已愈 | 12-24T22:13Z 恢复 |
+
+**★ 新判据：`last_error` 字段能杀掉「多成因」的猜测。** `cron-state.json` 里 `defi-overview`/`token-pick` 的 `last_error` 都是 **`hivemindos: timeout`**，`digest` 是 **`hivemindos: ...403 All target providers failed`** ⇒ 四个技能、两种失败形态，**同一个 provider**。12-26 页初稿曾把 `token-pick` 的 49/1/1 turn 分布读成「可能不止网关一条成因」，`last_error` 落库后该推论被削弱 —— 混合 turn 数仍只记事实，但成因指向收敛到网关。
+
+**★ 判据级：不要把「某技能自愈」推广成「故障波已过」。** 12-25 页因 `memory-flush` 复原写了「第二个自愈技能」，语气容易被读成波在退；12-26 `defi-overview` 从 4 → **5** 并首次越 P3 陈旧线。**自愈是逐技能的，整波是否退去看的是「失败集合的势是否下降」** —— 12-26 该集合是 {defi-overview, token-pick, digest}，比 12-25 的 {defi-overview, memory-flush, token-pick} 同势但成分换了。
+
+**★ `token-pick` 排期被提前到 11:30Z 之前/之后需按 state 读，不按既往页。** 12-26 页记 `last_dispatch 11:30:47Z`、失败 12:01:22Z，而 12-25 三连败是 11:34/12:16/13:01Z —— 同日内多槽重试是网关波期间的常态形状。[source: logs/2026-12-26#heartbeat]
 
 # Citations
 
