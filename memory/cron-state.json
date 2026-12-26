@@ -139,15 +139,15 @@
   },
   "digest": {
     "last_dispatch": "2026-12-26T00:15:43Z",
-    "last_status": "dispatched",
-    "last_success": "2026-12-25T00:23:14Z",
-    "total_runs": 58,
-    "total_successes": 34,
+    "last_status": "success",
+    "last_success": "2026-12-26T00:23:31Z",
+    "total_runs": 59,
+    "total_successes": 35,
     "total_failures": 24,
-    "consecutive_failures": 3,
+    "consecutive_failures": 0,
     "success_rate": 0.59,
-    "last_error": "hivemindos: timeout",
-    "last_quality_score": 4,
+    "last_error": null,
+    "last_quality_score": 5,
     "last_failed": "2026-12-25T14:01:22Z"
   },
   "investigation-report": {
