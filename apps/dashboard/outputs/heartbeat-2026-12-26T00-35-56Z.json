@@ -1,0 +1,148 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat · 更正 (defi-overview 超时轮数)"
+      },
+      "children": [
+        "alert1",
+        "sep1",
+        "heading1",
+        "text1",
+        "heading2",
+        "stack_runs",
+        "text2",
+        "sep2",
+        "heading3",
+        "grid_stats",
+        "text_docs"
+      ]
+    },
+    "alert1": {
+      "type": "Alert",
+      "props": {
+        "title": "更正",
+        "message": "上一条 heartbeat（queued cbe72288）里写 defi-overview 的超时是「第三轮同族」，夸大了一轮。",
+        "type": "warning"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading1": {
+      "type": "Heading",
+      "props": {
+        "text": "更正说明",
+        "level": "h3"
+      }
+    },
+    "text1": {
+      "type": "Text",
+      "props": {
+        "text": "实际 `gh run list` 只回读到两条该技能的 run，连续两轮超时可证；更早的两轮 `403 @ num_turns:1` 已滑出查询窗口，成因不同族。",
+        "variant": "body"
+      }
+    },
+    "heading2": {
+      "type": "Heading",
+      "props": {
+        "text": "回读到的两条 run（连续两轮超时）",
+        "level": "h4"
+      }
+    },
+    "stack_runs": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_run1",
+        "badge_run2"
+      ]
+    },
+    "badge_run1": {
+      "type": "Badge",
+      "props": {
+        "text": "51861138475 · 12-25",
+        "variant": "outline"
+      }
+    },
+    "badge_run2": {
+      "type": "Badge",
+      "props": {
+        "text": "51682694361 · 12-24",
+        "variant": "outline"
+      }
+    },
+    "text2": {
+      "type": "Text",
+      "props": {
+        "text": "更早的两轮 `403 @ num_turns:1` 已滑出查询窗口，成因不同族。",
+        "variant": "muted"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "heading3": {
+      "type": "Heading",
+      "props": {
+        "text": "其余数字不变",
+        "level": "h4"
+      }
+    },
+    "grid_stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_losses",
+        "stat_last_success",
+        "stat_missed"
+      ]
+    },
+    "stat_losses": {
+      "type": "Stat",
+      "props": {
+        "label": "连败",
+        "value": "5",
+        "trend": "down"
+      }
+    },
+    "stat_last_success": {
+      "type": "Stat",
+      "props": {
+        "label": "末次成功 12-22T23:13Z",
+        "value": "73.3h",
+        "trend": "down"
+      }
+    },
+    "stat_missed": {
+      "type": "Stat",
+      "props": {
+        "label": "错过日更周期",
+        "value": "3",
+        "trend": "down"
+      }
+    },
+    "text_docs": {
+      "type": "Text",
+      "props": {
+        "text": "这几项与轮数无关，仍成立。docs/status.md 已按「两轮超时」改正。",
+        "variant": "caption"
+      }
+    }
+  }
+}
