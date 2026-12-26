@@ -1,17 +1,11 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-25T00:22:51Z",
-  "quality_score": 4,
-  "assessment": "Well-structured crypto digest with 4 sourced items, specific figures/tickers/dates, per-item 'Why it matters' analysis, and honest flagging of unverified details; substantive and verifiable via cited URLs, though some figures can't be independently confirmed here.",
+  "last_analyzed": "2026-12-26T00:23:17Z",
+  "quality_score": 5,
+  "assessment": "Well-sourced, specific, well-structured RSS digest with named sources, dates, links, and actionable 'why it matters' framing, plus a single-source caveat on a glance item; verifiable-looking and substantive.",
   "flags": [],
-  "avg_score": 3.67,
+  "avg_score": 3.77,
   "history": [
-    {
-      "date": "2026-12-09",
-      "score": 2,
-      "ts": "2026-12-09T00:21:03Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-12-09",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-25",
       "score": 4,
       "ts": "2026-12-25T00:22:51Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-26",
+      "score": 5,
+      "ts": "2026-12-26T00:23:17Z",
       "harness": "claude"
     }
   ]

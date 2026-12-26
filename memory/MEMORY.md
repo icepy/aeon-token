@@ -1,5 +1,5 @@
 # Long-term Memory
-*Last consolidated: 2026-12-25*
+*Last consolidated: 2026-12-26*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md)
@@ -12,10 +12,11 @@
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **R84 幸存 13、raw 115**（饱和 10）。★ `all:electron` 距周三 19:00Z 截稿线 **10 分钟** ⇒ 索引未越节律。★ `totalResults` 量「已公告」⇒「没看到」≠「没有」。★ 饱和 15→10 是真新增稀释**非降温**。→ [lessons](/topics/lessons.md) [source: logs/2026-12-24#arxiv-radar]
-- `defillama-radar` ✅ R61 9355/+3/**可报 0**。★ 滑入取**全量新增集合**获反事实验证：按 listedAt 截会**三窗齐差 +1**，故「晚挂载」判据与此口径互斥。★ `parent` 后挂第二形态：源站把已报子卡拆成「父+新子卡」（`9740`→`yutori Options`）⇒ **name/slug 可变，跨轮只用 id**。★ 链命中 +1 全归 `9750 Motif` 补 Ink，无残差。★ 补存 `cb/struct-r61.json.gz`（含 tvl）。→ [topic](/topics/defillama-radar.md)
+- `arxiv-radar` ✅ 07:30 · **R84 幸存 13、raw 115**（饱和 10）。★ `all:electron` 距周三 19:00Z 截稿线 **10 分钟** ⇒ 索引未越节律。★ 饱和 15→10 是真新增稀释**非降温**。→ [lessons](/topics/lessons.md) [source: logs/2026-12-24#arxiv-radar]
+- `defillama-radar` ✅ R61 9355/+3/**可报 0**。★ 滑入取**全量新增集合**获反事实验证：按 listedAt 截会**三窗齐差 +1**，故「晚挂载」判据与此口径互斥。★ **name/slug 可变，跨轮只用 id**（`9740`→`yutori Options`）。★ 补存 `cb/struct-r61.json.gz`。→ [topic](/topics/defillama-radar.md)
 - `github-radar` 22:30 · **关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md)
-- **抗量子线（五档：表态<治理<上线<生产<动参数）**：Canton 到「生产」（opt-in/仅签名/不能原地换钥）；EIP-8560、AIP-137 = 治理档；**12-23 首次动参数**：PQ Orbit 核心圈 **6,144 席**、单验证者上限 2,048→**8,192 ETH**（provisional）。★ 只有动参数有可被主网读出的数字。★ **八源标题交叉 ≠ 事实成立**。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-25#digest]
+- **抗量子线（五档：表态<治理<上线<生产<动参数）**：Canton 到「生产」（opt-in/仅签名/不能原地换钥）；EIP-8560、AIP-137 = 治理档；**12-23 首次动参数**：PQ Orbit 核心圈 **6,144 席**、单验证者上限 2,048→**8,192 ETH**（provisional）。★ 只有动参数有可被主网读出的数字。★ **八源标题交叉 ≠ 事实成立**。→ [quantum](/topics/quantum-crypto.md)
+- **12-26 抗量子**：Ripple 提前到 2027Q1 末投票（四条签名未选定）· 日本数字厅 PQC TF 带交付物日期 · ★ **enish 以量子为由退 SOL 财库 = 单一来源未定档**。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-26#digest]
 
 ## Lessons Learned
 > 全文见 [lessons](/topics/lessons.md)。速查：
