@@ -1,0 +1,114 @@
+{
+  "h_aq": {
+    "type": "Heading",
+    "props": {
+      "text": "抗量子",
+      "level": "h4"
+    },
+    "children": []
+  },
+  "t_aq": {
+    "type": "Text",
+    "props": {
+      "text": "upgrade by Dec 2027 63.0% vs broken by June 2027 7.0% ⇒ 市场当工程排期，不当生存威胁",
+      "variant": "body"
+    },
+    "children": []
+  },
+  "sep8": {
+    "type": "Separator",
+    "props": {
+      "orientation": "horizontal"
+    },
+    "children": []
+  },
+  "s_narr": {
+    "type": "Stack",
+    "props": {
+      "direction": "vertical",
+      "gap": "sm"
+    },
+    "children": [
+      "h_narr",
+      "b_n1",
+      "b_n2",
+      "b_n3",
+      "b_n4"
+    ]
+  },
+  "h_narr": {
+    "type": "Heading",
+    "props": {
+      "text": "叙事状态",
+      "level": "h3"
+    },
+    "children": []
+  },
+  "b_n1": {
+    "type": "Badge",
+    "props": {
+      "text": "抗量子 peak→rising（ZEC 7d +18.24%，同一条 Anthropic 线索二次点燃）",
+      "variant": "default"
+    },
+    "children": []
+  },
+  "b_n2": {
+    "type": "Badge",
+    "props": {
+      "text": "链上需求缺席 fading→peak（性质改为低位横盘）",
+      "variant": "default"
+    },
+    "children": []
+  },
+  "b_n3": {
+    "type": "Badge",
+    "props": {
+      "text": "新立「BTC 单极领涨」rising",
+      "variant": "outline"
+    },
+    "children": []
+  },
+  "b_n4": {
+    "type": "Badge",
+    "props": {
+      "text": "ETH 相对强度回归：本轮终结",
+      "variant": "secondary"
+    },
+    "children": []
+  },
+  "sep9": {
+    "type": "Separator",
+    "props": {
+      "orientation": "horizontal"
+    },
+    "children": []
+  },
+  "s_footer": {
+    "type": "Stack",
+    "props": {
+      "direction": "vertical",
+      "gap": "sm"
+    },
+    "children": [
+      "alert_ws",
+      "t_src"
+    ]
+  },
+  "alert_ws": {
+    "type": "Alert",
+    "props": {
+      "title": "websearch=fail",
+      "message": "两次 400，第十九轮 · 已用 Google News RSS 交叉",
+      "type": "warning"
+    },
+    "children": []
+  },
+  "t_src": {
+    "type": "Text",
+    "props": {
+      "text": "源：coingecko=ok defillama=ok fng=ok polymarket=ok | var: none",
+      "variant": "muted"
+    },
+    "children": []
+  }
+}

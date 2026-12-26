@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-22T23:13:02Z",
-  "quality_score": 4,
-  "assessment": "Dense, self-critical one-pass read that covers every element of the skill's job — TVL/chains with settled-bucket discipline, movers, fees, DEX volume, stables, real vs incentive yield, macro/breadth/F&G, and prediction markets — and passes internal arithmetic checks (ETH/BTC −2.47% correctly reconciles +5.45% ETH against +8.18% BTC); minor deduction for an unexplained breadth mismatch (14/14 at top vs 16/20 in macro) and an eyebrow-raising 31.10% 'sustainable base' APY, with the narrative-only catalyst appropriately hedged rather than asserted.",
+  "last_analyzed": "2026-12-26T23:11:21Z",
+  "quality_score": 5,
+  "assessment": "Complete, well-structured one-pass crypto read: delivers regime take with explicit conviction, TVL with settled-vs-in-progress bucket discipline, cross-validated movers, fees/DEX fundamentals, stablecoins, ranked real and incentive yields, macro, prediction markets, and narrative states - all with a source-status footer, caveats, and self-correction of a prior snapshot.",
   "flags": [],
-  "avg_score": 4.1,
+  "avg_score": 4.13,
   "history": [
-    {
-      "date": "2026-11-09",
-      "score": 4,
-      "ts": "2026-11-09T00:45:42Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-11",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-22",
       "score": 4,
       "ts": "2026-12-22T23:13:02Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-26",
+      "score": 5,
+      "ts": "2026-12-26T23:11:21Z",
       "harness": "claude"
     }
   ]
