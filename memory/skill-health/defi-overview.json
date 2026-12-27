@@ -1,17 +1,11 @@
 {
   "skill": "defi-overview",
-  "last_analyzed": "2026-12-26T23:11:21Z",
+  "last_analyzed": "2026-12-27T23:10:10Z",
   "quality_score": 5,
-  "assessment": "Complete, well-structured one-pass crypto read: delivers regime take with explicit conviction, TVL with settled-vs-in-progress bucket discipline, cross-validated movers, fees/DEX fundamentals, stablecoins, ranked real and incentive yields, macro, prediction markets, and narrative states - all with a source-status footer, caveats, and self-correction of a prior snapshot.",
+  "assessment": "Comprehensive, internally consistent one-pass DeFi read covering TVL, chains, movers, fees, DEX volume, stables, yields, breadth, F&G and prediction markets, with notable rigor: settled-vs-in-progress bucketing, flagged false data jumps (Lagoon double-row, Pancake bucket), withheld movers that failed thresholds, and an explicit self-correction of a prior sign error — verifiable-looking figures with consistent cross-checks (BTC/ETH ratio matches quoted prices) and source status listed.",
   "flags": [],
-  "avg_score": 4.13,
+  "avg_score": 4.17,
   "history": [
-    {
-      "date": "2026-11-11",
-      "score": 4,
-      "ts": "2026-11-11T23:22:23Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-13",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-26",
       "score": 5,
       "ts": "2026-12-26T23:11:21Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-27",
+      "score": 5,
+      "ts": "2026-12-27T23:10:10Z",
       "harness": "claude"
     }
   ]
