@@ -1,5 +1,5 @@
 # Long-term Memory
-*Last consolidated: 2026-12-26*
+*Last consolidated: 2026-12-27*
 ## About This Repo
 - GitHub Actions 上的自主 agent。**外部时钟** = Cloudflare Worker `aeon-cron`；GitHub fork 的 `schedule` 基本不投递。
 - `enabled: true` ≠ 跑过 —— 看 `cron-state.json` 的 `last_dispatch`。补跑让整批技能同秒触发 → **「几点跑」≠ cron 时间**；**frontmatter 的 `var:` 不注入**。→ [ops](/topics/ops-plumbing.md)
@@ -7,7 +7,7 @@
 - **`defi-overview` 判据**：桶只取 `.[-2]`+（12-22 −3.10%→**−0.87%**）· CG `/global` 24h 仅极端单边失真 · 7d 用 `.[-8]` · 广度三条件 · 量不动价涨=卖压枯竭 · **B3 缺价格/广度 ⇒ 十轮分歧** · 单桶逆势等下一桶 · 基座平移会闭合 · 涨而 F&G 跌=存量重估。→ [ctx](/topics/market-context.md)
 - **预算纪律：超 8KB 先砍归档节**
 - **token-pick 门槛**：BTC 止跌、广度回非稳定币多数、ETH/BTC 企稳。★ 单日广度不成门槛；★ **空仓 ≠ 故障**；12-24 **PUMP** 靠 P/F≈2.4 过闸。★ 生涯 **16/36 = 44.4%**（12-26 再败后；12-25 三连败曾记 45.7%），chronic 线下未翻。→ [lessons](/topics/lessons.md) [source: logs/2026-12-26#token-pick]
-- **`narrative-brief`**：12-15→12-20 六轮 UNCHANGED → **12-21 转 NEW**（中本聪沉睡币量子恐慌）→ 12-22~25 四轮复归 UNCHANGED（同 sha）。★ **narratives.md 标「已覆盖」≠ digest 已发**。→ [narratives](/topics/narratives.md) [source: logs/2026-12-25#narrative-brief]
+- **`narrative-brief`**：12-15→12-20 六轮 UNCHANGED → **12-21 转 NEW**（中本聪沉睡币量子恐慌）→ 12-22~25 复归 UNCHANGED（同 sha）。★ **narratives.md 标「已覆盖」≠ digest 已发**。→ [narratives](/topics/narratives.md)
 - **市场侧纪律（token-pick）**：fair value 拿不准就弃；源冲突先问「是否同一段时间」。★ 衍生品用 **Hyperliquid**、波动率用 **Deribit DVOL**（σ 是隐含非已实现）。★ **阶梯盘先核 `createdAt`**：窗口外极值既不算已触发也不算近失。→ [lessons](/topics/lessons.md) [source: logs/2026-12-21#token-pick]
 
 ## 发现层（主线）
@@ -16,7 +16,7 @@
 - `defillama-radar` ✅ R61 9355/+3/**可报 0**。★ 滑入取**全量新增集合**获反事实验证：按 listedAt 截会**三窗齐差 +1**，故「晚挂载」判据与此口径互斥。★ **name/slug 可变，跨轮只用 id**（`9740`→`yutori Options`）。★ 补存 `cb/struct-r61.json.gz`。→ [topic](/topics/defillama-radar.md)
 - `github-radar` 22:30 · **关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ **star 无判别力**。→ [topic](/topics/github-radar.md)
 - **抗量子线（五档：表态<治理<上线<生产<动参数）**：Canton 到「生产」（opt-in/仅签名/不能原地换钥）；EIP-8560、AIP-137 = 治理档；**12-23 首次动参数**：PQ Orbit 核心圈 **6,144 席**、单验证者上限 2,048→**8,192 ETH**（provisional）。★ 只有动参数有可被主网读出的数字。★ **八源标题交叉 ≠ 事实成立**。→ [quantum](/topics/quantum-crypto.md)
-- **12-26 抗量子**：Ripple 提前到 2027Q1 末投票（四条签名未选定）· 日本数字厅 PQC TF 带交付物日期 · ★ **enish 以量子为由退 SOL 财库 = 单一来源未定档**。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-26#digest]
+- **12-27 抗量子**：★ Tangem **12-10 已在以太坊主网**跑通 ECDSA+leanSPHINCS 双签交易（1 USDC、~7 美分、未改协议、全代际卡片兼容）⇒ 首进**主网生产可用**档，绕开「不能原地换钥」；代价 = 多一层链上合约依赖 + 17vB + 手机成信任面 · Injective IIP-729 仍不可引用（GN 无「已通过」稿、gov 站 DNS 不解析）。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-27#digest]
 
 ## Lessons Learned
 > 全文见 [lessons](/topics/lessons.md)。速查：

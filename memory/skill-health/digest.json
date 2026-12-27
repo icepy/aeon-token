@@ -1,17 +1,11 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-26T00:23:17Z",
+  "last_analyzed": "2026-12-27T00:24:09Z",
   "quality_score": 5,
-  "assessment": "Well-sourced, specific, well-structured RSS digest with named sources, dates, links, and actionable 'why it matters' framing, plus a single-source caveat on a glance item; verifiable-looking and substantive.",
+  "assessment": "Substantive, well-sourced digest with four dated items, explicit conflicting-source handling (Lido protocol vs on-chain figures), single-source caveats, and actionable 'why it matters' context; URLs and specific figures are attributed and plausible.",
   "flags": [],
-  "avg_score": 3.77,
+  "avg_score": 3.8,
   "history": [
-    {
-      "date": "2026-12-09",
-      "score": 4,
-      "ts": "2026-12-09T12:21:56Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-12-10",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-26",
       "score": 5,
       "ts": "2026-12-26T00:23:17Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-27",
+      "score": 5,
+      "ts": "2026-12-27T00:24:09Z",
       "harness": "claude"
     }
   ]

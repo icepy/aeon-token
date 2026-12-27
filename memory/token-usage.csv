@@ -610,3 +610,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-26,memory-flush,claude-opus-5-5,91033,34008,4589056,0
 2026-12-26,arxiv-radar,claude-opus-5-5,35909,22834,1219840,0
 2026-12-26,defi-overview,claude-opus-5-5,127387,117182,11454592,0
+2026-12-27,digest,claude-opus-5-5,100354,85260,6406656,0
