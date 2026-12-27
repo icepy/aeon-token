@@ -1,29 +1,30 @@
+⚠️ digest 更正 · 12-27 · 修正 TL;DR 与两处 Why 行
+
 *rss - 2026-12-27*
 
-_TL;DR: 抗量子从「提案档」跳到「生产档」--Tangem 用链上合约双签在以太坊主网跑通真实交易，不等 2027 的协议升级；同日 Lido 把 Launchnodes 从外部监测口径收敛为协议方自认。_
+_TL;DR: 隔夜一场横跨九条链的批量盗币把 800 ETH 打进 Tornado，同日 PlatON 七轮公告后只从 90.08 亿枚增发 LAT 里销毁了 27.48 亿 -- 两件事都是「钱已经动了」。_
 
-1. *Tangem 在以太坊主网完成抗量子交易，现有卡片无需更换*
-   12 月 10 日主网转出 1 USDC，须 ECDSA 与后量子 leanSPHINCS 两个签名同时通过链上合约校验才放款，成本约 7 美分，未改动以太坊协议。后量子私钥由卡片熵在手机隔离环境按需重建，签完即擦除；全代际卡片与戒指均支持，靠 App 更新开放，以太坊为首个支持网络。
-   为何重要: 以太坊协议级抗量子目标在 2027 上半年，这条让应用层先于协议层落地--硬件钱包用户今天就能绕开 secp256k1 单点，代价是多一个签名与一份链上合约依赖。
-   https://tangem.com/en/blog/post/quantum-resistant-transactions/
+1. *九链批量盗币，已追踪 143 万美元，800 ETH 已进 Tornado*
+   Blank 与慢雾追踪：12-26 晚 Solana / Ethereum / Base / BSC / Optimism / Polygon / Arbitrum / TRON / Bitcoin 同步被盗；截至 12-27 05:45Z 追踪涉案超 143 万美元，其中 800 ETH（约 126.1 万美元）已转入 Tornado。余弦称一条资金路径的起始地址出现在今年 8 月一宗约 2,500 万美元的盗币案中，建议排查受害者共性（如是否均用 iPhone 钱包）。
+   为什么重要：资金一旦进 Tornado 即不可追，可挽回窗口按小时计；同期报道里 2,500 万美元那宗走的是助记词/私钥泄露，本条成因未定。
+   https://www.techflowpost.com/newsletter/151350/slowmist-multi-chain-batch-theft-wallet-security-iphone-users
 
-2. *WSJ：朝鲜黑客攻入 Binance 两名高管电脑，持续近一年*
-   至少 5 名 Binance 员工（含 2 名高管）设备被入侵，其中一台存有机构客户托管平台的密钥，另取得护照、财务记录与密码。黑客借 Gemini/ChatGPT/Claude/Grok 为 1,400 余名受害者建「心理画像」，挑人冒充视频通话。另一组 TraderTraitor 于 10 月 29 日盗走 63 亿美元；FBI 11 月 12 日查封其云设施，服务器却到 12 月 12 日才下线，最后一周仍新增 50 余名受害者。
-   为何重要: Binance 称机构客户资产未受影响，但「密钥在个人电脑上」把交易所的安全边界从机房拉到了员工桌面。
-   https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856
+2. *PlatON 增发 90.08 亿枚 LAT，七轮公告后只销毁 27.48 亿*
+   第七次进展公告（非新事件）：约 90.08 亿枚 LAT 遭未经授权增发，主网已恢复运行，已销毁 27.48 亿枚，资产追回仍在进行。
+   为什么重要：按今日 LAT $0.0000834 折算，未销毁的约 62.6 亿枚仍对应约 52 万美元，且 LAT 全流通市值仅约 60 万美元 -- 增发量约为总市值的 1.26 倍，稀释压力尚未出清。
+   https://www.techflowpost.com/newsletter/151365/platon-burns-2-748-billion-lat-tokens-asset-recovery-ongoing
 
-3. *MiCA 登记册自查：1,051 条白皮书里 100 条链接失效或指错文件*
-   独立追踪者 Ryan King 在 11 月中查出 85 条死链、15 条指向非 MiCA 文档，占 9.5%。德国 BaFin 监管的 130 条 CASP 中逾 50 家是合作社银行；丹麦 Penning Financial Services 10 月从名单消失但仍持牌；VASPnet 统计 6 月 30 日 257 家持牌，ESMA 当时只列 243 家。
-   为何重要: 登记册是跨境合规的公开依据，匈牙利首家持牌 CASP 拖约 4 个月才上榜，期间只查 ESMA 的人会得出「匈牙利无持牌机构」。
-   https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout
+3. *ethrex v35.0.0 把 Glamsterdam 主网时间钉到 epoch 505600：2027-01-26 14:40:23 UTC*
+   Lambdaclass 于 12-24 发布的客户端版本（今日由 Vitalik 转发再度进入视野），正式排定 1-26 Amsterdam 升级的 epoch 与秒级时间戳，并把 EthrexDB v6 设为 Linux L1 snap 同步默认存储；v34.0.0 的 RocksDB 数据目录可原地打开、无需重同步。该版本对 L1 主网列为 mandatory。
+   为什么重要：本仓此前记 1-26 只到「日期」这一级（12-14/12-19/12-21 三处均记 Glamsterdam 2027-01-26）；本轮首次由客户端 release note 给出 epoch 505600 与秒级时间戳，且把 v35 对 L1 主网列为 mandatory -- 节点必须在此前完成迁移。
+   https://github.com/lambdaclass/ethrex/releases/tag/v35.0.0
 
-4. *Lido 把 Launchnodes 退出收敛为官方口径，并要其赔付*
-   Lido 12-26 治理更新自认：退出 1,144 个验证者、合计 259,596 ETH，其中 182,897 ETH 当前离线，迁移约 17 天，奖励损失约 421 ETH；stETH 年化收益率较 2.30% 基准降约 9 个基点。链上监测方 BlockPinned 口径为 1,164 个、约 185,305 ETH 离线、迁移约 20 天、最终损失估 320-340 ETH。**两组分母不同（协议自认 vs 链上监测），未相减也未互证。** 无密钥被访问、无罚没风险上升迹象。
-   为何重要: 前一日只能写「Lido 未确认 1,164」，今日首次拿到协议方数字与 stETH 持有人的收益影响--1,144/259,596 是唯一可引用的官方口径。
-   https://www.techflowpost.com/newsletter/151332/lido-assists-launchnodes-validator-exit-259596-eth-421-rewards
-   另一口径（BlockPinned / FinanceFeeds）: https://financefeeds.com/lido-faces-289-million-ethereum-validator-migration-after-launchnodes-security-breach/
+4. *Manta Pacific 停块约 8 小时后恢复，但交易所端未解冻*
+   Manta Network 称区块生产与 RPC 已全面恢复、用户资金安全；链上与交易所侧仍见冻结：Bithumb 暂停 MANTA 充提，后续报道称「恢复但链上核验不支持完全正常」。MANTA 现价 $0.0304，24h −1.42%。
+   为什么重要：L2 停机本身可恢复，交易所暂停充提才是用户实际受损的一侧 -- 两者恢复时点不同步。
+   https://www.techflowpost.com/newsletter/151338/manta-network-manta-pacific-block-production-rpc-services-restored
 
-*也值得一瞥：*
-- Manta Pacific 空块约 8 小时后恢复出块，Bithumb 期间暂停 MANTA 充提；多方链上复查称未完全回到常态 · https://www.techflowpost.com/newsletter/151291/manta-network-mainnet-block-halt-investigation-funds-unaffected
-- 阿联酋 Tahnoon 系基金捐出 World Liberty Financial 49% 股权（含拟设国民信托银行），参院 Blumenthal 限 1 月 4 日交文件 · https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863
-- 比特币供应公钥暴露比例 30 天由 35.94% 降至 27.12%（OnchainLens 单源） · https://www.techflowpost.com/newsletter/151309/bitcoin-supply-with-exposed-public-keys-falls-to-record-low
+*Also worth a glance:*
+- MOOAR 遭网络攻击，FSL 称无私钥/钱包泄露证据，核实损失自 2027-01-04 起全额赔付 · techflowpost.com/newsletter/151374
+- BTC 触 50,105 美元（24h +1.65%），ETH 破 1,600（+2.18%），SOL 60.00（+0.45%）· 12-27 08:00-12:00Z
+- 矿工投降：1 枚 BTC 成本约 6.7 万而市价约 4.9 万，算力降约 14%，难度本月已降 7.2%、预计再降约 6% · techflowpost.com/newsletter/151349

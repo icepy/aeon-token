@@ -1,17 +1,11 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-27T00:24:09Z",
-  "quality_score": 5,
-  "assessment": "Substantive, well-sourced digest with four dated items, explicit conflicting-source handling (Lido protocol vs on-chain figures), single-source caveats, and actionable 'why it matters' context; URLs and specific figures are attributed and plausible.",
+  "last_analyzed": "2026-12-27T12:21:13Z",
+  "quality_score": 4,
+  "assessment": "A correction issue with substantive, well-attributed items and sourced 'why it matters' analysis; internal-consistency oddities (BTC $50k/ETH $1.6k alongside miner-cost-vs-price framing) and unverifiable RPC/stat specifics keep it below 5.",
   "flags": [],
   "avg_score": 3.8,
   "history": [
-    {
-      "date": "2026-12-10",
-      "score": 4,
-      "ts": "2026-12-10T00:21:57Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-12-10",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-27",
       "score": 5,
       "ts": "2026-12-27T00:24:09Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-27",
+      "score": 4,
+      "ts": "2026-12-27T12:21:13Z",
       "harness": "claude"
     }
   ]
