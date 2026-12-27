@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-26T18:10:00Z
+timestamp: 2026-12-27T18:20:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -944,6 +944,23 @@ A new failure signature showed up, and it behaves differently from every gateway
 
 **★ `token-pick` 排期被提前到 11:30Z 之前/之后需按 state 读，不按既往页。** 12-26 页记 `last_dispatch 11:30:47Z`、失败 12:01:22Z，而 12-25 三连败是 11:34/12:16/13:01Z —— 同日内多槽重试是网关波期间的常态形状。[source: logs/2026-12-26#heartbeat]
 
+## Update (12-27, heartbeat): 故障集合「同势换成分」第二次实测
+
+12-27 页 `STATUS_PAGE=DEGRADED`。集合势仍为 3，成员从 12-26 的 {defi-overview, token-pick, digest} 换成 **{token-pick, narrative-brief, defillama-radar}** —— 出集两项（`defi-overview` 恢复、`digest` 恢复）、入集两项（`narrative-brief`、`defillama-radar`）。
+
+| 技能 | 状态 | 读数 |
+|---|---|---|
+| `token-pick` | 🔴 4 连败 | 末次成功 12-24T11:43:08Z（**60.8h**）· 12-26 run `51941449295` 尾部 `harness run exceeded --timeout 1800s` + `exit 124 is not a provider failure; not failing over` · 生涯 **16/36 = 44.4%** · **唯一既在 P0 又超 P3 线的 enabled 技能** |
+| `narrative-brief` | 🔴 新进 | 12-26 三轮全败（10:00:48Z / 10:30:51Z / 11:15:46Z）· 末轮 `provider failed: hivemindos: ... 403 All target providers failed` + `num_turns: 1` = **握手族** |
+| `defillama-radar` | 🔴 新进（state 未落库） | 12-27T00:00:46Z run `52028530507`：00:01:13Z `Routing through HivemindOS` → 00:31:13Z `timeout 1800s` → `exit 124`。★ `cron-state.json` 仍 `last_status: dispatched` / `last_failed: 2026-12-22` |
+| `defi-overview` | 🟢 已愈 | 12-26T23:00:48Z success，c.f. 5 → **0**，12-23/24/25 三日断档已回填；但 `48/97 = 49.48%` 仍在 chronic 线（<0.5 且 total_runs ≥ 5）下，保留为统计级 watch |
+
+**★ 判据级：`defi-overview` 恢复证明「按技能名看健康度」会漏掉波动的真实形状。** `narrative-brief` 12-26 页还是 94% 健康，一天后就进故障集；`defillama-radar` 同样。**同一 provider 上，健康度是逐轮抽样的，不是技能属性。** 12-26 页写的「某技能自愈 ≠ 故障波已过，要看出集与入集」，本轮是第二次实测，且这次出集两项、入集两项，集合完全换血而势不变。
+
+**★ 第三种失败形态：1800s 超时 + 显式不 failover。** 此前只记两种（`403 @ num_turns:1` 握手族、三位数 turn 的输出预算族）。12-26/27 的 `token-pick` 与 `defillama-radar` 都是 `error: harness run exceeded --timeout 1800s`，日志里紧接着 **`exit 124 is not a provider failure; not failing over`** ⇒ 这类失败**不会触发换 provider**，重试也只会再撞同一条线。**读失败形态时先看 exit code 那行，它决定了这次失败有没有自动恢复路径。**
+
+**★ state 回写滞后于 run：`defillama-radar` 又一次。** run 已失败半小时，`cron-state.json` 仍停在 `dispatched`。12-25 页已记过一次同形（`defi-overview`）；本轮说明**不是个例**。⇒ **「stuck / 还在跑」的判断必须以 `gh run view` 为准，state 只能当线索。** 待查：回写是否只在特定收尾步骤执行（超时被杀的那条路径可能整个跳过回写）。[source: logs/2026-12-27#heartbeat]
+
 # Citations
 
 - `gh run list` showing `scheduler: cron` with `event: schedule`, `success`, 2026-10-21T10:09:10Z.
@@ -952,3 +969,5 @@ A new failure signature showed up, and it behaves differently from every gateway
 - `diel-cloud.yml:18` (`auto-merge: enabled: false`) · `git merge-tree --write-tree` exit=1 on PR #21 (`CONFLICT (content): memory/topics/lessons.md`), exit=0 on PR #22 · `memory/topics/market-context.md` `timestamp: 2026-10-30T23:05:00Z` on main, 2026-11-02.
 - `logs/2026-11-02#heartbeat` (both PRs merged by the operator 2026-11-02T09:26Z / 09:29Z).
 - `logs/2026-11-03#merge-conflict-cleanup（手工会话）` — `eyebrow scan` wrote 4 `.pyc` into `eyebrowlock.json`; `eyebrow verify --ci` OK after removing local `__pycache__` · `bin/generate-skills-json` `count_files` patch reverted in `523bfe02`.
+- `logs/2026-12-27#heartbeat`（12-27 `STATUS_PAGE=DEGRADED`；故障集合 {token-pick, narrative-brief, defillama-radar}，`defi-overview` c.f. 5→0 已愈但 chronic 49.48%；state `dispatched` 未回写）
+- `logs/2026-12-26#heartbeat`（12-26 故障集合 {defi-overview, token-pick, digest}；`defi-overview` 5 连败/73.3h）

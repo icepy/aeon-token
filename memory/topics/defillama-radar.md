@@ -6,7 +6,7 @@ tags:
   - discovery
   - defillama
 resource: https://api.llama.fi/protocols
-timestamp: 2026-12-26T00:10:00Z
+timestamp: 2026-12-27T18:30:00Z
 ---
 
 # DefiLlama Radar
@@ -3162,6 +3162,28 @@ id 9300–9363 **连续无缺口**（含本轮 9363），**连续六轮无「暂
 ## 上一轮漏斗口径（11-03，历史对照）
 
 新增 id 20（可报 3 / 过滤 17）· `parent` 7 · `category` 8 · 空 `chains` 2 · 无 id 0 · 拉取失败 0 · 重报 0。**`category` 桶首次成为最大丢弃桶**（8 > parent 7），其中 4 条是 `Kraken`/`Coinbase`/`Upbit`/`Bithumb` 的批量回填（见上）、4 条是 Interface。**这是 EXCL_CATEGORY 生效的正面证据，此前七轮该桶读数多为 0–1。**
+
+## R62（12-27）三条新判据
+
+**全量 9359（+4 = 新增 5 / 下架 1）· 新增 id 5（可报 1 / 过滤 4）· 可报 `9758 USDD Smart Allocator` $986.28M · `STATUS: DEFILLAMA_RADAR_OK`。**
+
+**★ 判据 ①：同名母体与其储备配置器分列两条、TVL 量级重合的首个干净样本。** `5898 USDD`（CDP，Tron/Ethereum/Binance）$955.66M vs `9758` $986.28M，比值 **1.032**。两者 id 不同、`category` 不同（CDP vs Onchain Capital Allocator）、`9758` 的 `parentProtocol` 为 **null** ⇒ 按「parent 存在即丢」铁律可报，**规则未破**。但这是第三层 join 时重复计数的首个具体风险点：母体 CDP 的 TVL 与其储备配置器覆盖同一批资产。**只记事实，未作判断，未改规则。**
+
+**★ 判据 ②：空链盲区的第二种形态 —— 描述点名某链但 `chains=[]`。** `9756 Astatine` 描述写「Injective EVM 上的 PoW 挖矿」，而 `chains=[]`。与 R52 的「白名单收链名不收生态」（`9672 AiLGNS OTC` 属 Elysium 生态）不同：那条是链名不在表，这条是**根本没有链标签**，把 Injective 加进 `CHAINS` 也照样报不出来。**推论：加链收益必须按 `chains` 实侧统计，不能按描述文本估。**
+
+**★ 判据 ③：90d 滑出量为 0 首次查明 —— 是「真空日」不是故障。** 三窗 7d 58→52（滑出 11/滑入 5）· 30d 237→235（滑出 7/滑入 5）· 90d 960→**965**（滑出 **0**/滑入 5），残差 +0/+0/+0，**第十八次连续闭合**。90d 滑出区间只有 **1.03 天**（09-27T00:02Z→09-28T00:47Z），而 **2026-09-27 全天 `listedAt` 计数为 0**（相邻日 10–20 条），r61 快照同区间亦 0 ⇒ 两端同口径，真零。**推论：滑出量 ≈ 区间宽度 × 登记密度，非常数；单轮骤降先算区间宽度再怀疑数据。**
+
+**晚挂载 0 条 ⇒ 反事实检验本轮无区分度。** 两口径滑入同为 5/5/5、残差同 +0。「滑入取全量新增集合」这条纪律本轮**既非新证据也非反例** —— 无晚挂载时两口径必然同值，该判据只在晚挂载 ≥1 时具区分力。
+
+**★ 空链与 `tvl=null` 增量差首次单条点名。** 空链 1782→**1784**（+2，进 `9754`/`9755`/`9756`，出 `7964`）· `tvl=null` 2669→**2672**（+3）。差的 1 条 = **`8544 Umbra Privacy V1` 老条目 tvl 由 `134.80` 变 `None`**（chains 仍 `['Solana']`）。R55/R60 记「差值归老条目丢 tvl」时未能点名，本轮首次逐条归因。空链⊂`tvl=null` **1784/1784（第 35 轮）**。
+
+**其余被挡 4 条**：`9754 Scallop Perps`（parent#scallop，Sui 永续 20x）· `9755 Stargate DAO`（链白名单；DAO 2025-08 已解散、被 LayerZero 收购，**已死实体的历史条目后补**，非新部署）· `9756 Astatine`（见判据②）· `9757 Umbra Privacy V3`（parent#umbra-privacy，$27,527）。
+
+**链命中** 11 链 6725→**6727（+2）**：`Ethereum 1930→1931`（`9758`）· `Solana 511→512`（`9757`），老条目 `chains` 变化 **0** ⇒ 贡献 +2 / 净变 +2 / 剩余 0。`9758` 的 Plasma 不在白名单不计槽。
+
+**结构读数**：`listedAt` 缺失 1679(±0) · 空链∩缺失 974(±0) · 未来 `listedAt` 0（第 35 轮）· 非数字 id 0（第 17 轮）· max id 9758 · 同秒≥3 簇 37(±0) 最大 22 · `url` 空/空白 4252=45.4%（+2）。全量 TVL $382.81B（R61 $384.98B，−0.56%），只作背景。
+
+**取证**：独立复抓 `api.llama.fi/protocols`，`http=200`、`cf-cache-status: MISS`、`last-modified 2026-12-27T00:02:21Z`、payload 9359 条、10,021,528 B，与扫描器一致。补存 `cb/chains-r62.json.gz` + `cb/struct-r62.json.gz`。[source: logs/2026-12-27#defillama-radar]
 
 # Citations
 
