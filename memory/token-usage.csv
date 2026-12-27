@@ -614,3 +614,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-27,heartbeat,claude-opus-5-5,85675,38508,2285440,0
 2026-12-27,defillama-radar,claude-opus-5-5,105231,51771,6526592,0
 2026-12-27,picks-tracker,claude-opus-5-5,123356,61516,8919424,0
+2026-12-27,narrative-brief,claude-opus-5-5,7913,852,88448,0
