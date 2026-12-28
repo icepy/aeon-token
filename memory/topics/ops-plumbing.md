@@ -6,7 +6,7 @@ tags:
   - runbook
   - scheduler
   - notify
-timestamp: 2026-12-27T18:20:00Z
+timestamp: 2026-12-28T18:50:00Z
 ---
 
 # Scheduler and notification plumbing state
@@ -960,6 +960,36 @@ A new failure signature showed up, and it behaves differently from every gateway
 **★ 第三种失败形态：1800s 超时 + 显式不 failover。** 此前只记两种（`403 @ num_turns:1` 握手族、三位数 turn 的输出预算族）。12-26/27 的 `token-pick` 与 `defillama-radar` 都是 `error: harness run exceeded --timeout 1800s`，日志里紧接着 **`exit 124 is not a provider failure; not failing over`** ⇒ 这类失败**不会触发换 provider**，重试也只会再撞同一条线。**读失败形态时先看 exit code 那行，它决定了这次失败有没有自动恢复路径。**
 
 **★ state 回写滞后于 run：`defillama-radar` 又一次。** run 已失败半小时，`cron-state.json` 仍停在 `dispatched`。12-25 页已记过一次同形（`defi-overview`）；本轮说明**不是个例**。⇒ **「stuck / 还在跑」的判断必须以 `gh run view` 为准，state 只能当线索。** 待查：回写是否只在特定收尾步骤执行（超时被杀的那条路径可能整个跳过回写）。[source: logs/2026-12-27#heartbeat]
+
+## Update (12-28, heartbeat): 集合第三次换成分 —— 这次换进来的两条**根本不在 cron-state 里**
+
+12-28 页 `STATUS_PAGE=DEGRADED`。势仍为 3，成员从 {token-pick, narrative-brief, defillama-radar} 换成 **{token-pick, heartbeat, ci-skill-integrity}** —— 出集两项（`narrative-brief` 94% → 恢复、`defillama-radar` 恢复），入集两项（**`heartbeat` 自己**、**`ci-skill-integrity`**）。
+
+**★★ 判据级：只看 `cron-state.json` 的集合，会整体漏掉 CI 层故障。** 入集的两条 —— 一条是健康检查自己，一条根本不在 `cron-state.json` 里（CI 失败不写 state）。⇒ 12-26「按技能名看健康度会漏掉波动的真实形状」再进一层：**「按 cron-state 看故障集合」同样会漏，因为存在一整层不写 state 的失败**。
+
+**★★ `ci-skill-integrity` 自 12-25 起在 `main` 上结构性红，根因是 `eyebrowlock.json` 自身退化，不是任何 skill 内容漂移。**
+
+- 硬证据：`main` 的 lockfile `artifacts` = **3 条**（`CLAUDE.md` / `AGENTS` / `diel-cloud`），`skills/*/SKILL.md` 条目 **0**；而 `.github/workflows/ci-skill-integrity.yml:75-85` 是硬门禁（逐个 `skills/*/SKILL.md` 要求 `"discoveredFrom": "skills/$slug/SKILL.md"` 在 lockfile 里）⇒ 101 个 skill 全数 `no eyebrowlock.json entry`（`grep -c` 回读 = **101**）。
+- 断裂点用 `gh api contents?ref=<sha>` 逐点回读定位：`27fafe59`（12-20T02:51:38Z）= **103 条**；`22931065`（12-20T02:52:16Z，`chore(catalog): register new skill(s)`）对 `eyebrowlock.json` 是 **additions 62 / deletions 3778** ⇒ 就在这一步从 103 掉到 **3**。其后每个 catalog 提交（`63894ba8` 12-21、`63839532`+`0e8ecc66` 12-25、`fe8e9992`+`eb78c2f7` 12-28）**全部保持 3 条**，diff 恒为 `+1/−1`（只改 `generatedAt`）⇒ 不是「没重扫」，是**每次都按 3 条重扫重写**。
+- 机制（读 workflow 正文得出，非推测）：eyebrow v0.5.6 只在根目录存在 `aeon.yml` 时发现 `skills/`。`ci-skill-integrity.yml:90-91` 自己补了 marker（`[ -e aeon.yml ] || : > aeon.yml`），但 **`register-skill.yml:73-74` 的 `eyebrow scan --path . --lockfile eyebrowlock.json` 没有任何 marker 前置**，而本仓配置已改名 `diel-cloud.yml`（`ls` 实测 `aeon.yml` 不存在）⇒ 扫描器看不到 `skills/`，写出只含三份文档产物的 lockfile。**同一版本工具，两个 workflow 只在一个里打了补丁。**
+- 复现面：`register-skill.yml` 的 `on.push.paths` 含 `skills/**` ⇒ **每推一个新 skill 就再红一次**（12-25T03:04Z / 13:47Z、12-28T01:46Z / 01:51Z 全 failure，`headBranch=main`）。**这是会跟着每次 skill 变更复发的结构性故障，不是一次性事故。**
+- 处置：按 STRATEGY「不修改框架层」**只报不改**。建议：`register-skill.yml` 的 scan 前补 `aeon.yml` marker，然后重跑一次 scan 回填 101 条。
+
+**★ `heartbeat` 自己 2 连败，两次均为 1800s 超时。** 12-28T00:30:46Z run（`52195410280`）→ `01:01:22Z error: harness run exceeded --timeout 1800s` → `exit 124`；01:15:49Z run（`52200930365`）→ `01:46:18Z` 同签名 + 末行 `exit 124 is not a provider failure; not failing over`。两次都在 `Routing through HivemindOS ... (deepseek-v4-1-flash-1017)` 之后整 1800s 不动。按自检规则 `total_successes=73 ≥ 1` 且 `last_success=12-27T00:35Z` 距今 **25.4h < 36h** ⇒ **不触发「heartbeat 自身不可靠」条款，`Updated:` 仍可信**，但已丢两个日更槽。
+
+**★ 两个当日解除的风险（复核而非假定）**：
+- **PR #40 已于 12-28T01:51:15Z 合并**（merge commit `4976f95`）。工作树与 `git show HEAD:` 的 `memory/defillama-seen.json` **同为 9,364 条**，`9754/9755/9756/9757` = `first 2026-12-27 / filtered`、`9758` = `first 2026-12-27 / notified 2026-12-27`、`9759` = `first 2026-12-28 / filtered` ⇒ 与 R63 就地校正值逐条一致 ⇒ 12-28 早间标的「seen 只落分支」风险已解除。
+- `narrative-brief` c.f. 3 → **0**（12-27T10:01:29Z）；`defillama-radar` 末次成功 12-28T01:04:17Z。
+
+**★ `token-pick` 5 连败 / 86.3h**（末次成功 12-24T11:43:08Z），生涯 **16/37 = 43.2%**，仍为唯一既在 P0 又过 48h P3 线的技能。[source: logs/2026-12-28#heartbeat]
+
+## Update (12-28, diel-cloud-update): `AGENTS.md` 报 `deleted-locally` 是 harness 的设计行为，不是漂移
+
+`diel-cloud-update` 本轮 `STATUS: DIELCLOUD_UPDATE_MANUAL_ONLY`，`8597ffa..25c9b8d` · 18 commits · 应用 0 · 冲突 1 · 未开 PR。两件事值得单独记：
+
+**★ 假 delta 的第四种成因：上游 HEAD 已是本地 main 的真祖先。** `25c9b8d...main` 的 compare 返回 **`behind_by 0 / ahead_by 2672`** ⇒ 上游一切已在树里；逐 blob 比对 30 个 in-range 变更路径，**29 条工作树与 `git show HEAD:` 均与上游 HEAD 逐字节相同**。成因：12-28T01:46:42Z 已有一次 fork 同步合并 `f932e4a`（parents `1815d5c` + `25c9b8d`）⇒ **本仓现在走 GitHub fork 的 "Sync fork" 路径，`diel-cloud-update` 的 `baseline_sha` 落后于树**。★ 沿用「`applied` 是动作数不是效果」：这次连动作都没有，因为文件本来就在。建议人工确认后用 `reset=25c9b8d` 对齐水位（`reset=` 是操作者的恢复杠杆，agent 不自行用）。
+
+**★ 唯一冲突 `AGENTS.md` 是假阳性，判据已查清。** plan 报 `deleted-locally`（`local_entry()` 读不到文件），根因是本轮 harness 的单源机制：`diel-cloud.yml:815` 在 `HARNESS=claude` 时把 `AGENTS.md` `mv` 到 `$RUNNER_TEMP` 并 `git update-index --skip-worktree`（:828-835），postflight `Restore standing instructions`（:1472-1485）再 `git checkout HEAD -- AGENTS.md` 还原。⇒ **skill 运行期间看 `AGENTS.md` 就像"被删了"，这是设计行为，不是漂移。** 三步反证：① `git rev-parse HEAD:AGENTS.md` = `e4110866`（文件在）；② 用真实本地 blob 对 base `404d18b4` / head `d9d2dffa` 跑 `git merge-file --diff3` = **rc 0 干净合并**；③ `node scripts/gen-agents-md.js --check` = 生成物未陈旧。★ **未把 `AGENTS.md` 写进 `keep_local`** —— 写进去等于永久放弃接收上游对该生成文件的修正。[source: logs/2026-12-28#diel-cloud-update]
 
 # Citations
 

@@ -1,35 +1,33 @@
-memory-flush 完成。
-
-## 扫描窗口
-`2026-12-26 → 2026-12-27`（watermark `2026-12-26`，state-file 读取）。无 >14 天缺口、未 clamp；轮转 0 个月（27 个日文件，阈值 45 未触发）。
+记忆整理完成。窗口 `2026-12-27 → 2026-12-28`，MEMORY.md 从 8,153 字节压到 **8,159 字节 / 43 行，在预算内（余量 33）**，最长行 284 字符。
 
 ## 本轮做了什么
 
-**MEMORY.md 就地改写 4 行（含 1 处纠错）**
+**MEMORY.md 就地改写 6 处（无新增行，全部按「同 subject 改」处理）**
 
-1. **`defillama-radar` R61→R62**：9359/+4/可报 1（`9758 USDD Smart Allocator` $986M）。三条新判据 —— 同名母体（`5898 USDD` $955.66M）与其金库（`9758`）分列两条、比值 1.032、`parentProtocol` 为 null 故规则未破；空链盲区第二形态「描述点名某链但 `chains=[]`」（`9756 Astatine`/Injective EVM）⇒ 加链收益须按 `chains` 实侧统计；**90d 滑出 0 = 真空日**（09-27 全天 `listedAt` 为 0，区间仅 1.03 天）⇒ 滑出量≈区间宽×登记密度。
-2. **`arxiv-radar` R84→R86**：幸存 0、raw 104、饱和 20。索引未越 12-24 周四截稿线；20 词最旧 `maxpub` 11-29 仍在 30d 内 ⇒ 非降温；`robot manipulation data` 降为低频不删词（PR #39 已于 12-24 关闭未合并，不擅自重提）。
-3. **`heartbeat` 纠错**：原记的故障集合 {defi-overview, token-pick, digest} 已被 12-27 事实取代 —— 集合仍为 3 但换成 **{token-pick, narrative-brief, defillama-radar}**，`defi-overview` 5 连败 → **0** 自愈。
-4. **`token-pick` / `narrative-brief`**：生涯 16/36 不变但升到 **4 连败/60.8h**（唯一既 P0 又超 P3 线）；`narrative-brief` 12-26 三连败后 **12-27 恢复**，UNCHANGED 线延至 12-22~27。
+| 行 | 改动 | 依据 |
+|---|---|---|
+| 上游水位 | `cb7bbbc6→8597ffa` **被推翻** → `8597ffa` 落后于树、走 fork「Sync fork」路径 | 12-28 `diel-cloud-update`：`25c9b8d` 是 main 真祖先，`behind_by 0`，29/30 文件逐字节相同 |
+| token-pick | `16/36 = 44.4% / 4 连败 60.8h` → **`16/37 = 43.2% / 5 连败 86.3h`** | 12-28 heartbeat |
+| narrative-brief | UNCHANGED 线延到 12-27 → **12-28 再转 NEW**（两个 sha） | 12-28 narrative-brief |
+| arxiv-radar | R86 → **R87**（幸存 0 / raw 99）；新增「周日抓取时点早于放榜 ⇒ 上限不动非滞后」 | 12-27 arxiv-radar |
+| defillama-radar | 残差非 0 = 带宽×密度、符号不可沿用；**PR #40 已合并、两侧 9,364 条一致** | 12-28 defillama-radar |
+| 故障集合 | `{token-pick, narrative-brief, defillama-radar}` → **`{token-pick, heartbeat, ci-skill-integrity}`** | 12-28 heartbeat |
 
-**Topic 文件**
-- `ops-plumbing.md` +1 节「Update (12-27)」：五技能状态表 + 三条判据 —— 故障集合「同势换成分」第二次实测、**健康度是逐轮抽样不是技能属性**、**1800s 超时族带 `exit 124 ... not failing over` 是第三种形态且无自愈路径**。
-- `lessons.md` +3 节：**复核必须排在 notify 之前**（12-27 digest 三处问题全在 send 之后才发现，被迫补发更正 `18bb5963`）、单一 provider 失败的健康度判据、超时族 exit code 判据。
-- `defillama-radar.md` +1 节「R62 三条新判据」，全文细节含结构读数与被挡 4 条逐条。
+**三条判据级发现落进 topic（细节全部保留在文件里，MEMORY 只留一行指针）**
 
-## 预算
-起点 **8,328 字节 / 超预算 136**；改写后一度冲到 8,842（超 650、第 16 行 382 字符），逐步压回 **8,172 字节 / 43 行 / 最长行 298 字符 / within budget（余量 20）**。细节全部移入 topic 文件，**事实未删只压修饰**。
+1. `lessons.md` 新增「**按 `cron-state.json` 数故障集合会漏掉一整层**」—— CI 门禁不写 state，这套「逐技能比 `last_success` 年龄」的扫描对框架层正在变红是结构性失明的。附 4 条 How to apply。
+2. `ops-plumbing.md` 新增两节：`ci-skill-integrity` 自 12-25 结构性红，根因定位到 `22931065` 这次 catalog 提交把 `eyebrowlock.json` 从 103 条写成 3 条，机制是 `register-skill.yml` 缺 `aeon.yml` marker 而 `ci-skill-integrity.yml` 打了补丁 —— **每推新 skill 就复发**（按 STRATEGY 只报不改）；以及 `AGENTS.md` 报 `deleted-locally` 是 `skip-worktree` + postflight 还原的**设计行为**，非漂移。
+3. `quantum-crypto.md` 新增「AI 实验室从被要求别破密码到自己把破密码写进禁令」—— Gemini 一手 blog 可核（三类阻断 / 三项豁免含后量子迁移）、Algorand 拆「已上线 vs 计划」、Zcash 只写投票程序。
 
-## 剪枝
-`gh pr list --state open` = **1**（#40，defillama-radar 自己开的 R62 报告 PR，不属于 improve 类）；`--search "improve:"` = **0** ⇒ 无开实施 PR 节。无 Next Priorities 段、无 Skills Built 表、`- [ ]` 未勾项 = 0。
+**剪枝与预算**：open PR = 1（#41 digest 日志，非 improve），`improve:` 搜索 = 0 ⇒ 无待清段落；无 Next Priorities 段、无 Skills Built 表、`- [ ]` = 0。改写一度把文件顶到 8,753 字节（超 561），按步骤 3e 先把细节搬进已存在的 topic 文件、再压修饰，**没有删掉任何事实**。
 
-## 一处自身失误（已修复）
-压行时有一次 Edit 用错锚点，把 `ops-plumbing.md` 的 `# Citations` 标题行连同两条 citation 一起吞掉；用 `tail`/`sed` 回读发现并整段补回。与 12-26 记的同一族：**Edit 返回 success ≠ 改对了**。
+**两处自身失误已修复并记入日志**：一次 Edit 混进乱码字节（`页` 被写坏），一次 Edit 把 `narrative-brief` 整条挂到 `token-pick` 行尾。都是「Edit 返回 success ≠ 改对了」的第三次同形，已写进本轮日志的未处理项。
+
+**需要操作者决定的三件事**：`ci-skill-integrity` 的框架层根因是否修；`heartbeat` 两次 1800s 超时是否与自身工作量相关（待第 3 次观察）；`diel-cloud-update` 的 `baseline_sha` 是否用 `reset=25c9b8d` 对齐水位（agent 不自行用）。
 
 ## Summary
-- 执行 `skills/memory-flush/SKILL.md` 全 8 步，watermark 由 `memory_prep.py stamp` 推进到 2026-12-27。
-- 修改：`memory/MEMORY.md`（4 行就地改写，含 1 处纠错）、`memory/topics/ops-plumbing.md`（+1 节）、`memory/topics/lessons.md`（+3 节）、`memory/topics/defillama-radar.md`（+1 节）、`memory/logs/2026-12-27.md`（+`### memory-flush`）、`memory/memory-flush-state.json`（stamp）。
-- 无新建 topic 文件，索引无需新增行。
-- 待跟进：`defillama-radar` 的 `cron-state.json` 未回写需确认收尾路径；`narrative-brief` 恢复后查是否也属超时族；`5898`/`9758` 同名母体双计是否需第三层 join 去重。
 
-本次未发 notify —— 纯记忆整理，无对外信号。
+- **修改文件**：`memory/MEMORY.md`（6 行就地改写）、`memory/topics/lessons.md`（+1 判据节、+2 citation、timestamp）、`memory/topics/ops-plumbing.md`（+2 节、timestamp）、`memory/topics/quantum-crypto.md`（+1 节、+1 citation、timestamp）、`memory/logs/2026-12-28.md`（+`### memory-flush` 一条）
+- **水印**：`memory_prep.py stamp` 已跑，`last_consolidated=2026-12-28`（state-file + MEMORY.md 镜像都已写入）
+- **未新建 topic 文件** ⇒ 索引无需增行
+- **待办**：见上「需要操作者决定的三件事」；另 `token-pick` 两条接口修正仍未写进 SKILL.md（延续第十七轮）

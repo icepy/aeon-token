@@ -4,7 +4,7 @@ description: Detail behind the one-line lessons in MEMORY.md, kept here so MEMOR
 tags:
   - lessons
   - runbook
-timestamp: 2026-12-28T01:00:00Z
+timestamp: 2026-12-28T18:55:00Z
 ---
 
 # Lessons learned — archive
@@ -946,6 +946,20 @@ Injective IIP-729「Frontier」后量子测试网：**八家外媒标题全部�
 
 **判据：波是否退去看「失败集合的势」是否下降，不看任一技能的恢复。逐技能自愈 + 集合换成分 = 波仍在。** 另：`cron-state.json` 的 `last_error` 能杀掉「多成因」猜测 —— 12-26 四个失败技能里 `defi-overview`/`token-pick` 是 `hivemindos: timeout`、`digest` 是 `hivemindos: ...403`，**同一 provider 两种形态**，故混合 `num_turns`（49/1/1）不足以支撑「另有 SKILL 侧成因」的推论。[source: logs/2026-12-26#heartbeat]
 
+### ★ 按 `cron-state.json` 数故障集合会漏掉一整层 —— CI 门禁不写 state（2026-12-28，heartbeat，判据级）
+
+12-28 的故障集合第三次换成分：{token-pick, narrative-brief, defillama-radar} → **{token-pick, heartbeat, ci-skill-integrity}**。势仍为 3，但**入集的两条一条是健康检查自己，一条根本不在 `cron-state.json` 里**。
+
+`ci-skill-integrity` 自 12-25 起在 `main` 上天天失败，48h 内本仓**没有任何一份记录提到它** —— 因为它不写 `cron-state.json`，这套「逐技能比 `last_success` 年龄」的 P3 扫描从头到尾看不到它。
+
+**Why：** 「按技能名称看健康度」这条 12-26 的判据已经说过会漏掉波动的形状；但那是**同一层内的漏**。这次漏的是**另一层**：GitHub Actions 里存在一整类 workflow（CI 门禁、catalog 注册、生成物校验），它们失败只体现在 `gh run list` 里，永远不会进 `cron-state.json`，也就永远不会进基于 state 的故障集合。**一个只看 state 的健康检查，对「框架层正在变红」是结构性失明的。**
+
+**How to apply：**
+1. 状态页除了逐技能表，**必须有一节来自 `gh run list --limit N` 的全量视图**，不按技能白名单过滤 —— 这样不在 `cron-state.json` 里的 workflow 才会露头。
+2. 判「这条红了几天」时，用 `gh run list --workflow=<file> --branch=main` 数历史 run，而不是看有没有人提过它。
+3. **根因要落到「哪一个 commit、哪一行 workflow、哪一次工具行为变化」**，不能停在「CI 红了」—— 本轮用 `gh api contents?ref=<sha>` 逐提交回读定位到 lockfile 条数从 103 → 3 的那一次 catalog 提交，才把「技能内容漂移」这个错方向排除掉。
+4. 框架层的修复建议**写进报告但不自行执行**（STRATEGY「不修改框架层」）；同时要判断**是复发性还是一次性** —— 复发的（如 `on.push.paths` 含 `skills/**`）必须在建议里点明触发条件。[source: logs/2026-12-28#heartbeat]
+
 ### 绝对收益在单边行情里没有判别力 —— 记分卡必须带基准列（2026-12-27，picks-tracker）
 
 记分卡做到第三版，同样是「过去 30 天的选币」：12-13 版 **+0.4%**、12-20 版 **+2.38%**、12-27 版 **+2.47%**。三版都在涨，读起来像「技能在赚钱」。**12-27 版加了 BTC 基准列之后，同一个窗口翻成负号**：BTC 12-07 $46,403 → 今日 $49,717（+7.1%，中间低点 12-17 $43,998），12 条选币等权只涨 **2.47%**，**只有 4/12 跑赢 BTC，平均超额 −4.22pp**。
@@ -997,6 +1011,9 @@ Injective IIP-729「Frontier」后量子测试网：**八家外媒标题全部�
 **判据：读 run 日志判失败形态时，先找 `exit 124` / `not failing over` 这类收尾行，它决定了这次失败会不会自愈。** 没找到就重试的前提是「形态可恢复」，而超时形态不可恢复，只能改预算或改技能侧耗时。[source: logs/2026-12-27#heartbeat]
 
 # Citations
+
+- `logs/2026-12-28#heartbeat`（故障集「同势换成分」第三次：{token-pick, heartbeat, ci-skill-integrity}；`ci-skill-integrity` 自 12-25 结构性红 = `eyebrowlock.json` 只剩 3 条、`register-skill.yml` 缺 `aeon.yml` marker、每推新 skill 复发；`heartbeat` 自身 2 次 1800s 超时；PR #40 已合并、seen 9,364 条两侧一致）
+- `logs/2026-12-28#defillama-radar`（R63 9360/+1/可报 0；seen 只在 PR #40 分支、main 停 R61 ⇒ 首跑把 `9758` 当新增；残差非 0 = 18.75h 带宽 × 登记密度；`urllib` 与 `curl` 同刻分叉）
 
 - `memory/logs/2026-12-24#token-pick`（PUMP 10/10：累计回购 $525M/销毁 184B 枚，但 dailyRevenue 60–120 日 $1,305k → 近 7 日 $745k；阶梯盘事件级 vol24 $267k 而仅 ↑50,000 单档过 $50k；已结算档位 `closed=true, px=1` 可反推窗口极值）
 - `memory/logs/2026-12-25#digest`（`wc -c` 字节当字符，实为 1,796 字符；Injective IIP-729 八源标题全中而正文全不可得 ⇒ 只进 glance；Google News 中转链 WebFetch 返回空页）

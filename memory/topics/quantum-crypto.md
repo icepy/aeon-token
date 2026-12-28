@@ -7,7 +7,7 @@ tags:
   - quantum
   - post-quantum
 resource: https://github.com/icepy/aeon-token/blob/main/memory/topics/quantum-crypto.md
-timestamp: 2026-12-27T00:16:00Z
+timestamp: 2026-12-28T00:16:00Z
 ---
 
 # 抗量子迁移（加密侧）
@@ -100,6 +100,13 @@ timestamp: 2026-12-27T00:16:00Z
 - ★ **官方给出的触发时间线（一手 blog，可核）**：**2026-10 Anthropic 模型发现 ECC 弱点 → 11 月 OpenAI 复现 → 12-02 NSA 敦促加速 → 12-05 两实验室联合声明确认**；官方并称以太坊协议自身升级目标为 **2027 上半年**（与 Ripple 的 2027Q1 末投票不是同一件事）。
 - ⚠ **同轮其他主体均为提案/表态档，未推进**：Tezos 联创 Arthur Breitman 提抗量子账户设计、目标 2027 初上主网（已上 Agora 论坛审议，Ushuaia 升级 2026-06 已集成抗量子签名、Quantumnet 9 月上线）；Adam Back 提签名切换机制（P2WSH/P2TR 支持 Schnorr + SHRINCS，P2MR 支持 secp256k1，可选标志弃用 secp256k1）。**Injective IIP-729 仍不可引用**（下轮复查：Google News 最新仍 12-25T06:50Z，无「已通过」新稿；`gov.injective.network` curl exit 6 DNS 不解析）。
 
+## 12-28 的新阶段：AI 实验室从「被要求别破密码」到「自己把破密码写进禁令」
+
+- ★ **Google Gemini 改的是政策，不是加功能。** 一手源 `deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/`（WebFetch 200 全文；`discover/blog/` 路径 404，`blog/` 才中）。模型 = **Carbon / Neon**；政策 = 修订《生成式 AI 禁止使用政策》，原话「reduce the security of widely used cryptography is prohibited」；三类阻断 = 破解已部署方案 / 削弱困难性假设 / 拉近复杂度类差距；**豁免三项** = 后量子迁移与密码库加固、密码学教学研究、数学证明生成与验证（含 AlphaProof Code 对 Signal 协议的形式化验证，与 12-25 记的 AlphaProof 同一事，未重报）。触发 = **12-02 NSA/CISA/ONCD 建议** + **Google 与另外七家 AI 实验室联署**；配套 Fairwind 计划。[source: logs/2026-12-28#digest]
+- ★ **落档 = 表态档偏业务约束档，不是「动参数」。** 它没有链上可读数字，但它是**第一个把「不许削弱已部署密码学」写成可执行禁令的外部主体**，且豁免条款明确给后量子迁移开口子 ⇒ 属「工具供给侧的功能性表态」，比议员联名信硬，比任何治理投票软。**不要把它写进「上线」档。**
+- ★ **Algorand 要拆两层写。已上线可核**：2025-11 主网首笔 Falcon 签名交易 · 2026-08 v5.0 原生后量子账户入标准 · 9 月破 100 万笔 · 12 月超 600 万笔 ⇒ **生产档**（有主网真实交易量）。**未上线 = 计划**：2027 Q1 初加 ML-DSA 与 Falcon-512、后量子多签与混合账户、全年含「替代 VRF」的共识层升级、2027 年底前铺到协议各层 ⇒ 用「计划」不用「已实现」。★ 英文二手标题里的「九种签名方案」（Crypto News 12-24）与「四种新方案」（ForkLog 12-25）**两个计数在深潮原文里都不存在** ⇒ 未写进正文、未进本文件结论层。[source: logs/2026-12-28#digest]
+- ★ **Zcash 那条只写投票程序，不写「将暂停」。** 起点 12-28 08:00 BJT、以区块 3,722,500 为准、至 **2027-01-06 07:55 BJT**（= Blockonomi 的 1-05 23:59 UTC，两源换算一致互证）、拟停日 2027-01-12、三选项，且**「投票本身不会直接执行暂停」**。Blockonomi 补：**Sapling 余额至 12-21 的 30 天内减少 171,000 ZEC、多数迁往 Ironwood**。★ **「$175M 池」只见于 Cryptonews.net 标题（正文 404）⇒ 未写**；故写流出量不写池规模。★ 「第一次」限定在**治理程序**，未写成「Zcash 首次抗量子动作」（12-16 的 Zebra 8.0.0 按区块高度真激活在更前）。[source: logs/2026-12-28#digest]
+
 ## 判据
 
 - **抗量子五档，从软到硬：表态 < 治理通过 < 宣布上线 < 主网生产可用 < 动参数。** 「动参数」最硬，因为它有数字（席位、上限、费率）且能被第三方从主网读出；「表态」最软（Saylor 的「4 quadrillion 年」、议员联名信都属此档）。写推进时必须点明落在哪一档，**不要把治理通过写成上线**。
@@ -127,5 +134,6 @@ timestamp: 2026-12-27T00:16:00Z
 - `logs/2026-12-19#digest`（今晨 lead = Bittensor 验证者/治理密钥切 ML-DSA，The Block 456121 逐字核；第 2 条 = 以太坊 EIP-7851/8151 纳入 Hegotá，The Block 456159 逐字核）。
 - `logs/2026-12-26#digest`（Ripple 提前投票目标 + 日本数字厅 PQC TF；enish 量子理由属单一来源，未定档）。
 - `logs/2026-12-27#digest`（Tangem 12-10 以太坊主网双签抗量子交易，落「主网生产可用」档；Tezos / Adam Back 提案未推进；Injective IIP-729 复查仍不可引用）。
+- `logs/2026-12-28#digest`（Google Gemini 把「削弱已部署密码学」写进禁止政策 + 八家实验室联署；Algorand 生产档已上线 / 2027 计划分两层；Zcash 12-28 起治理投票至 1-06、Sapling 30 天流出 171,000 ZEC；Solana 代币化股票 240 万钱包为人数量级，与 Raydium $100 亿资金口径不可互证）。
 - 文档标识：`EIP-8557`（原生 ML-DSA-44 验证）、`BIP-360`（P2MR 主题，CoinDesk 单源口径）、`ELIP-21`（Eigen，同轮但属另一线）。
 - 相关：[lessons · 核验失败分两级](/topics/lessons.md) · [narratives](/topics/narratives.md)
