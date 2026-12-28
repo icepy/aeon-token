@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "9758",
+  "name": "USDD Smart Allocator",
+  "slug": "usdd-smart-allocator",
+  "chains": [
+   "Ethereum"
+  ],
+  "tvl": 986275768.1327885,
+  "category": "Onchain Capital Allocator",
+  "listedAt": 1798317200,
+  "url": "",
+  "description": "USDD Smart Allocator invests part of the USDD stablecoin's reserve in lending and savings protocols such as Aa",
+  "misrepresentedTokens": false,
+  "wrongLiquidity": null,
+  "in_names": false
+ }
+]
