@@ -1,0 +1,151 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "更正 · 选币记分卡 2026-12-27",
+        "description": "picks-tracker · 持有天数更正"
+      },
+      "children": [
+        "alert",
+        "heading",
+        "intro",
+        "sep1",
+        "statsGrid",
+        "unchanged",
+        "conclusion",
+        "cause",
+        "sameMsg",
+        "verified",
+        "sep2",
+        "linkHeading",
+        "scoreLink"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "更正 · 选币记分卡(持有天数)",
+        "message": "上一条(9e3fa838)里有一处持有天数写错,本条为更正。",
+        "type": "warning"
+      }
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "更正 · 选币记分卡 2026-12-27",
+        "level": "h2"
+      }
+    },
+    "intro": {
+      "type": "Text",
+      "props": {
+        "text": "上一条(9e3fa838)里有一处持有天数写错,更正如下:",
+        "variant": "body"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "statsGrid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "statLdo",
+        "statBtc",
+        "statExc"
+      ]
+    },
+    "statLdo": {
+      "type": "Stat",
+      "props": {
+        "label": "LDO(12-19 选,现价 $0.218877)· 持有 8 天(非 20 天)",
+        "value": "−3.0%",
+        "delta": "−3.0%",
+        "trend": "down"
+      }
+    },
+    "statBtc": {
+      "type": "Stat",
+      "props": {
+        "label": "同期 BTC",
+        "value": "+8.8%",
+        "delta": "+8.8%",
+        "trend": "up"
+      }
+    },
+    "statExc": {
+      "type": "Stat",
+      "props": {
+        "label": "超额",
+        "value": "−11.7pp",
+        "delta": "−11.7pp",
+        "trend": "down"
+      }
+    },
+    "unchanged": {
+      "type": "Text",
+      "props": {
+        "text": "LDO(12-19 选,现价 $0.218877)的持有期是 8 天,不是 20 天。其余读数不变:−3.0%,同期 BTC +8.8%,超额 −11.7pp。",
+        "variant": "body"
+      }
+    },
+    "conclusion": {
+      "type": "Text",
+      "props": {
+        "text": "结论也不变 -- 它仍是「单日跳升的费用被当成趋势」的最早失效样本:当时唯一催化是「回购门槛治理投票」+「24h 费用 +336% d/d」,而 +336% 是事件当日的一次性读数。",
+        "variant": "body"
+      }
+    },
+    "cause": {
+      "type": "Text",
+      "props": {
+        "text": "错因:我按「12-19 → 12-27」数成 20 天,实际 12-19 到 12-27 是 8 天;「20 天」是 PEPE(12-07)的持有期,我把两条的最长值写混了。这与 12-26 heartbeat 的「连续 N 轮没数来源数」同族:天数也是从印象里写的,没有回读计算。",
+        "variant": "body"
+      }
+    },
+    "sameMsg": {
+      "type": "Text",
+      "props": {
+        "text": "同一条消息里另一处「BTC 这 20 天从 $46,403 走到 $49,717」是对的 -- 那是窗口起点 12-07 至今,20 天。两个「20 天」指的不是同一段时间,这是混淆的来源。",
+        "variant": "body"
+      }
+    },
+    "verified": {
+      "type": "Text",
+      "props": {
+        "text": "其它 11 条汇率、3 条盘口结算、2胜8平2负 / 均值 +2.47% / 超额 −4.22pp 均已逐条复核,无误。记分卡正文已改。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "linkHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "记分卡",
+        "level": "h4"
+      }
+    },
+    "scoreLink": {
+      "type": "StoryLink",
+      "props": {
+        "title": "记分卡:picks-scorecard-2026-12-27",
+        "href": "https://github.com/aeonfun/diel-cloud/blob/main/output/articles/picks-scorecard-2026-12-27.md",
+        "source": "GitHub · aeonfun/diel-cloud"
+      }
+    }
+  }
+}

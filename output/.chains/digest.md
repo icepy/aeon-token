@@ -1,29 +1,32 @@
-*rss - 2026-12-27*
+ℹ️ RSS Digest 12-28
 
-_TL;DR: 抗量子从「提案档」跳到「生产档」--Tangem 用链上合约双签在以太坊主网跑通真实交易，不等 2027 的协议升级；同日 Lido 把 Launchnodes 从外部监测口径收敛为协议方自认。_
+*rss - 2026-12-28*
 
-1. *Tangem 在以太坊主网完成抗量子交易，现有卡片无需更换*
-   12 月 10 日主网转出 1 USDC，须 ECDSA 与后量子 leanSPHINCS 两个签名同时通过链上合约校验才放款，成本约 7 美分，未改动以太坊协议。后量子私钥由卡片熵在手机隔离环境按需重建，签完即擦除；全代际卡片与戒指均支持，靠 App 更新开放，以太坊为首个支持网络。
-   为何重要: 以太坊协议级抗量子目标在 2027 上半年，这条让应用层先于协议层落地--硬件钱包用户今天就能绕开 secp256k1 单点，代价是多一个签名与一份链上合约依赖。
-   https://tangem.com/en/blog/post/quantum-resistant-transactions/
+_TL;DR: 比特币挖矿难度 2026 年首次以低于年初收官，供给侧连续第三年收缩--同日 Google 给 Gemini 加上密码分析护栏、Algorand 把后量子推进到「全协议」时间表。_
 
-2. *WSJ：朝鲜黑客攻入 Binance 两名高管电脑，持续近一年*
-   至少 5 名 Binance 员工（含 2 名高管）设备被入侵，其中一台存有机构客户托管平台的密钥，另取得护照、财务记录与密码。黑客借 Gemini/ChatGPT/Claude/Grok 为 1,400 余名受害者建「心理画像」，挑人冒充视频通话。另一组 TraderTraitor 于 10 月 29 日盗走 63 亿美元；FBI 11 月 12 日查封其云设施，服务器却到 12 月 12 日才下线，最后一周仍新增 50 余名受害者。
-   为何重要: Binance 称机构客户资产未受影响，但「密钥在个人电脑上」把交易所的安全边界从机房拉到了员工桌面。
-   https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856
+1. *比特币挖矿难度 2026 年首次全年净下降，为 2009 年上线以来第一次*
+   12-27 难度于区块高度 981,792 下调 5.94% 至 126.67 T，年初为 148.26 T，全年低 14.6%。今年 26 次调整中 14 次为负，多于 2020 年的 11 次。
+   Why it matters: 留存矿工同算力多挖约 6.3% 的币；在 BTC 约 $49,700、JPMorgan 估单枚生产成本约 $86,000 的价差下，这次下调是让关机潮停下的一步。7 日均算力约 859 EH/s，同比降约 20%。
+   https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880
 
-3. *MiCA 登记册自查：1,051 条白皮书里 100 条链接失效或指错文件*
-   独立追踪者 Ryan King 在 11 月中查出 85 条死链、15 条指向非 MiCA 文档，占 9.5%。德国 BaFin 监管的 130 条 CASP 中逾 50 家是合作社银行；丹麦 Penning Financial Services 10 月从名单消失但仍持牌；VASPnet 统计 6 月 30 日 257 家持牌，ESMA 当时只列 243 家。
-   为何重要: 登记册是跨境合规的公开依据，匈牙利首家持牌 CASP 拖约 4 个月才上榜，期间只查 ESMA 的人会得出「匈牙利无持牌机构」。
-   https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout
+2. *Google DeepMind 给 Gemini 上线密码分析护栏，修订生成式 AI 禁用政策*
+   新防护已在 Carbon、Neon 两个模型启用，阻断「破解广泛部署的密码方案、削弱其困难性假设、拉近复杂度类差距」三类请求；防御性迁移、教学与数学证明不受影响。
+   Why it matters: 触发点是 12-02 NSA/CISA/国家网络总监办公室的后量子迁移建议，Google 与另外七家 AI 实验室已联署--AI 实验室首次成为抗量子时间表上的独立行动方。
+   https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
 
-4. *Lido 把 Launchnodes 退出收敛为官方口径，并要其赔付*
-   Lido 12-26 治理更新自认：退出 1,144 个验证者、合计 259,596 ETH，其中 182,897 ETH 当前离线，迁移约 17 天，奖励损失约 421 ETH；stETH 年化收益率较 2.30% 基准降约 9 个基点。链上监测方 BlockPinned 口径为 1,164 个、约 185,305 ETH 离线、迁移约 20 天、最终损失估 320-340 ETH。**两组分母不同（协议自认 vs 链上监测），未相减也未互证。** 无密钥被访问、无罚没风险上升迹象。
-   为何重要: 前一日只能写「Lido 未确认 1,164」，今日首次拿到协议方数字与 stETH 持有人的收益影响--1,144/259,596 是唯一可引用的官方口径。
-   https://www.techflowpost.com/newsletter/151332/lido-assists-launchnodes-validator-exit-259596-eth-421-rewards
-   另一口径（BlockPinned / FinanceFeeds）: https://financefeeds.com/lido-faces-289-million-ethereum-validator-migration-after-launchnodes-security-breach/
+3. *Algorand 公布 2026 后量子盘点：主网后量子交易已超 600 万笔，2027 年底前铺到协议各层*
+   2025-11 主网首笔 Falcon 签名交易，2026-08 v5.0 把原生后量子账户纳入标准功能，9 月破 100 万笔，12 月超 600 万笔。
+   Why it matters: 2027 Q1 初加 ML-DSA 与 Falcon-512、推出后量子多签与混合账户；这使它成为目前唯一同时给出「主网真实交易量」与「全协议层完成年份」的抗量子链。
+   https://www.techflowpost.com/newsletter/151392/algorand-quantum-security-2026-protocol-upgrade
 
-*也值得一瞥：*
-- Manta Pacific 空块约 8 小时后恢复出块，Bithumb 期间暂停 MANTA 充提；多方链上复查称未完全回到常态 · https://www.techflowpost.com/newsletter/151291/manta-network-mainnet-block-halt-investigation-funds-unaffected
-- 阿联酋 Tahnoon 系基金捐出 World Liberty Financial 49% 股权（含拟设国民信托银行），参院 Blumenthal 限 1 月 4 日交文件 · https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863
-- 比特币供应公钥暴露比例 30 天由 35.94% 降至 27.12%（OnchainLens 单源） · https://www.techflowpost.com/newsletter/151309/bitcoin-supply-with-exposed-public-keys-falls-to-record-low
+4. *Zcash 矿工今日起就 Sapling 提款暂停投票，1-12 为拟停日*
+   投票预计北京时间 12-28 08:00 开始、以区块 3,722,500 为准，至 2027-01-06 07:55；选项含按计划暂停、仅迫近威胁时暂停、暂不制定政策。至 12-21 的 30 天内 Sapling 余额减少 171,000 ZEC，多迁往 Ironwood。
+   Why it matters: 投票本身不执行暂停，仍需矿工采纳；这是「先关提款、再谈恢复」路径第一次走到治理程序。
+   https://www.techflowpost.com/newsletter/151404/zcash-miners-to-vote-on-proposed-sapling-withdrawal-pause
+
+5. *Solana 上持有代币化股票的钱包数一年增至 240 万，去年圣诞为 9.8 万*
+   Solana 官方口径，以圣诞节为同一时点对照，约 24 倍。
+   Why it matters: 这是「有多少人持有」的计数口径，与 12-17 记的 Raydium 累计成交额（资金口径）不同量，两者不可互证；增长落点在零售持有而非机构试点。
+   https://www.techflowpost.com/newsletter/151393/solana-tokenized-stock-wallets-rise-to-2-4-million
+
+*Also worth a glance:* Jupiter DAO 以 83% 通过把 ASR 延至 2027，季度奖励砍半至 2,500 万枚 JUP、年 1 亿枚来自现有财库不出新币 · Metaplanet 关联地址近期从 Coinbase 收到约 2,217 枚 BTC（约 1.1065 亿美元，OnchainLens 单源，该公司 12-01 起停止公开钱包地址）· Coinbase 攻击者被指提前布局：12-20 与 12-23 两笔约 15 万、40 万美元提款与圣诞模式相同，脚本按新入账金额反复提取余额的 99%

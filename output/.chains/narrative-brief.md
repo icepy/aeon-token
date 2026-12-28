@@ -9,15 +9,14 @@ narratives http=200 bytes=19510 source=remote reason=ok
 notify: 跳过（已推过）
 ```
 
-**下一步** — 没有。不要改 `check.py`。
+远程 `memory/topics/narratives.md` 拉到（http=200，19,510 字节，无需走本地兜底），唯一一节 `07/12/2026` 的 sha256 已在 seen 里，25 条标签也全部落在 14 天 TTL 内 —— 哈希和标签两条判据同时判定无新内容，本轮静默。
+
+**下一步** — 没有。不改 `check.py`。
 
 **你要处理的** — 这轮不用你处理。
 
 ## Summary
-
-- 执行 `skills/narrative-brief/check.py ""`，单次调用完成抓取、去重、判定。
-- 远程 `memory/topics/narratives.md` 拉取正常（`http=200`，19510 字节，`source=remote reason=ok`，未走本地回退）。
-- 文件共 1 节（07/12/2026），sha256 `3212857…0cba1` 与 seen 记录一致 ⇒ `UNCHANGED`。
-- 另有 25 条条目在 14 天 TTL 窗口内按「标签」跨轮次去重丢弃——正常行为，非故障。
-- 未发 notify（无新内容），未写 `report.md`，`narrative-brief-seen.json` 未变。日志条由脚本自动落 `memory/logs/2026-12-25.md`，未手工追加。
-- 无文件改动，无 PR。
+- 执行 `skills/narrative-brief/SKILL.md` 定义的单次检查：一次 `python3 skills/narrative-brief/check.py`，全程 1 次工具调用。
+- 结果 `UNCHANGED`：远程文件正常抓取（http=200），节数 1、新节 0、已推过 1、跨轮次标签去重 25，未发送通知。
+- 未读写任何文件；`memory/narrative-brief-seen.json` 保持不变（无推送不入库），`output/narrative-brief/` 无新产物，日志由脚本自行写入，无需我追加。
+- 后续动作：无。

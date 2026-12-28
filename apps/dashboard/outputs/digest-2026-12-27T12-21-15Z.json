@@ -1,0 +1,272 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "digest 更正 · 12-27",
+        "description": "修正 TL;DR 与两处 Why 行 · rss - 2026-12-27"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "alert1",
+        "tldr",
+        "sep1",
+        "h1",
+        "b1",
+        "w1",
+        "l1",
+        "sep2",
+        "h2i",
+        "b2",
+        "grid_lat",
+        "progress1",
+        "w2",
+        "l2",
+        "sep3",
+        "h3i",
+        "b3",
+        "stat_glam",
+        "w3",
+        "l3",
+        "sep4",
+        "h4i",
+        "b4",
+        "stat_manta",
+        "w4",
+        "l4",
+        "sep5",
+        "h5",
+        "s1",
+        "price_note",
+        "grid_price",
+        "price_time",
+        "s3"
+      ]
+    },
+    "alert1": {
+      "type": "Alert",
+      "props": {
+        "title": "digest 更正",
+        "message": "修正 TL;DR 与两处 Why 行",
+        "type": "info"
+      }
+    },
+    "tldr": {
+      "type": "Text",
+      "props": {
+        "text": "TL;DR: 隔夜一场横跨九条链的批量盗币把 800 ETH 打进 Tornado，同日 PlatON 七轮公告后只从 90.08 亿枚增发 LAT 里销毁了 27.48 亿 -- 两件事都是「钱已经动了」。",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "1. 九链批量盗币，已追踪 143 万美元，800 ETH 已进 Tornado",
+        "level": "h2"
+      }
+    },
+    "b1": {
+      "type": "Text",
+      "props": {
+        "text": "Blank 与慢雾追踪：12-26 晚 Solana / Ethereum / Base / BSC / Optimism / Polygon / Arbitrum / TRON / Bitcoin 同步被盗；截至 12-27 05:45Z 追踪涉案超 143 万美元，其中 800 ETH（约 126.1 万美元）已转入 Tornado。余弦称一条资金路径的起始地址出现在今年 8 月一宗约 2,500 万美元的盗币案中，建议排查受害者共性（如是否均用 iPhone 钱包）。",
+        "variant": "body"
+      }
+    },
+    "w1": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：资金一旦进 Tornado 即不可追，可挽回窗口按小时计；同期报道里 2,500 万美元那宗走的是助记词/私钥泄露，本条成因未定。",
+        "variant": "muted"
+      }
+    },
+    "l1": {
+      "type": "Link",
+      "props": {
+        "label": "techflowpost.com/newsletter/151350 · slowmist-multi-chain-batch-theft-wallet-security-iphone-users",
+        "href": "https://www.techflowpost.com/newsletter/151350/slowmist-multi-chain-batch-theft-wallet-security-iphone-users"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h2i": {
+      "type": "Heading",
+      "props": {
+        "text": "2. PlatON 增发 90.08 亿枚 LAT，七轮公告后只销毁 27.48 亿",
+        "level": "h2"
+      }
+    },
+    "b2": {
+      "type": "Text",
+      "props": {
+        "text": "第七次进展公告（非新事件）：约 90.08 亿枚 LAT 遭未经授权增发，主网已恢复运行，已销毁 27.48 亿枚，资产追回仍在进行。",
+        "variant": "body"
+      }
+    },
+    "grid_lat": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_lat_price",
+        "stat_lat_undestroyed",
+        "stat_lat_cap"
+      ]
+    },
+    "stat_lat_price": {
+      "type": "Stat",
+      "props": {
+        "label": "LAT 现价",
+        "value": "$0.0000834"
+      }
+    },
+    "stat_lat_undestroyed": {
+      "type": "Stat",
+      "props": {
+        "label": "未销毁增发量",
+        "value": "约 62.6 亿枚",
+        "delta": "约 52 万美元",
+        "trend": "down"
+      }
+    },
+    "stat_lat_cap": {
+      "type": "Stat",
+      "props": {
+        "label": "LAT 全流通市值",
+        "value": "约 60 万美元",
+        "delta": "增发量约 1.26x 总市值",
+        "trend": "down"
+      }
+    },
+    "progress1": {
+      "type": "Progress",
+      "props": {
+        "value": 27.48,
+        "max": 90.08,
+        "label": "已销毁 27.48 亿 / 增发 90.08 亿"
+      }
+    },
+    "w2": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：按今日 LAT $0.0000834 折算，未销毁的约 62.6 亿枚仍对应约 52 万美元，且 LAT 全流通市值仅约 60 万美元 -- 增发量约为总市值的 1.26 倍，稀释压力尚未出清。",
+        "variant": "muted"
+      }
+    },
+    "l2": {
+      "type": "Link",
+      "props": {
+        "label": "techflowpost.com/newsletter/151365 · platon-burns-2-748-billion-lat-tokens-asset-recovery-ongoing",
+        "href": "https://www.techflowpost.com/newsletter/151365/platon-burns-2-748-billion-lat-tokens-asset-recovery-ongoing"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h3i": {
+      "type": "Heading",
+      "props": {
+        "text": "3. ethrex v35.0.0 把 Glamsterdam 主网时间钉到 epoch 505600：2027-01-26 14:40:23 UTC",
+        "level": "h2"
+      }
+    },
+    "b3": {
+      "type": "Text",
+      "props": {
+        "text": "Lambdaclass 于 12-24 发布的客户端版本（今日由 Vitalik 转发再度进入视野），正式排定 1-26 Amsterdam 升级的 epoch 与秒级时间戳，并把 EthrexDB v6 设为 Linux L1 snap 同步默认存储；v34.0.0 的 RocksDB 数据目录可原地打开、无需重同步。该版本对 L1 主网列为 mandatory。",
+        "variant": "body"
+      }
+    },
+    "stat_glam": {
+      "type": "Stat",
+      "props": {
+        "label": "Glamsterdam 主网时间（epoch 505600）",
+        "value": "2027-01-26 14:40:23 UTC",
+        "delta": "ethrex v35.0.0 · L1 mandatory",
+        "trend": "neutral"
+      }
+    },
+    "w3": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：本仓此前记 1-26 只到「日期」这一级（12-14/12-19/12-21 三处均记 Glamsterdam 2027-01-26）；本轮首次由客户端 release note 给出 epoch 505600 与秒级时间戳，且把 v35 对 L1 主网列为 mandatory -- 节点必须在此前完成迁移。",
+        "variant": "muted"
+      }
+    },
+    "l3": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/lambdaclass/ethrex/releases/tag/v35.0.0",
+        "href": "https://github.com/lambdaclass/ethrex/releases/tag/v35.0.0"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h4i": {
+      "type": "Heading",
+      "props": {
+        "text": "4. Manta Pacific 停块约 8 小时后恢复，但交易所端未解冻",
+        "level": "h2"
+      }
+    },
+    "b4": {
+      "type": "Text",
+      "props": {
+        "text": "Manta Network 称区块生产与 RPC 已全面恢复、用户资金安全；链上与交易所侧仍见冻结：Bithumb 暂停 MANTA 充提，后续报道称「恢复但链上核验不支持完全正常」。MANTA 现价 $0.0304，24h −1.42%。",
+        "variant": "body"
+      }
+    },
+    "stat_manta": {
+      "type": "Stat",
+      "props": {
+        "label": "MANTA 现价",
+        "value": "$0.0304",
+        "delta": "24h −1.42%",
+        "trend": "down"
+      }
+    },
+    "w4": {
+      "type": "Text",
+      "props": {
+        "text": "为什么重要：L2 停机本身可恢复，交易所暂停充提才是用户实际受损的一侧 -- 两者恢复时点不同步。",
+        "variant": "muted"
+      }
+    },
+    "l4": {
+      "type": "Link",
+      "props": {
+        "label": "techflowpost.com/newsletter/151338 · manta-network-manta-pacific-block-production-rpc-services-restored",
+        "href": "https://www.techflowpost.com/newsletter/151338/manta-network-manta-pacific-block-production-rpc-services-restored"
+      }
+    }
+  }
+}

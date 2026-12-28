@@ -1,51 +1,60 @@
-ℹ️ Crypto 12-26 · chop | 广度 1/14 塌陷，TVL 十链九正
+ℹ️ Crypto 2026-12-27 · chop 转好但不成立
 
-## Crypto · 2026-12-26 - chop（conviction medium）| DeFi Mixed
+**Crypto - 2026-12-27** - chop(转好但不成立) · conviction medium | DeFi **Mixed**: TVL 温和上行、DEX 量单日大退 15.7%
 
-**Take: chop** - BTC $49,221（−1.32% 24h / +4.77% 7d）横住，而 24h 非稳定币广度由 14/14 塌到 **1/14**（中位 −1.31%），F&G 反由 12 爬到 **15**。
-Conviction **medium** - 7d 广度 10/14、TVL 已结算桶 +1.88%/+4.86% 撑「没坏」；24h 广度 1/14、DEX 量 −8.32%、fees −15.25% 撑「在退」。
+**TVL:** $61.29B（+0.94% 24h / +3.51% 7d，12-26 已结算桶）· 12-27 进行中 $61.16B（不入判断）
 
-*本轮为五连败（12-23/24/25 超时）后首次跑通，上轮快照停在 12-22，以下「对比」均为对四天前。*
+**Top chains**（12-26 已结算桶，六链全正）
+1. Ethereum - $33.66B（+1.31% / 7d +3.53%）
+2. Base - $4.21B（+0.76% / 7d **+8.45%**，连两轮全链最强）
+3. Solana - $4.11B（+0.26% / 7d +1.93%）
+4. Tron $4.03B（+0.20%）· BSC **$3.72B（+0.40%）** · Hyperliquid L1 $2.35B（+0.34%）
 
-### TVL
-**$60.72B**（已结算 12-25 桶：1d **+1.88%** / 7d **+4.86%**）· 12-26 进行中 $60.92B 不入判断
-十链**九正一负**，与 12-22 的「七链一正六负」精确反转 ⇒ **上轮那个最大悬案闭合**（答案是 TVL 滞后补涨，不是链上净流出）。
+**Movers**
+↑ 链级无一条过 |1d|≥5% 且 TVL≥$500M 的闸 -- 今日无链级 mover
+↑ 协议级仅 Lagoon +20.9%，**已核为同日双行假跳变**（Ethereum 链 12-27 两条：$139.15M / $172.24M），不作 mover
+↓ 无协议过 |1d|≥10% 且 TVL≥$100M 的下行闸
+_两侧均空，是今日真实读数而非漏算_
 
-**Top chains（1d）**：Ethereum $33.22B **+1.94%** · Base $4.18B **+2.71%**（7d +9.76% 全链最强）· Solana $4.10B **+1.87%** · BSC $3.71B +2.44%
+**Fees leaders（24h，$53.48M，1d −4.28%）**
+1. Tether - $16.88M（−0.08%）
+2. Circle USDC - $6.97M（+0.07%）
+3. Polymarket US - $3.86M（−1.56%）
+_结算端占 44.61%（上轮 43.20%，+1.41pp）-- 连续第二轮「份额升因分母缩」_
 
-### Movers
-**↓ PancakeSwap AMM V3 −18.83%**（$442M）- 已核为 **Binance 链单链回吐**（$488.6M→$385.9M），其余 10 链变动 <0.5%，非全线撤出
-**↑ TAO +8.62%**（rank 37）- trending 榜内唯一实质上涨的大市值
-**⚠ BSC 12-26 进行中桶 −3.05%**（12-25 为 +2.44%，方向反转）- 待 12-27 复验，不入结论
+**Fees beating TVL（7d）**
+- Uniswap V4 - fees +29.7% / TVL +5.0%（$0.92B）
+- Rocket Pool - fees +33.7% / TVL +0.1%（$0.73B）
+- Liquid Collective - fees +36.7% / TVL −10.9%（$0.38B）
+_均属小额费用基数放大，非需求跃升_
 
-### 基本面
-**fees 24h $55.24M**（1d −15.25%，比值 0.943）· 结算端份额 **43.20%**（上轮 40.33%，+2.87pp）-- ★ 份额升是**分母缩小**，不是结算端走强：Tether −0.01%、Circle +0.79% 几乎不动
-**DEX vol $5.92B**（1d −8.32%，对 7d 均值比值 **0.999**，首次精确回到均值）
-★ **日线已归位、月线仍在深退**：fees `c1m −15.81%`、DEX `c1m −29.77%` ⇒ 这是**低位横盘**，不是需求回归
+**DEX vol（24h）：** $5.00B（1d **−15.70%**，对 7d 均值比值 0.850）
+top: Kalshi $0.66B · Aero Slipstream $0.55B（−22.9%）· Uniswap V3 $0.41B（−22.6%）· Uniswap V4 $0.35B（−48.9%）
+_★ V3/V4 第三次反向，确认为迁移噪声，不可解读_
 
-### 稳定币
-**$281.06B**（1d +0.38% / 7d **+0.39%**，收缩多轮后首次转正 / 30d −0.48%）
-净增主力换成 **USDS（1d +4.75%）+ DAI +1.13% + U +1.72%**，USDT −0.11%、USDC +0.14% ⇒ 集中在 **Sky 系**，更像收益迁移而非新钱入场。USDf −43bp · USDD −35bp（重新走阔）
+**Stables:** $283.58B（+0.35% 1d / +0.35% 7d / **30d −0.09%**，逼近转正）
+- 净增载体仍是 Sky 系：USDS $4.76B（1d +2.90% / 7d +6.16%）
+- USDT $169.34B（1d −0.02% / **7d −0.40%**）· USDT+USDC 占 84.16%（−0.74pp）
+- 脱锚最大 USDf −42bp、USDD −24bp（回收 11bp）、OUSD −10bp（新走阔）
 
-### Real yield（可持续，311 池）
-• **USDC / midas-rwa**（Ethereum）- 26.10% apyBase（$20.0M，m30 24.31）
-• **USDC / lighter-llp**（zkLighter）- 17.26%（$121.2M）
-• **SUSDU / unitas-usdu**（BSC）- 16.11%（$50.6M）
-• **STUSDS / sky-lending** - **15.32%**（上轮 26.32%，**−11.0pp**；TVL 反增 +19.5% ⇒ 资金流入压收益率）
+**Real yield（sustainable，≥$10M，filtered）- 307 池**
+- USDC / midas-rwa（Ethereum）- 26.10% apyBase（$20.0M，m30 24.08，conf 3）
+- SUSDU / unitas-usdu（BSC）- 16.12% apyBase（$50.9M）
+- STUSDS / sky-lending（Ethereum）- 14.55% apyBase（$107.2M，m30 31.42）
+- USDC / r25（Pharos）- 13.00% apyBase（$74.2M）
 
-### Incentive yield（排放，35 池）
-• **PYUSD-CRVUSD / curve-dex** - 10.51%（base 0.04 + reward 10.47，$46.9M）
-• **SKY / sky-lending** - 9.08%（$482.6M，`apyBase=null` **连续第 29 轮全靠排放**）
-★ STUSDS/SKY 比值 **3.09 → 1.69**，本仓最大单轮收敛
+**Incentive yield（points / emissions，≥$25M）- 35 池**
+- PYUSD-CRVUSD / curve-dex（Ethereum）- 9.07% apy（base 0.03 + **reward 9.04**，$47.3M）
+- SKY / sky-lending（Ethereum）- 8.98% apy（$487.7M，**base=null 连续 30 轮**）
+- STEAKUSDG / morpho-blue（Robinhood Chain）- 7.01% apy（$628.3M，本轮最大单池）
 
-### Macro
-BTC $49,221（−1.32%）/ ETH $1,574.73（−0.80%，ETH/BTC **0.031993** 连续第三轮日线负）· **BTC dominance 55.31%（+1.11pp）** · F&G **15**（Extreme Fear，12-23 曾探 10 新低后连升三日）· 广度 **2/19**
-**热点盘**：「BTC 12 月跌破 $47,500」**YES 60.5%** - 现价距该档仅 +3.6%，市场认为当前价位站不稳；「↑$50k」83.5%（+6.0pp）、「↑$55k」21.5%→**11.0%** ⇒ 上下沿双向收敛
-**抗量子**：`upgrade by Dec 2027` **63.0%** vs `broken by June 2027` **7.0%** ⇒ 市场当工程排期，不当生存威胁
+**Macro:** BTC **$49,538（+0.56%）** / ETH **$1,586.29（+0.65%）** / SOL $60.08（+0.17%）
+· BTC dom 55.42%（+0.11pp）· **ETH/BTC 0.032022（+0.09%，三轮负后首次转正）**
+· 广度 **10/14 绿 24h**（中位 +0.23%，昨 1/14 / −1.31%）· 7d **11/14**
+· F&G **16（Extreme Fear）**，昨 15，连升四日
+· hot market: **BTC 12 月 ↓$47,500 YES 49.5%**（昨 60.5%，**−11.0pp**）
 
-### 叙事状态
-「抗量子」peak→**rising**（ZEC 7d +18.24%，同一条 Anthropic 线索二次点燃）· 「链上需求缺席」fading→**peak**（性质改为低位横盘）· **新立「BTC 单极领涨」rising** · 「ETH 相对强度回归」**本轮终结**
+**★ 今日判据级：上轮的「BSC 12-26 进行中桶 −3.05%」已结算为 +0.40% -- 符号是错的。**
+同一盘中值支撑的「PancakeSwap = Binance 链单链回吐」也一并作废：Pancake BSC 12-26 实为 $488.57M（+0.75%），那个 $385.9M 是 **12-27** 的值。真正回吐日在 12-27（$387.22M，−20.7%），待 12-28 桶确认。
 
----
-`websearch=fail`（两次 400，第十九轮）· 已用 Google News RSS 交叉
-*源：coingecko=ok defillama=ok fng=ok polymarket=ok | var: none*
+_sources: llama_tvl=ok llama_dex=ok llama_fees=ok llama_stables=ok llama_yields=ok coingecko=ok fng=ok polymarket=ok websearch=fail（Google News RSS 替代）| var: none_

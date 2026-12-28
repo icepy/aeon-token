@@ -1,17 +1,11 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-25T10:01:35Z",
+  "last_analyzed": "2026-12-27T10:01:26Z",
   "quality_score": 4,
-  "assessment": "Legitimate no-op correctly executed: remote fetch succeeded (http=200, 19510 bytes), single section's sha256 matched the seen record so result is UNCHANGED and notify was skipped — exactly the dedup behavior the skill requires, with concrete verifiable evidence and no fabricated pushes.",
+  "assessment": "Clean, verifiable no-op: fetched remote narratives.md (http=200, 19,510 bytes), one section whose sha256 was already in seen plus 25 tags within the 14-day TTL, so both dedup criteria correctly returned UNCHANGED and notification was skipped — exactly the skill's job, with concrete hash and counts and explicit statement of what was left untouched.",
   "flags": [],
-  "avg_score": 3.37,
+  "avg_score": 3.43,
   "history": [
-    {
-      "date": "2026-11-26",
-      "score": 2,
-      "ts": "2026-11-26T10:02:01Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-27",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-25",
       "score": 4,
       "ts": "2026-12-25T10:01:35Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-27",
+      "score": 4,
+      "ts": "2026-12-27T10:01:26Z",
       "harness": "claude"
     }
   ]

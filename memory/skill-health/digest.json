@@ -1,23 +1,11 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-27T00:24:09Z",
-  "quality_score": 5,
-  "assessment": "Substantive, well-sourced digest with four dated items, explicit conflicting-source handling (Lido protocol vs on-chain figures), single-source caveats, and actionable 'why it matters' context; URLs and specific figures are attributed and plausible.",
+  "last_analyzed": "2026-12-28T00:23:20Z",
+  "quality_score": 4,
+  "assessment": "Substantive, well-sourced RSS digest with TL;DR, per-item Why-it-matters, concrete figures and source links, plus explicit caveats about counting bases and single-source claims; strong but a few superlative/marketing-style assertions (e.g. Algorand 'only chain') keep it short of 5.",
   "flags": [],
   "avg_score": 3.8,
   "history": [
-    {
-      "date": "2026-12-10",
-      "score": 4,
-      "ts": "2026-12-10T00:21:57Z",
-      "harness": "claude"
-    },
-    {
-      "date": "2026-12-10",
-      "score": 4,
-      "ts": "2026-12-10T12:24:30Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-12-11",
       "score": 4,
@@ -184,6 +172,18 @@
       "date": "2026-12-27",
       "score": 5,
       "ts": "2026-12-27T00:24:09Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-27",
+      "score": 4,
+      "ts": "2026-12-27T12:21:13Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 4,
+      "ts": "2026-12-28T00:23:20Z",
       "harness": "claude"
     }
   ]

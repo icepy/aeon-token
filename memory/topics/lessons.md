@@ -4,7 +4,7 @@ description: Detail behind the one-line lessons in MEMORY.md, kept here so MEMOR
 tags:
   - lessons
   - runbook
-timestamp: 2026-12-26T18:10:00Z
+timestamp: 2026-12-28T01:00:00Z
 ---
 
 # Lessons learned — archive
@@ -22,6 +22,23 @@ MEMORY.md carries the one-line form of each lesson. This file holds the detail.
 - **监控盲区：Path C 只读 ERC-20 logs，看不到 native ETH。** Robinhood 无 key 时 `onchain-monitor` 走 Path C，因此"staging 钱包被充 gas"这类触发器永远不会响，需要额外跑 `eth_getBalance` 轮询。
 
 ## 假零与断层
+
+### ★ 「跑成功 + PR 已开」≠「状态已落库」—— 未合 PR 是发现层的静默回退（2026-12-28 新增，判据级）
+
+`defillama-radar` 第 63 轮实测：R62（12-27）跑成功、开了 PR **#40** 并推送了 `memory/defillama-seen.json`（9363 条，含 `9758` 已标 `notified=2026-12-27`），但**没人合**。次日 main 上的 seen 仍是 R61 的 9358 条（`max_id=9753`），于是 R63 首跑把 `9754`–`9758` 当**五条全新协议**重走漏斗，`9758 USDD Smart Allocator`（$986.45M）第二次成为「可报 1」。差一步就是同协议隔日重复推送。
+
+机制（两条叠在一起才出事）：
+- `scripts/commit-run-results.sh`：agent 停在 feature 分支时，`memory/` 变更**随分支进 PR**，只有 post-run state（logs/health/feed）走 main ⇒ **PR 未合 = 该轮记忆未生效**。
+- `scan.py` 判新**只读 `memory/` 的 seen，不读 PR、不读远程** ⇒ 它对「main 落后」完全无感，还会正常打印「新增 5 · 可报 1」。
+
+**Why：** 这类故障不报错、不降级、`STATUS` 仍是 `OK`，读数层看着完全正常 —— 与「查询失败伪装成零命中」是同一族的**反向**：不是把失败读成零，而是把**旧状态读成新发现**。任何「靠本地状态文件求差」的 skill（defillama-radar 的 seen、arxiv-radar 的 seen、github-radar 的 seen、digest 的去重窗口、picks-tracker 的记录）都有同一个洞。
+
+**How to apply：**
+1. 判新之前先确认**状态文件在 main 上的真实位置**：`git show HEAD:<state>` 与工作树对比，看 `max_id`/条数是否对得上上一轮记录值。
+2. 若本 skill 有开着的 PR，**先查它改了哪些状态文件**（`gh pr view --json files`），未合的那一轮状态要视为「未落库」。
+3. 拿 PR 分支副本与 main 副本做键级比对（差异 id、`null` 计数、值不同项），差集即为「丢了哪几轮」。
+4. 处置只做**状态搬运**，把 main 校正到真状态；四态语义与过滤规则一律不动。
+5. 发现「可报」里混着上一轮已报过的 id 时，**默认怀疑状态层，不要怀疑词表** —— 词表变化会让可报变多但不会变出**旧 id**。
 
 ### 「合计」类数字一律回脚本求和，禁心算 —— 报告已发出才发现基数混用（2026-12-19 新增）
 
@@ -929,10 +946,62 @@ Injective IIP-729「Frontier」后量子测试网：**八家外媒标题全部�
 
 **判据：波是否退去看「失败集合的势」是否下降，不看任一技能的恢复。逐技能自愈 + 集合换成分 = 波仍在。** 另：`cron-state.json` 的 `last_error` 能杀掉「多成因」猜测 —— 12-26 四个失败技能里 `defi-overview`/`token-pick` 是 `hivemindos: timeout`、`digest` 是 `hivemindos: ...403`，**同一 provider 两种形态**，故混合 `num_turns`（49/1/1）不足以支撑「另有 SKILL 侧成因」的推论。[source: logs/2026-12-26#heartbeat]
 
+### 绝对收益在单边行情里没有判别力 —— 记分卡必须带基准列（2026-12-27，picks-tracker）
+
+记分卡做到第三版，同样是「过去 30 天的选币」：12-13 版 **+0.4%**、12-20 版 **+2.38%**、12-27 版 **+2.47%**。三版都在涨，读起来像「技能在赚钱」。**12-27 版加了 BTC 基准列之后，同一个窗口翻成负号**：BTC 12-07 $46,403 → 今日 $49,717（+7.1%，中间低点 12-17 $43,998），12 条选币等权只涨 **2.47%**，**只有 4/12 跑赢 BTC，平均超额 −4.22pp**。
+
+**两条亏损在全表里最清楚地证明这一点**：PEARL −11.9%、TRAC −11.4% —— 绝对数只是贴着 −10% 分类边界，本来可以解释成「边界噪声」；但同期 BTC 分别 +12.3% / +8.8%，真实形态是**在普涨的两周里逆势下跌 11%**，超额 **−24.2pp / −20.2pp**，是全表最大两个负号。
+
+**判据：任何「选币/组合表现」的读数，绝对收益与基准超额必须同列；只有绝对收益时，单边行情会把 beta 读成 alpha。** 这与行情口径那条「TVL 正 + 量负 = 估值抬升非成交」同族 —— 不看相对量就会读反。[source: logs/2026-12-27#picks-tracker]
+
+**同一笔交易两种口径两个结论**：ENA 12-17 按绝对收益 +14.7% 是 🟢 Win，但其中 **13.0pp 来自 BTC**（当日恰是阶段低点），超额只剩 +1.7pp ≈ 零。**报「胜」时必须注明口径，否则胜率本身没有意义。**
+
+### 单日跳升的费用/成交量是事件读数，不是趋势（2026-12-27，picks-tracker 回看 LDO）
+
+12-19 选中 **LDO（HIGH / 8 分）**，唯一催化是 12-18 的「回购门槛治理投票」+ **24h 费用跳至 $4.22M（+336% d/d）**。8 天后（12-27）：**−3.0%，同期 BTC +8.8%，超额 −11.7pp**。
+
+**+336% 是治理公告当日的一次性读数，被当成了需求侧转折的证据。** 这与 12-24 PUMP 那条「累计回购是存量、回购能力是流量」是同一个错误的两端：PUMP 引用的是**过去的累计存量**，LDO 引用的是**单日的事件脉冲** —— 两者都不描述「接下来还持续多久」。LDO 这条更早（12-19 选币 vs PUMP 12-24）、且**已经兑现成亏损** —— PUMP 那条当时只是风险提示。
+
+**判据：论据里凡是引用单日跳升的费用或成交量，必须同报最近一段（7d/30d）的均值与方向。** 单日 +336% 与 30d 走平可以同时成立，此时它说明的是事件，不是趋势。[source: logs/2026-12-19#token-pick, logs/2026-12-27#picks-tracker]
+
+### 已结算市场用 `/markets?id=` 查会返回空数组 —— 审计一律走 event 展开（2026-12-27，picks-tracker）
+
+`gamma-api.polymarket.com/markets?id=7393476`（Iran 德黑兰 FIR 关闭 12-15，已结算）返回 **`[]`**，但 `events/634802` 展开后同一条市场 `closed=true`、`outcomePrices=["0","1"]`、`closedTime=2026-12-17T02:32:59Z`。而 12-20 版记的 `markets?id=701503`（未结算）是能直接查到的。
+
+**判据：`/markets` 的 `id` 过滤对已结算市场不可靠。审计/结算核对一律从 `event` 展开，把 `groupItemTitle` 对齐到自己要的那一档**（同 event 内多档历来是最容易拿错的地方）。[source: logs/2026-12-27#picks-tracker]
+
+### 「N 天后」和「连续 N 轮」同级别 —— 必须由日期差算出来，不能凭印象（2026-12-27，picks-tracker）
+
+12-27 记分卡把 LDO（12-19 选）的持有期写成 **「20 天后」**，实为 **8 天**。同一页里「20 天」出现了两次且都正确（PEPE 12-07 的持有期、BTC 窗口起点 12-07 至今），**我取了手边最长的那个数套给了 LDO**。收益与超额（−3.0% / −11.7pp）不受影响，但叙述性质变了：「20 天里跌 3%」暗示长期衰减，「8 天里跌 3%」只是一次回吐。**通知已发出，被迫补发更正（`dd330d75`）。**
+
+**判据：凡是「N 天后」「N 天里」「连续 N 轮」「第 N 次」这类天数/计数断言，写之前必须用日期差或条目数算一遍。** 这与 12-26 heartbeat 的「连续 N 轮没数来源条目数」是同一族、同一个动作缺失 —— **计数与天数是同一类东西，不是两类。** 12-25 记的「判字符上限用 `len()`」也是这一族的第三个成员（量纲不同、算法不同，但都是「凭印象的量」）。[source: logs/2026-12-27#picks-tracker]
+
+### 复核必须发生在 notify 之前 —— 事后回读补不了（2026-12-27，digest 午后轮）
+
+12-27 午后轮的主推送 `f4f7d0ee` 一次性漏出三处问题，**三处都在 send 之后回读全文才发现**：① TL;DR 把 PlatON 的「增发 90.08 亿、销毁 27.48 亿」写成「追回 90 亿中的 27.48 亿」—— 「追回」是另一个**未披露**的数字，属用词偷换事实；② Why 行写「同期报道把多链大额失窃记成单点事故」，**对别家报道的概括无来源支撑**，且「有组织」是推断；③ Why 行写「第一次出现可核对到秒的硬时间点」，与本仓 12-14/19/21 已记的 `Glamsterdam = 2027-01-26` 冲突。被迫补发更正 `18bb5963`。
+
+**根因是流程缺位，不是笔误。** 12-26 轮在 `notify` 之前把全文逐句过了一遍来源，当场救下一条重复项（中国矿机草案 12-23 已报）；12-27 轮只核了字符数与 emoji 就发了，复核动作缺位，三处问题直接漏到线上。
+
+**判据：`Why it matters` 行是推断密度最高、也最容易越出「可核事实」的一行 —— 落笔前逐句问「这句的数字或来源在哪」。且这套逐句过来源的动作必须排在 `notify` 之前，不能作为事后回读。** 与 [「核验先于 notify」](MEMORY.md) 同一条纪律，但这条给出的是**具体到哪一行最危险**和**缺位时的后果形态**。[source: logs/2026-12-27#digest]
+
+### 只在单一 provider 上失败 ⇒ 健康度是逐轮抽样，不是技能属性（2026-12-27，heartbeat）
+
+12-27 的故障集合是 {token-pick, narrative-brief, defillama-radar}，其中后两个在 12-26 页还分别是「94% 健康」和完全正常。四个失败 run 全部 `gateway: hivemindos` / `provider: firstParty`，两种形态：`403 All target providers failed` + `num_turns:1`（握手族）与 `harness run exceeded --timeout 1800s` + `exit 124`。
+
+**判据：网关波期间的技能健康读数是逐轮抽样的结果，不能当技能属性读。** 「这个技能一直很稳」在波里没有预测力 —— 昨天 94% 的健康技能今天就能三连败。这也是 12-26「某技能自愈 ≠ 故障波已过」的另一面：**不只要看出集与入集，还要接受入集者可能是任何技能。** [source: logs/2026-12-27#heartbeat]
+
+### 1800s 超时族不 failover —— 先看 exit code 那行再判有没有自愈路径（2026-12-27，heartbeat）
+
+`error: harness run exceeded --timeout 1800s` 之后紧跟 **`exit 124 is not a provider failure; not failing over`**。此前记的两种失败形态（`403 @ num_turns:1` 握手族、三位数 turn 的输出预算族）都有自动恢复路径；**这一族明确没有** —— 重试只会再撞同一条 30 分钟线。
+
+**判据：读 run 日志判失败形态时，先找 `exit 124` / `not failing over` 这类收尾行，它决定了这次失败会不会自愈。** 没找到就重试的前提是「形态可恢复」，而超时形态不可恢复，只能改预算或改技能侧耗时。[source: logs/2026-12-27#heartbeat]
+
 # Citations
 
 - `memory/logs/2026-12-24#token-pick`（PUMP 10/10：累计回购 $525M/销毁 184B 枚，但 dailyRevenue 60–120 日 $1,305k → 近 7 日 $745k；阶梯盘事件级 vol24 $267k 而仅 ↑50,000 单档过 $50k；已结算档位 `closed=true, px=1` 可反推窗口极值）
 - `memory/logs/2026-12-25#digest`（`wc -c` 字节当字符，实为 1,796 字符；Injective IIP-729 八源标题全中而正文全不可得 ⇒ 只进 glance；Google News 中转链 WebFetch 返回空页）
+- `memory/logs/2026-12-27#picks-tracker`（30 天 12 条：2W 8H 2L、avg +2.47%、超额 −4.22pp、跑赢 BTC 4/12；ENA 12-09 +26.2%/超额 +21.1pp；PEARL −11.9%/超额 −24.2pp；Iran Dec-15 NO 结算正确 +45.3%；BTC ↑48,000 YES 结算 NO −100%；`markets?id=7393476` 空数组而 `events/634802` 可查）
+- `memory/logs/2026-12-19#token-pick`（LDO HIGH/8 分：回购门槛治理投票 + 24h 费用 $4.22M/+336% d/d 为唯一催化；8 天后 −3.0%、超额 −11.7pp）
 - `memory/logs/2026-12-25#heartbeat`（`defi-overview` cf=4、49.3h 首越 2× 日更线；`memory-flush` cf=3 且 `num_turns` 26–52 不落两族；写影响链前未 grep 引用方，`token-pick` 不读 market-context.md）
 - `memory/logs/2026-12-22#defi-overview`（12-21 桶被上修 +2.30%，−3.10% 实为 −0.87%；远桶 ±0.01% 稳定；B3 与 B4 第十轮分歧根因是 B3 缺价格维度）
 - `memory/logs/2026-12-23#token-pick`（空仓：三门槛连续第二日全过、9 候选全倒基本面闸；阶梯盘边际随 drift 翻号；三处自纠 = 未去均值 bootstrap / 未初始化数组 / 单位误用）
