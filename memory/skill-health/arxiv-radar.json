@@ -1,17 +1,11 @@
 {
   "skill": "arxiv-radar",
-  "last_analyzed": "2026-12-27T22:09:26Z",
+  "last_analyzed": "2026-12-28T22:07:40Z",
   "quality_score": 4,
-  "assessment": "Clean zero-survivor scan, correctly treated as a completed no-op: full funnel accounting, six-way word breakdown, index-freshness probe with a sharp timing read (22:08Z predates the Sunday 01:00Z batch), cross-window retention reasoning, and actionable todos; internally consistent self-reported state with no invented external specifics.",
+  "assessment": "Legitimate zero-hit scan: complete funnel, per-day submission counts, cross-window probes, and two substantive methodological findings (holiday supply gap, /list header vs submittedDate caveat); discovery job done with no papers to push.",
   "flags": [],
   "avg_score": 3.63,
   "history": [
-    {
-      "date": "2026-11-11",
-      "score": 4,
-      "ts": "2026-11-11T22:10:43Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-12",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-27",
       "score": 4,
       "ts": "2026-12-27T22:09:26Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 4,
+      "ts": "2026-12-28T22:07:40Z",
       "harness": "claude"
     }
   ]
