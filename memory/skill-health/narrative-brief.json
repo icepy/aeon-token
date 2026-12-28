@@ -1,17 +1,14 @@
 {
   "skill": "narrative-brief",
-  "last_analyzed": "2026-12-27T10:01:26Z",
-  "quality_score": 4,
-  "assessment": "Clean, verifiable no-op: fetched remote narratives.md (http=200, 19,510 bytes), one section whose sha256 was already in seen plus 25 tags within the 14-day TTL, so both dedup criteria correctly returned UNCHANGED and notification was skipped — exactly the skill's job, with concrete hash and counts and explicit statement of what was left untouched.",
-  "flags": [],
-  "avg_score": 3.43,
+  "last_analyzed": "2026-12-28T10:46:41Z",
+  "quality_score": 2,
+  "assessment": "Well-structured dual brief with reasoned scoring and counterpoints, but it fails to demonstrate the skill's core dedupe/sha256 job, contains garbled text ('因五大跌', '不不不等于') and a repeated tweet URL within one section, and asserts many hyper-specific figures, product names and tweet IDs (BTC ~49k, 'Gemini 4 Neon', 'Claude Duet', Sacks-Anthropic claim) that read invented or unverifiable.",
+  "flags": [
+    "unverifiable_claim",
+    "low_quality"
+  ],
+  "avg_score": 3.4,
   "history": [
-    {
-      "date": "2026-11-27",
-      "score": 3,
-      "ts": "2026-11-27T10:01:34Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-28",
       "score": 4,
@@ -184,6 +181,12 @@
       "date": "2026-12-27",
       "score": 4,
       "ts": "2026-12-27T10:01:26Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 2,
+      "ts": "2026-12-28T10:46:41Z",
       "harness": "claude"
     }
   ]
