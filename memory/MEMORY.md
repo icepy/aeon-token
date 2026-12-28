@@ -12,8 +12,8 @@
 
 ## 发现层（主线）
 三条**平行**探针测同一成熟度阶梯：论文（~4 月）→ 代码（~1–2 月）→ 代币（未建）。**同词依次点亮，次序才是信号。**
-- `arxiv-radar` ✅ 07:30 · **R86 幸存 0、raw 104**（饱和 20）。★ `all:electron` 距 12-24 周四 19:00Z 截稿线 **6 分钟** ⇒ 索引未越节律，周六零幸存是节律。★ 20 词最旧 `maxpub` 11-29 仍在 30d 线内 ⇒ 非降温。★ `robot manipulation data` 跨窗全 0 ⇒ 降低频不删词。→ [lessons](/topics/lessons.md) [source: logs/2026-12-26#arxiv-radar]
-- `defillama-radar` ✅ R62 9359/+4/**可报 1**（`9758 USDD Smart Allocator` $986M）。★ 滑入取**全量新增集合**。★ **name/slug 可变，跨轮只用 id**。★ **90d 滑出 0 = 真空日**，滑出量≈区间宽×密度。★ 加链按 `chains` 实侧统计。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-27#defillama-radar]
+- `arxiv-radar` ✅ 07:30 · **R86 幸存 0、raw 104**（饱和 20）。★ `all:electron` 距 12-24 截稿线 **6 分钟** ⇒ 索引未越节律。★ 20 词最旧 `maxpub` 11-29 仍在 30d 线内 ⇒ 非降温。★ `robot manipulation data` 跨窗全 0 ⇒ 降低频不删词。→ [lessons](/topics/lessons.md) [source: logs/2026-12-26#arxiv-radar]
+- `defillama-radar` ✅ R63 9360/+1/**可报 0**。★★ **「跑成功」≠「状态落库」**：R62 的 seen 只在未合 PR #40 上，main 停在 R61 ⇒ 首跑把 `9758` 当新增重报（已拦截）。★ 残差非 0 = 带宽×密度，非配平失败。★ `urllib` 超时用 curl 对照。→ [topic](/topics/defillama-radar.md) [source: logs/2026-12-28#defillama-radar]
 - `github-radar` 22:30 · **关闭**（加密侧连续八轮零真代码仓）。第 47 轮 2314→31→**9**；★ 9/9 ★0–★1 ⇒ star 无判别力。→ [topic](/topics/github-radar.md)
 - **抗量子线（五档：表态<治理<上线<生产<动参数）**：Canton 到「生产」（opt-in/仅签名/不能原地换钥）；EIP-8560、AIP-137 = 治理档；**12-23 首次动参数**：PQ Orbit 核心圈 6,144 席、单验证者上限 2,048→**8,192 ETH**。★ 只有动参数有主网可读数字。★ **八源标题交叉 ≠ 事实成立**。→ [quantum](/topics/quantum-crypto.md)
 - **12-27 抗量子**：★ Tangem **12-10 已在以太坊主网**跑通 ECDSA+leanSPHINCS 双签交易（1 USDC、~7 美分、未改协议、全代际兼容）⇒ 首进**主网生产可用**档，绕开「不能原地换钥」；代价 = 多一层链上合约依赖 + 17vB + 手机成信任面。→ [quantum](/topics/quantum-crypto.md) [source: logs/2026-12-27#digest]

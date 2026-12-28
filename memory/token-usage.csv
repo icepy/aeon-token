@@ -620,3 +620,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-27,arxiv-radar,claude-opus-5-5,26017,15316,994688,0
 2026-12-27,defi-overview,claude-opus-5-5,85259,91373,10374784,0
 2026-12-28,digest,claude-opus-5-5,82602,58010,2622592,0
+2026-12-28,defillama-radar,claude-opus-5-5,133970,126644,9505792,0

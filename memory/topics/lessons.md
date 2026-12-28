@@ -4,7 +4,7 @@ description: Detail behind the one-line lessons in MEMORY.md, kept here so MEMOR
 tags:
   - lessons
   - runbook
-timestamp: 2026-12-27T18:25:00Z
+timestamp: 2026-12-28T01:00:00Z
 ---
 
 # Lessons learned — archive
@@ -22,6 +22,23 @@ MEMORY.md carries the one-line form of each lesson. This file holds the detail.
 - **监控盲区：Path C 只读 ERC-20 logs，看不到 native ETH。** Robinhood 无 key 时 `onchain-monitor` 走 Path C，因此"staging 钱包被充 gas"这类触发器永远不会响，需要额外跑 `eth_getBalance` 轮询。
 
 ## 假零与断层
+
+### ★ 「跑成功 + PR 已开」≠「状态已落库」—— 未合 PR 是发现层的静默回退（2026-12-28 新增，判据级）
+
+`defillama-radar` 第 63 轮实测：R62（12-27）跑成功、开了 PR **#40** 并推送了 `memory/defillama-seen.json`（9363 条，含 `9758` 已标 `notified=2026-12-27`），但**没人合**。次日 main 上的 seen 仍是 R61 的 9358 条（`max_id=9753`），于是 R63 首跑把 `9754`–`9758` 当**五条全新协议**重走漏斗，`9758 USDD Smart Allocator`（$986.45M）第二次成为「可报 1」。差一步就是同协议隔日重复推送。
+
+机制（两条叠在一起才出事）：
+- `scripts/commit-run-results.sh`：agent 停在 feature 分支时，`memory/` 变更**随分支进 PR**，只有 post-run state（logs/health/feed）走 main ⇒ **PR 未合 = 该轮记忆未生效**。
+- `scan.py` 判新**只读 `memory/` 的 seen，不读 PR、不读远程** ⇒ 它对「main 落后」完全无感，还会正常打印「新增 5 · 可报 1」。
+
+**Why：** 这类故障不报错、不降级、`STATUS` 仍是 `OK`，读数层看着完全正常 —— 与「查询失败伪装成零命中」是同一族的**反向**：不是把失败读成零，而是把**旧状态读成新发现**。任何「靠本地状态文件求差」的 skill（defillama-radar 的 seen、arxiv-radar 的 seen、github-radar 的 seen、digest 的去重窗口、picks-tracker 的记录）都有同一个洞。
+
+**How to apply：**
+1. 判新之前先确认**状态文件在 main 上的真实位置**：`git show HEAD:<state>` 与工作树对比，看 `max_id`/条数是否对得上上一轮记录值。
+2. 若本 skill 有开着的 PR，**先查它改了哪些状态文件**（`gh pr view --json files`），未合的那一轮状态要视为「未落库」。
+3. 拿 PR 分支副本与 main 副本做键级比对（差异 id、`null` 计数、值不同项），差集即为「丢了哪几轮」。
+4. 处置只做**状态搬运**，把 main 校正到真状态；四态语义与过滤规则一律不动。
+5. 发现「可报」里混着上一轮已报过的 id 时，**默认怀疑状态层，不要怀疑词表** —— 词表变化会让可报变多但不会变出**旧 id**。
 
 ### 「合计」类数字一律回脚本求和，禁心算 —— 报告已发出才发现基数混用（2026-12-19 新增）
 
