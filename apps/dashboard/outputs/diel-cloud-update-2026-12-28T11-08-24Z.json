@@ -1,0 +1,278 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "diel-cloud-update",
+        "description": "2026-12-28 · MANUAL_ONLY · 水位落后于树，唯一冲突是假阳性"
+      },
+      "children": [
+        "rootStack"
+      ]
+    },
+    "rootStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "alert1",
+        "statusRow",
+        "introText",
+        "statsGrid",
+        "progressBlob",
+        "sep1",
+        "hVerified",
+        "tVerify1",
+        "tVerify2",
+        "tVerify3",
+        "sep2",
+        "hConflict",
+        "tConflict1",
+        "tConflict2",
+        "tConflict3",
+        "tConflict4",
+        "sep3",
+        "hSuggest",
+        "tS1",
+        "tS2",
+        "sep4",
+        "tClose"
+      ]
+    },
+    "alert1": {
+      "type": "Alert",
+      "props": {
+        "title": "水位落后于树，唯一冲突是假阳性",
+        "message": "diel-cloud-update · 2026-12-28",
+        "type": "warning"
+      }
+    },
+    "statusRow": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badgeManual",
+        "badgeWatermark",
+        "badgeNoFiles",
+        "badgeNoPR"
+      ]
+    },
+    "badgeManual": {
+      "type": "Badge",
+      "props": {
+        "text": "MANUAL_ONLY",
+        "variant": "destructive"
+      }
+    },
+    "badgeWatermark": {
+      "type": "Badge",
+      "props": {
+        "text": "水位 8597ffa",
+        "variant": "outline"
+      }
+    },
+    "badgeNoFiles": {
+      "type": "Badge",
+      "props": {
+        "text": "本轮无文件需应用",
+        "variant": "secondary"
+      }
+    },
+    "badgeNoPR": {
+      "type": "Badge",
+      "props": {
+        "text": "未开 PR",
+        "variant": "secondary"
+      }
+    },
+    "introText": {
+      "type": "Text",
+      "props": {
+        "text": "上游 aeonfun/diel-cloud 领先水位 18 个 commit（8597ffa..25c9b8d），但这 18 个的实质早已在 main 里，本轮没有文件需要应用，也未开 PR。",
+        "variant": "lead"
+      }
+    },
+    "statsGrid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "statCommits",
+        "statBehind",
+        "statAhead",
+        "statPaths",
+        "statIdentical"
+      ]
+    },
+    "statCommits": {
+      "type": "Stat",
+      "props": {
+        "label": "上游领先水位（commits）",
+        "value": "18",
+        "delta": "8597ffa..25c9b8d",
+        "trend": "neutral"
+      }
+    },
+    "statBehind": {
+      "type": "Stat",
+      "props": {
+        "label": "compare behind_by",
+        "value": "0"
+      }
+    },
+    "statAhead": {
+      "type": "Stat",
+      "props": {
+        "label": "compare ahead_by",
+        "value": "2672"
+      }
+    },
+    "statPaths": {
+      "type": "Stat",
+      "props": {
+        "label": "变更路径",
+        "value": "30"
+      }
+    },
+    "statIdentical": {
+      "type": "Stat",
+      "props": {
+        "label": "与上游 HEAD 逐字节相同",
+        "value": "29"
+      }
+    },
+    "progressBlob": {
+      "type": "Progress",
+      "props": {
+        "value": 29,
+        "max": 30,
+        "label": "blob 逐字节一致 29/30"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hVerified": {
+      "type": "Heading",
+      "props": {
+        "text": "已核实（非推测）",
+        "level": "h3"
+      }
+    },
+    "tVerify1": {
+      "type": "Text",
+      "props": {
+        "text": "compare 25c9b8d...main = behind_by 0 / ahead_by 2672 ⇒ 上游 HEAD 是本地 main 的真祖先。",
+        "variant": "body"
+      }
+    },
+    "tVerify2": {
+      "type": "Text",
+      "props": {
+        "text": "30 个变更路径逐 blob 比对：29 条与上游 HEAD 逐字节相同。成因是 12-28T01:46Z 已有一次 fork 同步合并 f932e4a（parents 含 25c9b8d）。",
+        "variant": "body"
+      }
+    },
+    "tVerify3": {
+      "type": "Text",
+      "props": {
+        "text": "本仓现在实际走的是 GitHub「Sync fork」，diel-cloud-update 的水位 8597ffa 已落后于树。",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hConflict": {
+      "type": "Heading",
+      "props": {
+        "text": "唯一冲突 AGENTS.md 是假阳性",
+        "level": "h3"
+      }
+    },
+    "tConflict1": {
+      "type": "Text",
+      "props": {
+        "text": "报 deleted-locally，根因是本轮 harness 单源机制：diel-cloud.yml:815 在 claude 下把 AGENTS.md 移到 $RUNNER_TEMP 并打 skip-worktree，postflight 再还原。运行期间看它就是\"没了\"。",
+        "variant": "body"
+      }
+    },
+    "tConflict2": {
+      "type": "Text",
+      "props": {
+        "text": "三步反证：git rev-parse HEAD:AGENTS.md 有 blob e4110866；用真实 blob 对 base/head 跑 git merge-file --diff3 = rc 0 干净合并；gen-agents-md.js --check = 一致。",
+        "variant": "body"
+      }
+    },
+    "tConflict3": {
+      "type": "Text",
+      "props": {
+        "text": "故未写入 keep_local（写进去等于永久拒收上游对该生成文件的修正）。",
+        "variant": "body"
+      }
+    },
+    "tConflict4": {
+      "type": "Alert",
+      "props": {
+        "title": "假阳性结论",
+        "message": "AGENTS.md 的 deleted-locally 冲突非真实冲突，未写入 keep_local。",
+        "type": "info"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "hSuggest": {
+      "type": "Heading",
+      "props": {
+        "text": "建议（框架层，只报不改）",
+        "level": "h3"
+      }
+    },
+    "tS1": {
+      "type": "Text",
+      "props": {
+        "text": "local_entry() 应回退读 git show HEAD:<path> 或识别 skip-worktree 位，否则每次 claude harness 的 sync 都会把 AGENTS.md 判成冲突，永久卡在 pending_conflicts。",
+        "variant": "body"
+      }
+    },
+    "tS2": {
+      "type": "Text",
+      "props": {
+        "text": "水位仍 8597ffa；若认可树已在 25c9b8d，下轮用 reset=25c9b8d 对齐，免反复重算同一段。",
+        "variant": "body"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "tClose": {
+      "type": "Text",
+      "props": {
+        "text": "dry run 之外没动任何文件；分支已回收，git status 干净。",
+        "variant": "muted"
+      }
+    }
+  }
+}

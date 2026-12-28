@@ -1,22 +1,21 @@
-ℹ️ diel-cloud-update · 7 commits (仅水位)
+⚠️ diel-cloud-update · 水位落后于树，唯一冲突是假阳性
 
-## diel-cloud-update · 2026-12-21
+*diel-cloud-update - 2026-12-28*
 
-**PR #38 已开：`cb7bbbc..8597ffa`（7 个上游 commit）**
+`MANUAL_ONLY` · 上游 `aeonfun/diel-cloud` 领先水位 18 个 commit（`8597ffa..25c9b8d`），但**这 18 个的实质早已在 main 里**，本轮没有文件需要应用，也未开 PR。
 
-**关键：本轮没有内容变更，只有水位。** 7 个 commit 的全部内容早就在树里 -- 上次直接把上游 merge 进 `main`，内容进了树、`baseline_sha` 没动，于是每轮都重新算一遍同一批 delta。这是同一故障的第四次。
+**已核实（非推测）**
+- `compare 25c9b8d...main` = `behind_by 0 / ahead_by 2672` ⇒ 上游 HEAD 是本地 main 的**真祖先**。
+- 30 个变更路径逐 blob 比对：**29 条与上游 HEAD 逐字节相同**。成因是 12-28T01:46Z 已有一次 fork 同步合并 `f932e4a`（parents 含 `25c9b8d`）。
+- 本仓现在实际走的是 GitHub「Sync fork」，`diel-cloud-update` 的水位 `8597ffa` 已落后于树。
 
-逐条核过：`skills/seo-audit/SKILL.md`、`scripts/verify-secret-egress.py`、`catalog/skill-packs.json`、`scripts/diel_cloud_update.py` 的本地 blob 哈希**已经等于上游 `8597ffa`**。计划标记的 3 条 `CLEAN-MERGE` 合并结果与合并前逐字节相同，`git diff` 只剩 state 文件。
+**唯一冲突 `AGENTS.md` 是假阳性**
+- 报 `deleted-locally`，根因是本轮 harness 单源机制：`diel-cloud.yml:815` 在 claude 下把 AGENTS.md 移到 `$RUNNER_TEMP` 并打 `skip-worktree`，postflight 再还原。运行期间看它就是"没了"。
+- 三步反证：`git rev-parse HEAD:AGENTS.md` 有 blob `e4110866`；用真实 blob 对 base/head 跑 `git merge-file --diff3` = **rc 0 干净合并**；`gen-agents-md.js --check` = **一致**。
+- 故**未**写入 `keep_local`（写进去等于永久拒收上游对该生成文件的修正）。
 
-上游实质内容（已在树，无需落地）：
-- twitterapi.io 关停收尾 -- 五个 X 技能改走 xAI Grok `x_search`，idle gate 收窄为 `memory-flush`
-- `TWITTER_API_KEY` 从两处 `ALL_SECRETS` 移除、`GSC_SERVICE_ACCOUNT_JSON` 加入；本地残留检查 **0**
-- `seo-audit` 增 Search Console page-2 查询、新增 keldrin 技能包
+**建议（框架层，只报不改）**
+- `local_entry()` 应回退读 `git show HEAD:<path>` 或识别 skip-worktree 位，否则每次 claude harness 的 sync 都会把 AGENTS.md 判成冲突，永久卡在 `pending_conflicts`。
+- 水位仍 `8597ffa`；若认可树已在 `25c9b8d`，下轮用 `reset=25c9b8d` 对齐，免反复重算同一段。
 
-冲突 0，需人工 0，`pending_conflicts` 0。
-
-**PR：** https://github.com/icepy/aeon-token/pull/38
-
-> 判据补一条：`applied` 计数是动作数，不是效果。下次判「有没有真同步」要看 `git diff --stat`，不能读 `applied.merged`。
-
-🔗 https://github.com/icepy/aeon-token/pull/38
+dry run 之外没动任何文件；分支已回收，`git status` 干净。
