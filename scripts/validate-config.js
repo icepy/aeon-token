@@ -231,7 +231,7 @@ function checkCheckoutOrdering() {
 // ---------------------------------------------------------------------------
 function readConfig() {
   if (!fs.existsSync(CONFIG_PATH)) return null;
-  return fs.readFileSync(CONFIG_PATH, 'utf8').split('\n');
+  return fs.readFileSync(CONFIG_PATH, 'utf8').split(/\r?\n/);
 }
 
 function* blockLines(lines, header) {

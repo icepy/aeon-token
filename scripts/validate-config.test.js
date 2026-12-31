@@ -18,6 +18,8 @@ const {
   analyzeCheckout, resolveWorkflowPath, collectReactiveRefs, validateWhen, validateChainWhen, validateSchedule, dowToNumbers, collectSchedules, collectSkillEntries, analyzeSkillKeys, suggestSkillKey,
 } = require('./validate-config.js');
 
+const validatorPath = path.join(__dirname, 'validate-config.js');
+
 // The shipped root config, through the same resolver the validator uses
 // (diel-cloud.yml upstream; legacy aeon.yml on a fork that still has it).
 const CONFIG_PATH = require('./validate-config.js').resolveConfigPath(path.resolve(__dirname, '..'), {}, []);
@@ -388,6 +390,26 @@ test('collectSchedules: only direct keys count in flow maps and comments', () =>
   ]);
 });
 
+test('the validator checks one-line skill and chain schedules in a CRLF config', () => {
+  const root = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vc-crlf-'));
+  try {
+    const filename = path.join(root, 'diel-cloud.yml');
+    fs.writeFileSync(filename, [
+      'skills:',
+      '  feature: { schedule: "0 25 * * *" }',
+      'chains:',
+      '  nightly: { schedule: "0 9 * * MON,8" }',
+      '',
+    ].join('\r\n'));
+    const r = spawnSync(process.execPath, [validatorPath, filename], { encoding: 'utf8' });
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stdout, /schedule "0 25 \* \* \*" \(line 2\) is not valid/);
+    assert.match(r.stdout, /schedule "0 9 \* \* MON,8" \(line 4\) is not valid/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('the live config has only valid schedules', () => {
   const lines = fs.readFileSync(CONFIG_PATH, 'utf8').split('\n');
   const bad = collectSchedules(lines).filter((s) => validateSchedule(s.schedule) !== null);
@@ -399,7 +421,6 @@ test('the live config has only valid schedules', () => {
 const skillsBlock = (body, tail = '') => `skills:
 ${body}
 ${tail}`;
-const validatorPath = path.join(__dirname, 'validate-config.js');
 
 test('FAIL: an unknown skill key names the key and suggests the near miss', () => {
   const problems = analyzeSkillKeys(skillsBlock('  digest: { enabld: true, schedule: "0 14 * * *" }').split('\n'));

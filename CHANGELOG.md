@@ -34,6 +34,12 @@ from or pin to; the template keeps serving the latest `main` to new forks.
   apply too. An invalid step stops the chain before anything is dispatched. A custom `DIELCLOUD_RUNNER` image
   needs yq (mikefarah v4).
 
+### Fixed
+
+- **Egress proxy: a proxy that cannot reach GitHub is no longer used.** On some runners `api.github.com` resolves to a loopback address, iron-proxy refuses it and every GitHub call got a 502. The `egress-audit` action now sends one real request through the proxy after start (3 tries); on failure audit mode runs without the proxy and warns. **`EGRESS_MODE=enforce` now fails closed:** any proxy that is not usable stops the job, where it used to run unprotected. Refused dials show up as a new `egress_error` health flag.
+- **`diel-cloud-update` that could not read upstream is recorded as failed**, not as a success.
+- **`shiplog` finds merges in other people's repos with their own query** and takes PR totals from GitHub's count, so more than 100 PRs in a window no longer hides them.
+
 ### Removed
 
 - **`fetch-tweets` idle pre-check.** `scripts/fetch_tweets_idle.py` asked twitterapi.io whether tracked accounts posted, to skip quiet runs. With no free X source left it is removed, with its test and the `fetch-tweets` branch of the Idle gate step; `memory-flush` keeps its gate.
